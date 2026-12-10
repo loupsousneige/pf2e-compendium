@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultimate Pathfinder 2e Remaster Encyclopedia — Rules, GM Guide, 162 Character Sheets, 40-Creature Bestiary &amp; Compendium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/pf2e-offline.css">
+  <link rel="stylesheet" href="./assets/pf2e-theme.css">
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100 pb-24">
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-[#0d1017]/95 backdrop-blur border-b border-[#283044] px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-bold text-white shadow shrink-0">P2</span>
+      <div class="min-w-0">
+        <div class="font-serif text-sm font-bold text-[#d4af37] leading-tight truncate">Ultimate PF2e Encyclopedia</div>
+        <div class="text-[11px] text-[#94a3b8] truncate" data-i18n="headerSub">Rules, GM, 162 PCs &amp; 40 Creatures</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="mobileSearchBtn" aria-label="Search" class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] text-[#eab308] hover:border-[#d4af37] transition" title="Quick Search (Ctrl+K)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      </button>
+      <button id="mobileMenuBtn" aria-label="Open menu" class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] text-[#d4af37] hover:border-[#d4af37] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobileOverlay" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden"></div>
+
+  <!-- Quick Preview Modal (Traits, Conditions, Skills) -->
+  <div id="quickModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-[#161b26] border border-[#d4af37]/60 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 relative">
+      <button id="closeModalBtn" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#283044] transition">✕</button>
+      <div class="pr-8">
+        <span id="modalCategory" class="text-[11px] font-bold uppercase tracking-wider text-[#d4af37]"></span>
+        <h3 id="modalTitle" class="font-serif text-xl font-bold text-white mt-0.5"></h3>
+      </div>
+      <div id="modalBody" class="text-sm text-[#e6e9f0] leading-relaxed space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
+      <div class="pt-3 border-t border-[#283044] flex flex-wrap items-center justify-between gap-3">
+        <a id="modalAonLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#eab308] hover:text-yellow-300 underline underline-offset-4">Archives of Nethys ↗</a>
+        <button id="modalJumpBtn" data-i18n="modalJump" class="px-3.5 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition">Jump to Entry ↓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Presets / Export / Import Modal (Party & Encounter) -->
+  <div id="presetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="presetModalTitle">
+    <div class="bg-[#161b26] border border-[#d4af37]/60 rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 relative text-xs">
+      <button id="closePresetModalBtn" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#283044] transition">✕</button>
+      <div>
+        <span id="presetModalSubtitle" data-i18n="presetSub" class="text-[11px] font-bold uppercase tracking-wider text-[#d4af37]">Campaign Presets</span>
+        <h3 id="presetModalTitle" data-i18n="presetTitle" class="font-serif text-xl font-bold text-white mt-0.5">Save, Load &amp; Export JSON</h3>
+      </div>
+
+      <div class="flex gap-2">
+        <input id="presetNameInput" data-i18n-ph="presetNamePh" type="text" placeholder="Preset name (e.g. Session 4 Boss / Main Party)..." class="flex-1 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-white placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+        <button id="savePresetBtn" data-i18n="saveCurrentBtn" class="px-3.5 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] font-bold transition shrink-0">Save Current</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-i18n="savedPresetsLbl">Saved Presets</div>
+        <div id="presetSavedList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="space-y-2 pt-2 border-t border-[#283044]">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-i18n="jsonIoLbl">JSON Export / Import</span>
+          <div class="flex gap-1.5">
+            <button id="copyPresetJsonBtn" data-i18n="copyJsonBtn" class="px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold">Copy JSON</button>
+            <button id="downloadPresetJsonBtn" data-i18n="dlJsonBtn" class="px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-sky-300 font-semibold">Download .json</button>
+          </div>
+        </div>
+        <textarea id="presetJsonArea" rows="4" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg p-2.5 text-[11px] font-mono text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <span id="presetFeedback" class="text-[11px] text-emerald-400"></span>
+          <button id="importPresetJsonBtn" data-i18n="importJsonBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900/70 border border-emerald-600 hover:bg-emerald-800 text-emerald-100 font-bold transition">Import JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Quick Search Modal (Ctrl+K) -->
+  <div id="cmdSearchModal" class="fixed inset-0 z-50 hidden items-start justify-center p-4 pt-16 sm:pt-20 bg-black/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="cmdSearchLabel">
+    <div class="bg-[#161b26] border border-[#d4af37]/70 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-3.5 border-b border-[#283044] flex items-center gap-2.5 bg-[#0d1017]">
+        <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        <input id="cmdSearchInput" type="text" aria-labelledby="cmdSearchLabel" placeholder="Jump anywhere: class, PC, monster, condition, skill, trait, rule..." class="flex-1 bg-transparent text-sm text-white placeholder-[#94a3b8] focus:outline-none">
+        <span id="cmdSearchLabel" class="hidden">Quick Jump Search</span>
+        <button id="closeCmdSearchBtn" class="px-2 py-1 rounded bg-[#161b26] border border-[#283044] text-[11px] text-[#94a3b8] hover:text-white">Esc</button>
+      </div>
+      <div id="cmdFilterGroup" class="px-3.5 py-2 border-b border-[#283044] bg-[#111520] flex flex-wrap gap-1.5 text-[11px]">
+        <button data-cmd-type="all" class="cmd-type-btn px-2.5 py-1 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold border border-[#eab308]" data-i18n="cmdAll">All</button>
+        <button data-cmd-type="pc" class="cmd-type-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]" data-i18n="cmdPcs">PCs (162)</button>
+        <button data-cmd-type="Creature" class="cmd-type-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]" data-i18n="cmdCreatures">Monsters (40)</button>
+        <button data-cmd-type="Class" class="cmd-type-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]" data-i18n="cmdClasses">Classes &amp; Subclasses</button>
+        <button data-cmd-type="Condition" class="cmd-type-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]" data-i18n="cmdConditions">Conditions</button>
+        <button data-cmd-type="Skill" class="cmd-type-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]" data-i18n="cmdSkills">Skills</button>
+        <button data-cmd-type="Trait" class="cmd-type-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]" data-i18n="cmdTraits">Traits</button>
+        <button data-cmd-type="rule" class="cmd-type-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]" data-i18n="cmdRules">Rules / Actions / GM</button>
+      </div>
+      <div id="cmdSearchResults" class="max-h-[55vh] overflow-y-auto divide-y divide-[#283044]"></div>
+      <div class="px-3.5 py-2 border-t border-[#283044] bg-[#0a0d13] flex items-center justify-between text-[11px] text-[#94a3b8]">
+        <span id="cmdSearchStatus" data-i18n="cmdHint">Type at least 2 characters or pick a category.</span>
+        <span class="hidden sm:inline font-mono">↑↓ Navigate • Enter Open • Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-[1620px] mx-auto flex min-h-screen">
+
+    <!-- Fixed Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 xl:w-80 shrink-0 bg-[#0a0d13] border-r border-[#283044] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div class="p-4 border-b border-[#283044] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-lg text-white shadow-lg">P2</div>
+          <div>
+            <div class="font-serif font-bold text-[#d4af37] text-base leading-tight">Ultimate Encyclopedia</div>
+            <div class="text-[11px] text-[#94a3b8]" data-i18n="sidebarSub">162 PCs • 40 Monsters • GM</div>
+          </div>
+        </div>
+        <button id="closeMenuBtn" aria-label="Close menu" class="lg:hidden p-2 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#161b26]">✕</button>
+      </div>
+
+      <!-- Real-Time Global Search & Display Controls -->
+      <div class="p-3.5 border-b border-[#283044] relative space-y-2">
+        <div class="relative">
+          <input id="globalSearch" type="text" placeholder="Global search (162 PCs, 40 monsters, rules...)" class="w-full bg-[#161b26] border border-[#283044] rounded-lg pl-8 pr-12 py-2 text-xs text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37] transition">
+          <svg class="w-3.5 h-3.5 text-[#94a3b8] absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <button id="sidebarCmdBtn" type="button" class="absolute right-6 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[#94a3b8] hover:text-[#eab308]" title="Open Command Search (Ctrl+K)">⌘K</button>
+          <button id="clearGlobalSearch" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-white text-xs px-1">✕</button>
+        </div>
+        <div id="globalMatchSummary" class="hidden flex flex-wrap gap-1 text-[10px]"></div>
+        <div id="globalSearchResults" class="hidden absolute left-3.5 right-3.5 top-12 z-50 bg-[#161b26] border border-[#d4af37]/60 rounded-xl shadow-2xl max-h-80 overflow-y-auto divide-y divide-[#283044]"></div>
+
+        <button id="togglePedagogyBtn" class="w-full py-1.5 px-3 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-[11px] font-bold transition flex items-center justify-center gap-1.5 shadow">
+          <span>Formulas &amp; Breakdowns: ON</span>
+        </button>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="toggleGmModeBtn" class="py-1.5 px-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-[11px] font-bold transition text-center shadow">
+            <span>GM Notes: ON</span>
+          </button>
+          <button id="toggleLangBtn" class="py-1.5 px-2 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#eab308] text-[11px] font-bold transition text-center">
+            <span>UI: EN</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Structured 4-Group Navigation -->
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs" aria-label="Full Table of Contents">
+        <div class="space-y-1">
+          <div class="px-2 pt-1 text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]" data-i18n="navGrpCore">Core Rules &amp; GM</div>
+          <a href="#foundations" data-hub-target="rules" data-nav-target="foundations" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-semibold text-[#d4af37] border border-transparent hover:bg-[#161b26]">
+            <span data-i18n="navCh1">1. Foundations &amp; +/- 10</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#161b26] border border-[#283044] text-[#94a3b8]">Sim.</span>
+          </a>
+          <div class="pl-5 space-y-0.5 text-[11px] text-[#94a3b8]">
+            <a href="#simulator" data-hub-target="rules" data-nav-target="simulator" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navSim">+/- 10 Roll Simulator</a>
+            <a href="#actions-map" data-hub-target="rules" data-nav-target="actions-map" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navActions">3-Action Economy &amp; MAP</a>
+          </div>
+
+          <a href="#tactics" data-hub-target="rules" data-nav-target="tactics" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-semibold text-[#d4af37] border border-transparent hover:bg-[#161b26]">
+            <span data-i18n="navCh2">2. Tactics &amp; Damage</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#161b26] border border-[#283044] text-[#94a3b8]">20 Act.</span>
+          </a>
+          <div class="pl-5 space-y-0.5 text-[11px] text-[#94a3b8]">
+            <a href="#bonus-stacking" data-hub-target="rules" data-nav-target="bonus-stacking" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navStack">Bonus Stacking &amp; Teamwork</a>
+            <a href="#positioning-detection" data-hub-target="rules" data-nav-target="positioning-detection" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navPos">Flanking, Cover &amp; Detection</a>
+            <a href="#damage-magic" data-hub-target="rules" data-nav-target="damage-magic" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navDmg">Damage, Magic &amp; Dying</a>
+            <a href="#areas-of-effect" data-hub-target="rules" data-nav-target="areas-of-effect" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navAreas">Areas (Burst, Cone, Emanation, Line)</a>
+          </div>
+
+          <a href="#gm-guide" data-hub-target="gm" data-nav-target="gm-guide" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-bold text-[#eab308] bg-red-950/35 border border-[#d4af37]/30 hover:bg-red-950/60">
+            <span data-i18n="navCh3">3. Game Master's Guide</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#0d1017] border border-[#d4af37]/50 text-[#eab308]">XP</span>
+          </a>
+          <div class="pl-5 space-y-0.5 text-[11px] text-[#94a3b8]">
+            <a href="#gm-encounters" data-hub-target="gm" data-nav-target="gm-encounters" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navEnc">Encounter XP Builder</a>
+            <a href="#gm-dcs" data-hub-target="gm" data-nav-target="gm-dcs" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navDcs">On-the-Fly DCs &amp; Secret Checks</a>
+            <a href="#gm-pacing" data-hub-target="gm" data-nav-target="gm-pacing" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navPacing">Pacing, Hero Points &amp; Runes</a>
+            <a href="#gm-screen" data-hub-target="gm" data-nav-target="gm-screen" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navScreen">10s GM Screen &amp; Treat Wounds</a>
+            <a href="#gm-exploration" data-hub-target="gm" data-nav-target="gm-exploration" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navExpl">Exploration → Initiative</a>
+            <a href="#gm-combat-tracker" data-hub-target="gm" data-nav-target="gm-combat-tracker" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navCombat">Live Combat &amp; Conditions Tracker</a>
+            <a href="#gm-treasure" data-hub-target="gm" data-nav-target="gm-treasure" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navTreasure">Treasure &amp; Fundamental Runes</a>
+            <a href="#gm-hazards" data-hub-target="gm" data-nav-target="gm-hazards" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navHazards">Hazards &amp; Traps (Lv 0–5)</a>
+            <a href="#gm-oneshot" data-hub-target="gm" data-nav-target="gm-oneshot" class="nav-link block py-0.5 px-2 rounded hover:text-[#eab308]" data-i18n="navOneshot">Starter One-Shot (Lv 1)</a>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[#283044]/70 space-y-1">
+          <div class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]" data-i18n="navGrpPcs">Character Sheets (162)</div>
+          <a href="#chapter-pcs" data-hub-target="pcs" data-pc-target="explained" data-nav-target="chapter-pcs" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-bold text-sky-300 bg-sky-950/30 border border-sky-800/40 hover:bg-sky-950/50">
+            <span data-i18n="navCh4">4. 12 Explained PCs (Lv 1–12)</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#0d1017] border border-sky-700/60 text-sky-300">12</span>
+          </a>
+          <details class="pl-4 text-[11px] text-[#94a3b8]">
+            <summary class="cursor-pointer py-1 hover:text-[#eab308] select-none" data-i18n="navQuickPcs">Quick Jump to 12 PCs ▾</summary>
+            <div id="sidebarSheetLinks" class="space-y-0.5 pt-1 pl-2 border-l border-[#283044]"></div>
+          </details>
+
+          <a href="#chapitre-lv3-en" data-hub-target="pcs" data-pc-target="lv3" data-nav-target="chapitre-lv3-en" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-bold text-amber-300 bg-amber-950/30 border border-amber-700/45 hover:bg-amber-950/55">
+            <span data-i18n="navCh5">5. 75 Level 3 Sheets</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#0d1017] border border-amber-600/60 text-amber-300">75</span>
+          </a>
+          <details class="pl-4 text-[11px] text-[#94a3b8]">
+            <summary class="cursor-pointer py-1 hover:text-[#eab308] select-none" data-i18n="navFilterLv3">Filter Lv.3 by 25 Classes ▾</summary>
+            <div id="sidebarLv3ClassNav" class="space-y-0.5 pt-1 pl-2 border-l border-[#283044] max-h-48 overflow-y-auto"></div>
+          </details>
+
+          <a href="#chapitre-multi-en" data-hub-target="pcs" data-pc-target="multi" data-nav-target="chapitre-multi-en" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-bold text-indigo-300 bg-indigo-950/35 border border-indigo-700/45 hover:bg-indigo-950/60">
+            <span data-i18n="navCh6">6. 75 Multi-Level Sheets</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#0d1017] border border-indigo-600/60 text-indigo-300">75</span>
+          </a>
+          <details class="pl-4 text-[11px] text-[#94a3b8]">
+            <summary class="cursor-pointer py-1 hover:text-[#eab308] select-none" data-i18n="navFilterMulti">Filter Multi-Lv by 25 Classes ▾</summary>
+            <div id="sidebarMultiClassNav" class="space-y-0.5 pt-1 pl-2 border-l border-[#283044] max-h-48 overflow-y-auto"></div>
+          </details>
+        </div>
+
+        <div class="pt-2 border-t border-[#283044]/70 space-y-1">
+          <div class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]" data-i18n="navGrpBestiary">Bestiary (40)</div>
+          <a href="#chapter-bestiary" data-hub-target="bestiary" data-nav-target="chapter-bestiary" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-bold text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50">
+            <span data-i18n="navCh7">7. Bestiary (40 Creatures)</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#0d1017] border border-red-700/60 text-red-300">40</span>
+          </a>
+          <details class="pl-4 text-[11px] text-[#94a3b8]">
+            <summary class="cursor-pointer py-1 hover:text-[#eab308] select-none" data-i18n="navBestiaryThemes">Themes &amp; 40 Creatures ▾</summary>
+            <div class="pt-1 pl-2 border-l border-[#283044] space-y-0.5 pb-1">
+              <button data-quick-theme="Demonic" class="quick-theme-nav w-full text-left flex justify-between px-2 py-1 rounded text-red-300 hover:bg-[#161b26]"><span>Demonic &amp; Fiends</span><span>10</span></button>
+              <button data-quick-theme="Villain" class="quick-theme-nav w-full text-left flex justify-between px-2 py-1 rounded text-amber-300 hover:bg-[#161b26]"><span>Villains &amp; Corruptors</span><span>10</span></button>
+              <button data-quick-theme="Dark" class="quick-theme-nav w-full text-left flex justify-between px-2 py-1 rounded text-purple-300 hover:bg-[#161b26]"><span>Dark &amp; Undead</span><span>10</span></button>
+              <button data-quick-theme="Angel" class="quick-theme-nav w-full text-left flex justify-between px-2 py-1 rounded text-sky-300 hover:bg-[#161b26]"><span>Angels &amp; Celestials</span><span>10</span></button>
+            </div>
+            <div id="sidebarCreatureList" class="space-y-0.5 pt-1 pl-2 border-l border-[#283044] max-h-48 overflow-y-auto"></div>
+          </details>
+        </div>
+
+        <div class="pt-2 border-t border-[#283044]/70 space-y-1">
+          <div class="px-2 text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]" data-i18n="navGrpCompendium">Compendium (8–12)</div>
+          <a href="#classes" data-hub-target="compendium" data-nav-target="classes" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-semibold text-[#d4af37] border border-transparent hover:bg-[#161b26]">
+            <span data-i18n="navCh8">8. All 25 Classes</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#161b26] border border-[#283044] text-[#94a3b8]">25</span>
+          </a>
+
+          <a href="#conditions" data-hub-target="compendium" data-nav-target="conditions" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-semibold text-[#d4af37] border border-transparent hover:bg-[#161b26]">
+            <span data-i18n="navCh9">9. All 43 Conditions</span>
+            <span id="condCountNav" class="text-[10px] px-1.5 py-0.5 rounded bg-[#161b26] border border-[#283044] text-[#94a3b8]">43</span>
+          </a>
+
+          <a href="#skills" data-hub-target="compendium" data-nav-target="skills" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-semibold text-[#d4af37] border border-transparent hover:bg-[#161b26]">
+            <span data-i18n="navCh10">10. All 17 Skills</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#161b26] border border-[#283044] text-[#94a3b8]">17</span>
+          </a>
+
+          <a href="#traits" data-hub-target="compendium" data-nav-target="traits" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-semibold text-[#d4af37] border border-transparent hover:bg-[#161b26]">
+            <span data-i18n="navCh11">11. 223 Core Official Traits</span>
+            <span id="traitCountNav" class="text-[10px] px-1.5 py-0.5 rounded bg-[#161b26] border border-[#283044] text-[#94a3b8]">223</span>
+          </a>
+
+          <a href="#sources" data-hub-target="compendium" data-nav-target="sources" class="nav-link flex items-center justify-between px-3 py-1.5 rounded-lg font-semibold text-[#d4af37] border border-transparent hover:bg-[#161b26]">
+            <span data-i18n="navCh12">12. Sources &amp; Tools</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#161b26] border border-[#283044] text-[#94a3b8]">AoN</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="p-3 border-t border-[#283044] space-y-1.5 text-[11px] text-[#94a3b8]">
+        <a href="./guide_traits_pf2e.html" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-emerald-800/60 hover:border-[#d4af37] text-emerald-300 hover:text-[#eab308] font-semibold transition">
+          <span data-i18n="traitsGuideLink">All 561 AoN Traits Directory</span>
+          <span>→</span>
+        </a>
+        <a href="./guide_bestiary_pf2e.html" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-red-800/60 hover:border-[#d4af37] text-red-300 hover:text-[#eab308] font-semibold transition">
+          <span data-i18n="bestiaryGuideLink">Illustrated Guide: 40 Creatures</span>
+          <span>→</span>
+        </a>
+        <a href="./guide_classes_subclasses_pf2e.html" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] hover:text-yellow-200 font-semibold transition">
+          <span data-i18n="classGuideLink">Illustrated Guide: 25 Classes &amp; GM Tips</span>
+          <span>→</span>
+        </a>
+        <a href="./guide_recall_knowledge_cantrips_pf2e.html" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-sky-800/60 hover:border-[#d4af37] text-sky-300 hover:text-[#eab308] font-semibold transition">
+          <span data-i18n="rkGuideLink">Guide Recall Knowledge &amp; Cantrips</span>
+          <span>→</span>
+        </a>
+        <div class="flex items-center justify-between pt-0.5">
+          <span>Remaster Edition (ORC)</span>
+          <a href="https://2e.aonprd.com/" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline font-semibold">Archives of Nethys ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-4 lg:py-6 space-y-8">
+
+      <!-- Sticky Top Navigation Bar (Breadcrumb, Tabs, View Mode & Ctrl+K Search) -->
+      <div id="topNavBar" class="sticky top-0 z-30 bg-[#0d1017]/95 backdrop-blur-md border border-[#283044] rounded-2xl p-3 shadow-xl space-y-2.5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-[#94a3b8] shrink-0" data-i18n="youAreHere">Location:</span>
+            <span id="breadcrumbHub" class="font-bold text-[#d4af37] truncate">1–2. Rules &amp; Combat</span>
+            <span class="text-[#94a3b8]">›</span>
+            <span id="breadcrumbSection" class="text-[#e6e9f0] truncate">1. Foundations &amp; +/- 10</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="openCmdSearchBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] flex items-center gap-2 transition">
+              <svg class="w-3.5 h-3.5 text-[#eab308]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+              <span data-i18n="quickSearchBtn">Quick Search</span>
+              <span class="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[#94a3b8]">Ctrl+K</span>
+            </button>
+            <button id="toggleViewModeBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-semibold transition" title="Switch between Focused Tabs and Full Single-Page scrolling">
+              View: Focus Tabs
+            </button>
+            <button id="toggleHeroBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#94a3b8] hover:text-white transition" data-i18n="hideIntro">
+              Intro ▾
+            </button>
+          </div>
+        </div>
+
+        <div id="hubTabsBar" class="flex flex-wrap gap-1.5 text-xs">
+          <button data-hub-tab="rules" class="hub-tab-btn is-active px-3 py-1.5 rounded-lg border border-[#283044] bg-[#161b26] text-[#e6e9f0] hover:border-[#d4af37] transition" data-i18n="tabRules">1–2. Rules &amp; Combat</button>
+          <button data-hub-tab="gm" class="hub-tab-btn px-3 py-1.5 rounded-lg border border-[#283044] bg-[#161b26] text-[#e6e9f0] hover:border-[#d4af37] transition" data-i18n="tabGm">3. GM Tools</button>
+          <button data-hub-tab="pcs" class="hub-tab-btn px-3 py-1.5 rounded-lg border border-[#283044] bg-[#161b26] text-[#e6e9f0] hover:border-[#d4af37] transition" data-i18n="tabPcs">4–6. PC Sheets (162)</button>
+          <button data-hub-tab="bestiary" class="hub-tab-btn px-3 py-1.5 rounded-lg border border-[#283044] bg-[#161b26] text-[#e6e9f0] hover:border-[#d4af37] transition" data-i18n="tabBestiary">7. Bestiary (40)</button>
+          <button data-hub-tab="compendium" class="hub-tab-btn px-3 py-1.5 rounded-lg border border-[#283044] bg-[#161b26] text-[#e6e9f0] hover:border-[#d4af37] transition" data-i18n="tabCompendium">8–12. Compendium</button>
+        </div>
+      </div>
+
+      <!-- Hero Banner / Role-Based Quick Start -->
+      <section id="heroBanner" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl space-y-5">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider mb-3">
+            Pathfinder 2e Remaster • Complete Unified Edition (Player &amp; Game Master)
+          </div>
+          <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
+            The Ultimate <span class="text-[#d4af37]">Pathfinder 2e</span> Encyclopedia
+          </h1>
+          <p class="text-[#e6e9f0]/90 text-xs sm:text-sm max-w-4xl leading-relaxed" data-i18n="heroLead">
+            Organized into 5 focused spaces so you never get lost: learn the +/- 10 core math, prep encounters as GM, browse 162 ready-to-play PCs, run 40 annotated monsters, or look up any rule instantly with Ctrl+K.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <button type="button" data-quick-hub="rules" class="text-left p-4 rounded-xl bg-[#0d1017]/90 border border-[#283044] hover:border-[#d4af37] transition space-y-1">
+            <div class="font-serif font-bold text-[#d4af37] text-sm" data-i18n="qsPlayerTitle">New to PF2e? Start Here →</div>
+            <p class="text-[#94a3b8]" data-i18n="qsPlayerDesc">Interactive +/- 10 simulator, 3-Action Economy, MAP, and 20 core combat maneuvers.</p>
+          </button>
+          <button type="button" data-quick-hub="pcs" class="text-left p-4 rounded-xl bg-[#0d1017]/90 border border-sky-800/60 hover:border-sky-400 transition space-y-1">
+            <div class="font-serif font-bold text-sky-300 text-sm" data-i18n="qsPcTitle">Pick or Build a Character (162) →</div>
+            <p class="text-[#94a3b8]" data-i18n="qsPcDesc">12 explained sheets to learn the math, 75 Level 3 builds (+ Party Builder), and 75 Multi-Level PCs.</p>
+          </button>
+          <button type="button" data-quick-hub="gm" class="text-left p-4 rounded-xl bg-[#0d1017]/90 border border-red-800/60 hover:border-red-400 transition space-y-1">
+            <div class="font-serif font-bold text-red-300 text-sm" data-i18n="qsGmTitle">Game Master Table Tools →</div>
+            <p class="text-[#94a3b8]" data-i18n="qsGmDesc">Encounter XP Builder, on-the-fly DCs, Secret Checks, and direct access to the 40-Creature Bestiary.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- HUB 1: CHAPTERS 1 & 2 (CORE RULES & TACTICS) -->
+      <div class="hub-panel space-y-14" data-hub="rules">
+      <section id="foundations" class="scroll-mt-20 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#283044] pb-4">
+          <div>
+            <h2 data-i18n="ch1Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">1. The Foundations: Math, +/- 10 &amp; 3 Actions</h2>
+            <p class="text-sm text-[#94a3b8] mt-1"><span data-i18n="ch1Sub">Everything you need to understand before rolling your first d20</span> • <a href="https://2e.aonprd.com/Rules.aspx?ID=2286" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Core Rules (AoN) ↗</a></p>
+          </div>
+        </div>
+
+        <!-- Proficiency & +/- 10 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="1.1 Le Système de Maîtrise (Proficiency)">1.1 The Proficiency System</h3>
+            <p class="text-xs sm:text-sm text-[#e6e9f0]/90 leading-relaxed" data-fr="Dans Pathfinder 2e, <strong>chaque statistique</strong> (armes, armure, magie, compétences, Perception, sauvegardes) possède un rang de maîtrise. Dès que vous êtes au moins <em>Formé (Trained)</em>, vous ajoutez votre <strong>Niveau</strong> au jet — rendant les vétérans nettement plus compétents.">
+              In Pathfinder 2e, <strong>every statistic</strong> (weapons, armor, spellcasting, skills, Perception, saving throws) has a proficiency rank. As soon as you are at least <em>Trained</em>, you add your <strong>Level</strong> to the check—ensuring veteran adventurers feel unmistakably more capable across the board.
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[#283044] text-[#d4af37]">
+                    <th class="py-2" data-fr="Rang de Maîtrise">Proficiency Rank</th>
+                    <th class="py-2" data-fr="Formule">Formula</th>
+                    <th class="py-2" data-fr="Au Niveau 3">At Level 3</th>
+                    <th class="py-2" data-fr="Au Niveau 10">At Level 10</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#283044] text-[#e6e9f0]">
+                  <tr><td class="py-2 font-semibold text-[#94a3b8]">Untrained (U)</td><td class="py-2 font-mono">+0 (no level)</td><td class="py-2 font-mono text-[#94a3b8]">+0</td><td class="py-2 font-mono text-[#94a3b8]">+0</td></tr>
+                  <tr><td class="py-2 font-semibold text-white">Trained (T)</td><td class="py-2 font-mono text-[#eab308]">Level + 2</td><td class="py-2 font-mono text-[#eab308]">+5</td><td class="py-2 font-mono text-[#eab308]">+12</td></tr>
+                  <tr><td class="py-2 font-semibold text-sky-300">Expert (E)</td><td class="py-2 font-mono text-sky-300">Level + 4</td><td class="py-2 font-mono text-sky-300">+7</td><td class="py-2 font-mono text-sky-300">+14</td></tr>
+                  <tr><td class="py-2 font-semibold text-emerald-300">Master (M)</td><td class="py-2 font-mono text-emerald-300">Level + 6</td><td class="py-2 font-mono text-emerald-300">+9</td><td class="py-2 font-mono text-emerald-300">+16</td></tr>
+                  <tr><td class="py-2 font-semibold text-amber-300">Legendary (L)</td><td class="py-2 font-mono text-amber-300">Level + 8</td><td class="py-2 font-mono text-amber-300">+11</td><td class="py-2 font-mono text-amber-300">+18</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044] text-xs text-[#94a3b8]" data-fr="<strong class='text-white'>Règle des Sauvegardes :</strong> Les joueurs lancent leurs propres sauvegardes (Vigueur, Réflexes, Volonté) contre le DD du monstre, tandis que les lanceurs de sorts forcent les monstres à lancer contre leur <em>DD de Sort</em> (<code class='text-white'>10 + Attribut Clé + Maîtrise</code>).">
+              <strong class="text-white">Saving Throws Rule:</strong> Players roll their own saving throws (Fortitude, Reflex, Will) against a monster's DC, while spellcasters force monsters to roll saves against their <em>Spell DC</em> (<code class="text-white">10 + Key Attribute + Proficiency</code>).
+            </div>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="1.2 Les Quatre Degrés de Succès (Règle du +/- 10)">1.2 Four Degrees of Success (The +/- 10 Rule)</h3>
+            <p class="text-xs sm:text-sm text-[#e6e9f0]/90 leading-relaxed" data-fr="Le cœur tactique de PF2e : <strong>battre le Degré de Difficulté (DD) de 10 ou plus déclenche un Succès Critique</strong>, et le rater de 10 ou plus déclenche un Échec Critique. Chaque +1 compte double : il augmente vos chances de toucher ET de faire un critique !">
+              The heart of PF2e's tactical magic: <strong>beating the Difficulty Class (DC) by 10 or more triggers a Critical Success</strong>, and missing it by 10 or more triggers a Critical Failure. Every +1 bonus matters twice—improving both your hit chance AND your crit chance!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-700/60" data-fr="<div class='font-bold text-emerald-400 text-sm'>Succès Critique (≥ DD + 10)</div><p class='mt-1 text-[#e6e9f0]/90'>En attaque : <strong>dégâts totaux doublés</strong> + traits critiques (<span class='badge-trait' data-quick-trait='deadly'>Deadly</span>, <span class='badge-trait' data-quick-trait='fatal'>Fatal</span>). En sauvegarde basique : 0 dégât.</p>">
+                <div class="font-bold text-emerald-400 text-sm">Critical Success (≥ DC + 10)</div>
+                <p class="mt-1 text-[#e6e9f0]/90">On Strikes: <strong>total damage doubled</strong> + crit traits (<span class="badge-trait" data-quick-trait="deadly">Deadly</span>, <span class="badge-trait" data-quick-trait="fatal">Fatal</span>). On basic saves: zero damage taken.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-sky-950/50 border border-sky-700/60" data-fr="<div class='font-bold text-sky-400 text-sm'>Succès (≥ DD)</div><p class='mt-1 text-[#e6e9f0]/90'>Effet normal (dégâts normaux en attaque ; demi-dégâts sur une sauvegarde basique réussie).</p>">
+                <div class="font-bold text-sky-400 text-sm">Success (≥ DC)</div>
+                <p class="mt-1 text-[#e6e9f0]/90">Normal effect (standard damage on Strikes; half damage on a basic saving throw).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-950/45 border border-amber-700/60" data-fr="<div class='font-bold text-amber-400 text-sm'>Échec (&lt; DD)</div><p class='mt-1 text-[#e6e9f0]/90'>L'attaque rate. Sur une sauvegarde basique ratée, la cible subit tous les dégâts.</p>">
+                <div class="font-bold text-amber-400 text-sm">Failure (&lt; DC)</div>
+                <p class="mt-1 text-[#e6e9f0]/90">Attack misses. On a failed basic saving throw, the target takes full damage.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-red-950/55 border border-red-800/70" data-fr="<div class='font-bold text-red-400 text-sm'>Échec Critique (≤ DD - 10)</div><p class='mt-1 text-[#e6e9f0]/90'>Dégâts doublés sur une sauvegarde basique, ou contrecoup sévère (ex. tomber <span class='badge-cond' data-quick-cond='prone'>À terre</span>).</p>">
+                <div class="font-bold text-red-400 text-sm">Critical Failure (≤ DC - 10)</div>
+                <p class="mt-1 text-[#e6e9f0]/90">Double damage on a basic save, or harsh backlash (e.g., falling <span class="badge-cond" data-quick-cond="prone">Prone</span> on a critically failed Trip).</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#d4af37]/35 text-xs text-[#e6e9f0]/90" data-fr="<strong class='text-[#eab308]'>20 Naturel &amp; 1 Naturel :</strong> Un <strong>20 naturel</strong> n'est pas un critique automatique — il <em>augmente le degré calculé d'un cran</em> (Échec → Succès ; Succès → Succès Critique). Un <strong>1 naturel</strong> <em>l'abaisse d'un cran</em>.">
+              <strong class="text-[#eab308]">Natural 20 &amp; Natural 1:</strong> A <strong>natural 20</strong> is not an automatic crit—it <em>upgrades your calculated degree by one step</em> (Failure → Success; Success → Critical Success). A <strong>natural 1</strong> <em>downgrades it by one step</em>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Example + Interactive Simulator -->
+        <div id="simulator" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-[#161b26] border border-[#d4af37]/35 rounded-2xl p-6 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#eab308]">Step-by-Step Worked Example</div>
+            <h3 class="font-serif text-lg font-bold text-white">Three Attacks by a Level 3 Fighter</h3>
+            <p class="text-xs sm:text-sm text-[#e6e9f0]/90">
+              <strong>Valen</strong> (Level 3 Fighter) has Strength <code class="text-[#eab308]">+4</code>, <strong>Expert</strong> proficiency (<code class="text-[#eab308]">Lv 3 + 4 = +7</code>), and a <code class="text-[#eab308]">+1</code> weapon rune (total <strong class="text-white">+12</strong>; or <strong class="text-white">+14</strong> with bardic &amp; tactical buffs).
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-[#e6e9f0]/90">
+              <li class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]">
+                <strong class="text-sky-400">1. Against a Goblin (AC 19), die = 6:</strong> <code class="text-white">6 + 14 = 20</code> (<code class="text-white">≥ 19</code>) → <strong>Normal Success</strong>.
+              </li>
+              <li class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]">
+                <strong class="text-emerald-400">2. Against the same Goblin (AC 19), die = 15:</strong> <code class="text-white">15 + 14 = 29</code> (<code class="text-white">≥ 19 + 10</code>) → <strong>Critical Success</strong> (double damage without even rolling a 20!).
+              </li>
+              <li class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]">
+                <strong class="text-amber-400">3. Against a Boss Dragon (AC 35), die = Natural 20:</strong> <code class="text-white">20 + 14 = 34</code>. Numerically, <code class="text-white">34 &lt; 35</code> is a <em>Failure</em>, so the natural 20 steps it up by one degree to a <strong>Normal Success</strong> (not a crit).
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interactive Simulator -->
+          <div class="lg:col-span-5 bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 data-i18n="simTitle" class="font-serif text-base font-bold text-[#d4af37]">Interactive +/- 10 Simulator</h3>
+              <button id="rollD20Btn" data-i18n="rollD20Btn" class="px-3 py-1.5 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition">Roll 1d20</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-xs">
+              <div>
+                <label for="simDie" data-i18n="simDieLbl" class="block text-[#94a3b8] mb-1">Die (1–20)</label>
+                <input id="simDie" type="number" min="1" max="20" value="15" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+              </div>
+              <div>
+                <label for="simMod" data-i18n="simModLbl" class="block text-[#94a3b8] mb-1">Your Bonus</label>
+                <input id="simMod" type="number" min="-10" max="50" value="14" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+              </div>
+              <div>
+                <label for="simDc" data-i18n="simDcLbl" class="block text-[#94a3b8] mb-1">Target DC / AC</label>
+                <input id="simDc" type="number" min="1" max="60" value="19" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+              </div>
+            </div>
+            <div id="simOutput" class="p-4 rounded-xl bg-[#0d1017] border border-[#283044] text-xs space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- 1.3 3-Action Economy & MAP -->
+        <div id="actions-map" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="1.3 L'Économie des 3 Actions">1.3 The 3-Action Economy</h3>
+            <p class="text-xs sm:text-sm text-[#e6e9f0]/90" data-fr="Au début de votre tour, vous récupérez <strong>3 Actions</strong> à dépenser librement ainsi qu'<strong>1 Réaction</strong> hors tour.">At the start of your turn, you regain <strong>3 Actions</strong> to spend in any combination plus <strong>1 Reaction</strong> to trigger off-turn.</p>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-start gap-3 p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="pf-act shrink-0">[1]</span><div data-fr="<strong class='text-white'>Action simple :</strong> <em>Strike</em> (Frapper), <em>Stride</em> (Marcher), <em>Step</em> (Pas de 1,5 m sans provoquer), <em>Raise a Shield</em> (+2 CA), <em>Demoralize</em>, <em>Sustain</em>."><strong class="text-white">Single Action:</strong> <em>Strike</em>, <em>Stride</em>, <em>Step</em> (5 ft without provoking), <em>Raise a Shield</em> (+2 AC), <em>Demoralize</em>, <em>Sustain</em>.</div></div>
+              <div class="flex items-start gap-3 p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="pf-act shrink-0">[2]</span><div data-fr="<strong class='text-white'>Activité à 2 actions :</strong> la plupart des sorts, <em>Ready</em> (Préparer), <em>Spellstrike</em> du Magus, <em>Sudden Charge</em>."><strong class="text-white">2-Action Activity:</strong> Most spells, <em>Ready</em>, a Magus's <em>Spellstrike</em>, <em>Sudden Charge</em>.</div></div>
+              <div class="flex items-start gap-3 p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="pf-act shrink-0">[3]</span><div data-fr="<strong class='text-white'>Activité à 3 actions :</strong> sorts de zone (<em>Heal</em> en émanation), <em>Wall of Stone</em>, manœuvres complexes."><strong class="text-white">3-Action Activity:</strong> Area spells (30-ft emanation <em>Heal</em>), <em>Wall of Stone</em>, complex maneuvers.</div></div>
+              <div class="flex items-start gap-3 p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="pf-act shrink-0">[R]</span><div data-fr="<strong class='text-white'>Réaction (1/round) :</strong> déclenchée hors tour (<em>Reactive Strike</em>, <em>Shield Block</em>, <em>Aid</em>)."><strong class="text-white">Reaction (1/round):</strong> Used off-turn on a specific trigger (<em>Reactive Strike</em>, <em>Shield Block</em>, <em>Aid</em>).</div></div>
+              <div class="flex items-start gap-3 p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="pf-act shrink-0">[F]</span><div data-fr="<strong class='text-white'>Action gratuite :</strong> lâcher un objet, parler brièvement, <em>Delay</em> (Retarder son tour)."><strong class="text-white">Free Action:</strong> Release an item, speak briefly, <em>Delay</em> your turn.</div></div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#d4af37]/30 text-xs text-[#94a3b8]" data-fr="<strong class='text-[#eab308]'>Quickened, Slowed &amp; Stunned :</strong> <span class='badge-cond' data-quick-cond='quickened'>Quickened</span> donne +1 action. <span class='badge-cond' data-quick-cond='slowed'>Slowed X</span> retire X actions. <span class='badge-cond' data-quick-cond='stunned'>Stunned X</span> empêche d'agir et <strong>remplace Slowed jusqu'à sa valeur</strong> : si vous êtes <em>Slowed 1</em> et <em>Stunned 2</em>, vous perdez 2 actions au total (pas 3), <em>Stunned 2</em> s'efface et vous gardez 1 action.">
+              <strong class="text-[#eab308]">Quickened, Slowed &amp; Stunned:</strong> <span class="badge-cond" data-quick-cond="quickened">Quickened</span> grants +1 action (usually restricted). <span class="badge-cond" data-quick-cond="slowed">Slowed X</span> removes X actions at turn start. <span class="badge-cond" data-quick-cond="stunned">Stunned X</span> prevents acting and <strong>overrides Slowed up to its value</strong>: if you are <em>Slowed 1</em> and <em>Stunned 2</em>, you lose 2 total actions (not 3), <em>Stunned 2</em> ends, and you keep 1 action.
+            </div>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#d4af37]/35 rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="1.4 Pénalité d'Attaques Multiples (MAP)">1.4 Multiple Attack Penalty (MAP)</h3>
+              <span class="badge-trait" data-quick-trait="attack">Attack</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#e6e9f0]/90">Every action with the <span class="badge-trait" data-quick-trait="attack">Attack</span> trait (Strike, Trip, Grapple, Shove, Disarm, spell attacks) reduces the accuracy of subsequent attacks that turn:</p>
+            <table class="w-full text-xs text-center border-collapse bg-[#0d1017] rounded-xl overflow-hidden">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#94a3b8]">
+                  <th class="py-2 px-3 text-left">Weapon Type / Class</th>
+                  <th class="py-2">1st</th>
+                  <th class="py-2">2nd</th>
+                  <th class="py-2">3rd+</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#283044] font-mono">
+                <tr><td class="py-2 px-3 text-left font-sans text-white">Standard (longsword, bow...)</td><td>0</td><td class="text-amber-400 font-bold">-5</td><td class="text-red-400 font-bold">-10</td></tr>
+                <tr><td class="py-2 px-3 text-left font-sans text-white"><span class="badge-trait" data-quick-trait="agile">Agile</span> trait (dagger, shortsword, fist)</td><td>0</td><td class="text-amber-400 font-bold">-4</td><td class="text-red-400 font-bold">-8</td></tr>
+                <tr><td class="py-2 px-3 text-left font-sans text-white">Flurry Ranger (Lv 1 / Lv 17)</td><td>0</td><td class="text-emerald-400 font-bold">-3 (-2)</td><td class="text-emerald-400 font-bold">-6 (-4)</td></tr>
+              </tbody>
+            </table>
+            <div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-700/50 text-xs space-y-1">
+              <strong class="text-emerald-300">Why you almost never Strike 3 times:</strong>
+              <p class="text-[#e6e9f0]/90">A 3rd Strike at <strong>-10</strong> typically hits only on 19–20 (10%). Instead use: <span class="pf-act">[1]</span> <em>Strike</em> → <span class="pf-act">[1]</span> <em>Demoralize</em> (no Attack trait!) → <span class="pf-act">[1]</span> <em>Raise a Shield</em> (+2 AC) or <em>Step</em> away to force the monster to burn an action chasing you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: TACTICS, POSITIONING & DAMAGE -->
+      <section id="tactics" class="scroll-mt-20 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-[#283044] pb-4">
+          <div>
+            <h2 data-i18n="ch2Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">2. Intermediate Concepts, Positioning &amp; Damage</h2>
+            <p data-i18n="ch2Sub" class="text-sm text-[#94a3b8] mt-1">Teamwork math, spatial control, stealth, magic, and survivability.</p>
+          </div>
+        </div>
+
+        <div id="bonus-stacking" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3 text-xs">
+            <h3 class="font-serif text-base font-bold text-[#d4af37]" data-fr="2.1 Cumul des Bonus &amp; Malus">2.1 Bonus &amp; Penalty Stacking</h3>
+            <p class="text-[#e6e9f0]/90" data-fr="Seuls le <strong>meilleur bonus</strong> et le <strong>pire malus</strong> de chaque type s'appliquent. Les malus <em>sans type</em> se cumulent toujours.">Only the <strong>highest bonus</strong> and <strong>worst penalty</strong> of each type apply. <em>Untyped</em> penalties always stack.</p>
+            <ul class="space-y-1.5 text-[#e6e9f0]/90">
+              <li data-fr="<strong class='text-[#eab308]'>Circonstance :</strong> Prise en tenaille, abri, bouclier levé (+2 CA), <em>Aider</em>, <span class='badge-cond' data-quick-cond='off-guard'>Off-Guard</span> (-2 CA)."><strong class="text-[#eab308]">Circumstance:</strong> Flanking, cover, raised shield (+2 AC), <em>Aid</em>, <span class="badge-cond" data-quick-cond="off-guard">Off-Guard</span> (-2 AC).</li>
+              <li data-fr="<strong class='text-sky-400'>Statut :</strong> Sorts (<em>Bless</em>, <em>Courageous Anthem</em>), états (<span class='badge-cond' data-quick-cond='frightened'>Frightened</span>, <span class='badge-cond' data-quick-cond='sickened'>Sickened</span>)."><strong class="text-sky-400">Status:</strong> Spells (<em>Bless</em>, <em>Courageous Anthem</em>), conditions (<span class="badge-cond" data-quick-cond="frightened">Frightened</span>, <span class="badge-cond" data-quick-cond="sickened">Sickened</span>).</li>
+              <li data-fr="<strong class='text-emerald-400'>Objet :</strong> Runes d'arme/armure, objets de compétence, mutagènes et élixirs."><strong class="text-emerald-400">Item:</strong> Weapon/armor runes, skill items, mutagens, and elixirs.</li>
+              <li data-fr="<strong class='text-white'>Sans type :</strong> MAP (-5/-10), malus d'incrément de portée (-2)."><strong class="text-white">Untyped:</strong> MAP (-5/-10), range increment penalties (-2).</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#d4af37]/35 rounded-2xl p-5 space-y-3 text-xs">
+            <h3 class="font-serif text-base font-bold text-white" data-fr="2.2 Exemple : Le « +4 Invisible »">2.2 Example: The "Invisible +4"</h3>
+            <p class="text-[#e6e9f0]/90" data-fr="Un Guerrier (<code class='text-[#eab308]'>+10</code>) affronte un ogre (<strong class='text-white'>CA 20</strong>). Seul, il touche sur <strong class='text-white'>10+</strong> et critique uniquement sur <strong class='text-white'>20 (5 %)</strong>.">A Fighter (<code class="text-[#eab308]">+10</code>) faces an ogre (<strong class="text-white">AC 20</strong>). Solo, he hits on <strong>10+</strong> and crits only on <strong>20 (5%)</strong>.</p>
+            <ul class="space-y-1 text-[#e6e9f0]/90">
+              <li data-fr="• Le Roublard prend en tenaille → Ogre <span class='badge-cond' data-quick-cond='off-guard'>Off-Guard</span> (<strong>-2 CA circonstance</strong>).">• Rogue flanks → Ogre is <span class="badge-cond" data-quick-cond="off-guard">Off-Guard</span> (<strong>-2 circumstance AC</strong>).</li>
+              <li data-fr="• Le Barde chante <em>Courageous Anthem</em> → Guerrier gagne <strong>+1 statut au toucher</strong>.">• Bard sings <em>Courageous Anthem</em> → Fighter gets <strong>+1 status to hit</strong>.</li>
+              <li data-fr="• Le Clerc réussit <em>Demoralize</em> → Ogre <span class='badge-cond' data-quick-cond='frightened'>Frightened 1</span> (<strong>-1 CA statut</strong>).">• Cleric lands <em>Demoralize</em> → Ogre is <span class="badge-cond" data-quick-cond="frightened">Frightened 1</span> (<strong>-1 status AC</strong>).</li>
+            </ul>
+            <p class="p-2.5 rounded-lg bg-[#0d1017] border border-emerald-700/50 text-emerald-300" data-fr="<strong>Résultat :</strong> CA 20 → <strong>17</strong> et Attaque +10 → <strong>+11</strong>. Le Guerrier touche dès <strong>6+</strong> et critique sur <strong>16+</strong> (<strong>25 % de critiques</strong> au lieu de 5 % !).">
+              <strong>Result:</strong> AC 20 → <strong>17</strong> and Attack +10 → <strong>+11</strong>. The Fighter now hits on <strong>6+</strong> and crits on <strong>16+</strong> (<strong>25% crit rate</strong> instead of 5%!).
+            </p>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3 text-xs">
+            <h3 class="font-serif text-base font-bold text-[#d4af37]" data-fr="2.3 Initiative, Delay &amp; Ready">2.3 Initiative, Delay &amp; Ready</h3>
+            <ul class="space-y-2 text-[#e6e9f0]/90">
+              <li data-fr="<strong class='text-white'>Initiative :</strong> Perception par défaut, ou <span class='badge-skill' data-quick-skill='stealth'>Stealth</span> si vous explorez avec <em>Avoid Notice</em> (ou <span class='badge-skill' data-quick-skill='deception'>Deception</span> en embuscade sociale). Égalités aux ennemis."><strong class="text-white">Initiative:</strong> Perception by default, or <span class="badge-skill" data-quick-skill="stealth">Stealth</span> if exploring via <em>Avoid Notice</em> (or <span class="badge-skill" data-quick-skill="deception">Deception</span> in a social ambush). Ties go to enemies.</li>
+              <li data-fr="<strong class='text-white'>Retarder (Delay) <span class='pf-act'>[F]</span> :</strong> Au début de votre tour, décalez définitivement votre initiative après un allié. Les effets expirant en fin de tour s'arrêtent aussitôt."><strong class="text-white">Delay <span class='pf-act'>[F]</span>:</strong> At turn start, permanently shift your initiative slot after an ally. Effects expiring at the end of your turn end immediately.</li>
+              <li data-fr="<strong class='text-white'>Préparer (Ready) <span class='pf-act'>[2]</span> :</strong> Préparez une action <span class='pf-act'>[1]</span> sur un déclencheur précis, exécutée via votre <strong>Réaction <span class='pf-act'>[R]</span></strong> (conserve la MAP de fin de tour)."><strong class="text-white">Ready <span class='pf-act'>[2]</span>:</strong> Prepare a <span class="pf-act">[1]</span> action with a specific trigger, executed using your <strong>Reaction <span class="pf-act">[R]</span></strong> (keeps your end-of-turn MAP).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 20 Core Combat Actions -->
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="2.4 Catalogue des 20 Actions &amp; Manœuvres de Combat">2.4 Catalog of 20 Core Combat Actions &amp; Maneuvers</h3>
+            <a href="https://2e.aonprd.com/Actions.aspx" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#eab308] hover:underline">All Actions on AoN ↗</a>
+          </div>
+          <div id="combatActionsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 text-xs"></div>
+        </div>
+
+        <!-- Positioning & Detection -->
+        <div id="positioning-detection" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-3 text-xs sm:text-sm">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="2.5 Prise en Tenaille, Abri &amp; Terrain">2.5 Flanking, Cover &amp; Terrain</h3>
+            <ul class="space-y-2 text-[#e6e9f0]/90">
+              <li data-fr="<strong class='text-white'>Prise en tenaille (Flanking) :</strong> Deux alliés de part et d'autre d'un ennemi le rendent <span class='badge-cond' data-quick-cond='off-guard'>Off-Guard</span> (-2 CA) face à leurs attaques de mêlée."><strong class="text-white">Flanking:</strong> Two allies on opposite sides of an enemy (a line between centers passes through opposite borders) make the foe <span class="badge-cond" data-quick-cond="off-guard">Off-Guard</span> (-2 AC) to their melee Strikes.</li>
+              <li data-fr="<strong class='text-white'>Abri léger (+1 CA) :</strong> Une autre créature se trouve sur la ligne de tir."><strong class="text-white">Lesser Cover (+1 AC):</strong> Another creature stands in the line of fire.</li>
+              <li data-fr="<strong class='text-white'>Abri standard (+2 CA, Réflexes, Discrétion) :</strong> Muret, pilier ou angle ; permet de faire <em>Hide</em>."><strong class="text-white">Standard Cover (+2 AC, Reflex, Stealth):</strong> Low wall, pillar, or corner; allows you to <em>Hide</em>.</li>
+              <li data-fr="<strong class='text-white'>Abri important (+4 CA, Réflexes, Discrétion) :</strong> Meurtrière ou <em>Take Cover</em> <span class='pf-act'>[1]</span> derrière un abri standard."><strong class="text-white">Greater Cover (+4 AC, Reflex, Stealth):</strong> Arrow slit or using <em>Take Cover</em> <span class="pf-act">[1]</span> behind standard cover.</li>
+              <li data-fr="<strong class='text-white'>Terrain difficile :</strong> Coûte +1,5 m de mouvement par case et interdit le <em>Step</em>."><strong class="text-white">Difficult Terrain:</strong> Costs +5 ft of movement per square and prohibits <em>Step</em>.</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-3 text-xs sm:text-sm">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="2.6 Les 5 États de Détection (Discrétion)">2.6 The 5 States of Detection (Stealth)</h3>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="badge-cond" data-quick-cond="observed">1. Observed</span> — Clearly perceived by a precise sense. No penalties.</div>
+              <div class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="badge-cond" data-quick-cond="concealed">2. Concealed</span> — Fog, dim light, smoke: targeting requires a <strong>DC 5 flat check</strong> (unmodified d20).</div>
+              <div class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="badge-cond" data-quick-cond="hidden">3. Hidden</span> — Square known (hearing/smell), but target unseen: <strong>DC 11 flat check</strong> (50% miss) to target, and you are <span class="badge-cond" data-quick-cond="off-guard">Off-Guard</span> to them.</div>
+              <div class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="badge-cond" data-quick-cond="undetected">4. Undetected</span> — Presence known, square unknown: guess a square + <strong>secret DC 11 flat check</strong>.</div>
+              <div class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><span class="badge-cond" data-quick-cond="unnoticed">5. Unnoticed</span> — Completely unaware the creature is present.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Damage, Magic & Dying -->
+        <div id="damage-magic" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-3 text-xs sm:text-sm">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="2.7 Ordre des Dégâts &amp; Règles d'Agonie">2.7 Damage Order &amp; Dying Rules</h3>
+            <ol class="list-decimal list-inside space-y-1.5 text-[#e6e9f0]/90">
+              <li data-fr="<strong>Ordre des opérations :</strong> Lancer les dégâts → Doubler (Crit) ou Diviser (Sauvegarde réussie) → <strong>Immunités</strong> (0) → <strong>Faiblesses</strong> (+) → <strong>Résistances</strong> (-)."><strong>Order of Operations:</strong> Roll damage → Double (Crit) or Halve (Successful basic save) → <strong>Immunities</strong> (0) → <strong>Weaknesses</strong> (+) → <strong>Resistances</strong> (-).</li>
+              <li data-fr="<strong><span class='badge-cond' data-quick-cond='persistent-damage'>Dégâts persistants</span> :</strong> Subis à la <strong>fin</strong> de votre tour, suivis d'un <strong>jet plat DD 15</strong> pour les arrêter (DD 10 avec aide)."><strong><span class="badge-cond" data-quick-cond="persistent-damage">Persistent Damage</span>:</strong> Taken at the <strong>end</strong> of your turn, followed by a <strong>DC 15 flat check</strong> to end it (DC 10 with assisted recovery).</li>
+              <li data-fr="<strong>Tomber à 0 PV (<span class='badge-cond' data-quick-cond='dying'>Dying</span> &amp; <span class='badge-cond' data-quick-cond='wounded'>Wounded</span>) :</strong> Vous tombez <span class='badge-cond' data-quick-cond='unconscious'>Inconscient</span> avec <strong>Dying 1</strong> (+ votre valeur de <em>Wounded</em> ; +2 si critique). Test de récupération (<strong>DD 10 + Dying</strong>). À <strong>Dying 4</strong> (moins <span class='badge-cond' data-quick-cond='doomed'>Doomed</span>), vous mourez. Soigner retire <em>Dying</em> mais ajoute <strong>Wounded 1</strong> !"><strong>Dropping to 0 HP (<span class="badge-cond" data-quick-cond="dying">Dying</span> &amp; <span class="badge-cond" data-quick-cond="wounded">Wounded</span>):</strong> You fall <span class="badge-cond" data-quick-cond="unconscious">Unconscious</span> and gain <strong>Dying 1</strong> (+ your <em>Wounded</em> value; +2 if crit). Each turn roll a recovery check (<strong>DC 10 + Dying</strong>). At <strong>Dying 4</strong> (minus <span class="badge-cond" data-quick-cond="doomed">Doomed</span>), you die. Healing removes <em>Dying</em> but adds <strong>Wounded 1</strong>!</li>
+              <li data-fr="<strong>Dégâts massifs :</strong> Un seul coup infligeant ≥ 2 × PV max tue instantanément."><strong>Massive Damage:</strong> A single hit dealing ≥ 2 × Max HP kills instantly.</li>
+            </ol>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-3 text-xs sm:text-sm">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="2.8 Incantation en Combat &amp; Contrer (Counteract)">2.8 Spellcasting in Combat &amp; Counteracting</h3>
+            <ul class="space-y-2 text-[#e6e9f0]/90">
+              <li><strong class="text-white">Manipulate vs. Concentrate:</strong> Almost all spells have <span class="badge-trait" data-quick-trait="manipulate">Manipulate</span> (triggers <em>Reactive Strike</em> in melee) and/or <span class="badge-trait" data-quick-trait="concentrate">Concentrate</span> (blocked by <em>Rage</em>). Without <span class="badge-trait" data-quick-trait="subtle">Subtle</span>, casting produces visible runes and audible incantations.</li>
+              <li><strong class="text-white">Sustain <span class="pf-act">[1]</span>:</strong> Extends a spell until the end of your next turn (max 10 min) and has the <span class="badge-trait" data-quick-trait="concentrate">Concentrate</span> trait.</li>
+              <li><strong class="text-white">Counteract Checks:</strong> Roll spellcasting/skill vs. opposing DC and compare your <strong>Counteract Rank</strong> to the target's rank: <strong>Crit Success</strong> beats up to +3 ranks higher; <strong>Success</strong> up to +1 rank higher; <strong>Failure</strong> only strictly lower ranks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2.9 Areas of Effect (Legitimate PF2e Area Rules) -->
+        <div id="areas-of-effect" class="scroll-mt-20 bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-4 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="2.9 Zones d'Effet (Areas : Burst, Cone, Emanation, Line)">2.9 Areas of Effect (Burst, Cone, Emanation, Line)</h3>
+            <a href="https://2e.aonprd.com/Rules.aspx?ID=2384" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#eab308] hover:underline">Area Rules (AoN) ↗</a>
+          </div>
+          <p class="text-xs text-[#e6e9f0]/90" data-fr="En PF2e, les formes géométriques de sorts sont des <strong>règles de zone (Areas)</strong> et non des traits. Bonus clé : les effets de zone ciblent les sauvegardes et <strong>ignorent les jets plats de Concealed/Hidden</strong> !">
+            In PF2e, spell shapes are <strong>Area rules</strong> rather than traits. Key tactical tip: Area effects target saving throws and <strong>bypass Concealed/Hidden flat checks</strong>!
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1.5" data-fr="<strong class='text-[#eab308] block'>Burst (Explosion)</strong><p class='text-[#e6e9f0]/90'>Rayonne depuis un <strong>croisement de grille</strong> jusqu'au rayon indiqué (ex. <em>Fireball</em> 20 ft). Bloqué par les murs pleins.</p>">
+              <strong class="text-[#eab308] block">Burst</strong>
+              <p class="text-[#e6e9f0]/90">Radiates outward from a <strong>grid intersection</strong> to the listed radius (e.g., <em>Fireball</em> 20-ft burst). Blocked by solid walls.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1.5" data-fr="<strong class='text-sky-300 block'>Cone (Cône)</strong><p class='text-[#e6e9f0]/90'>Triangle s'élargissant depuis votre case sans jamais vous toucher (ex. <em>Breathe Fire</em> 15 ft ou <em>Dragon Breath</em> 30 ft).</p>">
+              <strong class="text-sky-300 block">Cone</strong>
+              <p class="text-[#e6e9f0]/90">Shoots outward in a widening triangle from your square without hitting you (e.g., 15-ft <em>Breathe Fire</em>, 30-ft <em>Dragon Breath</em>).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1.5" data-fr="<strong class='text-emerald-300 block'>Emanation (Émanation)</strong><p class='text-[#e6e9f0]/90'>Rayonne depuis chaque bord de votre espace (ex. <em>Heal</em> [3] 30 ft ou aura de Champion 15 ft). Vous choisissez en général si vous êtes inclus.</p>">
+              <strong class="text-emerald-300 block">Emanation</strong>
+              <p class="text-[#e6e9f0]/90">Radiates outward from every edge of your space (e.g., 30-ft <em>Heal</em> [3] or 15-ft Champion Aura). Usually lets you exclude yourself.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1.5" data-fr="<strong class='text-purple-300 block'>Line (Ligne)</strong><p class='text-[#e6e9f0]/90'>Rayon droit de 5 ft (1 case) de large jusqu'à un mur plein (ex. <em>Lightning Bolt</em> 120 ft en couloir).</p>">
+              <strong class="text-purple-300 block">Line</strong>
+              <p class="text-[#e6e9f0]/90">Straight 5-ft-wide beam hitting every creature in its path until blocked by a solid wall (e.g., 120-ft <em>Lightning Bolt</em>).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- HUB 2: CHAPTER 3 (THE GAME MASTER'S GUIDE) -->
+      <div class="hub-panel space-y-10" data-hub="gm">
+        <div id="gmHiddenNotice" class="hidden rounded-2xl bg-[#161b26] border border-[#d4af37]/50 p-6 text-center space-y-3">
+          <div class="font-serif text-lg font-bold text-[#eab308]" data-i18n="gmHiddenTitle">GM Notes are currently hidden (Player-Safe Mode)</div>
+          <p class="text-xs text-[#94a3b8]" data-i18n="gmHiddenDesc">Re-enable GM Notes to view the Encounter XP Builder, On-the-Fly DCs, Secret Checks, and GM pacing tips.</p>
+          <button id="reenableGmNotesBtn" class="px-4 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition" data-i18n="gmHiddenBtn">Show GM Guide &amp; Notes</button>
+        </div>
+
+      <!-- CHAPTER 3: THE GAME MASTER'S GUIDE -->
+      <section id="gm-guide" class="gm-only scroll-mt-20 space-y-8 rounded-3xl bg-gradient-to-b from-[#1a1418] to-[#11151f] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#d4af37]/30 pb-4">
+          <div>
+            <div data-i18n="ch3Badge" class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-red-950 border border-[#d4af37]/50 text-[#eab308] text-[11px] font-bold uppercase tracking-wider mb-2">
+              Game Master Special Section
+            </div>
+            <h2 data-i18n="ch3Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">3. The Good GM's Handbook for Pathfinder 2e</h2>
+            <p class="text-sm text-[#94a3b8] mt-1">Source: <em>GM Core</em> • <a href="https://2e.aonprd.com/Rules.aspx?ID=2715" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Game Mastering Rules (AoN) ↗</a></p>
+          </div>
+        </div>
+
+        <!-- 3.1 Encounter XP Budget & Calculator -->
+        <div id="gm-encounters" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-4 text-xs sm:text-sm">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.1 Équilibrage des Rencontres : Des Maths Fiables">3.1 Encounter Balancing: Math That Actually Works</h3>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-fr="Contrairement à bien d'autres JDR, <strong>l'équilibrage de Pathfinder 2e est remarquablement fiable</strong>. Le budget XP d'une rencontre dépend uniquement de l'<strong>écart de niveau</strong> entre chaque créature et le <strong>Niveau du Groupe (PL)</strong> (calibré pour 4 PJ) :">
+              Unlike many tabletop RPGs, <strong>Pathfinder 2e's encounter math is remarkably reliable</strong>. An encounter's XP budget depends solely on the <strong>level difference</strong> between each creature and the <strong>Party Level (PL)</strong> (calibrated for 4 players):
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <table class="w-full text-xs border-collapse bg-[#0d1017] rounded-xl overflow-hidden">
+                <thead>
+                  <tr class="border-b border-[#283044] text-[#d4af37]"><th class="py-1.5 px-2.5 text-left">Creature Level</th><th class="py-1.5 px-2.5 text-right">XP Cost</th></tr>
+                </thead>
+                <tbody class="divide-y divide-[#283044] font-mono">
+                  <tr><td class="py-1 px-2.5 text-[#94a3b8]">PL - 4 (Very weak lackey)</td><td class="py-1 px-2.5 text-right">10 XP</td></tr>
+                  <tr><td class="py-1 px-2.5 text-[#94a3b8]">PL - 3 (Weak lackey)</td><td class="py-1 px-2.5 text-right">15 XP</td></tr>
+                  <tr><td class="py-1 px-2.5 text-white">PL - 2 (Standard lackey)</td><td class="py-1 px-2.5 text-right">20 XP</td></tr>
+                  <tr><td class="py-1 px-2.5 text-white">PL - 1 (Minor lieutenant)</td><td class="py-1 px-2.5 text-right">30 XP</td></tr>
+                  <tr class="bg-yellow-950/25"><td class="py-1 px-2.5 text-[#eab308] font-bold">PL + 0 (Equal to 1 PC)</td><td class="py-1 px-2.5 text-right text-[#eab308] font-bold">40 XP</td></tr>
+                  <tr><td class="py-1 px-2.5 text-sky-300">PL + 1 (Mini-boss)</td><td class="py-1 px-2.5 text-right text-sky-300">60 XP</td></tr>
+                  <tr><td class="py-1 px-2.5 text-amber-300">PL + 2 (Chapter boss)</td><td class="py-1 px-2.5 text-right text-amber-300">80 XP</td></tr>
+                  <tr><td class="py-1 px-2.5 text-red-400">PL + 3 (Major boss)</td><td class="py-1 px-2.5 text-right text-red-400">120 XP</td></tr>
+                  <tr><td class="py-1 px-2.5 text-red-500">PL + 4 (Campaign / Lethal)</td><td class="py-1 px-2.5 text-right text-red-500">160 XP</td></tr>
+                </tbody>
+              </table>
+
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-[#0d1017] border border-[#283044]"><strong class="text-[#94a3b8]">Trivial (40 XP):</strong> Warm-up with no real danger.</div>
+                <div class="p-2.5 rounded-lg bg-[#0d1017] border border-emerald-800/60"><strong class="text-emerald-400">Low (60 XP):</strong> Light resource drain; lets players shine.</div>
+                <div class="p-2.5 rounded-lg bg-[#0d1017] border border-sky-700/60"><strong class="text-sky-400">Moderate (80 XP):</strong> <strong>The ideal baseline!</strong> Fun tactical challenge without high lethality.</div>
+                <div class="p-2.5 rounded-lg bg-[#0d1017] border border-amber-700/60"><strong class="text-amber-400">Severe (120 XP):</strong> Tense dungeon climax; a PC may drop to 0 HP on bad rolls.</div>
+                <div class="p-2.5 rounded-lg bg-[#0d1017] border border-red-800/70"><strong class="text-red-400">Extreme (160 XP):</strong> Epic finale (50% TPK risk if the party enters depleted).</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-red-950/35 border border-red-700/60 text-xs space-y-1.5" data-fr="<strong class='text-red-300 uppercase tracking-wider'>Piège n°1 du MJ débutant : Le Boss Solo (PL +3 / +4) à bas niveau !</strong><p class='text-[#e6e9f0]/90'>Aux niveaux 1 à 4, un seul monstre <strong>PL +3</strong> (120 XP) a une CA et des sauvegardes si élevées que les joueurs ratent 70 % de leurs tours, tandis que le boss critique sur 11+ et couche un PJ en un coup.</p><p class='text-[#eab308]'><strong>Règle d'or du MJ :</strong> Préférez toujours <strong>1 Boss (PL +1 ou PL +2) accompagné de 2 à 4 sbires (PL -2 ou PL -1)</strong> plutôt qu'un monstre solo !</p>">
+              <strong class="text-red-300 uppercase tracking-wider">New GM Trap #1: The Solo Boss (PL +3 / +4) at Low Levels!</strong>
+              <p class="text-[#e6e9f0]/90">
+                At Levels 1–4, a single <strong>PL +3</strong> monster (120 XP) has AC and saves so high that players miss 70% of their turns, while the boss crits on an 11+ and can one-shot a PC.
+              </p>
+              <p class="text-[#eab308]">
+                <strong>Golden GM Rule:</strong> Always prefer <strong>1 Boss (PL +1 or PL +2) plus 2–4 minions (PL -2 or PL -1)</strong> over a solo monster! The fight feels just as dramatic, AoE spells and combat maneuvers shine, and players get to land hits.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive GM Encounter Builder -->
+          <div class="lg:col-span-5 bg-[#161b26] border border-[#d4af37]/40 rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-i18n="encBuilderTitle" class="font-serif text-base font-bold text-[#d4af37]">GM Encounter XP Builder</h3>
+              <div class="flex items-center gap-2">
+                <button id="openEncPresetsBtn" data-i18n="saveExport" class="text-xs px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold">Save / Export</button>
+                <button id="resetEncBtn" data-i18n="resetBtn" class="text-xs text-[#94a3b8] hover:text-white underline">Reset</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label for="partySize" data-i18n="partySizeLbl" class="block text-[#94a3b8] mb-1">Party Size (PCs)</label>
+                <input id="partySize" type="number" min="1" max="8" value="4" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+              </div>
+              <div>
+                <label for="partyLevel" data-i18n="partyLevelLbl" class="block text-[#94a3b8] mb-1">Party Level (PL)</label>
+                <input id="partyLevel" type="number" min="1" max="20" value="3" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="text-[#94a3b8] font-semibold" data-i18n="addCreaturesLbl">Add creatures (by level offset):</div>
+              <div class="grid grid-cols-3 gap-1.5" id="encButtons">
+                <button data-diff="-4" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-white">PL -4 (10)</button>
+                <button data-diff="-3" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-white">PL -3 (15)</button>
+                <button data-diff="-2" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-white">PL -2 (20)</button>
+                <button data-diff="-1" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-white">PL -1 (30)</button>
+                <button data-diff="0" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#d4af37]/50 hover:border-[#d4af37] text-[#eab308] font-semibold">PL +0 (40)</button>
+                <button data-diff="1" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-sky-300">PL +1 (60)</button>
+                <button data-diff="2" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-amber-300">PL +2 (80)</button>
+                <button data-diff="3" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-red-300">PL +3 (120)</button>
+                <button data-diff="4" class="enc-add px-2 py-1.5 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-red-400">PL +4 (160)</button>
+              </div>
+            </div>
+
+            <div id="encRoster" class="min-h-[48px] p-2.5 rounded-xl bg-[#0d1017] border border-[#283044] flex flex-wrap gap-1.5 text-xs"></div>
+            <div id="encSummary" class="p-3.5 rounded-xl bg-[#0d1017] border border-[#d4af37]/40 text-xs space-y-1"></div>
+            <p class="text-[11px] text-[#94a3b8]">
+              <strong>Quick Adjustment Tip:</strong> Applying the <em>Weak</em> template lowers a creature's level by 1 (-2 attack/AC/DC/damage, -10 to -20 HP). The <em>Elite</em> template raises it by 1 (+2 attack/AC/DC/damage, +10 to +20 HP).
+            </p>
+          </div>
+        </div>
+
+        <!-- 3.2 On-the-Fly DCs & Secret Checks -->
+        <div id="gm-dcs" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-3 text-xs sm:text-sm">
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.2 Fixer un DD en 2 Secondes">3.2 Setting a DC in 2 Seconds</h3>
+            <p class="text-[#e6e9f0]/90" data-fr="Quand un joueur improvise une action imprévue, choisissez parmi ces deux tables officielles :">When a player improvises an unexpected action, pick from these two official tables:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1.5">
+                <strong class="text-[#eab308] block">A. Simple DCs (World Tasks)</strong>
+                <p class="text-[#94a3b8]">For fixed obstacles independent of party level:</p>
+                <ul class="space-y-1 font-mono text-white">
+                  <li>Untrained: <span class="text-[#eab308]">DC 10</span></li>
+                  <li>Trained: <span class="text-[#eab308]">DC 15</span></li>
+                  <li>Expert: <span class="text-[#eab308]">DC 20</span></li>
+                  <li>Master: <span class="text-[#eab308]">DC 30</span></li>
+                  <li>Legendary: <span class="text-[#eab308]">DC 40</span></li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1.5">
+                <strong class="text-sky-400 block">B. Level-Based DCs (Creatures / Spells)</strong>
+                <p class="text-[#94a3b8]">Lv 0: 14 | Lv 1: 15 | Lv 2: 16 | Lv 3: 18 | Lv 4: 19 | Lv 5: 20 | Lv 6: 22 | Lv 8: 24 | Lv 10: 27.</p>
+                <p class="text-[#e6e9f0]/90 pt-1"><strong>Adjustments:</strong> Easy <code>-2</code>, Very Easy <code>-5</code>, Hard <code>+2</code>, Very Hard <code>+5</code>.</p>
+              </div>
+            </div>
+            <p class="text-xs text-[#94a3b8]">
+              <strong>Example:</strong> A PC climbs a slick stone wall (Expert = DC 20), using a grappling hook (Easy = <code>-2</code>) → <strong>DC 18</strong>.
+            </p>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-6 space-y-3 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.3 Jets Secrets (Secret Checks)">3.3 Secret Checks</h3>
+              <a href="./guide_recall_knowledge_cantrips_pf2e.html#simulateur-rk" class="text-xs font-semibold text-sky-300 hover:text-[#eab308] underline underline-offset-4" data-fr="Simulateur RK Interactif &amp; Guide Cantrips ↗">Interactive RK Simulator &amp; Cantrips Guide (FR) ↗</a>
+            </div>
+            <p class="text-[#e6e9f0]/90" data-fr="Les actions avec le trait <span class='badge-trait' data-quick-trait='secret'>Secret</span> (<em>Recall Knowledge</em>, <em>Stealth</em>, <em>Seek</em>, <em>Lie</em>) sont <strong>lancées par le MJ derrière l'écran</strong> avec le modificateur du joueur.">
+              Actions with the <span class="badge-trait" data-quick-trait="secret">Secret</span> trait (<em>Recall Knowledge</em>, <em>Stealth</em>, <em>Seek</em>, <em>Lie</em>) are <strong>rolled by the GM behind the screen</strong> using the player's modifier.
+            </p>
+            <div class="p-3.5 rounded-xl bg-[#0d1017] border border-[#283044] text-xs space-y-2">
+              <strong class="text-[#eab308]">Why it supercharges immersion:</strong>
+              <p class="text-[#e6e9f0]/90">If a player openly rolls a <strong>2</strong> on <em>Recall Knowledge</em> about a troll, they know out-of-character the GM's answer is bogus. With a secret roll:</p>
+              <ul class="space-y-1 text-[#e6e9f0]/90">
+                <li>• <strong>Critical Success:</strong> Share 2 accurate, high-value facts (e.g., its lowest save AND its fire weakness).</li>
+                <li>• <strong>Success:</strong> Share 1 accurate, useful fact.</li>
+                <li>• <strong>Failure:</strong> <em>"Nothing specific comes to mind about this creature."</em></li>
+                <li>• <strong>Critical Failure:</strong> Deliver <strong>plausible misinformation</strong> confidently (e.g., <em>"You're certain fire heals this troll—hit it with cold!"</em>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4 Pacing, Monsters, Hero Points & Runes -->
+        <div id="gm-pacing" class="scroll-mt-20 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-xs">
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+            <strong class="font-serif text-sm text-[#d4af37] block" data-fr="1. La Pause de 10–30 Minutes">1. The 10–30 Minute Breather</strong>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-fr="Les maths de rencontre PF2e supposent que le groupe remonte ses PV (<em>Treat Wounds</em>) et ses Points de Focus (<em>Refocus</em>) entre deux combats. Accordez 10–30 min sauf urgence scénaristique.">
+              PF2e encounter math assumes the party tops off HP (<em>Treat Wounds</em>) and recovers Focus Points (<em>Refocus</em>) between fights. Give them 10–30 minutes after battles unless the story genuinely demands urgency.
+            </p>
+          </div>
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+            <strong class="font-serif text-sm text-[#d4af37] block" data-fr="2. Jouer les Monstres avec Dynamisme">2. Play Monsters Dynamically</strong>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-fr="Les monstres subissent aussi la MAP ! Ne faites jamais attaquer un monstre 3 fois de suite : utilisez sa capacité signature à 2 actions, prenez en tenaille, faites <em>Trip</em> ou <em>Demoralize</em>.">
+              Monsters suffer MAP too! Never have a monster simply Strike three times: use their signature 2-action ability, flank PCs, <em>Trip</em>, or <em>Demoralize</em>. Fights immediately feel cinematic.
+            </p>
+          </div>
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+            <strong class="font-serif text-sm text-[#d4af37] block" data-fr="3. Points d'Héroïsme (Hero Points)">3. Hero Points</strong>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-fr="Donnez <strong>1 Hero Point</strong> par joueur en début de séance, puis ~1 par heure pour un beau roleplay ou une idée brillante. Dépensés pour relancer un d20 ou éviter de mourir à 0 PV (stabilisation sans augmenter <em>Wounded</em>).">
+              Hand out <strong>1 Hero Point</strong> per player at session start, plus ~1 per hour for great roleplay or clever tactics. Players spend 1 to reroll a d20 (<em>Fortune</em>), or spend all remaining points at 0 HP to stabilize without increasing <em>Wounded</em>.
+            </p>
+          </div>
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+            <strong class="font-serif text-sm text-[#d4af37] block" data-fr="4. Runes Fondamentales">4. Fundamental Runes</strong>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-fr="Les maths du jeu attendent ces runes à temps : <strong>Arme +1</strong> (Niv 2), <strong>Striking 2dX</strong> (Niv 4), <strong>Armure +1</strong> (Niv 5), <strong>Resilient</strong> (Niv 8). Pensez à les placer dans les trésors et boutiques !">
+              Game math expects martials to acquire key runes on schedule: <strong>+1 Weapon</strong> (Lv 2), <strong>Striking 2dX</strong> (Lv 4), <strong>+1 Armor</strong> (Lv 5), and <strong>Resilient</strong> (Lv 8). Seed them into treasure hoards and town shops!
+            </p>
+          </div>
+        </div>
+
+        <!-- 3.5 10-Second Interactive GM Screen -->
+        <div id="gm-screen" class="scroll-mt-20 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.5 Écran du MJ Express (10 Secondes) : DD, Soins, Abri &amp; Agonie">3.5 10-Second Interactive GM Screen: DCs, Healing, Cover &amp; Dying</h3>
+          <div id="gmScreenMount"></div>
+        </div>
+
+        <!-- 3.6 Exploration -> Initiative Round 1 Assistant -->
+        <div id="gm-exploration" class="scroll-mt-20 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.6 Activités d'Exploration → Initiative du Round 1">3.6 Exploration Activities → Round 1 Initiative</h3>
+          <div id="gmExplorationMount"></div>
+        </div>
+
+        <!-- 3.7 Live Combat & Condition Tracker -->
+        <div id="gm-combat-tracker" class="scroll-mt-20 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.7 Tracker de Combat &amp; Conditions en Direct">3.7 Live Combat &amp; Condition Tracker</h3>
+          <div id="gmCombatTrackerMount"></div>
+        </div>
+
+        <!-- 3.8 Treasure & Fundamental Runes Planner -->
+        <div id="gm-treasure" class="scroll-mt-20 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.8 Planificateur de Trésor &amp; Runes Fondamentales">3.8 Treasure &amp; Fundamental Runes Planner</h3>
+          <div id="gmTreasureMount"></div>
+        </div>
+
+        <!-- 3.9 Hazards Mini-Catalog -->
+        <div id="gm-hazards" class="scroll-mt-20 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.9 Mini-Catalogue de Pièges &amp; Périls (Hazards)">3.9 Hazards &amp; Traps Mini-Catalog</h3>
+          <div id="gmHazardsMount"></div>
+        </div>
+
+        <!-- 3.10 Ready-to-Run Lv 1 Starter One-Shot -->
+        <div id="gm-oneshot" class="scroll-mt-20 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-fr="3.10 Scénario d'Initiation Clé en Main (Niveau 1)">3.10 Ready-to-Run Starter One-Shot (Level 1)</h3>
+          <div id="gmOneshotMount"></div>
+        </div>
+      </section>
+      </div>
+
+      <!-- HUB 3: CHAPTERS 4, 5 & 6 (162 CHARACTER SHEETS) -->
+      <div class="hub-panel space-y-10" data-hub="pcs">
+        <div id="pcSubTabsBar" class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3 no-print">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-lg font-bold text-[#d4af37]" data-i18n="pcHubTitle">Character Sheets Workspace (162 Total)</h2>
+              <p class="text-xs text-[#94a3b8]" data-i18n="pcHubDesc">Pick the collection that fits what you need right now:</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button data-pc-sub-btn="all" class="sub-tab-btn is-active px-3 py-1.5 rounded-lg border border-[#283044] bg-[#0d1017] text-[#e6e9f0] hover:border-sky-400 transition" data-i18n="pcSubAll">All 3 Collections (162)</button>
+              <button data-pc-sub-btn="explained" class="sub-tab-btn px-3 py-1.5 rounded-lg border border-[#283044] bg-[#0d1017] text-[#e6e9f0] hover:border-sky-400 transition" data-i18n="pcSubExp">4. 12 Explained (Learn)</button>
+              <button data-pc-sub-btn="lv3" class="sub-tab-btn px-3 py-1.5 rounded-lg border border-[#283044] bg-[#0d1017] text-[#e6e9f0] hover:border-sky-400 transition" data-i18n="pcSubLv3">5. 75 Level 3 (+ Party)</button>
+              <button data-pc-sub-btn="multi" class="sub-tab-btn px-3 py-1.5 rounded-lg border border-[#283044] bg-[#0d1017] text-[#e6e9f0] hover:border-sky-400 transition" data-i18n="pcSubMulti">6. 75 Multi-Level (Lv 1–12)</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px] text-[#94a3b8]">
+            <div class="p-2.5 rounded-xl bg-[#0d1017] border border-sky-900/50"><strong class="text-sky-300">4. 12 Explained:</strong> <span data-i18n="pcHintExp">Best to understand sheet math &amp; level scaling (Lv 1–12).</span></div>
+            <div class="p-2.5 rounded-xl bg-[#0d1017] border border-amber-900/50"><strong class="text-amber-300">5. 75 Level 3:</strong> <span data-i18n="pcHintLv3">25 classes × 3 builds calibrated at Lv 3 + 4-PC Party Builder.</span></div>
+            <div class="p-2.5 rounded-xl bg-[#0d1017] border border-indigo-900/50"><strong class="text-indigo-300">6. 75 Multi-Level:</strong> <span data-i18n="pcHintMulti">Early (Lv 1–3), Mid (Lv 5–6) &amp; High (Lv 10–12) ready-to-play archetypes.</span></div>
+          </div>
+        </div>
+
+      <!-- CHAPTER 4: 12 EXPLAINED CHARACTER SHEETS (Lv 1–12) -->
+      <div id="chapter-pcs" data-pc-sub="explained" class="scroll-mt-20 space-y-12 pt-2">
+        <div class="rounded-2xl bg-gradient-to-r from-sky-950/50 to-[#161b26] border border-sky-700/50 p-6">
+          <div data-i18n="ch4Badge" class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Chapter 4 • Complete Player Showcase</div>
+          <h2 data-i18n="ch4Title" class="font-serif text-2xl sm:text-3xl font-bold text-white">4. 12 Explained Character Sheets (Levels 1 to 12)</h2>
+          <p data-i18n="ch4Sub" class="text-sm text-[#e6e9f0]/85 mt-1">Mathematical anatomy of a PF2e sheet plus 12 ready-to-play heroes illustrating every progression milestone.</p>
+        </div>
+
+        <section id="anatomy" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-[#283044] pb-4">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">4.1 The 6 Mathematical Formulas of a PF2e Sheet</h2>
+            <p class="text-sm text-[#94a3b8] mt-1">Source: <em>Player Core</em> • <a href="https://2e.aonprd.com/Rules.aspx?ID=2033" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Character Creation (AoN) ↗</a></p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <div class="flex justify-between items-center"><strong class="font-serif text-[#d4af37]">1. Attributes &amp; Partial Boosts</strong><a href="https://2e.aonprd.com/Rules.aspx?ID=2035" target="_blank" rel="noopener noreferrer" class="text-xs text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+                At Level 1, apply <strong>9 boosts</strong> (cap <code>+4</code>). At Levels <strong>5, 10, 15, and 20</strong>, apply <strong>4 different boosts</strong>: any attribute at <code>+4</code> or higher takes <strong>2 boosts</strong> to gain <code>+1</code> (the 1st counts as a <em>partial boost</em> <code>+4*</code>).
+              </p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <div class="flex justify-between items-center"><strong class="font-serif text-[#d4af37]">2. Hit Points (HP)</strong><a href="https://2e.aonprd.com/Rules.aspx?ID=2323" target="_blank" rel="noopener noreferrer" class="text-xs text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+                <code class="text-white">Ancestry HP (once) + Level × (Class HP + Con Mod)</code>. Boosting Constitution at Level 5 or 10 applies retroactively to every level!
+              </p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <div class="flex justify-between items-center"><strong class="font-serif text-[#d4af37]">3. Armor Class (AC)</strong><a href="https://2e.aonprd.com/Rules.aspx?ID=2315" target="_blank" rel="noopener noreferrer" class="text-xs text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+                <code class="text-white">10 + Armor Bonus + Potency Rune (+1/+2/+3) + Dex (capped) + Proficiency</code>. Raising a shield <span class="pf-act">[1]</span> adds <strong>+2 circumstance</strong>.
+              </p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <div class="flex justify-between items-center"><strong class="font-serif text-[#d4af37]">4. Attacks &amp; Weapon Runes</strong><a href="https://2e.aonprd.com/Equipment.aspx?Category=23" target="_blank" rel="noopener noreferrer" class="text-xs text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+                To Hit: <code class="text-white">Str (or Dex if Finesse/Ranged) + Proficiency + Potency Rune (+1/+2/+3)</code>.<br>
+                Damage: <code class="text-white">Weapon Dice (×2 Striking, ×3 Greater Striking) + Str + Specialization</code>.
+              </p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <div class="flex justify-between items-center"><strong class="font-serif text-[#d4af37]">5. Class &amp; Spell DCs</strong><a href="https://2e.aonprd.com/Rules.aspx?ID=2247" target="_blank" rel="noopener noreferrer" class="text-xs text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+                <code class="text-white">10 + Key Attribute + Proficiency</code>. Full spellcasters progress <strong>Trained</strong> (Lv 1), <strong>Expert</strong> (Lv 7), <strong>Master</strong> (Lv 15), and <strong>Legendary</strong> (Lv 19).
+              </p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <div class="flex justify-between items-center"><strong class="font-serif text-[#d4af37]">6. Skills &amp; Item Bonuses</strong><a href="https://2e.aonprd.com/Skills.aspx" target="_blank" rel="noopener noreferrer" class="text-xs text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+                <code class="text-white">Attribute + Proficiency + Item Bonus (+1/+2)</code>. Skill rank unlocks: <strong>Expert</strong> at Lv 3, <strong>Master</strong> at Lv 7, <strong>Legendary</strong> at Lv 15.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="comparison" class="scroll-mt-20 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">4.2 Overview, Filters &amp; 12 Complete Sheets</h2>
+              <p class="text-sm text-[#94a3b8] mt-1">Compare mathematical scaling from Level 1 to Level 12 and filter by tier or role.</p>
+            </div>
+            <span id="visibleCountBadge" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/40 text-[#eab308]">12 sheets displayed</span>
+          </div>
+
+          <!-- Summary Table -->
+          <div class="overflow-x-auto bg-[#161b26] border border-[#283044] rounded-2xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider bg-[#0d1017]/60">
+                  <th class="py-2.5 px-3.5">Lv.</th>
+                  <th class="py-2.5 px-3.5">Character &amp; Class</th>
+                  <th class="py-2.5 px-3.5">Role</th>
+                  <th class="py-2.5 px-3.5">HP / AC</th>
+                  <th class="py-2.5 px-3.5">Attack / DC</th>
+                  <th class="py-2.5 px-3.5">Key Milestone Highlight</th>
+                </tr>
+              </thead>
+              <tbody id="summaryTableBody" class="divide-y divide-[#283044] text-[#e6e9f0]"></tbody>
+            </table>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col md:flex-row gap-3">
+              <input id="sheetSearch" data-i18n-ph="sheetSearchPh" type="text" placeholder="Search by character, class, spell, weapon, or mechanic..." class="flex-1 bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+              <select id="tierFilter" aria-label="Filter by level tier" class="bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+                <option value="all" data-i18n="allLevels12Opt">All Levels (1–12)</option>
+                <option value="low">Early Levels (Lv 1–2)</option>
+                <option value="mid-low">Early Adventure (Lv 3–4)</option>
+                <option value="mid">Mid Tiers (Lv 5–8)</option>
+                <option value="high">High Tiers (Lv 10–12)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2" id="roleFilterGroup">
+              <button data-role="all" data-i18n="all12Btn" class="role-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">All (12)</button>
+              <button data-role="Striker" class="role-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Striker</button>
+              <button data-role="Defender" class="role-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Defender</button>
+              <button data-role="Support" class="role-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Support</button>
+              <button data-role="Controller" class="role-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Controller</button>
+            </div>
+          </div>
+
+          <div id="sheetsContainer" class="space-y-12"></div>
+          <p id="emptySheetsMsg" data-i18n="emptySheetsMsg" class="hidden text-center text-sm text-[#94a3b8] py-10">No character sheets match your search.</p>
+        </section>
+      </div>
+
+<!-- CHAPTER 5: 75 LEVEL 3 CHARACTER SHEETS -->
+      <div id="chapitre-lv3-en" data-pc-sub="lv3" class="scroll-mt-20 space-y-10 pt-2">
+        <div class="rounded-2xl bg-gradient-to-r from-amber-950/50 via-[#161b26] to-[#121620] border border-[#d4af37]/60 p-6 sm:p-8 shadow-xl space-y-4">
+          <div data-i18n="ch5Badge" class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-yellow-950/80 border border-[#d4af37]/50 text-[#eab308] text-[11px] font-bold uppercase tracking-wider">
+            Chapter 5 • 75 Character Sheets — Level 3 Edition
+          </div>
+          <h2 data-i18n="ch5Title" class="font-serif text-2xl sm:text-3xl font-bold text-white">5. 75 Level 3 Character Sheets — <span class="text-[#d4af37]">25 Classes × 3 Builds</span></h2>
+          <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+            Three completely distinct Level 3 builds (3 subclasses, 3 ancestries, 3 tactical playstyles) for all <strong>25 official PF2e Remaster classes</strong> — strictly calibrated to Level 3 (9 boosts capped at +4, Trained +5 / Expert +7, Rank 2 spells, +1 weapons, +1 skill items). Click <strong>"+ Party"</strong> on any sheet to assemble a 4-player Level 3 party in the bottom bar!
+          </p>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#eab308] bg-[#0d1017]/90 border border-[#d4af37]/40 rounded-xl px-4 py-2.5 w-fit">
+            <span>Level 3 Constants:</span>
+            <span class="badge-prof prof-t">Trained (T) = +5</span>
+            <span class="badge-prof prof-e">Expert (E) = +7</span>
+            <span class="px-2 py-0.5 rounded bg-[#161b26] border border-[#283044] text-white">Rank 1 &amp; 2 Spells</span>
+            <span class="px-2 py-0.5 rounded bg-[#161b26] border border-[#283044] text-white">+1 Weapon (No Striking yet)</span>
+          </div>
+        </div>
+
+        <!-- Level 3 Benchmarks -->
+        <section id="lv3-benchmarks" class="scroll-mt-20 space-y-4">
+          <div class="border-b border-[#283044] pb-3">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]">5.1 What Level 3 Unlocks in Pathfinder 2e (Sourced)</h3>
+            <p class="text-xs text-[#94a3b8] mt-1">Source: <em>Player Core</em> • <a href="https://2e.aonprd.com/Rules.aspx?ID=2033" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Character Advancement Rules (AoN) ↗</a></p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 text-xs">
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-1.5">
+              <div class="flex justify-between"><strong class="font-serif text-[#d4af37]">1. Attributes (Net Sum = +9)</strong><a href="https://2e.aonprd.com/Rules.aspx?ID=2035" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">At Level 3, no Level 5/10 boosts have occurred yet: every key attribute caps at <strong>+4</strong> and the sum of all 6 modifiers equals <strong>+9</strong>.</p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-1.5">
+              <div class="flex justify-between"><strong class="font-serif text-[#d4af37]">2. First Expert Skill (+7)</strong><a href="https://2e.aonprd.com/Rules.aspx?ID=2287" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">Every class gets its first skill increase to <strong>Expert</strong> (<code>3 + 4 = +7</code>; 2 Expert skills for Rogue and Investigator) plus Level 3 <strong>+1 skill items</strong>.</p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-1.5">
+              <div class="flex justify-between"><strong class="font-serif text-[#d4af37]">3. Rank 2 Spells &amp; Focus</strong><a href="https://2e.aonprd.com/Rules.aspx?ID=2247" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">Spellcasters unlock <strong>Rank 2 spells</strong> (<em>Laughing Fit</em>, Rank 2 <em>Heal</em>, <em>Floating Flame</em>), and cantrips/focus spells heighten to Rank 2.</p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-1.5">
+              <div class="flex justify-between"><strong class="font-serif text-[#d4af37]">4. First General Feat (Lv 3)</strong><a href="https://2e.aonprd.com/Feats.aspx?Traits=78" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">Every hero gains a General Feat: <em>Toughness</em> (+3 HP), <em>Fleet</em> (+5 ft), <em>Incredible Initiative</em> (+2), <em>Shield Block</em>, or <em>Armor Proficiency</em>.</p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-1.5">
+              <div class="flex justify-between"><strong class="font-serif text-[#d4af37]">5. Signature Lv 3 Features</strong><a href="https://2e.aonprd.com/Classes.aspx" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">Fighter <em>Bravery</em>, Monk <em>Incredible Movement</em> &amp; <em>Mystic Strikes</em>, Champion <em>Blessing of the Devoted</em>, Swashbuckler <em>Opportune Riposte</em>, Rogue <em>Deny Advantage</em>, Sorcerer <em>Signature Spells</em>.</p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-1.5">
+              <div class="flex justify-between"><strong class="font-serif text-[#d4af37]">6. Level 3 Standard Gear</strong><a href="https://2e.aonprd.com/Rules.aspx?ID=2662" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN ↗</a></div>
+              <p class="text-[#e6e9f0]/90 leading-relaxed"><strong>+1 Weapon Potency</strong> (Lv 2), <strong>+1 Gate Attenuator</strong> (Lv 3), <strong>+1 skill items</strong>, and <em>moderate</em> alchemical consumables (Lv 3).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Level 3 Catalog -->
+        <section id="lv3-catalog" class="scroll-mt-20 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]">5.2 Complete Catalog — 75 Level 3 Character Sheets</h3>
+              <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Filter by class, key attribute, tradition, role, or add up to 4 heroes to your Level 3 Party Builder.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="lv3CountBadge" class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/50 text-[#eab308]">75 sheets displayed (25 classes)</span>
+              <button id="lv3ResetBtn" data-i18n="resetBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#e6e9f0] transition">Reset</button>
+            </div>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <input id="lv3SearchInput" data-i18n-ph="lv3SearchPh" type="text" placeholder="Search Level 3 sheets (name, class, subclass, ancestry, feat, spell, weapon)..." class="md:col-span-5 bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+              <select id="lv3ClassSelect" aria-label="Filter Level 3 by class" class="md:col-span-3 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+                <option value="all" data-i18n="allClassesOpt">All 25 Classes</option>
+              </select>
+              <select id="lv3KeyAttrSelect" aria-label="Filter Level 3 by key attribute" class="md:col-span-2 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+                <option value="all" data-i18n="allAttrOpt">All Key Attributes</option>
+                <option value="Str">Strength (Str)</option>
+                <option value="Dex">Dexterity (Dex)</option>
+                <option value="Con">Constitution (Con)</option>
+                <option value="Int">Intelligence (Int)</option>
+                <option value="Wis">Wisdom (Wis)</option>
+                <option value="Cha">Charisma (Cha)</option>
+              </select>
+              <select id="lv3TradSelect" aria-label="Filter Level 3 by tradition" class="md:col-span-2 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+                <option value="all" data-i18n="allTradOpt">All Traditions</option>
+                <option value="Non-Magical">Non-Magical</option>
+                <option value="Arcane">Arcane</option>
+                <option value="Divine">Divine</option>
+                <option value="Occult">Occult</option>
+                <option value="Primal">Primal</option>
+                <option value="Variable">Variable</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="lv3RoleFilterGroup">
+              <button data-role="all" data-i18n="all75RolesBtn" class="lv3-role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">All Roles (75)</button>
+              <button data-role="Striker" class="lv3-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Striker</button>
+              <button data-role="Defender" class="lv3-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Defender</button>
+              <button data-role="Support" class="lv3-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Support</button>
+              <button data-role="Controller" class="lv3-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Controller</button>
+              <button data-role="Skill Monkey" class="lv3-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Skill Monkey</button>
+            </div>
+          </div>
+
+          <div id="lv3CatalogContainer" class="space-y-12"></div>
+          <p id="lv3EmptyMsg" class="hidden text-center text-sm text-[#94a3b8] py-10">No Level 3 character sheets match your current filters.</p>
+        </section>
+      </div>
+
+
+      <!-- CHAPTER 6: 75 MULTI-LEVEL CHARACTER SHEETS (Lv 1–12) -->
+      <div id="chapitre-multi-en" data-pc-sub="multi" class="scroll-mt-20 space-y-10 pt-2">
+        <div class="rounded-2xl bg-gradient-to-r from-indigo-950/55 via-[#161b26] to-[#121620] border border-indigo-600/50 p-6 sm:p-8 shadow-xl space-y-4">
+          <div data-i18n="ch6Badge" class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-indigo-950/80 border border-indigo-500/50 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
+            Chapter 6 • 75 Character Sheets — Multi-Level Progression (Lv 1–12)
+          </div>
+          <h2 data-i18n="ch6Title" class="font-serif text-2xl sm:text-3xl font-bold text-white">6. 75 Multi-Level Character Sheets — <span class="text-[#d4af37]">Early, Mid &amp; High Tiers</span></h2>
+          <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+            For all <strong>25 official classes</strong>, explore <strong>3 distinct archetypes</strong> spanning 3 level tiers — <strong>Early (Lv 1–3)</strong>, <strong>Mid (Lv 5–6 with Lv 5 partial boosts <code>+4*</code> and +1 Striking runes)</strong>, and <strong>High (Lv 10–12 with +5 key attributes, +2 Striking, and +1 Resilient armor)</strong>.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#eab308] bg-[#0d1017]/90 border border-[#d4af37]/40 rounded-xl px-4 py-2.5 w-fit">
+            <span>Proficiency Ranks:</span>
+            <span class="badge-prof prof-t">T = Lv + 2</span>
+            <span class="badge-prof prof-e">E = Lv + 4</span>
+            <span class="badge-prof prof-m">M = Lv + 6</span>
+            <span class="badge-prof prof-l">L = Lv + 8</span>
+          </div>
+        </div>
+
+        <section id="multi-catalog" class="scroll-mt-20 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]">6.1 Complete Catalog — 75 Multi-Level Sheets (Lv 1–12)</h3>
+              <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Filter by class, level tier, tradition, role, or search for any feat, spell, weapon, or mechanic.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="multiCountBadge" class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/50 text-[#eab308]">75 sheets displayed (25 classes)</span>
+              <button id="multiResetBtn" data-i18n="resetBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#e6e9f0] transition">Reset</button>
+            </div>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <input id="multiSearchInput" data-i18n-ph="multiSearchPh" type="text" placeholder="Search Multi-Level sheets (name, class, subclass, ancestry, feat, spell, weapon)..." class="md:col-span-5 bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+              <select id="multiClassSelect" aria-label="Filter Multi-Level by class" class="md:col-span-3 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+                <option value="all" data-i18n="allClassesOpt">All 25 Classes</option>
+              </select>
+              <select id="multiTierSelect" aria-label="Filter Multi-Level by tier" class="md:col-span-2 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+                <option value="all" data-i18n="allLevelsOpt">All Levels</option>
+                <option value="low">Early (Lv 1–3)</option>
+                <option value="mid">Mid (Lv 5–6)</option>
+                <option value="high">High (Lv 10–12)</option>
+              </select>
+              <select id="multiTradSelect" aria-label="Filter Multi-Level by tradition" class="md:col-span-2 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+                <option value="all" data-i18n="allTradOpt">All Traditions</option>
+                <option value="Non-Magical">Non-Magical</option>
+                <option value="Arcane">Arcane</option>
+                <option value="Divine">Divine</option>
+                <option value="Occult">Occult</option>
+                <option value="Primal">Primal</option>
+                <option value="Variable">Variable</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="multiRoleFilterGroup">
+              <button data-role="all" data-i18n="all75RolesBtn" class="multi-role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">All Roles (75)</button>
+              <button data-role="Striker" class="multi-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Striker</button>
+              <button data-role="Defender" class="multi-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Defender</button>
+              <button data-role="Support" class="multi-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Support</button>
+              <button data-role="Controller" class="multi-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Controller</button>
+              <button data-role="Skill Monkey" class="multi-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Skill Monkey</button>
+            </div>
+          </div>
+
+          <div id="multiCatalogContainer" class="space-y-12"></div>
+          <p id="multiEmptyMsg" class="hidden text-center text-sm text-[#94a3b8] py-10">No Multi-Level character sheets match your current filters.</p>
+        </section>
+      </div>
+      </div>
+
+      <!-- HUB 4: CHAPTER 7 (THE BESTIARY) -->
+      <div class="hub-panel space-y-10" data-hub="bestiary">
+
+      <!-- CHAPTER 7: THE BESTIARY (40 EXPLAINED CREATURES) -->
+      <div id="chapter-bestiary" class="scroll-mt-20 space-y-12 pt-2">
+        <div class="rounded-2xl bg-gradient-to-r from-red-950/50 to-[#161b26] border border-red-800/50 p-6">
+          <div data-i18n="ch7Badge" class="text-xs font-bold uppercase tracking-wider text-red-400 mb-1">Chapter 7 • Annotated GM Bestiary</div>
+          <h2 data-i18n="ch7Title" class="font-serif text-2xl sm:text-3xl font-bold text-white">7. The Bestiary: 40 Explained Creatures (Levels -1 to 23)</h2>
+          <p data-i18n="ch7Sub" class="text-sm text-[#e6e9f0]/85 mt-1">10 Demons &amp; Fiends, 10 Villains &amp; Corruptors, 10 Dark &amp; Undead Creatures, and 10 Angels &amp; Celestials — each with detailed lore descriptions, full stat blocks, GM tactics, and verified Archives of Nethys links.</p>
+        </div>
+
+        <section id="read-statblock" class="scroll-mt-20 space-y-6">
+          <div class="border-b border-[#283044] pb-4">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">7.1 How to Read &amp; Run a PF2e Creature Stat Block</h2>
+            <p class="text-sm text-[#94a3b8] mt-1">Source: <em>Monster Core</em> &amp; <em>GM Core</em> • <a href="https://2e.aonprd.com/Rules.aspx" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Rules Index (AoN) ↗</a></p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-xs">
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <strong class="font-serif text-sm text-[#d4af37] block">1. Creature Level vs. Party</strong>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">
+                A creature matching the party's level (<strong>PL +0 = 40 XP</strong>) equals 1 PC. For a 4-player Level 3 party: <strong>Lv -1</strong> = 10 XP, <strong>Lv 0</strong> = 15 XP, <strong>Lv 1</strong> = 20 XP, <strong>Lv 2</strong> = 30 XP, <strong>Lv 3</strong> = 40 XP, <strong>Lv 4</strong> = 60 XP, <strong>Lv 5</strong> = 80 XP (Moderate boss).
+              </p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <strong class="font-serif text-sm text-[#d4af37] block">2. Weak &amp; Elite Adjustments</strong>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">
+                Need to nudge difficulty by 1 level? The <strong>Weak</strong> template drops level by 1 (<code>-2</code> attacks/AC/DCs/damage, <code>-10 to -20 HP</code>). The <strong>Elite</strong> template raises level by 1 (<code>+2</code> attacks/AC/DCs/damage, <code>+10 to +20 HP</code>).
+              </p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <strong class="font-serif text-sm text-[#d4af37] block">3. Sanctification &amp; Materials</strong>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">
+                In Remaster, demons fear <strong>Cold Iron</strong> and <strong>Holy</strong>; devils resist physical damage except <strong>Silver</strong>; undead fear <strong>Vitality</strong>; and angels fear <strong>Unholy</strong>.
+              </p>
+            </div>
+            <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+              <strong class="font-serif text-sm text-[#d4af37] block">4. Signature Abilities <span class="pf-act">[2]</span></strong>
+              <p class="text-[#e6e9f0]/90 leading-relaxed">
+                Creatures suffer MAP (<code>-5/-10</code>) just like PCs. A great GM prioritizes signature 2-action abilities and reactions instead of spamming 3 basic Strikes!
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="bestiary" class="scroll-mt-20 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">7.2 Catalog &amp; Filters — 40 Explained Creatures</h2>
+              <p class="text-sm text-[#94a3b8] mt-1">Filter by theme, level tier, or search for any ability, weakness, or resistance.</p>
+            </div>
+            <span id="creatureCountBadge" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/40 text-[#eab308]">40 creatures displayed</span>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col md:flex-row gap-3">
+              <input id="creatureSearch" data-i18n-ph="creatureSearchPh" type="text" placeholder="Search creatures, weaknesses (cold iron, silver, holy, vitality), spells, or levels..." class="flex-1 bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+              <select id="levelTierSelect" aria-label="Filter by level tier" class="bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+                <option value="all" data-i18n="allBestiaryLvlOpt">All Levels (-1 to 23)</option>
+                <option value="low">Low Levels (Lv -1 to 2 — Great for Lv 1–3 parties)</option>
+                <option value="mid-low">Early Adventure (Lv 3 to 4 — Lv 3 bosses/lieutenants)</option>
+                <option value="mid">Mid Levels (Lv 5 to 9)</option>
+                <option value="high">High Levels (Lv 10 to 23)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2" id="themeFilterGroup">
+              <button data-theme="all" data-i18n="all40Btn" class="theme-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">All (40)</button>
+              <button data-theme="Demonic" class="theme-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-red-300 border border-[#283044] hover:border-red-700">Demonic &amp; Fiends (10)</button>
+              <button data-theme="Villain" class="theme-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-amber-300 border border-[#283044] hover:border-amber-700">Villains &amp; Corruptors (10)</button>
+              <button data-theme="Dark" class="theme-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-purple-300 border border-[#283044] hover:border-purple-700">Dark &amp; Undead (10)</button>
+              <button data-theme="Angel" class="theme-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-sky-300 border border-[#283044] hover:border-sky-700">Angels &amp; Celestials (10)</button>
+            </div>
+          </div>
+
+          <div id="creaturesGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-6"></div>
+          <p id="emptyCreaturesMsg" data-i18n="emptyCreaturesMsg" class="hidden text-center text-sm text-[#94a3b8] py-10">No creatures match your search.</p>
+        </section>
+      </div>
+      </div>
+
+      <!-- HUB 5: CHAPTERS 8, 9, 10, 11 & 12 (COMPENDIUM & SOURCES) -->
+      <div class="hub-panel space-y-12" data-hub="compendium">
+        <div id="compendiumJumpBar" class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div>
+            <h2 class="font-serif text-lg font-bold text-[#d4af37]" data-i18n="compHubTitle">Reference Compendium (Chapters 8–12)</h2>
+            <p class="text-xs text-[#94a3b8]" data-i18n="compHubDesc">Jump straight to Classes, Conditions, Skills, Traits, or Official Sources.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <a href="#classes" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold transition" data-i18n="compJumpClasses">8. Classes (25)</a>
+            <a href="#conditions" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold transition" data-i18n="compJumpConds">9. Conditions (43)</a>
+            <a href="#skills" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold transition" data-i18n="compJumpSkills">10. Skills (17)</a>
+            <a href="#traits" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold transition" data-i18n="compJumpTraits">11. Traits (223)</a>
+            <a href="#sources" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold transition" data-i18n="compJumpSources">12. Sources</a>
+          </div>
+        </div>
+
+      <!-- CHAPTERS 8, 9, 10 & 11 (COMPLETE COMPENDIUM) -->
+      <section id="classes" class="scroll-mt-20 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+          <div>
+            <h2 data-i18n="ch8Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">8. All 25 Official Classes (Remaster &amp; Expansions)</h2>
+            <p data-i18n="ch8Sub" class="text-sm text-[#94a3b8] mt-1">Detailed class descriptions, 147 in-depth subclass guides, combat loops, proficiencies, synergies, and GM tips for all 25 classes.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="./guide_classes_subclasses_pf2e.html" data-i18n="atlasBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-sky-800/60 text-xs font-semibold text-sky-300 hover:border-sky-400 transition">Atlas Illustré &amp; Guide MJ ↗</a>
+            <button id="toggleAllClassesBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] text-xs font-semibold text-[#eab308] hover:border-[#d4af37] transition">Expand All</button>
+            <a href="https://2e.aonprd.com/Classes.aspx" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] text-xs font-semibold text-[#e6e9f0] hover:text-[#eab308] transition">AoN Classes ↗</a>
+          </div>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col md:flex-row gap-3">
+            <input id="classSearch" data-i18n-ph="classSearchPh" type="text" placeholder="Filter classes by name, subclass, key attribute, or mechanic..." class="flex-1 bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+            <select id="classTraditionFilter" aria-label="Filter by Tradition" class="bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+              <option value="all" data-i18n="allTradOpt">All Traditions</option>
+              <option value="Non-Magical">Non-Magical</option>
+              <option value="Arcane">Arcane</option>
+              <option value="Divine">Divine</option>
+              <option value="Occult">Occult</option>
+              <option value="Primal">Primal</option>
+              <option value="Variable">Variable</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-2" id="classRoleFilters">
+            <button data-role="all" data-i18n="all25Btn" class="role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">All (25)</button>
+            <button data-role="Striker" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37]/60">Striker</button>
+            <button data-role="Defender" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37]/60">Defender</button>
+            <button data-role="Support" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37]/60">Support</button>
+            <button data-role="Controller" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37]/60">Controller</button>
+            <button data-role="Skill/Utility" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37]/60">Skill / Utility</button>
+          </div>
+        </div>
+
+        <div id="classesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        <p id="classesEmpty" data-i18n="classesEmpty" class="hidden text-center text-sm text-[#94a3b8] py-8">No classes match your filters.</p>
+      </section>
+
+      <section id="conditions" class="scroll-mt-20 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+          <div>
+            <h2 data-i18n="ch9Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">9. All 43 Official Conditions</h2>
+            <p class="text-sm text-[#94a3b8] mt-1"><span data-i18n="ch9Sub">Full mechanical effects and end/recovery triggers</span> • <a href="https://2e.aonprd.com/Conditions.aspx" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN Conditions ↗</a></p>
+          </div>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3">
+          <input id="condSearch" data-i18n-ph="condSearchPh" type="text" placeholder="Search conditions (e.g., Off-Guard, Frightened, Dying, Cursebound, Stunned)..." class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+          <div class="flex flex-wrap gap-2" id="condCatFilters">
+            <button data-cat="all" data-i18n="all43Btn" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">All (43)</button>
+            <button data-cat="Sensory & Detection" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Sensory &amp; Detection</button>
+            <button data-cat="Movement & Position" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Movement &amp; Position</button>
+            <button data-cat="Mental & Emotion" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Mental &amp; Emotion</button>
+            <button data-cat="Action & Turn" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Action &amp; Turn</button>
+            <button data-cat="Health & Dying" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Health &amp; Dying</button>
+            <button data-cat="Attitude & Miscellaneous" class="cond-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Attitude &amp; Misc</button>
+          </div>
+        </div>
+
+        <div id="conditionsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        <p id="conditionsEmpty" data-i18n="conditionsEmpty" class="hidden text-center text-sm text-[#94a3b8] py-8">No conditions match your search.</p>
+      </section>
+
+      <section id="skills" class="scroll-mt-20 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+          <div>
+            <h2 data-i18n="ch10Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">10. All 17 Official Skills</h2>
+            <p class="text-sm text-[#94a3b8] mt-1"><span data-i18n="ch10Sub">Untrained actions, trained actions, armor check penalties, and tactical uses</span> • <a href="https://2e.aonprd.com/Skills.aspx" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN Skills ↗</a></p>
+          </div>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <input id="skillSearch" data-i18n-ph="skillSearchPh" type="text" placeholder="Search skills or actions (e.g., Trip, Treat Wounds, Feint, Demoralize)..." class="flex-1 bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+          <div class="flex flex-wrap gap-1.5" id="skillAttrFilters">
+            <button data-attr="all" data-i18n="allBtn" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">All</button>
+            <button data-attr="Str" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Str</button>
+            <button data-attr="Dex" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Dex</button>
+            <button data-attr="Int" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Int</button>
+            <button data-attr="Wis" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Wis</button>
+            <button data-attr="Cha" class="skill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Cha</button>
+          </div>
+        </div>
+
+        <div id="skillsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        <p id="skillsEmpty" data-i18n="skillsEmpty" class="hidden text-center text-sm text-[#94a3b8] py-8">No skills match your filter.</p>
+      </section>
+
+      <section id="traits" class="scroll-mt-20 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+          <div>
+            <h2 data-i18n="ch11Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">11. 223 Core Official Traits Encyclopedia</h2>
+            <p class="text-sm text-[#94a3b8] mt-1"><span data-i18n="ch11Sub">All mechanical keywords for actions, weapons, armor, elements, spells, sanctification, and creature families</span> • <a href="https://2e.aonprd.com/Traits.aspx" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">AoN Traits ↗</a></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="./guide_traits_pf2e.html" data-i18n="allTraitsBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-emerald-700/60 hover:border-emerald-400 text-xs font-semibold text-emerald-300 transition">All 561 AoN Traits ↗</a>
+            <button id="traitSortBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 text-xs font-semibold text-[#eab308] hover:border-[#eab308] transition">View: By Category</button>
+            <span id="traitCountBadge" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] text-[#e6e9f0]">223 traits</span>
+          </div>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3">
+          <input id="traitSearch" data-i18n-ph="traitSearchPh" type="text" placeholder="Search traits (e.g., Fatal, Bravado, Bulwark, Demon, Fire, Swarm, Incapacitation)..." class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+          <div class="flex flex-wrap gap-2" id="traitCatFilters">
+            <button data-cat="all" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">All (223)</button>
+            <button data-cat="Action & Combat" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Action &amp; Combat</button>
+            <button data-cat="Weapon & Attack" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Weapon &amp; Attack</button>
+            <button data-cat="Armor & Gear" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Armor &amp; Gear</button>
+            <button data-cat="Magic & Spellcasting" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Magic &amp; Spellcasting</button>
+            <button data-cat="Elemental & Energy" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Elemental &amp; Energy</button>
+            <button data-cat="Condition & Effect" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Condition &amp; Effect</button>
+            <button data-cat="Sanctification & Alignment" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Sanctification &amp; Traditions</button>
+            <button data-cat="Creature Families" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Creature Families</button>
+            <button data-cat="Creature & Misc" class="trait-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Creature &amp; Rarity</button>
+          </div>
+        </div>
+
+        <div id="traitsGrid" class="space-y-6"></div>
+        <p id="traitsEmpty" data-i18n="traitsEmpty" class="hidden text-center text-sm text-[#94a3b8] py-8">No traits match your search.</p>
+      </section>
+
+      <!-- CHAPTER 12: OFFICIAL SOURCES & TOOLS -->
+      <footer id="sources" class="scroll-mt-20 space-y-6 pb-12 border-t border-[#283044] pt-10">
+        <div>
+          <h2 data-i18n="ch12Title" class="font-serif text-2xl font-bold text-[#d4af37]">12. Official Sources &amp; Digital Tools</h2>
+          <p data-i18n="ch12Sub" class="text-sm text-[#94a3b8] mt-1">Direct links to Paizo's free official System Reference Document (SRD) and premier community builders.</p>
+        </div>
+
+        <div class="overflow-x-auto bg-[#161b26] border border-[#283044] rounded-2xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-[#283044] text-[#d4af37] text-xs uppercase tracking-wider">
+                <th class="py-3 px-4">Resource</th>
+                <th class="py-3 px-4">Description</th>
+                <th class="py-3 px-4 text-right">Link</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#283044] text-xs sm:text-sm text-[#e6e9f0]/90">
+              <tr class="hover:bg-[#0d1017]/60">
+                <td class="py-3 px-4 font-semibold text-white">Archives of Nethys 2e</td>
+                <td class="py-3 px-4">Paizo's official free SRD covering all Remaster and Legacy rules.</td>
+                <td class="py-3 px-4 text-right"><a href="https://2e.aonprd.com/" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline font-semibold">Open ↗</a></td>
+              </tr>
+              <tr class="hover:bg-[#0d1017]/60">
+                <td class="py-3 px-4 font-semibold text-white">Bestiary &amp; NPC Gallery (AoN)</td>
+                <td class="py-3 px-4">Every official creature (<em>Monster Core</em>, <em>Bestiary 1–3</em>) and ready-to-run NPCs.</td>
+                <td class="py-3 px-4 text-right"><a href="https://2e.aonprd.com/Monsters.aspx" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline font-semibold">Open ↗</a></td>
+              </tr>
+              <tr class="hover:bg-[#0d1017]/60">
+                <td class="py-3 px-4 font-semibold text-white">Pathbuilder 2e</td>
+                <td class="py-3 px-4">Interactive character builder and sheet manager (Web &amp; Android).</td>
+                <td class="py-3 px-4 text-right"><a href="https://pathbuilder2e.com/" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline font-semibold">Open ↗</a></td>
+              </tr>
+              <tr class="hover:bg-[#0d1017]/60">
+                <td class="py-3 px-4 font-semibold text-white">PF2Easy</td>
+                <td class="py-3 px-4">Lightning-fast lookup engine for spells, feats, monsters, and encounter building.</td>
+                <td class="py-3 px-4 text-right"><a href="https://pf2easy.com/" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline font-semibold">Open ↗</a></td>
+              </tr>
+              <tr class="hover:bg-[#0d1017]/60">
+                <td class="py-3 px-4 font-semibold text-white">Paizo — Pathfinder Remaster</td>
+                <td class="py-3 px-4">Publisher hub for <em>Player Core 1 &amp; 2</em>, <em>GM Core</em>, and <em>Monster Core</em>.</td>
+                <td class="py-3 px-4 text-right"><a href="https://paizo.com/pathfinder" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline font-semibold">Open ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-[#94a3b8] text-center">Ultimate Pathfinder 2e Remaster Encyclopedia • ORC License • Rules, GM Guide, 162 Character Sheets &amp; 40-Creature Bestiary</p>
+      </footer>
+      </div>
+
+      <!-- Prev / Next Hub Footer Navigation -->
+      <div id="hubFooterNav" class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#283044] text-xs no-print">
+        <button id="prevHubBtn" class="px-4 py-2 rounded-xl bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition">← Previous</button>
+        <button id="footerTopBtn" class="px-4 py-2 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold transition" data-i18n="backToTop">↑ Back to Top</button>
+        <button id="nextHubBtn" class="px-4 py-2 rounded-xl bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">Next →</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="backToTopBtn" aria-label="Back to top" class="fixed bottom-16 right-4 z-30 hidden px-3 py-2 rounded-xl bg-[#161b26]/95 border border-[#d4af37]/60 hover:bg-[#d4af37] hover:text-[#0d1017] text-[#eab308] text-xs font-bold shadow-xl transition no-print">↑</button>
+
+  <!-- Fixed 4-Player Level 3 Party Builder Bar -->
+  <div id="partyBar" class="fixed bottom-0 left-0 right-0 z-40 bg-[#0a0d13]/95 backdrop-blur-md border-t border-[#d4af37]/50 px-4 py-2 shadow-2xl hidden">
+    <div class="max-w-[1580px] mx-auto space-y-2 text-xs">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="font-serif font-bold text-[#d4af37] uppercase tracking-wider shrink-0"><span data-i18n="partyBarLabel">My Lv 3 Party</span> (<span id="partyCount">0</span>/4)</span>
+          <span id="partyRolesSummary" class="text-[11px] text-[#94a3b8]"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="openPartyPresetsBtn" class="px-2.5 py-1 rounded bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-semibold transition" data-i18n="saveExport">Save / Export</button>
+          <button id="clearPartyBtn" class="px-2.5 py-1 rounded bg-[#161b26] border border-[#283044] hover:border-red-500 text-red-300 font-semibold transition" data-i18n="clearBtn">Clear</button>
+          <button id="togglePartyBarBtn" class="px-2 py-1 rounded bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#94a3b8] hover:text-white font-bold transition" title="Collapse / Expand Party Bar">▾</button>
+        </div>
+      </div>
+      <div id="partyBarBody" class="flex flex-wrap items-center justify-between gap-2">
+        <div id="partySlots" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="./data/rules.js"></script>
+  <script src="./data/compendium.js"></script>
+  <script src="./data/characters_explained.js"></script>
+  <script src="./data/creatures.js"></script>
+  <script src="./data/bestiary_guide_lore.js"></script>
+  <script src="./data/characters_lv3.js"></script>
+  <script src="./data/characters_multi.js"></script>
+  <script src="./data/gm_toolbox.js"></script>
+  <script src="./assets/pf2e-core.js"></script>
+  <script src="./assets/pf2e-encyclopedia.js"></script>
+  <script src="./assets/pf2e-gm-tools.js"></script>
+</body>
+</html>

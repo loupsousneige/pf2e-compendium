@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recall Knowledge &amp; Cantrips — Guide &amp; Exemples de Combat (PF2e Remaster)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/pf2e-offline.css">
+  <link rel="stylesheet" href="./assets/pf2e-theme.css">
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight">Recall Knowledge &amp; Cantrips</div>
+          <div class="text-[11px] text-[#94a3b8]">Pathfinder 2e Remaster • Fiche Pratique &amp; Exemples de Combat</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#recall-knowledge" data-i18n="navRk" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. Recall Knowledge</a>
+        <a href="#cantrips" data-i18n="navCantrips" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">2. Cantrips</a>
+        <a href="#exemples" data-i18n="navExamples" class="px-3 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">3. Exemples de Combat</a>
+        <a href="#simulateur-rk" data-i18n="navSim" class="gm-only px-3 py-1.5 rounded-lg bg-[#161b26] border border-sky-700/60 hover:border-sky-400 text-sky-300 font-semibold transition">Simulateur MJ</a>
+        <button id="toggleRkGmBtn" class="px-2.5 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold transition">Mode MJ : ON</button>
+        <button id="toggleRkLangBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-bold transition">Langue : FR</button>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" data-i18n="navEnc" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie EN ↗</a>
+        <a href="./guide_classes_subclasses_pf2e.html" data-i18n="navClassesGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">Guide 25 Classes ↗</a>
+        <a href="./guide_bestiary_pf2e.html" data-i18n="navBestiaryGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition">Bestiaire 40 ↗</a>
+        <a href="./guide_traits_pf2e.html" data-i18n="navTraitsGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/60 hover:border-emerald-400 text-emerald-300 font-semibold transition">561 Traits ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-9 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider">
+        Pathfinder 2e Remaster • Guide Tactique &amp; Exemples Niveau 3
+      </div>
+      <h1 data-i18n="heroTitle" class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Maîtriser <span class="text-[#d4af37]">Recall Knowledge</span> &amp; les <span class="text-[#d4af37]">Cantrips</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+        Deux mécaniques piliers pour jouer efficacement un lanceur de sorts (et faire briller les jets secrets côté MJ) : identifier les points faibles d'un monstre sans subir de Pénalité d'Attaques Multiples, puis exploiter sa sauvegarde la plus basse avec des tours de magie auto-intensifiés gratuits.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1 text-xs">
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-[#eab308]">Recall Knowledge :</strong> <span class="pf-act">[1]</span> • Jet Secret du MJ • Sans PAM</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-[#eab308]">Cantrips :</strong> À volonté • Rang = ⌈Niveau / 2⌉</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-emerald-400">3 Scènes complètes :</strong> Yuna vs Wight • Lyra vs Shadow Hound • Échec Critique MJ</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1 : RECALL KNOWLEDGE -->
+    <section id="recall-knowledge" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 data-i18n="rkTitle" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">1. Recall Knowledge (Se souvenir)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">L'action d'information tactique pour ne jamais taper à l'aveugle.</p>
+        </div>
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2367" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#eab308] hover:underline">Règle officielle (AoN) ↗</a>
+      </div>
+
+      <!-- Mécanique de base -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs sm:text-sm">
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="font-serif text-base text-white">Coût &amp; Traits</strong>
+            <span class="pf-act">[1]</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge-trait">Concentrate</span>
+            <span class="badge-trait">Secret</span>
+          </div>
+          <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+            <strong>Pas de trait Attaque :</strong> n'augmente pas et ne subit pas la Pénalité d'Attaques Multiples (PAM / MAP). C'est l'une des meilleures 1re ou 3e actions du jeu.
+          </p>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2.5">
+          <strong class="font-serif text-base text-white block">Le Jet Secret du MJ</strong>
+          <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+            C'est le <strong>MJ qui lance le d20 derrière son écran</strong> en ajoutant le bonus de compétence du joueur. Ainsi, si le jet donne un <code class="text-red-400 font-bold">1</code> naturel, le joueur ne sait pas hors-jeu que l'information reçue est une fausse piste !
+          </p>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#d4af37]/35 rounded-2xl p-5 space-y-2.5">
+          <strong class="font-serif text-base text-[#eab308] block">Calcul du DD &amp; Rareté</strong>
+          <ul class="space-y-1 text-xs text-[#e6e9f0]/90">
+            <li>• <strong>Base :</strong> DD du niveau de la créature (ex. Niv. 1 = 15, Niv. 2 = 16, <strong>Niv. 3 = 18</strong>, Niv. 5 = 20).</li>
+            <li>• <strong>Rareté :</strong> Peu commun <code class="text-amber-300">+2</code> • Rare <code class="text-orange-400">+5</code> • Unique <code class="text-red-400">+10</code>.</li>
+            <li>• <strong>Retenter après un succès :</strong> DD <code class="text-sky-300">+2 → +5 → +10</code> jusqu'au premier échec.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tableau des compétences + 4 degrés -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Quelle compétence utiliser ?</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider">
+                  <th class="py-2 pr-3">Compétence</th>
+                  <th class="py-2">Types de créatures / sujets</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#283044] text-[#e6e9f0]/95">
+                <tr><td class="py-2 pr-3 font-bold text-white">Arcanes <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Dragons, Bêtes, Créatures artificielles (<em>Constructs</em>), magie arcanique</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Nature <span class="text-[#94a3b8] font-normal">(Sag)</span></td><td class="py-2">Animaux, Bêtes, Fées, Plantes, Champignons, Leshys</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Occultisme <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Aberrations, Esprits, Vases (<em>Oozes</em>), ombres et phénomènes astraux</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Religion <span class="text-[#94a3b8] font-normal">(Sag)</span></td><td class="py-2">Morts-vivants, Fiélons (démons, diables), Célestes (anges), Veilleurs</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Société <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Humanoïdes, histoire, noblesse, lois et organisations</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Artisanat <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Objets alchimiques, pièges mécaniques, matériaux précieux</td></tr>
+                <tr class="bg-yellow-950/20"><td class="py-2 pr-3 font-bold text-[#eab308]">Connaissances / Lore <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Sujet ciblé (ex. <em>Undead Lore</em>, <em>Hell Lore</em>) : <strong>DD -2</strong> (large) ou <strong>-5</strong> (très précis) !</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Les 4 Degrés de Succès (Remaster)</h3>
+          <p class="text-xs text-[#94a3b8]">Le joueur pose une question précise (sauvegarde la plus faible, faiblesses/résistances, capacité signature...).</p>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-emerald-950/45 border border-emerald-700/60">
+              <strong class="text-emerald-400">Succès Critique (≥ DD + 10) :</strong>
+              <p class="mt-0.5 text-[#e6e9f0]/90">Réponse exacte à la question + <strong>une 2e information utile</strong> offerte par le MJ.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-950/45 border border-sky-700/60">
+              <strong class="text-sky-400">Succès (≥ DD) :</strong>
+              <p class="mt-0.5 text-[#e6e9f0]/90"><strong>1 information précise et fiable</strong> répondant à la question.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-700/60">
+              <strong class="text-amber-400">Échec (&lt; DD) :</strong>
+              <p class="mt-0.5 text-[#e6e9f0]/90">Rien d'exploitable ne revient en mémoire (impossible de retenter sur cette créature).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-red-950/50 border border-red-800/70">
+              <strong class="text-red-400">Échec Critique (≤ DD - 10) :</strong>
+              <p class="mt-0.5 text-[#e6e9f0]/90">Le MJ livre avec sérieux une <strong>fausse information crédible</strong> (ex. inverser une résistance et une faiblesse).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : LES CANTRIPS -->
+    <section id="cantrips" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 data-i18n="cantripTitle" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">2. Les Cantrips (Tours de magie)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Les sorts à volonté auto-intensifiés qui forment l'arsenal quotidien des lanceurs de sorts.</p>
+        </div>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2227" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#eab308] hover:underline">Règles Cantrips (AoN) ↗</a>
+      </div>
+
+      <!-- Intensification automatique + Remaster -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Intensification Automatique (Auto-Heightening)</h3>
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            Un cantrip ne consomme <strong>aucun emplacement de sort</strong> et monte automatiquement au rang maximal du lanceur : <strong>Rang = ⌈Niveau / 2⌉</strong>.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse bg-[#0d1017] rounded-xl overflow-hidden font-mono">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#d4af37]">
+                  <th class="py-2 px-2">Niveau PJ</th>
+                  <th class="py-2 px-2">1–2</th>
+                  <th class="py-2 px-2 bg-yellow-950/35 text-[#eab308]">3–4</th>
+                  <th class="py-2 px-2">5–6</th>
+                  <th class="py-2 px-2">7–8</th>
+                  <th class="py-2 px-2">9–10</th>
+                  <th class="py-2 px-2">11–12</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#283044]">
+                <tr>
+                  <td class="py-2 px-2 font-sans font-semibold text-white">Rang du Cantrip</td>
+                  <td class="py-2">Rang 1</td>
+                  <td class="py-2 bg-yellow-950/25 text-[#eab308] font-bold">Rang 2</td>
+                  <td class="py-2">Rang 3</td>
+                  <td class="py-2">Rang 4</td>
+                  <td class="py-2">Rang 5</td>
+                  <td class="py-2">Rang 6</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-sans text-[#94a3b8]">Ex. <em>Electric Arc</em></td>
+                  <td class="py-2">2d4</td>
+                  <td class="py-2 bg-yellow-950/25 text-emerald-400 font-bold">3d4</td>
+                  <td class="py-2">4d4</td>
+                  <td class="py-2">5d4</td>
+                  <td class="py-2">6d4</td>
+                  <td class="py-2">7d4</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-sans text-[#94a3b8]">Ex. <em>Telekinetic Proj.</em></td>
+                  <td class="py-2">2d6</td>
+                  <td class="py-2 bg-yellow-950/25 text-emerald-400 font-bold">3d6</td>
+                  <td class="py-2">4d6</td>
+                  <td class="py-2">5d6</td>
+                  <td class="py-2">6d6</td>
+                  <td class="py-2">7d6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#d4af37]/30 text-[#e6e9f0]/90">
+            <strong class="text-[#eab308]">Changement Remaster :</strong> On n'ajoute plus son modificateur de caractéristique (Int/Sag/Cha) aux dégâts des cantrips, mais on gagne <strong>+1 dé de dégâts dès le Rang 1</strong> (ex. <code>2d4</code> au lieu de <code>1d4+4</code>).
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Les 3 Familles + Cantrips de Classe</h3>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]">
+              <strong class="text-rose-300">Jet d'Attaque de sort</strong> <span class="text-[#94a3b8]">(<em>Telekinetic Projectile, Ignition, Divine Lance</em>)</span>
+              <p class="mt-1 text-[#e6e9f0]/85"><code>1d20 + attaque de sort</code> vs CA. Porte le trait <em>Attack</em> (subit la PAM), peut faire des crits ×2, mais 0 dégât sur un échec.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]">
+              <strong class="text-emerald-300">Jet de Sauvegarde basique</strong> <span class="text-[#94a3b8]">(<em>Electric Arc, Frostbite, Void Warp, Daze</em>)</span>
+              <p class="mt-1 text-[#e6e9f0]/85">Le monstre lance contre votre DD. Sans trait <em>Attack</em>, inflige <strong>demi-dégâts même si le monstre réussit sa sauvegarde</strong> !</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]">
+              <strong class="text-sky-300">Utilitaires &amp; Spéciaux de classe</strong>
+              <p class="mt-1 text-[#e6e9f0]/85"><em>Shield</em> <span class="pf-act">[1]</span> (+1 CA + blocage), <em>Guidance</em> <span class="pf-act">[1]</span> (+1 statut), <em>Light</em>, <em>Detect Magic</em>, <em>Stabilize</em> — plus les cantrips uniques : <strong>Composition</strong> (Barde), <strong>Hex</strong> (Sorcière) et <strong>Psi</strong> (Psychique).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tableau Cantrips par Tradition (généré depuis data/rules.js) -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-base font-bold text-[#d4af37]">Arsenal Cantrips par Tradition &amp; Défense Ciblée</h3>
+            <p class="text-xs text-[#94a3b8]">Choisis le cantrip adapté juste après le verdict de <em>Recall Knowledge</em>.</p>
+          </div>
+          <div id="cantripTradFilters" class="flex flex-wrap gap-1.5 text-xs">
+            <button data-trad="all" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold border border-[#eab308]">Toutes</button>
+            <button data-trad="Arcane" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Arcane</button>
+            <button data-trad="Divine" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Divine</button>
+            <button data-trad="Occult" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Occult</button>
+            <button data-trad="Primal" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Primal</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#283044]">
+          <table class="w-full text-xs text-left border-collapse bg-[#0d1017]">
+            <thead>
+              <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider bg-[#161b26]/70">
+                <th class="py-2.5 px-3">Cantrip</th>
+                <th class="py-2.5 px-3">Traditions</th>
+                <th class="py-2.5 px-3">Défense ciblée</th>
+                <th class="py-2.5 px-3">Portée</th>
+                <th class="py-2.5 px-3">Intérêt tactique</th>
+              </tr>
+            </thead>
+            <tbody id="cantripsTableBody" class="divide-y divide-[#283044]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Calculateur interactif de Cantrip (Rang, Dégâts & Jet de Sauvegarde/Attaque) -->
+      <div class="bg-[#161b26] border border-[#d4af37]/45 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#283044] pb-3">
+          <div>
+            <h3 data-i18n="cantripCalcTitle" class="font-serif text-base font-bold text-[#d4af37]">Calculateur Cantrip : Rang, Dégâts &amp; Sauvegarde</h3>
+            <p class="text-xs text-[#94a3b8]">Calcule automatiquement le rang (⌈Niveau / 2⌉), les dés, le degré de succès et les dégâts finaux.</p>
+          </div>
+          <button id="ccRollBtn" data-i18n="rollCantrip" class="px-3.5 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition shadow">Lancer le d20</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 text-xs">
+          <div>
+            <label for="ccLevel" class="block text-[#94a3b8] mb-1">Niveau PJ (1–20)</label>
+            <input id="ccLevel" type="number" min="1" max="20" value="3" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div class="col-span-2 sm:col-span-2">
+            <label for="ccSpell" class="block text-[#94a3b8] mb-1">Cantrip</label>
+            <select id="ccSpell" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white"></select>
+          </div>
+          <div>
+            <label id="ccModLabel" for="ccTargetMod" class="block text-[#94a3b8] mb-1">Bonus Sauv. monstre</label>
+            <input id="ccTargetMod" type="number" min="-5" max="45" value="7" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div>
+            <label id="ccDcLabel" for="ccDc" class="block text-[#94a3b8] mb-1">DD de Sort du PJ</label>
+            <input id="ccDc" type="number" min="10" max="60" value="19" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div>
+            <label for="ccDie" class="block text-[#94a3b8] mb-1">d20</label>
+            <input id="ccDie" type="number" min="1" max="20" value="10" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div>
+            <label for="ccDmg" class="block text-[#94a3b8] mb-1">Jet dégâts</label>
+            <input id="ccDmg" type="number" min="1" max="150" value="9" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div>
+            <label for="ccWeakness" class="block text-[#94a3b8] mb-1">Faiblesse cible</label>
+            <input id="ccWeakness" type="number" min="0" max="30" value="0" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+        </div>
+        <div id="ccOutput" class="p-3.5 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : LES 3 EXEMPLES DETAILLES DE COMBAT -->
+    <section id="exemples" class="scroll-mt-20 space-y-8">
+      <div class="rounded-2xl bg-gradient-to-r from-red-950/45 via-[#161b26] to-[#121620] border border-[#d4af37]/50 p-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#eab308] mb-1">Mise en Pratique • Scènes Complètes Niveau 3</div>
+        <h2 data-i18n="examplesTitle" class="font-serif text-2xl sm:text-3xl font-bold text-white">3. Exemples de Tours de Combat : Recall Knowledge + Cantrips</h2>
+        <p class="text-sm text-[#e6e9f0]/85 mt-1">Trois situations concrètes illustrant un Succès, un Succès Critique décisif et la gestion d'un Échec Critique derrière l'écran du MJ.</p>
+      </div>
+
+      <!-- EXEMPLE 1 -->
+      <article class="bg-[#161b26] border border-emerald-700/60 rounded-2xl overflow-hidden shadow-xl">
+        <div class="bg-gradient-to-r from-emerald-950/60 to-[#161b26] px-6 py-4 border-b border-[#283044] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Exemple 1 • Combo Pur 0 Emplacement Dépensé</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">Yuna (Animiste Niv. 3) vs Wight (Mort-vivant Niv. 3)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-emerald-700/60 text-emerald-300 font-semibold">Religion +11 (E)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#eab308] font-semibold">DD Sort 19</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-red-800/60 text-red-300 font-semibold">Wight : 50 PV • DD Info 18</span>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-5 text-xs sm:text-sm">
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            <strong>Contexte :</strong> Dans une crypte, Yuna fait face à un <em>Wight</em> (Niveau 3, 50 PV). Elle veut infliger des dégâts fiables dès le Round 1 sans consommer ses précieux emplacements de sorts de Rang 1 ou 2.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#0d1017] border border-sky-800/60 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong class="text-sky-300 font-serif">Étape 1 — Recall Knowledge</strong>
+                <span class="pf-act">[1]</span>
+              </div>
+              <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">
+                Yuna observe le mort-vivant et demande : <em>« Quelle est sa sauvegarde la plus faible ? »</em>
+              </p>
+              <div class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] font-mono text-xs space-y-1">
+                <div>Jet secret MJ (1d20) : <strong class="text-white">11</strong> + Religion <strong class="text-sky-300">+11</strong> = <strong class="text-emerald-400">22</strong></div>
+                <div>Cible : DD Niveau 3 = <strong class="text-[#eab308]">18</strong> → <span class="text-sky-400 font-bold">SUCCÈS</span></div>
+              </div>
+              <p class="text-xs italic text-sky-200/95">
+                MJ : « Ce Wight est robuste en Vigueur (+10) et en Volonté (+10), mais ses articulations raidies rendent ses <strong>Réflexes faibles (+7)</strong> ! »
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#0d1017] border border-emerald-800/60 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong class="text-emerald-300 font-serif">Étape 2 — Cantrip <em>Electric Arc</em></strong>
+                <span class="pf-act">[2]</span>
+              </div>
+              <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">
+                Yuna exploite immédiatement la faille avec <em>Electric Arc</em> (auto-intensifié <strong>Rang 2</strong> au niveau 3 : <code>3d4</code> électricité, sauvegarde basique <strong>Réflexes DD 19</strong>, jusqu'à 2 cibles à 30 ft).
+              </p>
+              <div class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] font-mono text-xs">
+                Jet de dégâts (<code class="text-[#eab308]">3d4</code>) : <strong class="text-white">9 points d'électricité</strong> (coût : 0 emplacement !)
+              </div>
+              <p class="text-xs text-[#94a3b8]">
+                Même si un second squelette se trouvait dans les 30 ft, il subirait aussi l'arc électrique gratuitement.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-serif text-sm font-bold text-[#d4af37]">Étape 3 — Résolution du jet de Réflexes du Wight (<code>1d20 + 7</code> vs DD 19)</h4>
+            <div class="overflow-x-auto rounded-xl border border-[#283044]">
+              <table class="w-full text-xs text-left border-collapse bg-[#0d1017]">
+                <thead>
+                  <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider bg-[#161b26]/70">
+                    <th class="py-2.5 px-3.5">Résultat du d20</th>
+                    <th class="py-2.5 px-3.5">Total (+7)</th>
+                    <th class="py-2.5 px-3.5">Degré de succès</th>
+                    <th class="py-2.5 px-3.5">Dégâts subis (base 9)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#283044]">
+                  <tr class="bg-red-950/25">
+                    <td class="py-2 px-3.5 font-mono font-bold text-red-400">1 à 2</td>
+                    <td class="py-2 px-3.5 font-mono">8 à 9 (≤ 19 - 10)</td>
+                    <td class="py-2 px-3.5 font-bold text-red-400">Échec Critique</td>
+                    <td class="py-2 px-3.5"><strong class="text-white">18 dégâts</strong> (dégâts doublés !)</td>
+                  </tr>
+                  <tr class="bg-amber-950/20">
+                    <td class="py-2 px-3.5 font-mono font-bold text-amber-400">3 à 11</td>
+                    <td class="py-2 px-3.5 font-mono">10 à 18 (&lt; 19)</td>
+                    <td class="py-2 px-3.5 font-bold text-amber-400">Échec</td>
+                    <td class="py-2 px-3.5"><strong class="text-white">9 dégâts</strong> (pleins dégâts)</td>
+                  </tr>
+                  <tr class="bg-sky-950/20">
+                    <td class="py-2 px-3.5 font-mono font-bold text-sky-400">12 à 19</td>
+                    <td class="py-2 px-3.5 font-mono">19 à 26 (≥ 19)</td>
+                    <td class="py-2 px-3.5 font-bold text-sky-400">Succès</td>
+                    <td class="py-2 px-3.5"><strong class="text-white">4 dégâts</strong> (demi-dégâts, arrondi à l'inférieur)</td>
+                  </tr>
+                  <tr class="bg-emerald-950/25">
+                    <td class="py-2 px-3.5 font-mono font-bold text-emerald-400">20 naturel</td>
+                    <td class="py-2 px-3.5 font-mono">27 (Succès + 1 cran)</td>
+                    <td class="py-2 px-3.5 font-bold text-emerald-400">Succès Critique</td>
+                    <td class="py-2 px-3.5"><strong class="text-white">0 dégât</strong> (le 20 naturel fait passer de Succès à Critique)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXEMPLE 2 -->
+      <article class="bg-[#161b26] border border-indigo-700/60 rounded-2xl overflow-hidden shadow-xl">
+        <div class="bg-gradient-to-r from-indigo-950/60 to-[#161b26] px-6 py-4 border-b border-[#283044] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Exemple 2 • Le Succès Critique Qui Renverse le Combat</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">Lyra (Magicienne Niv. 3) vs Shadow Hound (Bête d'Ombre Niv. 3)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-indigo-700/60 text-indigo-300 font-semibold">Arcanes +11 (E)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#eab308] font-semibold">DD Sort 19</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-purple-700/60 text-purple-300 font-semibold">Shadow Hound : CA 19 • Pénombre</span>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-5 text-xs sm:text-sm">
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            <strong>Contexte :</strong> Le groupe pénètre dans un couloir plongé dans la pénombre où rôde un <em>Shadow Hound</em>. Sans information préalable, Lyra aurait probablement lancé <em>Electric Arc</em> (Réflexes) ou <em>Telekinetic Projectile</em> (CA) à l'aveugle — deux mauvais choix contre ce prédateur.
+          </p>
+
+          <div class="p-4 rounded-xl bg-[#0d1017] border border-emerald-700/60 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <strong class="text-emerald-400 font-serif text-base">Action 1 — Recall Knowledge : SUCCÈS CRITIQUE !</strong>
+              <span class="pf-act">[1]</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] font-mono text-xs flex flex-wrap justify-between gap-2">
+              <span>Jet secret MJ : <strong class="text-white">17</strong> + Arcanes (trait <em>Bête</em>) <strong class="text-indigo-300">+11</strong> = <strong class="text-emerald-400">28</strong></span>
+              <span>DD Niveau 3 = <strong class="text-[#eab308]">18</strong> (<code class="text-emerald-400">28 ≥ 18 + 10</code>) → <strong class="text-emerald-400">SUCCÈS CRITIQUE</strong></span>
+            </div>
+            <p class="text-xs text-[#e6e9f0]/90">Le MJ récompense le critique avec <strong>2 informations tactiques majeures</strong> :</p>
+            <ul class="space-y-1.5 text-xs text-[#e6e9f0]/95 pl-1">
+              <li>• <strong class="text-[#eab308]">Info 1 (Sauvegardes) :</strong> Sa sauvegarde la plus faible est la <strong>Volonté (+8)</strong>, alors que ses <strong>Réflexes sont très élevés (+10)</strong>.</li>
+              <li>• <strong class="text-[#eab308]">Info 2 (Capacité / Faiblesse) :</strong> Dans la pénombre, il est automatiquement <strong>Camouflé</strong> (<em>Concealed</em> : test nu DD 5 pour le toucher), mais il subit une <strong>Faiblesse à la Lumière 5</strong> !</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-serif text-sm font-bold text-[#d4af37]">Actions 2 &amp; 3 <span class="pf-act">[2]</span> — Lyra change immédiatement de plan</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#0d1017] border border-[#d4af37]/50 space-y-2">
+                <div class="flex items-center justify-between">
+                  <strong class="text-[#eab308]">Option A : Cantrip <em>Light</em> (0 slot)</strong>
+                  <span class="badge-info">Économie d'équipe</span>
+                </div>
+                <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">
+                  Lyra lance le cantrip <em>Light</em> <span class="pf-act">[2]</span> sur le bouclier du Guerrier juste devant le molosse. La lumière vive <strong>annule instantanément <em>Shadow Blend</em></strong> (plus de test nu DD 5 à 20% d'échec pour tout le groupe !) et expose sa faiblesse à la lumière.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0d1017] border border-purple-700/60 space-y-2">
+                <div class="flex items-center justify-between">
+                  <strong class="text-purple-300">Option B : Sort ciblant la Volonté (+8)</strong>
+                  <span class="badge-trait">Contrôle Boss</span>
+                </div>
+                <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">
+                  Si un allié porte déjà une torche, Lyra punit la Volonté faible (+8 vs DD 19) avec <em>Fear</em> (Rang 1 : <em>Frightened 1/2</em> sur toutes les stats) ou <em>Laughing Fit</em> (Rang 2 : lui coupe toute réaction même s'il réussit sa sauvegarde !).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXEMPLE 3 : ECHEC CRITIQUE COTE MJ -->
+      <article class="gm-only bg-[#161b26] border border-red-800/70 rounded-2xl overflow-hidden shadow-xl">
+        <div class="bg-gradient-to-r from-red-950/60 to-[#161b26] px-6 py-4 border-b border-[#283044] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Exemple 3 • Côté Game Master</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">Que faire quand le jet secret donne un Échec Critique ?</h3>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-red-700/60 text-red-300 font-mono text-xs font-bold">1 naturel + 11 = 12 → Échec Critique</span>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs sm:text-sm">
+          <div class="lg:col-span-7 space-y-3">
+            <p class="text-[#e6e9f0]/90 leading-relaxed">
+              Si le MJ avait obtenu un <strong>1 naturel</strong> derrière son écran pour Lyra : <code>1 + 11 = 12</code> (Échec face au DD 18), que le 1 naturel descend d'un cran en <strong>Échec Critique</strong>.
+            </p>
+            <blockquote class="border-l-4 border-red-500 bg-[#0d1017] rounded-r-xl p-4 italic text-[#e6e9f0]">
+              « Tu reconnais immédiatement les écrits d'un vieux grimoire sur les molosses d'ombre : ces bêtes se nourrissent de lumière magique ! Évite absolument de l'éclairer et vise plutôt ses Réflexes, sa silhouette est pataude ! »
+            </blockquote>
+            <p class="text-xs text-[#94a3b8]">
+              Le MJ ne dit <strong>jamais</strong> « Tu as raté ton jet ». La table croit l'information jusqu'à ce que le premier sort ou la première torche dévoile la vérité en plein combat — un grand moment de jeu de rôle !
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 p-4 rounded-xl bg-[#0d1017] border border-[#d4af37]/35 space-y-2 text-xs">
+            <strong class="font-serif text-[#eab308] block">3 Règles d'Or du MJ sur l'Échec Critique</strong>
+            <ul class="space-y-1.5 text-[#e6e9f0]/90">
+              <li>• <strong>Reste plausible :</strong> inverse une faiblesse ou désigne la sauvegarde forte comme étant la faible.</li>
+              <li>• <strong>Ne tue pas un PJ par piège gratuit :</strong> la fausse piste doit coûter 1 ou 2 actions ou un sort sub-optimal, pas déclencher un TPK instantané.</li>
+              <li>• <strong>Révèle vite par la fiction :</strong> dès que le monstre résiste ou esquive avec facilité, décris-le clairement pour que les joueurs corrigent le tir !</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SIMULATEUR INTERACTIF MJ -->
+    <section id="simulateur-rk" class="gm-only scroll-mt-20 bg-[#161b26] border border-[#d4af37]/50 rounded-2xl p-6 space-y-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#283044] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Outil Interactif pour la Table (Niveaux -1 à 25)</span>
+          <h2 data-i18n="simTitle" class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]">Simulateur de Jet Secret — Recall Knowledge</h2>
+          <p id="rkTargetContext" class="hidden text-xs text-emerald-300 font-semibold mt-1"></p>
+        </div>
+        <button id="rollRkBtn" data-i18n="rollRk" class="px-4 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition shadow">
+          Lancer le d20 secret du MJ
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div>
+          <label for="rkLevel" class="block text-[#94a3b8] mb-1">Niveau de la créature</label>
+          <select id="rkLevel" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white"></select>
+        </div>
+
+        <div>
+          <label for="rkRarity" class="block text-[#94a3b8] mb-1">Rareté</label>
+          <select id="rkRarity" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white">
+            <option value="0" selected>Commune (+0)</option>
+            <option value="2">Peu commune (+2)</option>
+            <option value="5">Rare (+5)</option>
+            <option value="10">Unique (+10)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="rkLore" class="block text-[#94a3b8] mb-1">Type de compétence</label>
+          <select id="rkLore" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white">
+            <option value="0" selected>Standard (Arcanes/Relig... +0)</option>
+            <option value="-2">Lore large (-2 DD)</option>
+            <option value="-5">Lore très spécifique (-5 DD)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="rkMod" class="block text-[#94a3b8] mb-1">Bonus du joueur</label>
+          <input id="rkMod" type="number" min="-5" max="45" value="11" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+        </div>
+
+        <div>
+          <label for="rkDie" class="block text-[#94a3b8] mb-1">Dé secret (1–20)</label>
+          <input id="rkDie" type="number" min="1" max="20" value="11" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+        </div>
+      </div>
+
+      <div id="rkOutput" class="p-4 rounded-xl bg-[#0d1017] border border-[#283044] text-xs sm:text-sm"></div>
+    </section>
+
+    <footer class="border-t border-[#283044] pt-6 pb-8 text-center text-xs text-[#94a3b8] space-y-1">
+      <p>Guide Pathfinder 2e Remaster — Recall Knowledge &amp; Cantrips • Sources : <a href="https://2e.aonprd.com/Actions.aspx?ID=2367" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Recall Knowledge (AoN)</a> • <a href="https://2e.aonprd.com/Rules.aspx?ID=2227" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Cantrips (AoN)</a> • <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" class="text-sky-300 hover:underline">Encyclopédie Complète (EN)</a></p>
+    </footer>
+  </main>
+
+  <script src="./data/rules.js"></script>
+  <script src="./assets/pf2e-core.js"></script>
+  <script src="./assets/pf2e-rk-guide.js"></script>
+</body>
+</html>

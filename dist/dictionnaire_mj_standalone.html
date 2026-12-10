@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dictionnaire du MJ — Termes, Sigles &amp; Règles PF2e Remaster</title>
+  <style>
+/* Inlined: ./assets/pf2e-offline.css */
+/* Offline Tailwind Preflight & Compiled Utilities */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #283044; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+p, blockquote, ul, ol, pre { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: inherit; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button { background-color: transparent; background-image: none; cursor: pointer; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; }
+svg { display: block; vertical-align: middle; }
+
+
+/* Base & State Utilities */
+.-translate-x-full { --tw-translate-x: -100%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.absolute { position: absolute; }
+.accent-\[\#d4af37\] { accent-color: rgb(var(--c-accent)); }
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.backdrop-blur { backdrop-filter: blur(8px); }
+.backdrop-blur-md { backdrop-filter: blur(12px); }
+.backdrop-blur-xs { backdrop-filter: blur(4px); }
+.bg-\[\#0a0d13\] { background-color: rgb(var(--c-bg-deep)); }
+.bg-\[\#0a0d13\]\/95 { background-color: rgb(var(--c-bg-deep) / 0.95); }
+.bg-\[\#0d1017\] { background-color: rgb(var(--c-bg)); }
+.bg-\[\#0d1017\]\/60 { background-color: rgb(var(--c-bg) / 0.6); }
+.bg-\[\#0d1017\]\/65 { background-color: rgb(var(--c-bg) / 0.65); }
+.bg-\[\#0d1017\]\/75 { background-color: rgb(var(--c-bg) / 0.75); }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-\[\#0d1017\]\/90 { background-color: rgb(var(--c-bg) / 0.9); }
+.bg-\[\#0d1017\]\/95 { background-color: rgb(var(--c-bg) / 0.95); }
+.bg-\[\#11151f\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#111520\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#161b26\] { background-color: rgb(var(--c-surface)); }
+.bg-\[\#161b26\]\/70 { background-color: rgb(var(--c-surface) / 0.7); }
+.bg-\[\#161b26\]\/95 { background-color: rgb(var(--c-surface) / 0.95); }
+.bg-\[\#1a1f2e\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#283044\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#d4af37\] { background-color: rgb(var(--c-accent)); }
+.bg-amber-400 { background-color: #fbbf24; }
+.bg-amber-950 { background-color: rgb(var(--c-tint-amber)); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.2); }
+.bg-amber-950\/25 { background-color: rgb(var(--c-tint-amber) / 0.25); }
+.bg-amber-950\/30 { background-color: rgb(var(--c-tint-amber) / 0.3); }
+.bg-amber-950\/35 { background-color: rgb(var(--c-tint-amber) / 0.35); }
+.bg-amber-950\/40 { background-color: rgb(var(--c-tint-amber) / 0.4); }
+.bg-amber-950\/45 { background-color: rgb(var(--c-tint-amber) / 0.45); }
+.bg-amber-950\/60 { background-color: rgb(var(--c-tint-amber) / 0.6); }
+.bg-amber-950\/80 { background-color: rgb(var(--c-tint-amber) / 0.8); }
+.bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+.bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+.bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+.bg-cyan-950 { background-color: rgb(var(--c-tint-cyan)); }
+.bg-emerald-500 { background-color: #10b981; }
+.bg-emerald-900\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950 { background-color: rgb(var(--c-tint-emerald)); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.2); }
+.bg-emerald-950\/25 { background-color: rgb(var(--c-tint-emerald) / 0.25); }
+.bg-emerald-950\/35 { background-color: rgb(var(--c-tint-emerald) / 0.35); }
+.bg-emerald-950\/40 { background-color: rgb(var(--c-tint-emerald) / 0.4); }
+.bg-emerald-950\/45 { background-color: rgb(var(--c-tint-emerald) / 0.45); }
+.bg-emerald-950\/50 { background-color: rgb(var(--c-tint-emerald) / 0.5); }
+.bg-emerald-950\/60 { background-color: rgb(var(--c-tint-emerald) / 0.6); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950\/80 { background-color: rgb(var(--c-tint-emerald) / 0.8); }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+.bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+.bg-indigo-950 { background-color: rgb(var(--c-tint-indigo)); }
+.bg-indigo-950\/35 { background-color: rgb(var(--c-tint-indigo) / 0.35); }
+.bg-indigo-950\/60 { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.bg-indigo-950\/80 { background-color: rgb(var(--c-tint-indigo) / 0.8); }
+.bg-lime-950 { background-color: rgb(var(--c-tint-lime)); }
+.bg-orange-950 { background-color: rgb(var(--c-tint-orange)); }
+.bg-purple-950 { background-color: rgb(var(--c-tint-purple)); }
+.bg-purple-950\/60 { background-color: rgb(var(--c-tint-purple) / 0.6); }
+.bg-red-500 { background-color: #ef4444; }
+.bg-red-950 { background-color: rgb(var(--c-tint-red)); }
+.bg-red-950\/25 { background-color: rgb(var(--c-tint-red) / 0.25); }
+.bg-red-950\/30 { background-color: rgb(var(--c-tint-red) / 0.3); }
+.bg-red-950\/35 { background-color: rgb(var(--c-tint-red) / 0.35); }
+.bg-red-950\/40 { background-color: rgb(var(--c-tint-red) / 0.4); }
+.bg-red-950\/50 { background-color: rgb(var(--c-tint-red) / 0.5); }
+.bg-red-950\/55 { background-color: rgb(var(--c-tint-red) / 0.55); }
+.bg-red-950\/60 { background-color: rgb(var(--c-tint-red) / 0.6); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+.bg-red-950\/80 { background-color: rgb(var(--c-tint-red) / 0.8); }
+.bg-rose-950 { background-color: rgb(var(--c-tint-rose)); }
+.bg-sky-950 { background-color: rgb(var(--c-tint-sky)); }
+.bg-sky-950\/20 { background-color: rgb(var(--c-tint-sky) / 0.2); }
+.bg-sky-950\/30 { background-color: rgb(var(--c-tint-sky) / 0.3); }
+.bg-sky-950\/35 { background-color: rgb(var(--c-tint-sky) / 0.35); }
+.bg-sky-950\/45 { background-color: rgb(var(--c-tint-sky) / 0.45); }
+.bg-sky-950\/50 { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.bg-sky-950\/60 { background-color: rgb(var(--c-tint-sky) / 0.6); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-sky-950\/80 { background-color: rgb(var(--c-tint-sky) / 0.8); }
+.bg-teal-950 { background-color: rgb(var(--c-tint-teal)); }
+.bg-transparent { background-color: transparent; }
+.bg-yellow-950 { background-color: rgb(var(--c-tint-yellow)); }
+.bg-yellow-950\/20 { background-color: rgb(var(--c-tint-yellow) / 0.2); }
+.bg-yellow-950\/25 { background-color: rgb(var(--c-tint-yellow) / 0.25); }
+.bg-yellow-950\/35 { background-color: rgb(var(--c-tint-yellow) / 0.35); }
+.bg-yellow-950\/60 { background-color: rgb(var(--c-tint-yellow) / 0.6); }
+.bg-yellow-950\/80 { background-color: rgb(var(--c-tint-yellow) / 0.8); }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-\[\#283044\] { border-color: rgb(var(--c-border)); }
+.border-\[\#283044\]\/70 { border-color: rgb(var(--c-border) / 0.7); }
+.border-\[\#283044\]\/80 { border-color: rgb(var(--c-border) / 0.8); }
+.border-\[\#d4af37\] { border-color: rgb(var(--c-accent)); }
+.border-\[\#d4af37\]\/30 { border-color: rgb(var(--c-accent) / 0.3); }
+.border-\[\#d4af37\]\/35 { border-color: rgb(var(--c-accent) / 0.35); }
+.border-\[\#d4af37\]\/40 { border-color: rgb(var(--c-accent) / 0.4); }
+.border-\[\#d4af37\]\/45 { border-color: rgb(var(--c-accent) / 0.45); }
+.border-\[\#d4af37\]\/50 { border-color: rgb(var(--c-accent) / 0.5); }
+.border-\[\#d4af37\]\/60 { border-color: rgb(var(--c-accent) / 0.6); }
+.border-\[\#d4af37\]\/70 { border-color: rgb(var(--c-accent) / 0.7); }
+.border-\[\#d4af37\]\/80 { border-color: rgb(var(--c-accent) / 0.8); }
+.border-\[\#eab308\] { border-color: rgb(var(--c-accent-strong)); }
+.border-\[\#eab308\]\/60 { border-color: rgb(var(--c-accent-strong) / 0.6); }
+.border-amber-400 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-500\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-600 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-600\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-700\/45 { border-color: rgb(var(--c-bd-amber) / 0.45); }
+.border-amber-700\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-700\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-700\/75 { border-color: rgb(var(--c-bd-amber) / 0.75); }
+.border-amber-800\/40 { border-color: rgb(var(--c-bd-amber) / 0.4); }
+.border-amber-800\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-800\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-900\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-900\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-b { border-bottom-width: 1px; }
+.border-collapse { border-collapse: collapse; }
+.border-cyan-700 { border-color: rgb(var(--c-bd-cyan)); }
+.border-cyan-700\/70 { border-color: rgb(var(--c-bd-cyan) / 0.7); }
+.border-emerald-400 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-600 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-600\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-700\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-700\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-800\/40 { border-color: rgb(var(--c-bd-emerald) / 0.4); }
+.border-emerald-800\/45 { border-color: rgb(var(--c-bd-emerald) / 0.45); }
+.border-emerald-800\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-800\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-800\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-900\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-900\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-indigo-500 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-500\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-700\/45 { border-color: rgb(var(--c-bd-indigo) / 0.45); }
+.border-indigo-700\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-800\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-900\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-l { border-left-width: 1px; }
+.border-l-2 { border-left-width: 2px; }
+.border-l-4 { border-left-width: 4px; }
+.border-lime-700 { border-color: rgb(var(--c-bd-lime)); }
+.border-lime-700\/70 { border-color: rgb(var(--c-bd-lime) / 0.7); }
+.border-orange-700 { border-color: rgb(var(--c-bd-orange)); }
+.border-orange-800\/70 { border-color: rgb(var(--c-bd-orange) / 0.7); }
+.border-purple-700 { border-color: rgb(var(--c-bd-purple)); }
+.border-purple-700\/60 { border-color: rgb(var(--c-bd-purple) / 0.6); }
+.border-purple-700\/70 { border-color: rgb(var(--c-bd-purple) / 0.7); }
+.border-purple-800\/75 { border-color: rgb(var(--c-bd-purple) / 0.75); }
+.border-r { border-right-width: 1px; }
+.border-red-400 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-600 { border-color: rgb(var(--c-bd-red)); }
+.border-red-600\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700 { border-color: rgb(var(--c-bd-red)); }
+.border-red-700\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-700\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/40 { border-color: rgb(var(--c-bd-red) / 0.4); }
+.border-red-800\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-800\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-800\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/75 { border-color: rgb(var(--c-bd-red) / 0.75); }
+.border-red-900\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-900\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-rose-700 { border-color: rgb(var(--c-bd-rose)); }
+.border-rose-700\/70 { border-color: rgb(var(--c-bd-rose) / 0.7); }
+.border-sky-600 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-700 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-700\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-700\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-700\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-700\/75 { border-color: rgb(var(--c-bd-sky) / 0.75); }
+.border-sky-800\/40 { border-color: rgb(var(--c-bd-sky) / 0.4); }
+.border-sky-800\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-800\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-800\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-900\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-900\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-t { border-top-width: 1px; }
+.border-teal-700 { border-color: rgb(var(--c-bd-teal)); }
+.border-teal-700\/70 { border-color: rgb(var(--c-bd-teal) / 0.7); }
+.border-transparent { border-color: transparent; }
+.border-y { border-top-width: 1px; border-bottom-width: 1px; }
+.border-yellow-700 { border-color: rgb(var(--c-bd-yellow)); }
+.border-yellow-700\/70 { border-color: rgb(var(--c-bd-yellow) / 0.7); }
+.bottom-0 { bottom: 0px; }
+.bottom-16 { bottom: 4rem; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.cursor-pointer { cursor: pointer; }
+.decoration-\[\#283044\] { text-decoration-color: rgb(var(--c-border)); }
+.divide-\[\#283044\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border)); }
+.divide-\[\#283044\]\/80 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border) / 0.8); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+.duration-200 { transition-duration: 200ms; }
+.ease-out { transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.focus-within\:border-\[\#d4af37\]:focus-within { border-color: rgb(var(--c-accent)); }
+.focus\:border-\[\#d4af37\]:focus { border-color: rgb(var(--c-accent)); }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-medium { font-weight: 500; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.font-normal { font-weight: 400; }
+.font-sans { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.font-semibold { font-weight: 600; }
+.font-serif { font-family: 'Cinzel', ui-serif, Georgia, serif; }
+.from-\[\#161b26\] { --tw-gradient-from: rgb(var(--c-surface)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-\[\#1a1418\] { --tw-gradient-from: rgb(var(--c-hero-crimson)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/50 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/80 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/60 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/80 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/55 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.55); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/60 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-700 { --tw-gradient-from: #b91c1c; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/45 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.45); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/50 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/60 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/80 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-sky-950\/50 { --tw-gradient-from: rgb(var(--c-tint-sky) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-yellow-600 { --tw-gradient-from: #ca8a04; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-x-4 { column-gap: 1rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.group[open] .group-open\:rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.h-1\.5 { height: 0.375rem; }
+.h-10 { height: 2.5rem; }
+.h-16 { height: 4rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.hidden { display: none; }
+.hover\:bg-\[\#0d1017\]:hover { background-color: rgb(var(--c-bg)); }
+.hover\:bg-\[\#0d1017\]\/60:hover { background-color: rgb(var(--c-bg) / 0.6); }
+.hover\:bg-\[\#161b26\]:hover { background-color: rgb(var(--c-surface)); }
+.hover\:bg-\[\#1e2536\]\/40:hover { background-color: rgba(30, 37, 54, 0.4); }
+.hover\:bg-\[\#283044\]:hover { background-color: rgb(var(--c-surface-hover)); }
+.hover\:bg-\[\#d4af37\]:hover { background-color: rgb(var(--c-accent)); }
+.hover\:bg-\[\#eab308\]:hover { background-color: rgb(var(--c-accent-strong)); }
+.hover\:bg-amber-900:hover { background-color: #78350f; }
+.hover\:bg-amber-950\/55:hover { background-color: rgb(var(--c-tint-amber) / 0.55); }
+.hover\:bg-emerald-800:hover { background-color: #065f46; }
+.hover\:bg-emerald-900:hover { background-color: rgb(var(--c-tint-emerald)); }
+.hover\:bg-indigo-950\/60:hover { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.hover\:bg-red-900:hover { background-color: #7f1d1d; }
+.hover\:bg-red-950\/50:hover { background-color: rgb(var(--c-tint-red) / 0.5); }
+.hover\:bg-red-950\/60:hover { background-color: rgb(var(--c-tint-red) / 0.6); }
+.hover\:bg-sky-900:hover { background-color: #0c4a6e; }
+.hover\:bg-sky-950\/50:hover { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.hover\:border-\[\#d4af37\]:hover { border-color: rgb(var(--c-accent)); }
+.hover\:border-\[\#d4af37\]\/60:hover { border-color: rgb(var(--c-accent) / 0.6); }
+.hover\:border-\[\#eab308\]:hover { border-color: rgb(var(--c-accent-strong)); }
+.hover\:border-amber-400:hover { border-color: rgb(var(--c-bd-amber)); }
+.hover\:border-amber-700:hover { border-color: rgb(var(--c-bd-amber)); }
+.hover\:border-emerald-400:hover { border-color: rgb(var(--c-bd-emerald)); }
+.hover\:border-purple-400:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-purple-700:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-red-400:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-500:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-700:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-sky-400:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-sky-700:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-white:hover { border-color: #ffffff; }
+.hover\:decoration-\[\#eab308\]:hover { text-decoration-color: rgb(var(--c-accent-strong)); }
+.hover\:text-\[\#0d1017\]:hover { color: rgb(var(--c-on-accent)); }
+.hover\:text-\[\#eab308\]:hover { color: rgb(var(--c-accent-strong)); }
+.hover\:text-red-300:hover { color: rgb(var(--c-fg-red)); }
+.hover\:text-white:hover { color: rgb(var(--c-ink-strong)); }
+.hover\:text-yellow-200:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:text-yellow-300:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:underline:hover { text-decoration-line: underline; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
+.italic { font-style: italic; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-start { align-items: flex-start; }
+.items-stretch { align-items: stretch; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.leading-relaxed { line-height: 1.625; }
+.leading-snug { line-height: 1.375; }
+.leading-tight { line-height: 1.25; }
+.left-0 { left: 0px; }
+.left-2\.5 { left: 0.625rem; }
+.left-3\.5 { left: 0.875rem; }
+.list-decimal { list-style-type: decimal; }
+.list-disc { list-style-type: disc; }
+.list-inside { list-style-position: inside; }
+.max-h-40 { max-height: 10rem; }
+.max-h-48 { max-height: 12rem; }
+.max-h-80 { max-height: 20rem; }
+.max-h-\[55vh\] { max-height: 55vh; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.max-w-\[1580px\] { max-width: 1580px; }
+.max-w-\[1620px\] { max-width: 1620px; }
+.max-w-\[180px\] { max-width: 180px; }
+.max-w-lg { max-width: 32rem; }
+.max-w-xl { max-width: 36rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.min-h-\[48px\] { min-height: 48px; }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0px; }
+.min-w-\[130px\] { min-width: 130px; }
+.ml-0\.5 { margin-left: 0.125rem; }
+.ml-1 { margin-left: 0.25rem; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-12 { margin-top: 3rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+.opacity-75 { opacity: 0.75; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+.pb-12 { padding-bottom: 3rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-24 { padding-bottom: 6rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pb-3\.5 { padding-bottom: 0.875rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-6 { padding-bottom: 1.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+.pl-1 { padding-left: 0.25rem; }
+.pl-2 { padding-left: 0.5rem; }
+.pl-2\.5 { padding-left: 0.625rem; }
+.pl-4 { padding-left: 1rem; }
+.pl-5 { padding-left: 1.25rem; }
+.pl-8 { padding-left: 2rem; }
+.placeholder-\[\#94a3b8\]::placeholder { color: rgb(var(--c-mute)); }
+.pr-1 { padding-right: 0.25rem; }
+.pr-12 { padding-right: 3rem; }
+.pr-3 { padding-right: 0.75rem; }
+.pr-8 { padding-right: 2rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
+.pt-10 { padding-top: 2.5rem; }
+.pt-16 { padding-top: 4rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-6 { padding-top: 1.5rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.relative { position: relative; }
+.right-0 { right: 0px; }
+.right-1\.5 { right: 0.375rem; }
+.right-3\.5 { right: 0.875rem; }
+.right-4 { right: 1rem; }
+.right-6 { right: 1.5rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-r-2xl { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+.rounded-r-xl { border-top-right-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.scroll-mt-20 { scroll-margin-top: 5rem; }
+.scroll-mt-24 { scroll-margin-top: 6rem; }
+.scroll-smooth { scroll-behavior: smooth; }
+.select-none { user-select: none; }
+.selection\:bg-yellow-600\/40 ::selection { background-color: rgba(202, 138, 4, 0.4); }
+.selection\:text-yellow-100 ::selection { color: rgb(var(--c-fg-yellow)); }
+.shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.shadow-inner { box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+.shrink-0 { flex-shrink: 0; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
+.space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 3rem; }
+.space-y-14 > :not([hidden]) ~ :not([hidden]) { margin-top: 3.5rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+.space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+.sticky { position: sticky; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-\[\#0d1017\] { color: rgb(var(--c-on-accent)); }
+.text-\[\#94a3b8\] { color: rgb(var(--c-mute)); }
+.text-\[\#d4af37\] { color: rgb(var(--c-accent)); }
+.text-\[\#e6e9f0\] { color: rgb(var(--c-ink)); }
+.text-\[\#e6e9f0\]\/85 { color: rgb(var(--c-ink) / 0.85); }
+.text-\[\#e6e9f0\]\/90 { color: rgb(var(--c-ink) / 0.9); }
+.text-\[\#e6e9f0\]\/95 { color: rgb(var(--c-ink) / 0.95); }
+.text-\[\#eab308\] { color: rgb(var(--c-accent-strong)); }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[9px\] { font-size: 9px; }
+.text-amber-200 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300\/90 { color: rgb(var(--c-fg-amber) / 0.9); }
+.text-amber-400 { color: rgb(var(--c-fg-amber)); }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-center { text-align: center; }
+.text-cyan-200 { color: rgb(var(--c-fg-cyan)); }
+.text-emerald-100 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-300 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-300\/90 { color: rgb(var(--c-fg-emerald) / 0.9); }
+.text-emerald-300\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-400 { color: rgb(var(--c-fg-emerald)); }
+.text-indigo-200 { color: rgb(var(--c-fg-indigo)); }
+.text-indigo-300 { color: rgb(var(--c-fg-indigo)); }
+.text-left { text-align: left; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-lime-200 { color: rgb(var(--c-fg-lime)); }
+.text-orange-200 { color: rgb(var(--c-fg-orange)); }
+.text-orange-300 { color: rgb(var(--c-fg-orange)); }
+.text-orange-400 { color: rgb(var(--c-fg-orange)); }
+.text-purple-200 { color: rgb(var(--c-fg-purple)); }
+.text-purple-300 { color: rgb(var(--c-fg-purple)); }
+.text-red-200 { color: rgb(var(--c-fg-red)); }
+.text-red-300 { color: rgb(var(--c-fg-red)); }
+.text-red-300\/90 { color: rgb(var(--c-fg-red) / 0.9); }
+.text-red-400 { color: rgb(var(--c-fg-red)); }
+.text-red-500 { color: #ef4444; }
+.text-right { text-align: right; }
+.text-rose-200 { color: rgb(var(--c-fg-rose)); }
+.text-rose-300 { color: rgb(var(--c-fg-rose)); }
+.text-rose-400 { color: rgb(var(--c-fg-rose)); }
+.text-sky-200 { color: rgb(var(--c-fg-sky)); }
+.text-sky-200\/95 { color: rgb(var(--c-fg-sky) / 0.95); }
+.text-sky-300 { color: rgb(var(--c-fg-sky)); }
+.text-sky-400 { color: rgb(var(--c-fg-sky)); }
+.text-slate-200 { color: rgb(var(--c-fg-slate)); }
+.text-slate-300 { color: rgb(var(--c-fg-slate)); }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-teal-200 { color: rgb(var(--c-fg-teal)); }
+.text-teal-300 { color: rgb(var(--c-fg-teal)); }
+.text-white { color: rgb(var(--c-ink-strong)); }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-yellow-200 { color: rgb(var(--c-fg-yellow)); }
+.to-\[\#11151f\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#111520\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#121620\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#161b26\] { --tw-gradient-to: rgb(var(--c-surface)); }
+.to-\[\#261215\] { --tw-gradient-to: rgb(var(--c-hero-crimson)); }
+.to-emerald-900 { --tw-gradient-to: rgb(var(--c-tint-emerald)); }
+.to-red-900 { --tw-gradient-to: #7f1d1d; }
+.top-0 { top: 0px; }
+.top-1\/2 { top: 50%; }
+.top-12 { top: 3rem; }
+.top-4 { top: 1rem; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.transform { transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.underline { text-decoration-line: underline; }
+.underline-offset-4 { text-underline-offset: 4px; }
+.uppercase { text-transform: uppercase; }
+.via-\[\#121620\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface-alt)), var(--tw-gradient-to); }
+.via-\[\#121c19\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-emerald)), var(--tw-gradient-to); }
+.via-\[\#161b26\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface)), var(--tw-gradient-to); }
+.via-\[\#1b1418\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-crimson)), var(--tw-gradient-to); }
+.via-\[\#1c1711\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-amber)), var(--tw-gradient-to); }
+.via-amber-700 { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), #b45309, var(--tw-gradient-to); }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-24 { width: 6rem; }
+.w-28 { width: 7rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-36 { width: 9rem; }
+.w-4 { width: 1rem; }
+.w-48 { width: 12rem; }
+.w-5 { width: 1.25rem; }
+.w-72 { width: 18rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-fit { width: fit-content; }
+.w-full { width: 100%; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+@media (min-width: 640px) {
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:h-20 { height: 5rem; }
+  .sm\:inline { display: inline; }
+  .sm\:items-center { align-items: center; }
+  .sm\:items-end { align-items: flex-end; }
+  .sm\:items-start { align-items: flex-start; }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:p-6 { padding: 1.5rem; }
+  .sm\:p-8 { padding: 2rem; }
+  .sm\:p-9 { padding: 2.25rem; }
+  .sm\:pt-20 { padding-top: 5rem; }
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:w-20 { width: 5rem; }
+}
+
+@media (min-width: 768px) {
+  .md\:col-span-2 { grid-column: span 2 / span 2; }
+  .md\:col-span-3 { grid-column: span 3 / span 3; }
+  .md\:col-span-4 { grid-column: span 4 / span 4; }
+  .md\:col-span-5 { grid-column: span 5 / span 5; }
+  .md\:col-span-6 { grid-column: span 6 / span 6; }
+  .md\:flex-row { flex-direction: row; }
+  .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:items-center { align-items: center; }
+  .md\:items-end { align-items: flex-end; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .lg\:flex-col { flex-direction: column; }
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lg\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .lg\:hidden { display: none; }
+  .lg\:items-center { align-items: center; }
+  .lg\:items-end { align-items: flex-end; }
+  .lg\:items-start { align-items: flex-start; }
+  .lg\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .lg\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .lg\:sticky { position: sticky; }
+  .lg\:translate-x-0 { --tw-translate-x: 0px; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+}
+
+@media (min-width: 1280px) {
+  .xl\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .xl\:w-80 { width: 20rem; }
+}
+
+</style>
+  <style>
+/* Inlined: ./assets/pf2e-theme.css */
+/* ==========================================================================
+   PF2e Remaster Dual Theme — Parchemin & Encre (Clair) ↔ Ardoise Moderne (Sombre)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Core Surfaces & Ink — Parchemin & Encre */
+  --c-bg: 244 238 227;
+  --c-bg-deep: 235 227 212;
+  --c-surface: 253 251 246;
+  --c-surface-alt: 248 243 233;
+  --c-surface-hover: 236 227 211;
+  --c-border: 212 199 178;
+  --c-ink: 38 33 28;
+  --c-ink-strong: 20 16 13;
+  --c-mute: 102 92 78;
+
+  /* Primary Accent — Pathfinder Crimson */
+  --c-accent: 140 35 35;
+  --c-accent-strong: 168 42 42;
+  --c-on-accent: 255 255 255;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 240 225 217;
+  --c-hero-emerald: 227 239 231;
+  --c-hero-amber: 245 234 212;
+
+  /* Semantic Soft Tinted Backgrounds (replaces *-950 on light parchment) */
+  --c-tint-red: 232 182 182;
+  --c-tint-rose: 236 184 198;
+  --c-tint-pink: 238 188 212;
+  --c-tint-orange: 240 202 170;
+  --c-tint-amber: 238 210 156;
+  --c-tint-yellow: 240 218 152;
+  --c-tint-lime: 204 226 164;
+  --c-tint-emerald: 170 220 195;
+  --c-tint-teal: 168 218 212;
+  --c-tint-cyan: 170 216 228;
+  --c-tint-sky: 174 210 236;
+  --c-tint-indigo: 192 198 238;
+  --c-tint-purple: 210 190 238;
+  --c-tint-slate: 208 202 192;
+
+  /* Semantic Readable Foregrounds (replaces *-200/300/400 on light parchment) */
+  --c-fg-red: 153 27 27;
+  --c-fg-rose: 159 18 57;
+  --c-fg-pink: 157 23 77;
+  --c-fg-orange: 154 52 18;
+  --c-fg-amber: 146 64 14;
+  --c-fg-yellow: 133 77 14;
+  --c-fg-lime: 63 98 18;
+  --c-fg-emerald: 6 95 70;
+  --c-fg-teal: 17 94 89;
+  --c-fg-cyan: 21 94 117;
+  --c-fg-sky: 7 89 133;
+  --c-fg-indigo: 55 48 163;
+  --c-fg-purple: 107 33 168;
+  --c-fg-slate: 55 65 81;
+
+  /* Semantic Borders */
+  --c-bd-red: 196 108 108;
+  --c-bd-rose: 204 116 140;
+  --c-bd-pink: 206 122 162;
+  --c-bd-orange: 210 136 86;
+  --c-bd-amber: 198 148 76;
+  --c-bd-yellow: 196 156 68;
+  --c-bd-lime: 134 168 74;
+  --c-bd-emerald: 84 164 128;
+  --c-bd-teal: 78 160 152;
+  --c-bd-cyan: 82 158 180;
+  --c-bd-sky: 88 152 198;
+  --c-bd-indigo: 126 134 204;
+  --c-bd-purple: 156 120 206;
+  --c-bd-slate: 156 148 136;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Core Surfaces & Ink — Ardoise Moderne */
+  --c-bg: 18 20 24;
+  --c-bg-deep: 13 15 19;
+  --c-surface: 26 30 37;
+  --c-surface-alt: 21 24 30;
+  --c-surface-hover: 37 43 53;
+  --c-border: 48 56 69;
+  --c-ink: 226 231 238;
+  --c-ink-strong: 248 250 252;
+  --c-mute: 154 163 175;
+
+  /* Primary Accent — Warm Copper-Sand (sobre, lisible) */
+  --c-accent: 216 154 88;
+  --c-accent-strong: 235 178 112;
+  --c-on-accent: 18 20 24;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 40 24 27;
+  --c-hero-emerald: 21 35 30;
+  --c-hero-amber: 38 30 21;
+
+  /* Semantic Tints (Dark Slate) */
+  --c-tint-red: 66 24 28;
+  --c-tint-rose: 68 22 36;
+  --c-tint-pink: 68 24 46;
+  --c-tint-orange: 64 34 18;
+  --c-tint-amber: 62 40 18;
+  --c-tint-yellow: 58 44 18;
+  --c-tint-lime: 34 50 18;
+  --c-tint-emerald: 18 52 40;
+  --c-tint-teal: 18 50 48;
+  --c-tint-cyan: 18 48 60;
+  --c-tint-sky: 20 44 66;
+  --c-tint-indigo: 32 34 68;
+  --c-tint-purple: 48 28 68;
+  --c-tint-slate: 38 44 54;
+
+  /* Semantic Foregrounds (Dark Slate) */
+  --c-fg-red: 248 150 150;
+  --c-fg-rose: 251 158 180;
+  --c-fg-pink: 249 168 212;
+  --c-fg-orange: 253 186 116;
+  --c-fg-amber: 246 200 116;
+  --c-fg-yellow: 246 214 122;
+  --c-fg-lime: 190 242 100;
+  --c-fg-emerald: 110 231 183;
+  --c-fg-teal: 94 234 212;
+  --c-fg-cyan: 103 232 249;
+  --c-fg-sky: 125 211 252;
+  --c-fg-indigo: 165 180 252;
+  --c-fg-purple: 216 180 254;
+  --c-fg-slate: 203 213 225;
+
+  /* Semantic Borders (Dark Slate) */
+  --c-bd-red: 160 66 66;
+  --c-bd-rose: 164 66 96;
+  --c-bd-pink: 162 68 118;
+  --c-bd-orange: 168 92 48;
+  --c-bd-amber: 168 114 48;
+  --c-bd-yellow: 162 124 44;
+  --c-bd-lime: 106 142 46;
+  --c-bd-emerald: 52 138 104;
+  --c-bd-teal: 48 134 128;
+  --c-bd-cyan: 48 130 152;
+  --c-bd-sky: 56 124 168;
+  --c-bd-indigo: 92 100 176;
+  --c-bd-purple: 126 84 176;
+  --c-bd-slate: 92 104 120;
+}
+
+/* Smooth Surface Polish */
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep solid logo badges and vibrant pills strictly white text in both themes */
+.from-yellow-600.text-white,
+.from-red-700.text-white,
+.bg-emerald-500.text-white,
+.bg-red-500.text-white {
+  color: #ffffff !important;
+}
+
+/* Subtle card shadows in Light Parchment mode */
+:root:not([data-theme="dark"]) .shadow,
+:root:not([data-theme="dark"]) .shadow-lg,
+:root:not([data-theme="dark"]) .shadow-xl,
+:root:not([data-theme="dark"]) .shadow-2xl {
+  box-shadow: 0 4px 16px rgba(48, 36, 20, 0.08), 0 1px 3px rgba(48, 36, 20, 0.06);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-border)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-accent)); }
+
+/* Target highlight pulse */
+@keyframes targetPulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0.85); border-color: rgb(var(--c-accent)); background-color: rgb(var(--c-accent) / 0.16); }
+  50% { box-shadow: 0 0 24px 6px rgb(var(--c-accent) / 0.35); border-color: rgb(var(--c-accent-strong)); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0); }
+}
+.target-highlight { animation: targetPulse 2.2s ease-out; }
+
+/* Theme Toggle Button (auto-injected by pf2e-core.js) */
+.pf2e-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-border));
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.pf2e-theme-toggle:hover {
+  border-color: rgb(var(--c-accent));
+  color: rgb(var(--c-accent-strong));
+}
+.pf2e-theme-toggle-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Badges — Dual Theme */
+.badge-trait {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.44rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff8e7;
+  background-color: #7f1d1d;
+  border: 1px solid #b48332;
+  border-radius: 0.25rem;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+html[data-theme="dark"] .badge-trait {
+  color: #fef0c7;
+  background-color: #6b1d20;
+  border-color: #c28b42;
+}
+[data-quick-trait].badge-trait { cursor: pointer; }
+[data-quick-trait].badge-trait:hover { background-color: #991b1b; color: #fff; transform: translateY(-1px); }
+
+.badge-cond {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-red));
+  background-color: rgb(var(--c-tint-red) / 0.45);
+  border: 1px solid rgb(var(--c-bd-red));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-cond:hover {
+  background-color: rgb(var(--c-fg-red));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-skill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-skill:hover {
+  background-color: rgb(var(--c-fg-sky));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-info {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+}
+
+.badge-prof {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+}
+.prof-t { background: rgb(var(--c-tint-amber) / 0.45); color: rgb(var(--c-fg-amber)); border: 1px solid rgb(var(--c-bd-amber)); }
+.prof-e { background: rgb(var(--c-tint-sky) / 0.45); color: rgb(var(--c-fg-sky)); border: 1px solid rgb(var(--c-bd-sky)); }
+.prof-m { background: rgb(var(--c-tint-emerald) / 0.45); color: rgb(var(--c-fg-emerald)); border: 1px solid rgb(var(--c-bd-emerald)); }
+.prof-l { background: rgb(var(--c-tint-purple) / 0.45); color: rgb(var(--c-fg-purple)); border: 1px solid rgb(var(--c-bd-purple)); }
+
+.pf-act {
+  color: rgb(var(--c-accent));
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgb(var(--c-accent) / 0.12);
+  border: 1px solid rgb(var(--c-accent) / 0.4);
+  padding: 0.04rem 0.36rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+body.hide-pedagogy .pedagogy-box {
+  display: none !important;
+}
+
+body.hide-gm-notes .gm-only {
+  display: none !important;
+}
+
+/* Text overflow & word-wrap safety for responsive cards */
+main section,
+main article {
+  overflow-wrap: break-word;
+}
+code {
+  overflow-wrap: anywhere;
+}
+
+/* Utility helpers not emitted by offline CSS generator */
+.bg-transparent { background-color: transparent; }
+.border-transparent { border-color: transparent; }
+.invisible { visibility: hidden; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.w-16 { width: 4rem; }
+.h-16 { height: 4rem; }
+.h-auto { height: auto; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.22); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.22); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+@media (min-width: 640px) {
+  .sm\:w-20 { width: 5rem; }
+  .sm\:h-20 { height: 5rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Hub Focus Mode, Active Navigation & Command Palette */
+.hub-hidden {
+  display: none !important;
+}
+
+.hub-panel section[id],
+.hub-panel div[id],
+.hub-panel article[id],
+.hub-panel footer[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+.nav-link.is-active {
+  background-color: rgb(var(--c-accent) / 0.14);
+  color: rgb(var(--c-accent)) !important;
+  border-color: rgb(var(--c-accent) / 0.55) !important;
+  box-shadow: inset 3px 0 0 rgb(var(--c-accent));
+  font-weight: 700;
+}
+
+.hub-tab-btn.is-active {
+  background-color: rgb(var(--c-accent));
+  color: rgb(var(--c-on-accent));
+  border-color: rgb(var(--c-accent-strong));
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgb(var(--c-accent) / 0.25);
+}
+
+.sub-tab-btn.is-active {
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  color: rgb(var(--c-fg-sky));
+  border-color: rgb(var(--c-bd-sky));
+  font-weight: 700;
+}
+
+.cmd-result-item.is-selected {
+  background-color: rgb(var(--c-accent) / 0.13);
+  border-left: 3px solid rgb(var(--c-accent));
+}
+
+#partyBar.is-collapsed #partyBarBody {
+  display: none;
+}
+
+/* Table & Single-Sheet Print Optimization */
+@media print {
+  body { background: #ffffff !important; color: #111827 !important; padding-bottom: 0 !important; }
+  aside, header, #topNavBar, #partyBar, #quickModal, #presetModal, #cmdSearchModal, #mobileOverlay, #hubFooterNav, #backToTopBtn, .pf2e-theme-toggle, .no-print { display: none !important; }
+  .hub-panel.hub-hidden { display: block !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+  article, section { break-inside: avoid; border-color: #9ca3af !important; background: #ffffff !important; color: #111827 !important; box-shadow: none !important; }
+  * { color: #111827 !important; }
+
+  /* Single-sheet print isolation */
+  body.print-single-mode * { visibility: hidden !important; }
+  body.print-single-mode .print-single-target,
+  body.print-single-mode .print-single-target * {
+    visibility: visible !important;
+  }
+  body.print-single-mode .print-single-target {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+    border: 1px solid #9ca3af !important;
+  }
+}
+
+</style>
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight">Dictionnaire du MJ (FR / EN)</div>
+          <div class="text-[11px] text-[#94a3b8]">Pathfinder 2e Remaster • Sigles, Règles, Conditions, Traits &amp; Actions</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button id="dictPrintBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition">🖨 Imprimer</button>
+        <a href="./guide_nouveau_mj_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">5 Piliers MJ ↗</a>
+        <a href="./guide_bestiary_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition">Bestiaire ↗</a>
+        <a href="./guide_classes_subclasses_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">25 Classes ↗</a>
+        <a href="./guide_recall_knowledge_cantrips_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/70 hover:border-emerald-400 text-emerald-300 font-semibold transition">RK &amp; Cantrips ↗</a>
+        <a href="./guide_traits_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-amber-800/70 hover:border-amber-400 text-amber-300 font-semibold transition">561 Traits ↗</a>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider">
+        Lexique Rapide de Table • Français &amp; Anglais PF2e Remaster
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Dictionnaire des <span class="text-[#d4af37]">Définitions Utiles</span> pour le MJ
+      </h1>
+      <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+        Chaque terme inclut son équivalent anglais officiel (utile pour lire les statblocks, sorts et Archives of Nethys), une définition simple, un exemple concret et le réflexe à avoir en partie.
+      </p>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 sm:p-5 space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0d1017] border border-[#283044] focus-within:border-[#d4af37]">
+          <span class="text-[#d4af37] text-sm font-bold">⌕</span>
+          <input id="dictSearchInput" type="text" placeholder="Rechercher un terme FR/EN, sigle ou effet (ex: DD, Off-Guard, MAP, Dying, Tenaille...)" class="flex-1 bg-transparent text-sm text-white placeholder-[#94a3b8] focus:outline-none">
+          <button id="dictClearBtn" class="hidden text-xs px-2 py-0.5 rounded bg-[#283044] text-[#e6e9f0] hover:text-white">Effacer</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span id="dictCountBadge" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/40 text-[#eab308] font-mono font-bold">0 définitions</span>
+        </div>
+      </div>
+
+      <div id="dictCategoryBar" class="flex flex-wrap gap-1.5 text-xs">
+        <button data-cat="all" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] border border-[#eab308] font-bold transition">Tout voir</button>
+        <button data-cat="sigles" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Sigles &amp; Abréviations</button>
+        <button data-cat="jets" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Jets &amp; Règles</button>
+        <button data-cat="combat" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Combat &amp; Actions</button>
+        <button data-cat="conditions" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Conditions (États)</button>
+        <button data-cat="magie" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Magie, Traits &amp; Monstres</button>
+        <button data-cat="rythme" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Rythme &amp; Table</button>
+      </div>
+    </section>
+
+    <!-- Dictionary Entries Grid -->
+    <section class="space-y-4">
+      <div id="dictEmptyMsg" class="hidden rounded-2xl bg-[#161b26] border border-[#283044] p-8 text-center text-sm text-[#94a3b8]">
+        Aucune définition ne correspond à cette recherche. Essaie un autre mot-clé ou clique sur « Tout voir ».
+      </div>
+      <div id="dictGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+/* Inlined: ./assets/pf2e-core.js */
+/**
+ * Shared Pathfinder 2e Remaster Core Utilities
+ * Compatible with file://, offline usage, and standalone bundles.
+ */
+(function (global) {
+  "use strict";
+
+  // Official PF2e Level-Based DCs (Levels -1 to 25)
+  const LEVEL_DC = {
+    "-1": 13, "0": 14, "1": 15, "2": 16, "3": 18, "4": 19, "5": 20,
+    "6": 22, "7": 23, "8": 24, "9": 26, "10": 27, "11": 28, "12": 30,
+    "13": 31, "14": 32, "15": 34, "16": 35, "17": 36, "18": 38, "19": 39,
+    "20": 40, "21": 42, "22": 44, "23": 46, "24": 48, "25": 50
+  };
+
+  // Trait -> Recall Knowledge Skill mapping
+  const RK_SKILL_BY_TRAIT = {
+    arcane: "Arcana",
+    beast: "Arcana / Nature",
+    construct: "Arcana / Crafting",
+    dragon: "Arcana",
+    animal: "Nature",
+    fey: "Nature",
+    fungus: "Nature",
+    leshy: "Nature",
+    plant: "Nature",
+    aberration: "Occultism",
+    astral: "Occultism",
+    dream: "Occultism",
+    ethereal: "Occultism",
+    ooze: "Occultism",
+    shadow: "Occultism",
+    spirit: "Occultism / Religion",
+    celestial: "Religion",
+    demon: "Religion",
+    devil: "Religion",
+    fiend: "Religion",
+    monitor: "Religion",
+    undead: "Religion",
+    unholy: "Religion",
+    holy: "Religion",
+    humanoid: "Society"
+  };
+
+  /**
+   * Evaluate a PF2e check using +/- 10 and natural 1 / natural 20 rules.
+   * Returns degreeIndex: 0 = Crit Fail, 1 = Fail, 2 = Success, 3 = Crit Success.
+   */
+  function evaluateDegree(rawDie, rawMod, rawDc) {
+    const die = Math.max(1, Math.min(20, parseInt(rawDie, 10) || 1));
+    const mod = parseInt(rawMod, 10) || 0;
+    const dc = parseInt(rawDc, 10);
+    const safeDc = Number.isFinite(dc) ? dc : 10;
+    const total = die + mod;
+
+    let degreeIndex = 1;
+    if (total >= safeDc + 10) degreeIndex = 3;
+    else if (total >= safeDc) degreeIndex = 2;
+    else if (total <= safeDc - 10) degreeIndex = 0;
+
+    let natType = null;
+    if (die === 20 && degreeIndex < 3) {
+      degreeIndex += 1;
+      natType = "nat20";
+    } else if (die === 1 && degreeIndex > 0) {
+      degreeIndex -= 1;
+      natType = "nat1";
+    }
+
+    return { die, mod, dc: safeDc, total, degreeIndex, natType };
+  }
+
+  /**
+   * Official PF2e Weak / Elite template adjustments.
+   * HP delta by creature base level: <=1 -> 10, 2-4 -> 15, 5-19 -> 20, 20+ -> 30.
+   */
+  function getTemplateHpDelta(baseLevel) {
+    const lvl = parseInt(baseLevel, 10) || 0;
+    if (lvl <= 1) return 10;
+    if (lvl <= 4) return 15;
+    if (lvl <= 19) return 20;
+    return 30;
+  }
+
+  function shiftSignedNumbers(text, delta) {
+    if (!delta || !text) return text;
+    return String(text).replace(/([+-]\d+)/g, (m) => {
+      const val = parseInt(m, 10) + delta;
+      return val >= 0 ? `+${val}` : String(val);
+    });
+  }
+
+  function adjustCreatureForTemplate(creature, mode) {
+    const template = mode === "weak" || mode === "elite" ? mode : "normal";
+    const lvlDelta = template === "weak" ? -1 : template === "elite" ? 1 : 0;
+    const statDelta = template === "weak" ? -2 : template === "elite" ? 2 : 0;
+    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(creature.level);
+
+    const effLevel = Math.max(-1, creature.level + lvlDelta);
+    const effAc = statDelta
+      ? String(creature.ac).replace(/\d+/g, (m) => String(Math.max(1, parseInt(m, 10) + statDelta)))
+      : String(creature.ac);
+
+    const hpMatch = String(creature.hp).match(/^(\d+)(.*)$/);
+    const effHp = hpMatch ? `${Math.max(1, parseInt(hpMatch[1], 10) + hpDelta)}${hpMatch[2]}` : creature.hp;
+
+    return {
+      template,
+      lvlDelta,
+      statDelta,
+      hpDelta,
+      effLevel,
+      effAc,
+      effHp,
+      effPerc: shiftSignedNumbers(creature.perc, statDelta),
+      effSaves: shiftSignedNumbers(creature.saves, statDelta),
+      effSkills: shiftSignedNumbers(creature.skills, statDelta),
+      effDc: LEVEL_DC[String(effLevel)] ?? LEVEL_DC["25"]
+    };
+  }
+
+  /**
+   * Calculate cantrip rank, dice, and save/attack outcome.
+   * mode: "save" (basic save: CritSucc=0, Succ=floor(dmg/2), Fail=dmg, CritFail=dmg*2)
+   *       or "attack" (spell attack: CritSucc=dmg*2, Succ=dmg, Fail=0, CritFail=0)
+   */
+  function evaluateCantrip(opts) {
+    const charLevel = Math.max(1, Math.min(20, parseInt(opts.charLevel, 10) || 1));
+    const cantripRank = Math.ceil(charLevel / 2);
+    const baseDice = parseInt(opts.baseDice, 10) || 2;
+    const dicePerRank = parseInt(opts.dicePerRank, 10) || 1;
+    const stepRanks = parseInt(opts.stepRanks, 10) || 1;
+    const dieSize = parseInt(opts.dieSize, 10) || 4;
+    const diceCount = baseDice + Math.floor((cantripRank - 1) / stepRanks) * dicePerRank;
+
+    const rolledDmg = Math.max(1, parseInt(opts.rolledDmg, 10) || Math.round(diceCount * ((dieSize + 1) / 2)));
+    const weakness = Math.max(0, parseInt(opts.weakness, 10) || 0);
+    const evalRes = evaluateDegree(opts.die, opts.mod, opts.dc);
+
+    let finalDamage = 0;
+    if (opts.mode === "attack") {
+      if (evalRes.degreeIndex === 3) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = rolledDmg + weakness;
+    } else {
+      // Basic saving throw rolled by monster against caster's DC
+      if (evalRes.degreeIndex === 0) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 1) finalDamage = rolledDmg + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = Math.floor(rolledDmg / 2) + (Math.floor(rolledDmg / 2) > 0 ? weakness : 0);
+      else finalDamage = 0;
+    }
+
+    return {
+      charLevel,
+      cantripRank,
+      diceFormula: `${diceCount}d${dieSize}`,
+      diceCount,
+      dieSize,
+      rolledDmg,
+      weakness,
+      evalRes,
+      finalDamage
+    };
+  }
+
+  function suggestRecallSkills(traits) {
+    if (!Array.isArray(traits)) return ["Arcana / Nature / Occultism / Religion"];
+    const found = new Set();
+    traits.forEach(t => {
+      const key = String(t).trim().toLowerCase();
+      if (RK_SKILL_BY_TRAIT[key]) found.add(RK_SKILL_BY_TRAIT[key]);
+    });
+    return found.size ? [...found] : ["Society / Lore"];
+  }
+
+  function setButtonActive(btn, active) {
+    btn.classList.toggle("bg-[#d4af37]", active);
+    btn.classList.toggle("text-[#0d1017]", active);
+    btn.classList.toggle("font-bold", active);
+    btn.classList.toggle("border-[#eab308]", active);
+    btn.classList.toggle("bg-[#0d1017]", !active);
+    btn.classList.toggle("text-[#e6e9f0]", !active);
+    btn.classList.toggle("border-[#283044]", !active);
+  }
+
+  function bindButtonGroup(containerOrId, btnClass, onSelect) {
+    const container = typeof containerOrId === "string"
+      ? document.getElementById(containerOrId)
+      : containerOrId;
+    if (!container) return;
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest(`.${btnClass}`);
+      if (!btn) return;
+      container.querySelectorAll(`.${btnClass}`).forEach(b => setButtonActive(b, b === btn));
+      onSelect(btn);
+    });
+  }
+
+  const storage = {
+    getJSON(key, fallback) {
+      try {
+        const raw = global.localStorage ? global.localStorage.getItem(key) : null;
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    },
+    setJSON(key, value) {
+      try {
+        if (global.localStorage) global.localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) { /* ignore */ }
+    }
+  };
+
+  function highlightElement(el, updateHash = true) {
+    if (!el) return;
+    if (updateHash && el.id && global.history && global.history.replaceState) {
+      try {
+        global.history.replaceState(null, "", `#${el.id}`);
+      } catch (_) { /* ignore */ }
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("target-highlight");
+    void el.offsetWidth;
+    el.classList.add("target-highlight");
+  }
+
+  function printSingleArticle(articleEl) {
+    if (!articleEl) return;
+    document.querySelectorAll(".print-single-target").forEach(el => el.classList.remove("print-single-target"));
+    articleEl.classList.add("print-single-target");
+    document.body.classList.add("print-single-mode");
+    const cleanup = () => {
+      document.body.classList.remove("print-single-mode");
+      articleEl.classList.remove("print-single-target");
+      global.removeEventListener("afterprint", cleanup);
+    };
+    global.addEventListener("afterprint", cleanup);
+    global.print();
+    setTimeout(cleanup, 1200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /**
+   * Creates shared lookup maps, safe HTML auto-linking for Conditions & Skills,
+   * and clickable Trait badge rendering across pages.
+   */
+  function createGlossaryHelper(conditions = [], skills = [], traits = []) {
+    const condMap = Object.fromEntries(conditions.map(c => [c.id, c]));
+    const skillMap = Object.fromEntries(skills.map(s => [s.id, s]));
+    const traitMap = Object.fromEntries(traits.map(tr => [tr.id, tr]));
+    const traitByName = {};
+    traits.forEach(tr => {
+      traitByName[tr.id.toLowerCase()] = tr;
+      traitByName[tr.name.toLowerCase()] = tr;
+    });
+
+    const glossaryTerms = {};
+    conditions.forEach(c => { glossaryTerms[c.name.toLowerCase()] = { type: "cond", id: c.id }; });
+    skills.forEach(s => { glossaryTerms[s.name.toLowerCase()] = { type: "skill", id: s.id }; });
+
+    const termKeys = Object.keys(glossaryTerms);
+    const glossaryPattern = termKeys.length
+      ? new RegExp(
+          "\\b(" +
+            termKeys
+              .sort((a, b) => b.length - a.length)
+              .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+              .join("|") +
+          ")\\b",
+          "gi"
+        )
+      : null;
+
+    function autoLinkHtml(html, withTitles = false) {
+      if (!html || !glossaryPattern) return html || "";
+      const parts = String(html).split(/(<[^>]+>)/g);
+      let skipDepth = 0;
+      return parts.map(part => {
+        if (part.startsWith("<")) {
+          const lower = part.toLowerCase();
+          if (/^<(a|button|code)\b/.test(lower) || /class="[^"]*badge-/.test(lower)) skipDepth++;
+          else if (/^<\/(a|button|code|span)>/.test(lower) && skipDepth > 0) skipDepth--;
+          return part;
+        }
+        if (skipDepth > 0) return part;
+        return part.replace(glossaryPattern, (match) => {
+          const entry = glossaryTerms[match.toLowerCase()];
+          if (!entry) return match;
+          if (entry.type === "cond") {
+            const titleAttr = withTitles ? ' title="Click for condition"' : "";
+            return `<span class="badge-cond" data-quick-cond="${entry.id}"${titleAttr}>${match}</span>`;
+          }
+          const titleAttr = withTitles ? ' title="Click for skill"' : "";
+          return `<span class="badge-skill" data-quick-skill="${entry.id}"${titleAttr}>${match}</span>`;
+        });
+      }).join("");
+    }
+
+    function resolveTrait(rawTrait) {
+      const clean = String(rawTrait || "").trim().toLowerCase();
+      if (!clean) return null;
+      if (traitByName[clean]) return traitByName[clean];
+      const baseWord = clean.split(/\s+/)[0].replace(/[^a-z-]/g, "");
+      return traitByName[baseWord] || null;
+    }
+
+    function renderTraitBadges(traitList, withTitles = false) {
+      if (!Array.isArray(traitList) || !traitList.length) return "";
+      const titleAttr = withTitles ? ' title="Click for trait rules"' : "";
+      return traitList.map(raw => {
+        const matched = resolveTrait(raw);
+        if (matched) {
+          return `<span class="badge-trait" data-quick-trait="${matched.id}"${titleAttr}>${escapeHtml(raw)}</span>`;
+        }
+        return `<span class="badge-trait">${escapeHtml(raw)}</span>`;
+      }).join("");
+    }
+
+    return {
+      condMap,
+      skillMap,
+      traitMap,
+      traitByName,
+      resolveTrait,
+      autoLinkHtml,
+      renderTraitBadges
+    };
+  }
+
+  /**
+   * Binds a flex/hidden modal with close buttons, backdrop clicks, and Escape key.
+   */
+  function bindModal(modalId, closeBtnIds = []) {
+    const el = document.getElementById(modalId);
+    if (!el) return { el: null, open: () => {}, close: () => {} };
+
+    function close() {
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function open(onOpen) {
+      if (typeof onOpen === "function") onOpen(el);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    closeBtnIds.forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", close);
+    });
+    el.addEventListener("click", (e) => { if (e.target === el) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !el.classList.contains("hidden")) close();
+    });
+
+    return { el, open, close };
+  }
+
+  // =========================================================================
+  // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
+  // =========================================================================
+  const THEME_KEY = "pf2e-theme";
+
+  function getTheme() {
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(THEME_KEY) : null;
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) { /* ignore */ }
+    return "light";
+  }
+
+  function updateThemeButtons(mode) {
+    const label = mode === "dark" ? "☀ Parchemin" : "🌙 Ardoise";
+    const title = mode === "dark"
+      ? "Passer au thème clair (Parchemin & Encre)"
+      : "Passer au thème sombre (Ardoise Moderne)";
+    document.querySelectorAll(".pf2e-theme-toggle").forEach(btn => {
+      btn.textContent = label;
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    });
+  }
+
+  function setTheme(mode) {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try {
+      if (global.localStorage) global.localStorage.setItem(THEME_KEY, clean);
+    } catch (_) { /* ignore */ }
+    updateThemeButtons(clean);
+    return clean;
+  }
+
+  function toggleTheme() {
+    return setTheme(getTheme() === "dark" ? "light" : "dark");
+  }
+
+  function createThemeButton(extraClass) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf2e-theme-toggle no-print" + (extraClass ? " " + extraClass : "");
+    btn.addEventListener("click", toggleTheme);
+    return btn;
+  }
+
+  function mountThemeToggle() {
+    if (document.querySelector(".pf2e-theme-toggle")) {
+      updateThemeButtons(getTheme());
+      return;
+    }
+    const langBtn = document.getElementById("toggleLangBtn");
+    if (langBtn && langBtn.parentElement && langBtn.parentElement.parentElement) {
+      const sideBtn = createThemeButton("w-full justify-center");
+      langBtn.parentElement.parentElement.appendChild(sideBtn);
+      const mobHeader = document.querySelector("header");
+      if (mobHeader) {
+        const mobBtn = createThemeButton("");
+        mobHeader.appendChild(mobBtn);
+      }
+    } else {
+      const headerNav = document.querySelector("header nav");
+      if (headerNav) {
+        headerNav.appendChild(createThemeButton(""));
+      } else {
+        document.body.appendChild(createThemeButton("pf2e-theme-toggle-float"));
+      }
+    }
+    updateThemeButtons(getTheme());
+  }
+
+  // Apply saved theme immediately
+  document.documentElement.setAttribute("data-theme", getTheme());
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountThemeToggle);
+  } else {
+    mountThemeToggle();
+  }
+  global.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) {
+      const mode = e.newValue === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", mode);
+      updateThemeButtons(mode);
+    }
+  });
+
+  global.PF2ECore = {
+    LEVEL_DC,
+    RK_SKILL_BY_TRAIT,
+    evaluateDegree,
+    getTemplateHpDelta,
+    adjustCreatureForTemplate,
+    evaluateCantrip,
+    suggestRecallSkills,
+    setButtonActive,
+    bindButtonGroup,
+    storage,
+    highlightElement,
+    printSingleArticle,
+    escapeHtml,
+    createGlossaryHelper,
+    bindModal,
+    getTheme,
+    setTheme,
+    toggleTheme
+  };
+})(window);
+
+</script>
+  <script>
+    (function () {
+      "use strict";
+      const escapeHtml = window.PF2ECore ? window.PF2ECore.escapeHtml : (s) => String(s ?? "");
+
+      const CAT_META = {
+        sigles: { label: "Sigle", badge: "bg-amber-950/60 text-amber-300 border-amber-700/60" },
+        jets: { label: "Jets & Règles", badge: "bg-sky-950/60 text-sky-300 border-sky-700/60" },
+        combat: { label: "Combat", badge: "bg-red-950/60 text-red-300 border-red-700/60" },
+        conditions: { label: "Condition", badge: "bg-purple-950/60 text-purple-300 border-purple-700/60" },
+        magie: { label: "Magie & Traits", badge: "bg-indigo-950/60 text-indigo-300 border-indigo-700/60" },
+        rythme: { label: "Rythme & Table", badge: "bg-emerald-950/60 text-emerald-300 border-emerald-700/60" }
+      };
+
+      const ENTRIES = [
+        // SIGLES & ABREVIATIONS
+        {
+          term: "DD (Degré de Difficulté)",
+          en: "DC — Difficulty Class",
+          cat: "sigles",
+          def: "Nombre cible à atteindre ou dépasser sur un jet (1d20 + modificateur) pour réussir une action, un jet de compétence ou résister à un sort.",
+          ex: "Crocheter une serrure DD 18 : 1d20 + Larcin ≥ 18 = Succès (≥ 28 = Succès critique).",
+          tip: "Retiens l'échelle simple : 10 (très facile), 15 (entraîné), 20 (expert), 30 (maître), 40 (légendaire)."
+        },
+        {
+          term: "CA (Classe d'Armure)",
+          en: "AC — Armor Class",
+          cat: "sigles",
+          def: "Le Degré de Difficulté (DD) à atteindre pour toucher une créature avec une attaque (frappe mêlée, distance ou attaque de sort).",
+          ex: "Un monstre avec CA 18 est touché sur un jet d'attaque ≥ 18, et subit un critique sur ≥ 28.",
+          tip: "Un bouclier ne donne son bonus (+2 CA) que si la créature dépense l'action Lever le bouclier [1] !"
+        },
+        {
+          term: "PV (Points de Vie)",
+          en: "HP — Hit Points",
+          cat: "sigles",
+          def: "Jauge de vitalité d'une créature. À 0 PV, un PJ tombe inconscient et devient Mourant (Dying), alors qu'un monstre meurt ou est vaincu directement.",
+          ex: "Un squelette a peu de PV (4) mais des résistances ; un zombie a beaucoup de PV (20) mais une CA basse (12).",
+          tip: "Pour les monstres importants ou PNJ récurrents, tu peux aussi utiliser Dying si le scénario l'exige."
+        },
+        {
+          term: "PJ / PNJ",
+          en: "PC / NPC — Player / Non-Player Character",
+          cat: "sigles",
+          def: "PJ = Personnage Joueur (les héros de ta table). PNJ = Personnage Non-Joueur (marchands, gardes, alliés, vilains contrôlés par le MJ).",
+          ex: "Les rencontres XP du jeu sont calibrées par défaut pour un groupe de 4 PJ.",
+          tip: "Si tu as 3 ou 5 joueurs, ajuste le budget XP de la rencontre (ex. ±20 XP par PJ d'écart sur un combat Moderate)."
+        },
+        {
+          term: "PAM / MAP (Malus d'Attaques Multiples)",
+          en: "MAP — Multiple Attack Penalty",
+          cat: "sigles",
+          def: "Malus progressif appliqué à chaque attaque supplémentaire durant le même tour : 0 sur la 1re, -5 sur la 2e (-4 si Agile), -10 sur la 3e (-8 si Agile).",
+          ex: "Un loup qui mord [1] (+9) puis griffe Agile [1] (+9 - 4 = +5) puis mord [1] (+9 - 10 = -1).",
+          tip: "Toutes les actions avec le trait Attack (Grapple, Trip, Shove) comptent dans le MAP."
+        },
+        {
+          term: "PL (Niveau du Groupe)",
+          en: "PL — Party Level",
+          cat: "sigles",
+          def: "Niveau actuel des personnages joueurs. Sert de référence pour calculer l'écart de niveau des monstres (PL-2, PL+0, PL+2…).",
+          ex: "Pour un groupe Niveau 3 (PL 3), un monstre Niveau 5 est un ennemi PL+2 (80 XP, déjà un mini-boss !).",
+          tip: "À bas niveau (PL 1–3), évite les ennemis PL+3 ou PL+4 en solo."
+        },
+        {
+          term: "XP (Points d'Expérience / Budget de Rencontre)",
+          en: "XP — Experience Points",
+          cat: "sigles",
+          def: "Double usage dans PF2e : mesure la difficulté d'un combat (40 Trivial, 60 Low, 80 Moderate, 120 Severe, 160 Extreme) ET fait progresser les PJ (1 000 XP par niveau).",
+          ex: "Deux créatures PL+0 (40 XP chacune) forment un combat Moderate à 80 XP.",
+          tip: "Tu peux aussi utiliser l'avancement par paliers (Milestone) tout en gardant le budget XP pour doser tes combats."
+        },
+        {
+          term: "TPK",
+          en: "TPK — Total Party Kill",
+          cat: "sigles",
+          def: "Situation où tout le groupe de joueurs est vaincu ou tué dans une même rencontre.",
+          ex: "Un boss PL+4 contre des PJ niveau 1 ou deux combats Severe enchaînés sans soins mènent souvent à un TPK.",
+          tip: "Si un combat tourne trop mal, fais fuir les monstres, propose une capture ou applique discrètement le template Weak."
+        },
+        {
+          term: "RK (Se souvenir)",
+          en: "RK — Recall Knowledge",
+          cat: "sigles",
+          def: "Action [1] (Concentrate, Secret) pour identifier une créature : pires sauvegardes, faiblesses, résistances ou capacités spéciales.",
+          ex: "Un Clerc utilise Religion [1] pour savoir qu'un zombie est faible au Tranchant et à la Vitalité.",
+          tip: "Pas de trait Attack : cela n'augmente pas le MAP ! Fais le jet en secret derrière ton écran."
+        },
+        {
+          term: "TEML (Les 4 rangs de Maîtrise)",
+          en: "Trained / Expert / Master / Legendary",
+          cat: "sigles",
+          def: "Abréviation des rangs de maîtrise au-dessus de Non-entraîné (Untrained +0) : Entraîné (+2 + Niveau), Expert (+4 + Niveau), Maître (+6 + Niveau), Légendaire (+8 + Niveau).",
+          ex: "Un personnage Niveau 3 Entraîné a un bonus de maîtrise de +2 + 3 = +5 (avant attribut et objet).",
+          tip: "Certaines actions nécessitent d'être au minimum Trained pour être tentées (ex. Désamorcer un piège complexe)."
+        },
+        {
+          term: "RAW / RAI",
+          en: "Rules As Written / Rules As Intended",
+          cat: "sigles",
+          def: "RAW = la règle lue mot pour mot. RAI = l'intention des auteurs derrière la règle.",
+          ex: "En cas de doute en pleine partie, tranche vite au bon sens (RAI) en 10 secondes et vérifie après la session.",
+          tip: "Le rythme de la table passe toujours avant la recherche d'un point de règle pendant 5 minutes."
+        },
+
+        // JETS & REGLES
+        {
+          term: "Règle du ±10 (4 Degrés de Succès)",
+          en: "Four Degrees of Success",
+          cat: "jets",
+          def: "Tout jet produit un Succès critique (≥ DD+10), un Succès (≥ DD), un Échec (< DD) ou un Échec critique (≤ DD-10).",
+          ex: "Contre DD 18 : 28+ = Succès critique, 18–27 = Succès, 9–17 = Échec, ≤ 8 = Échec critique.",
+          tip: "Chaque +1/-1 affecte donc à la fois la chance de réussir ET la chance de faire un critique."
+        },
+        {
+          term: "20 naturel / 1 naturel",
+          en: "Natural 20 / Natural 1",
+          cat: "jets",
+          def: "Un 20 sur le dé améliore le degré de succès d'un cran ; un 1 le dégrade d'un cran. Ce n'est pas un succès/échec critique automatique absolu.",
+          ex: "Si un total avec 20 naturel reste sous le DD (échec), il devient un Succès normal (pas un critique).",
+          tip: "Inversement, un 1 naturel sur une attaque qui battait déjà la CA devient un Échec simple (pas un Échec critique)."
+        },
+        {
+          term: "Test nu",
+          en: "Flat Check",
+          cat: "jets",
+          def: "Jet de 1d20 pur, sans AUCUN modificateur, bonus ni malus, contre un DD fixe.",
+          ex: "Jet de récupération en Dying (DD 10 + Dying), cibler une créature Concealed (DD 5) ou Hidden (DD 11), arrêter des dégâts persistants (DD 15).",
+          tip: "Aucune compétence ni bonus de statut/circonstance ne s'applique jamais à un Flat Check."
+        },
+        {
+          term: "Jet secret",
+          en: "Secret Check",
+          cat: "jets",
+          def: "Jet lancé par le MJ derrière son écran à la place du joueur, pour que le joueur ne sache pas s'il a réussi, raté ou reçu une fausse information sur un échec critique.",
+          ex: "Recall Knowledge (identifier un monstre), Seek (chercher un piège), Perception passive, Stealth (Furtivité).",
+          tip: "Si un joueur fait un échec critique sur Recall Knowledge, invente une information fausse mais crédible !"
+        },
+        {
+          term: "Jets de sauvegarde (Vigueur / Réflexes / Volonté)",
+          en: "Saving Throws (Fortitude / Reflex / Will)",
+          cat: "jets",
+          def: "Les 3 défenses passives testées contre les sorts, poisons et effets. Vigueur = corps/poison/maladie ; Réflexes = esquive/explosions ; Volonté = mental/peur/illusions.",
+          ex: "Un Guerrier a souvent une haute Vigueur mais une Volonté plus fragile ; un Mage a l'inverse.",
+          tip: "En PF2e, c'est toujours la CIBLE qui lance sa sauvegarde contre le DD du lanceur (pas d'attaque de sort contre la Vigueur)."
+        },
+        {
+          term: "Sauvegarde basique",
+          en: "Basic Save",
+          cat: "jets",
+          def: "Formule standard des sorts de dégâts : Succès crit = 0 dégât ; Succès = moitié des dégâts ; Échec = pleins dégâts ; Échec crit = doubles dégâts.",
+          ex: "Boule de feu 6d6 (21 dégâts) avec Réflexes basique : 0 / 10 / 21 / 42 selon le jet de chaque cible.",
+          tip: "Les sorts à sauvegarde basique infligent presque toujours quelque chose sur un succès simple — c'est pour ça qu'ils restent fiables."
+        },
+        {
+          term: "Types de bonus & non-cumul",
+          en: "Bonus / Penalty Types (Status, Circumstance, Item)",
+          cat: "jets",
+          def: "Il existe 3 types : Statut (sorts, Frightened), Circonstance (tenaille, bouclier, couverture) et Objet (armure, rune). On ne cumule JAMAIS deux modificateurs du même type.",
+          ex: "Bénédiction (+1 statut) + Chant (+1 statut) = +1 seulement. Mais Chant (+1 statut) + Tenaille (-2 circ. CA) = +3 d'écart !",
+          tip: "Les bonus sans type n'existent quasiment pas en PF2e (seuls les malus comme le MAP n'ont pas de type et se cumulent)."
+        },
+        {
+          term: "Contre-attaquer / Contre-sort",
+          en: "Counteract",
+          cat: "jets",
+          def: "Mécanique pour dissiper un sort, guérir une maladie ou percer des ténèbres magiques (ex. Dispel Magic). Compare le rang du sort de dissipation à celui de la cible.",
+          ex: "Si tu réussis un jet de Counteract avec un sort de rang 2, tu peux dissiper un effet jusqu'au rang 3 (rang + 1).",
+          tip: "Succès crit = jusqu'à rang + 3 ; Succès = rang + 1 ; Échec = inférieur à ton rang ; Échec crit = rien."
+        },
+
+        // COMBAT & ACTIONS
+        {
+          term: "Économie des 3 actions + 1 réaction",
+          en: "3-Action Economy ([1][1][1] + [R])",
+          cat: "combat",
+          def: "À chaque tour, une créature reçoit 3 actions simples [1] (ou combinables en [2] ou [3] pour un sort/pouvoir) et 1 réaction [R] utilisable hors de son tour.",
+          ex: "Lancer un sort coûte souvent [2], laissant [1] pour bouger, Démoraliser ou Lever son bouclier.",
+          tip: "Les actions gratuites [F] ne consomment rien mais ont souvent un déclencheur précis (ex. Rage gratuite sur l'Initiative)."
+        },
+        {
+          term: "Tenaille",
+          en: "Flanking",
+          cat: "combat",
+          def: "Deux alliés situés de part et d'autre d'un ennemi (ligne entre leurs centres traversant des côtés ou coins opposés) le rendent Off-Guard (-2 CA) envers leurs attaques de mêlée.",
+          ex: "Le Guerrier et le Roublard encadrent un gobelin : le Roublard gagne le -2 CA ET son Attaque sournoise.",
+          tip: "Ne fonctionne pas à distance (arcs/sorts à distance) et nécessite d'être à portée de mêlée."
+        },
+        {
+          term: "Marcher / Faire un pas",
+          en: "Stride [1] / Step [1]",
+          cat: "combat",
+          def: "Stride déplace jusqu'à sa Vitesse (provoque les réactions de mouvement comme Reactive Strike). Step déplace d'1,5 m (1 case) SANS déclencher de réaction.",
+          ex: "Un archer collé au corps-à-corps fait Step [1] pour s'écarter sans se prendre d'attaque gratuite, puis tire.",
+          tip: "Step ne fonctionne pas en terrain difficile."
+        },
+        {
+          term: "Frappe Réactive",
+          en: "Reactive Strike (ex-Attack of Opportunity)",
+          cat: "combat",
+          def: "Réaction [R] rare et puissante (Guerrier niv. 1, certains boss/monstres) : frappe gratuite sans MAP lorsqu'un ennemi adjacent fait une action Move, Manipulate ou une attaque à distance.",
+          ex: "La plupart des monstres niveau 1–3 n'ont PAS Reactive Strike : les PJ peuvent donc se repositionner librement !",
+          tip: "Vérifie toujours si un monstre possède Reactive Strike : c'est un marqueur de danger tactique."
+        },
+        {
+          term: "Lever un bouclier & Blocage au bouclier",
+          en: "Raise a Shield [1] & Shield Block [R]",
+          cat: "combat",
+          def: "Raise a Shield [1] donne +2 circonstance à la CA jusqu'au prochain tour. Si la créature possède le don Shield Block [R], elle peut réduire les dégâts subis de la Solidité (Hardness) du bouclier.",
+          ex: "Bouclier en acier (Hardness 5) : bloque 5 dégâts ; le surplus passe sur les PV du porteur ET du bouclier.",
+          tip: "Sur un coup trop lourd, mieux vaut parfois encaisser sans bloquer pour ne pas briser son bouclier !"
+        },
+        {
+          term: "Démoraliser",
+          en: "Demoralize [1]",
+          cat: "combat",
+          def: "Action d'Intimidation contre le DD de Volonté d'un ennemi à 9 m (30 ft) : lui inflige Frightened 1 (ou 2 sur critique). N'augmente pas le MAP !",
+          ex: "Excellente 3e action pour un Barbare, Champion ou Barde. La cible devient ensuite immunisée 10 minutes contre ce personnage.",
+          tip: "Sans langue commune, le jet subit -4 circonstance (sauf Intimidating Glare)."
+        },
+        {
+          term: "Saisir / Faire tomber / Pousser",
+          en: "Grapple [1] / Trip [1] / Shove [1]",
+          cat: "combat",
+          def: "Manœuvres d'Athlétisme (avec trait Attack → subissent et augmentent le MAP) contre le DD de Vigueur (Grapple/Shove) ou de Réflexes (Trip) de la cible.",
+          ex: "Trip réussi met la cible Prone (-2 CA, doit dépenser 1 action pour se relever). Grapple la rend Grabbed (-2 CA, immobilisée).",
+          tip: "Une créature à terre qui se relève (Stand) possède le trait Move et déclenche Reactive Strike !"
+        },
+        {
+          term: "Aider",
+          en: "Aid [1] + [R]",
+          cat: "combat",
+          def: "Dépense [1] à ton tour pour préparer ton aide, puis ta réaction [R] quand l'allié agit contre un DD standard (15) : lui donne +1 circonstance (+2/+3/+4 à plus haut rang/critique).",
+          ex: "Un allié qui n'a rien de mieux à faire en 3e action prépare Aid pour le coup décisif du Guerrier.",
+          tip: "Très efficace dès le niveau 5+, quand le DD fixe de 15 devient facile à critiquer (+2 ou +3 au jet de l'allié)."
+        },
+        {
+          term: "Retarder / Préparer une action",
+          en: "Delay [F] / Ready [2]",
+          cat: "combat",
+          def: "Delay décale volontairement ton tour plus tard dans l'initiative (gratuit). Ready coûte [2] + ta réaction [R] pour déclencher une action simple [1] sur un événement précis.",
+          ex: "« Je Delay après le Barde pour profiter de son chant » ou « Je Ready une flèche dès qu'il passe la porte ».",
+          tip: "Avec Ready, tu perds 2 actions + ta réaction pour n'en faire qu'une : préfère Delay dès que possible."
+        },
+
+        // CONDITIONS (ETATS)
+        {
+          term: "Pris au dépourvu",
+          en: "Off-Guard (ex-Flat-Footed)",
+          cat: "conditions",
+          def: "-2 circonstance à la CA. Provoqué par la tenaille, Prone, Grabbed, être attaqué par surprise ou par un ennemi Hidden.",
+          ex: "C'est l'état le plus fréquent du jeu et la source n°1 des coups critiques en mêlée.",
+          tip: "En Remaster, 'Flat-Footed' a été renommé 'Off-Guard' — c'est exactement la même règle."
+        },
+        {
+          term: "Effrayé X",
+          en: "Frightened X",
+          cat: "conditions",
+          def: "-X statut à TOUS les jets et DD (attaques, CA, sauvegardes, compétences, DD de sorts). Diminue automatiquement de 1 à la fin de chaque tour de la cible.",
+          ex: "Frightened 2 sur un boss baisse sa CA, ses attaques ET ses sauvegardes de -2 pendant un tour crucial !",
+          tip: "Il réduit aussi la CA, donc il se cumule avec Off-Guard (statut + circonstance)."
+        },
+        {
+          term: "Maladroit X",
+          en: "Clumsy X",
+          cat: "conditions",
+          def: "-X statut à tous les jets et DD basés sur la Dextérité : CA, Réflexes, attaques à distance/finesse, Discrétion, Acrobaties.",
+          ex: "Un ennemi Clumsy 2 perd -2 CA et -2 Réflexes : cible idéale pour une Boule de feu ou un archer.",
+          tip: "Ne diminue pas tout seul à la fin du tour (contrairement à Frightened), il dure selon sa source."
+        },
+        {
+          term: "Affaibli X / Stupéfié X",
+          en: "Enfeebled X / Stupefied X",
+          cat: "conditions",
+          def: "Enfeebled = -X statut sur les jets/dégâts de Force. Stupefied = -X statut sur les jets/DD mentaux (Volonté, sorts) + Test nu DD (5 + X) pour lancer un sort.",
+          ex: "Stupefied 2 contre un nécromancien le force à réussir DD 7 en Flat Check sinon son sort est perdu !",
+          tip: "Enfeebled réduit aussi les dégâts des attaques de Force (mêlée, arcs propulsifs)."
+        },
+        {
+          term: "À terre",
+          en: "Prone",
+          cat: "conditions",
+          def: "La créature est Off-Guard (-2 CA), subit -2 circonstance à ses attaques et ne peut bouger qu'en rampant (Crawl) jusqu'à dépenser Stand [1] pour se relever.",
+          ex: "Mettre un ennemi Prone lui fait perdre 1 action au tour suivant pour se relever (et provoque Reactive Strike).",
+          tip: "On peut aussi se jeter volontairement au sol (Drop Prone [1]) pour gagner un meilleur abri face à des tireurs."
+        },
+        {
+          term: "Ralenti X / Étourdi X / Célérité",
+          en: "Slowed X / Stunned X / Quickened",
+          cat: "conditions",
+          def: "Slowed X retire X actions au début du tour. Stunned X retire X actions (et bloque les réactions tant qu'actif). Quickened donne +1 action [1] (limitée à certains usages comme Stride/Strike).",
+          ex: "Le Zombie est Slowed 1 en permanence : il n'a que 2 actions par tour au lieu de 3 !",
+          tip: "Si une créature est à la fois Slowed 1 et Stunned 2, on retire le plus élevé (2 actions, pas 3)."
+        },
+        {
+          term: "Agrippé / Entravé",
+          en: "Grabbed / Restrained",
+          cat: "conditions",
+          def: "Grabbed = Off-Guard + Immobilized (ne peut pas bouger) + Test nu DD 5 pour toute action Manipulate (sorts !). Restrained = pire : aucune action Attack/Manipulate sauf Escape.",
+          ex: "Saisir un mage ennemi (Grabbed) lui impose un Flat Check DD 5 à chaque sort qu'il tente de lancer.",
+          tip: "Pour s'en libérer : action Escape [1] (trait Attack → affectée par le MAP)."
+        },
+        {
+          term: "Dissimulé / Caché / Non détecté",
+          en: "Concealed / Hidden / Undetected",
+          cat: "conditions",
+          def: "Concealed = tu vois sa case, mais Test nu DD 5 pour le toucher (brouillard, pénombre). Hidden = tu connais sa case, mais Off-Guard + Test nu DD 11. Undetected = tu ne sais même pas dans quelle case il est.",
+          ex: "Invisibility rend Hidden (DD 11) tant qu'on connaît la case, puis Undetected dès que la créature fait Sneak.",
+          tip: "Les sorts de zone (ex. Boule de feu) ignorent le Test nu de Concealed/Hidden."
+        },
+        {
+          term: "Dégâts persistants",
+          en: "Persistent Damage",
+          cat: "conditions",
+          def: "Dégâts subis automatiquement à la FIN de chaque tour de la victime (ex. 1d6 feu persistant), suivis immédiatement d'un Test nu DD 15 pour arrêter l'effet.",
+          ex: "Aider un allié en feu (verser de l'eau, rouler au sol) abaisse le Test nu à DD 10 (ou l'arrête automatiquement).",
+          tip: "Deux sources de dégâts persistants du même type (feu + feu) ne se cumulent pas ; deux types différents (feu + acide) oui."
+        },
+        {
+          term: "Mourant / Blessé / Condamné",
+          en: "Dying X / Wounded X / Doomed X",
+          cat: "conditions",
+          def: "Dying = à 0 PV (mort à Dying 4). Wounded = s'ajoute à Dying si tu retombes à 0 PV dans le même combat. Doomed = abaisse le seuil de mort (mort à Dying 4 - Doomed).",
+          ex: "Un PJ Wounded 1 qui retombe à 0 PV passe directement Dying 2 (ou Dying 3 sur un critique).",
+          tip: "Un PJ qui passe Dying décale son initiative juste avant ce qui l'a mis à terre !"
+        },
+
+        // MAGIE, TRAITS & MONSTRES
+        {
+          term: "Tour de magie & Auto-intensification",
+          en: "Cantrip & Auto-Heighten",
+          cat: "magie",
+          def: "Sorts à volonté (gratuits, illimités par jour). Ils montent automatiquement au rang égal à ⌈Niveau du PJ / 2⌉ (ex. Niv. 3 → Rang 2, Niv. 5 → Rang 3).",
+          ex: "Un Magicien niveau 3 lance Electric Arc au Rang 2 (3d4) sans dépenser d'emplacement de sort.",
+          tip: "C'est l'équivalent de l'attaque de base du lanceur de sorts."
+        },
+        {
+          term: "Sort Focus & Refocus",
+          en: "Focus Spell & Refocus",
+          cat: "magie",
+          def: "Sorts spéciaux liés à la classe/domaine (1 à 3 Points de Focus max) automatiquement intensifiés au rang max. On récupère 1 Point de Focus par 10 min de repos (Refocus).",
+          ex: "Imposition des Mains du Champion ou Tempête du Druide : utilisables à chaque combat si le groupe prend 10 min.",
+          tip: "En Remaster, on peut Refocus jusqu'à récupérer tous ses Points de Focus (10 min par point)."
+        },
+        {
+          term: "Concentrate / Manipulate",
+          en: "Traits Concentrate & Manipulate",
+          cat: "magie",
+          def: "Concentrate = nécessite de la concentration mentale (interdit pendant la Rage du Barbare, sauf exceptions). Manipulate = gestes/objets (provoque Reactive Strike et Test nu DD 5 si Grabbed).",
+          ex: "La plupart des sorts [2] ont à la fois Concentrate et Manipulate.",
+          tip: "Recall Knowledge a Concentrate mais PAS Manipulate (ne provoque donc pas Reactive Strike)."
+        },
+        {
+          term: "Incapacitation",
+          en: "Incapacitation Trait",
+          cat: "magie",
+          def: "Évite qu'un seul sort neutralise un boss d'un coup : toute créature de niveau supérieur au double du rang du sort (ou niveau > niveau du PJ pour une capacité) améliore son degré de succès d'un cran.",
+          ex: "Contre un boss Niveau 5, un sort de Rang 2 (2×2 = 4 < 5) voit le boss améliorer sa sauvegarde d'un cran (Échec → Succès).",
+          tip: "Règle indispensable à retenir pour protéger tes boss contre Sleep, Paralysis ou Stunning Fist !"
+        },
+        {
+          term: "Weak / Elite (Ajustement rapide de monstre)",
+          en: "Weak (-1) / Elite (+1) Templates",
+          cat: "magie",
+          def: "Outil officiel pour adapter n'importe quel monstre en 5 secondes : ±1 niveau, ±2 à CA/attaques/DD/saves/compétences/dégâts, et ±10/15/20/30 PV selon le niveau.",
+          ex: "Un monstre niveau 2 un peu trop fort passe niveau 1 Weak (-2 partout, -15 PV).",
+          tip: "L'Atlas du Bestiaire du compendium applique ces calculs automatiquement en 1 clic !"
+        },
+        {
+          term: "Faiblesse / Résistance / Immunité",
+          en: "Weakness / Resistance / Immunity",
+          cat: "magie",
+          def: "Faiblesse X = +X dégâts supplémentaires dès qu'au moins 1 dégât de ce type passe. Résistance X = réduit de X. Immunité = 0 effet/dégât de ce type.",
+          ex: "Un Squelette a Résistance 5 vs Tranchant/Perforant mais Pas contre Contondant (masses) ; un Zombie a Faiblesse 5 au Tranchant.",
+          tip: "Sur une faiblesse, même 1 seul point de dégât déclenche tout le bonus (+5 sur Faiblesse 5) !"
+        },
+        {
+          term: "Sens : Vision nocturne vs Vision dans le noir",
+          en: "Low-Light Vision vs Darkvision",
+          cat: "magie",
+          def: "Low-Light Vision voit normalement dans la pénombre (lune, bougie loin) mais est aveugle dans le noir total. Darkvision voit même dans l'obscurité totale (en noir et blanc).",
+          ex: "Un Humain sans torche dans une grotte noire est Blinded (tous les ennemis Hidden DD 11).",
+          tip: "Les créatures avec Darkvision ignorent l'obscurité normale, mais pas les ténèbres magiques de haut rang."
+        },
+
+        // RYTHME & TABLE
+        {
+          term: "Les 3 Modes de jeu",
+          en: "Encounter / Exploration / Downtime",
+          cat: "rythme",
+          def: "Encounter = tour par tour (6 sec/round, initiative). Exploration = minutes/heures (activité de voyage : Scout, Search, Avoid Notice, Detect Magic). Downtime = jours/semaines (artisanat, revenus).",
+          ex: "En Exploration, chaque PJ choisit UNE activité par défaut (ex. le Roublard cherche les pièges pendant que le Guerrier lève son bouclier).",
+          tip: "Annonce clairement le passage en Mode Rencontre (« Lancez l'Initiative ! ») dès qu'un combat démarre."
+        },
+        {
+          term: "Point d'Héroïsme",
+          en: "Hero Point",
+          cat: "rythme",
+          def: "Ressource méta donnée par le MJ : chaque PJ commence la session avec 1 Point (max 3). Peut relancer un d20 (en gardant le nouveau résultat) OU stabiliser automatiquement à 0 PV en dépensant tous ses points.",
+          ex: "Donne 1 Hero Point environ toutes les heures de jeu (bonne idée RP, sauvetage héroïque, bonne blague).",
+          tip: "C'est le filet de sécurité principal de PF2e contre la malchance aux dés et la mort subite."
+        },
+        {
+          term: "Soigner les blessures (hors combat)",
+          en: "Treat Wounds (10 min)",
+          cat: "rythme",
+          def: "Activité de Médecine (DD 15 par défaut) prenant 10 min par patient : rend 2d8 PV (4d8 sur critique). Cooldown d'1h par cible (réduit à 10 min avec Continual Recovery).",
+          ex: "Entre deux salles d'un donjon, laisse le groupe faire 1 ou 2 pauses de 10–30 min pour remonter près de 100 % PV.",
+          tip: "C'est une mécanique attendue par les règles : pas besoin d'acheter 50 potions de soins pour survivre."
+        },
+        {
+          term: "Rareté (Commun / Peu commun / Rare / Unique)",
+          en: "Rarity (Common / Uncommon / Rare / Unique)",
+          cat: "rythme",
+          def: "Contrôle l'accès narratif à un élément (sort, arme, monstre) et augmente le DD de Recall Knowledge : Peu commun +2, Rare +5, Unique +10.",
+          ex: "Un monstre Rare comme un boss unique est beaucoup plus dur à identifier par Recall Knowledge (+5 ou +10 DD).",
+          tip: "La rareté ne signifie PAS « plus puissant » en stats, seulement « moins répandu dans le monde »."
+        }
+      ];
+
+      let activeCat = "all";
+      const grid = document.getElementById("dictGrid");
+      const emptyMsg = document.getElementById("dictEmptyMsg");
+      const countBadge = document.getElementById("dictCountBadge");
+      const searchInput = document.getElementById("dictSearchInput");
+      const clearBtn = document.getElementById("dictClearBtn");
+      const catBar = document.getElementById("dictCategoryBar");
+      const printBtn = document.getElementById("dictPrintBtn");
+
+      function render() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        clearBtn.classList.toggle("hidden", !q);
+
+        const filtered = ENTRIES.filter((e) => {
+          if (activeCat !== "all" && e.cat !== activeCat) return false;
+          if (!q) return true;
+          const hay = (e.term + " " + e.en + " " + e.def + " " + e.ex + " " + e.tip).toLowerCase();
+          return hay.includes(q);
+        });
+
+        countBadge.textContent = filtered.length + " définition" + (filtered.length > 1 ? "s" : "");
+        emptyMsg.classList.toggle("hidden", filtered.length > 0);
+
+        grid.innerHTML = filtered.map((e) => {
+          const meta = CAT_META[e.cat] || CAT_META.sigles;
+          return `
+            <article class="bg-[#161b26] border border-[#283044] hover:border-[#d4af37]/60 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="font-serif text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(e.term)}</h2>
+                    <div class="text-[11px] font-mono text-[#eab308]">${escapeHtml(e.en)}</div>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${meta.badge}">${escapeHtml(meta.label)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${escapeHtml(e.def)}</p>
+              </div>
+              <div class="space-y-2 pt-2 border-t border-[#283044]/80 text-xs">
+                <div class="rounded-lg bg-[#0d1017] border border-[#283044] px-3 py-2 text-[#94a3b8]">
+                  <strong class="text-sky-300">Exemple :</strong> ${escapeHtml(e.ex)}
+                </div>
+                <div class="text-emerald-300/95">
+                  <strong>Réflexe MJ :</strong> <span class="text-[#e6e9f0]/90">${escapeHtml(e.tip)}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      if (catBar) {
+        catBar.addEventListener("click", (ev) => {
+          const btn = ev.target.closest(".dict-cat-btn");
+          if (!btn) return;
+          activeCat = btn.getAttribute("data-cat") || "all";
+          catBar.querySelectorAll(".dict-cat-btn").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("bg-[#d4af37]", on);
+            b.classList.toggle("text-[#0d1017]", on);
+            b.classList.toggle("border-[#eab308]", on);
+            b.classList.toggle("font-bold", on);
+            b.classList.toggle("bg-[#0d1017]", !on);
+            b.classList.toggle("text-[#e6e9f0]", !on);
+            b.classList.toggle("border-[#283044]", !on);
+            b.classList.toggle("font-semibold", !on);
+          });
+          render();
+        });
+      }
+
+      searchInput.addEventListener("input", render);
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.focus();
+        render();
+      });
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>

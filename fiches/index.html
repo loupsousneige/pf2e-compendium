@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portail des Groupes &amp; Fiches Pathfinder 2e Remaster (Niveau 3)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --ok:#047857; --warn:#b45309; --orange:#c2410c; --danger:#b91c1c;
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ok:#34d399; --warn:#fbbf24; --orange:#fb923c; --danger:#f87171;
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1160px; margin:0 auto; padding:11px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:16px}
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 12px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; text-decoration:none; display:inline-flex; align-items:center; gap:5px;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn.active{background:var(--gold-soft); border-color:var(--gold); color:var(--gold-bright); font-weight:700}
+
+main{max-width:1160px; margin:0 auto; padding:22px 16px 64px}
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 65%, var(--gold-soft) 100%);
+  border:1px solid var(--gold-border); border-radius:16px; padding:22px 24px;
+  box-shadow:var(--shadow); margin-bottom:20px;
+}
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.6rem,3.4vw,2.25rem); color:var(--ink-strong)}
+.hero p{margin:8px 0 0; color:var(--ink-soft); font-size:14px; max-width:820px}
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; align-items:center}
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+
+.party-card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:12px;
+}
+.party-head{display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px}
+.party-title{margin:0; font-family:Cinzel,Georgia,serif; font-size:1.12rem; color:var(--ink-strong)}
+.pill{
+  display:inline-flex; align-items:center; font-size:11px; font-weight:700;
+  padding:3px 9px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
+}
+.pill-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+.synergy{margin:0; font-size:13px; color:var(--ink-soft)}
+.member-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px}
+.member-link{
+  display:flex; flex-direction:column; gap:2px; padding:9px 11px; border-radius:10px;
+  background:var(--card-alt); border:1px solid var(--border); color:var(--ink);
+  text-decoration:none; transition:.15s;
+}
+.member-link:hover{border-color:var(--gold); transform:translateY(-1px)}
+.member-name{font-weight:700; font-size:13px; color:var(--ink-strong)}
+.member-meta{font-size:11.5px; color:var(--mute)}
+.member-opt{color:var(--gold-bright); font-weight:700}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">⚔ Portail des Groupes &amp; Fiches Pathfinder 2e Remaster (Niveau 3)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <button type="button" class="btn" id="themeBtn"></button>
+      <a class="btn" href="../ultimate_pathfinder_2e_encyclopedia_en.html">Encyclopédie ↗</a>
+      <a class="btn" href="../guide_nouveau_mj_pf2e.html">Guide du Maître du Jeu ↗</a>
+      <a class="btn" href="../guide_classes_subclasses_pf2e.html">25 Classes ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>12 Groupes Prêts à Jouer (4 à 5 joueurs) + Équipe Gobelins</h1>
+    <p>
+      <strong>62 fiches de personnage autonomes 100 % hors ligne</strong> (niveau 3 Remaster), classées en 4 niveaux de difficulté de prise en main.
+      Chaque fiche inclut le suivi Points de vie / Héroïsme / Conditions, les ressources, la bourse, l'impression A4 propre et un onglet <strong>🔒 Boucle de tour</strong> protégé par confirmation.
+    </p>
+  </section>
+
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+const PARTIES = [{"num": 1, "slug": "groupe-01-classique", "title": "L'Équipe Classique Insubmersible", "difficulty": "facile", "diffLabel": "🟢 Facile", "sizeLabel": "4 ou 5 joueurs", "synergy": "Ultra-stable, boucles directes, gros dégâts et 4 Guérisons gratuites au rang max pour rattraper n'importe quelle erreur.", "members": [{"id": "fighter-1", "name": "Thrain Iron-Breaker", "shortName": "Thrain", "clsFr": "Guerrier", "hp": "52 HP", "ac": "21 (23)", "file": "01-guerrier-thrain-iron-breaker.html", "optional": false}, {"id": "barbarian-1", "name": "Rorek Steel-Fangs", "shortName": "Rorek", "clsFr": "Barbare", "hp": "55 HP", "ac": "20", "file": "02-barbare-rorek-steel-fangs.html", "optional": false}, {"id": "cleric-1", "name": "Sister Thalia Dawn-Spark", "shortName": "Sister Thalia", "clsFr": "Prêtre", "hp": "41 HP", "ac": "17 (19)", "file": "03-pr-tre-sister-thalia-dawn-spark.html", "optional": false}, {"id": "ranger-3", "name": "Thorne Swift-Bolt", "shortName": "Thorne", "clsFr": "Rôdeur", "hp": "42 HP", "ac": "20", "file": "04-r-deur-thorne-swift-bolt.html", "optional": false}, {"id": "bard-1", "name": "Vespera Silver-Voice", "shortName": "Vespera", "clsFr": "Barde", "hp": "38 HP", "ac": "20", "file": "05-barde-vespera-silver-voice.html", "optional": true}]}, {"num": 2, "slug": "groupe-02-mur-acier-foi", "title": "Le Mur d'Acier & Foi", "difficulty": "facile", "diffLabel": "🟢 Facile", "sizeLabel": "4 joueurs", "synergy": "Le Champion réduit les dégâts sur ses 2 alliés de mêlée en réaction ; Imposition des mains + Guérison rendent le groupe increvable.", "members": [{"id": "champion-1", "name": "Seraphina Sun-Aegis", "shortName": "Seraphina", "clsFr": "Champion", "hp": "47 HP", "ac": "21 (23)", "file": "01-champion-seraphina-sun-aegis.html", "optional": false}, {"id": "fighter-2", "name": "Valko Twin-Blade", "shortName": "Valko", "clsFr": "Guerrier", "hp": "44 HP", "ac": "20", "file": "02-guerrier-valko-twin-blade.html", "optional": false}, {"id": "monk-2", "name": "Tetsuo Unmoving-Rock", "shortName": "Tetsuo", "clsFr": "Moine", "hp": "49 HP", "ac": "21 (23)", "file": "03-moine-tetsuo-unmoving-rock.html", "optional": false}, {"id": "sorcerer-2", "name": "Seraphin Gold-Grace", "shortName": "Seraphin", "clsFr": "Ensorceleur", "hp": "32 HP", "ac": "17", "file": "04-ensorceleur-seraphin-gold-grace.html", "optional": false}]}, {"num": 3, "slug": "groupe-03-frontiere", "title": "Les Aventuriers de la Frontière", "difficulty": "facile", "diffLabel": "🟢 Facile", "sizeLabel": "5 joueurs", "synergy": "Double mêlée qui offre Pris par surprise (Off-Guard) au Roublard en permanence, avec double filet de sécurité en soins (Prêtre + Ensorceleur Primal).", "members": [{"id": "barbarian-2", "name": "Brynja Bear-Fist", "shortName": "Brynja", "clsFr": "Barbare", "hp": "53 HP", "ac": "20 (22)", "file": "01-barbare-brynja-bear-fist.html", "optional": false}, {"id": "ranger-1", "name": "Faelan Twin-Blade", "shortName": "Faelan", "clsFr": "Rôdeur", "hp": "44 HP", "ac": "20", "file": "02-r-deur-faelan-twin-blade.html", "optional": false}, {"id": "rogue-1", "name": "Kael Shadow-Thread", "shortName": "Kael", "clsFr": "Roublard", "hp": "38 HP", "ac": "20", "file": "03-roublard-kael-shadow-thread.html", "optional": false}, {"id": "cleric-2", "name": "Galdrik Thunder-Hammer", "shortName": "Galdrik", "clsFr": "Prêtre", "hp": "40 HP", "ac": "21 (23)", "file": "04-pr-tre-galdrik-thunder-hammer.html", "optional": false}, {"id": "sorcerer-1", "name": "Pyra Live-Cinder", "shortName": "Pyra", "clsFr": "Ensorceleur", "hp": "33 HP", "ac": "18", "file": "05-ensorceleur-pyra-live-cinder.html", "optional": false}]}, {"num": 4, "slug": "groupe-04-compagnie-equilibree", "title": "La Compagnie Équilibrée", "difficulty": "intermediaire", "diffLabel": "🟡 Intermédiaire", "sizeLabel": "4 ou 5 joueurs", "synergy": "Enseigne la vraie force tactique de PF2e : tenaille (Off-Guard) + Hymne de courage + libération/protection en réaction + sorts arcaniques.", "members": [{"id": "champion-2", "name": "Tarik Chain-Breaker", "shortName": "Tarik", "clsFr": "Champion", "hp": "42 HP", "ac": "20 (22)", "file": "01-champion-tarik-chain-breaker.html", "optional": false}, {"id": "rogue-2", "name": "Brutus Kneecapper", "shortName": "Brutus", "clsFr": "Roublard", "hp": "45 HP", "ac": "20", "file": "02-roublard-brutus-kneecapper.html", "optional": false}, {"id": "bard-1", "name": "Vespera Silver-Voice", "shortName": "Vespera", "clsFr": "Barde", "hp": "38 HP", "ac": "20", "file": "03-barde-vespera-silver-voice.html", "optional": false}, {"id": "sorcerer-3", "name": "Malakor Storm-Scale", "shortName": "Malakor", "clsFr": "Ensorceleur", "hp": "32 HP", "ac": "18", "file": "04-ensorceleur-malakor-storm-scale.html", "optional": false}, {"id": "monk-1", "name": "Kaoru Tiger-Claw", "shortName": "Kaoru", "clsFr": "Moine", "hp": "44 HP", "ac": "21", "file": "05-moine-kaoru-tiger-claw.html", "optional": true}]}, {"num": 5, "slug": "groupe-05-chasseurs-monstres", "title": "Les Chasseurs de Monstres", "difficulty": "intermediaire", "diffLabel": "🟡 Intermédiaire", "sizeLabel": "4 joueurs", "synergy": "Identifie immédiatement les faiblesses (Rôdeur Outwit + Barde Énigme), verrouille le terrain à la hallebarde et foudroie à distance.", "members": [{"id": "ranger-2", "name": "Sylvan & Frost-Fang", "shortName": "Sylvan", "clsFr": "Rôdeur", "hp": "39 HP", "ac": "20", "file": "01-r-deur-sylvan-frost-fang.html", "optional": false}, {"id": "fighter-3", "name": "Lady Isolde the Halberdier", "shortName": "Lady Isolde", "clsFr": "Guerrier", "hp": "39 HP", "ac": "20", "file": "02-guerrier-lady-isolde-the-halberdier.html", "optional": false}, {"id": "druid-3", "name": "Tempesta Sky-Bolt", "shortName": "Tempesta", "clsFr": "Druide", "hp": "33 HP", "ac": "20 (22)", "file": "03-druide-tempesta-sky-bolt.html", "optional": false}, {"id": "bard-3", "name": "Orpheus Lore-Keeper", "shortName": "Orpheus", "clsFr": "Barde", "hp": "33 HP", "ac": "18", "file": "04-barde-orpheus-lore-keeper.html", "optional": false}]}, {"num": 6, "slug": "groupe-06-escouade-urbaine", "title": "L'Escouade Urbaine & Critiques", "difficulty": "intermediaire", "diffLabel": "🟡 Intermédiaire", "sizeLabel": "5 joueurs", "synergy": "Empile Croc-en-jambe, Off-Guard et Hymne de courage pour créer un écart de +3/+4 qui fait pleuvoir les critiques du Pistolero Sniper et du Bretteur.", "members": [{"id": "swashbuckler-3", "name": "Don Rodrigo the Gymnast", "shortName": "Don Rodrigo", "clsFr": "Bretteur", "hp": "44 HP", "ac": "20", "file": "01-bretteur-don-rodrigo-the-gymnast.html", "optional": false}, {"id": "rogue-3", "name": "Lady Mirabelle the Enigma", "shortName": "Lady Mirabelle", "clsFr": "Roublard", "hp": "33 HP", "ac": "20", "file": "02-roublard-lady-mirabelle-the-enigma.html", "optional": false}, {"id": "gunslinger-1", "name": "Silas Lead-Eye", "shortName": "Silas", "clsFr": "Pistolero", "hp": "36 HP", "ac": "20", "file": "03-pistolero-silas-lead-eye.html", "optional": false}, {"id": "bard-2", "name": "Caelum Song-Blade", "shortName": "Caelum", "clsFr": "Barde", "hp": "38 HP", "ac": "20", "file": "04-barde-caelum-song-blade.html", "optional": false}, {"id": "cleric-1", "name": "Sister Thalia Dawn-Spark", "shortName": "Sister Thalia", "clsFr": "Prêtre", "hp": "41 HP", "ac": "17 (19)", "file": "05-pr-tre-sister-thalia-dawn-spark.html", "optional": false}]}, {"num": 7, "slug": "groupe-07-lames-arcaniques", "title": "Les Lames Arcaniques", "difficulty": "avance", "diffLabel": "🟠 Avancé", "sizeLabel": "4 ou 5 joueurs", "synergy": "Exploite toutes les faiblesses ennemies (Thaumaturge + Magus), mais exige une gestion rigoureuse des recharges de Frappe de sort et du placement.", "members": [{"id": "magus-2", "name": "Selene Rune-Aegis", "shortName": "Selene", "clsFr": "Magus", "hp": "43 HP", "ac": "20 (22)", "file": "01-magus-selene-rune-aegis.html", "optional": false}, {"id": "thaumaturge-2", "name": "Mireille Twin-Glass", "shortName": "Mireille", "clsFr": "Thaumaturge", "hp": "33 HP", "ac": "20", "file": "02-thaumaturge-mireille-twin-glass.html", "optional": false}, {"id": "druid-2", "name": "Kaelen Wolf-Claw", "shortName": "Kaelen", "clsFr": "Druide", "hp": "35 HP", "ac": "20 (22)", "file": "03-druide-kaelen-wolf-claw.html", "optional": false}, {"id": "bard-3", "name": "Orpheus Lore-Keeper", "shortName": "Orpheus", "clsFr": "Barde", "hp": "33 HP", "ac": "18", "file": "04-barde-orpheus-lore-keeper.html", "optional": false}, {"id": "champion-1", "name": "Seraphina Sun-Aegis", "shortName": "Seraphina", "clsFr": "Champion", "hp": "47 HP", "ac": "21 (23)", "file": "05-champion-seraphina-sun-aegis.html", "optional": true}]}, {"num": 8, "slug": "groupe-08-maitres-elements", "title": "Les Maîtres des Éléments", "difficulty": "avance", "diffLabel": "🟠 Avancé", "sizeLabel": "4 joueurs", "synergy": "Le Kinétiste (Bois & Terre) assure contrôle et boucliers à volonté pendant que le Bretteur, l'Oracle Cosmos et le Magicien rythment les tours.", "members": [{"id": "kineticist-2", "name": "Sylva Oak-Warden", "shortName": "Sylva", "clsFr": "Kinétiste", "hp": "44 HP", "ac": "19 (21)", "file": "01-kin-tiste-sylva-oak-warden.html", "optional": false}, {"id": "swashbuckler-1", "name": "Esteban Quick-Blade", "shortName": "Esteban", "clsFr": "Bretteur", "hp": "47 HP", "ac": "20", "file": "02-bretteur-esteban-quick-blade.html", "optional": false}, {"id": "oracle-2", "name": "Nyx Black-Star", "shortName": "Nyx", "clsFr": "Oracle", "hp": "33 HP", "ac": "20", "file": "03-oracle-nyx-black-star.html", "optional": false}, {"id": "wizard-1", "name": "Lyra Leaf-Song", "shortName": "Lyra", "clsFr": "Magicien", "hp": "27 HP", "ac": "17", "file": "04-magicien-lyra-leaf-song.html", "optional": false}]}, {"num": 9, "slug": "groupe-09-acier-poudre-malefices", "title": "Acier, Poudre & Maléfices", "difficulty": "avance", "diffLabel": "🟠 Avancé", "sizeLabel": "5 joueurs", "synergy": "Coordination fine entre Overdrive/Unstable, rechargements du Drifter, contrôle à l'allonge, Calice du Thaumaturge et Maléfices de la Sorcière.", "members": [{"id": "inventor-3", "name": "Balthazar Exosuit", "shortName": "Balthazar", "clsFr": "Inventeur", "hp": "40 HP", "ac": "20 (22)", "file": "01-inventeur-balthazar-exosuit.html", "optional": false}, {"id": "gunslinger-3", "name": "Vane Blade-and-Powder", "shortName": "Vane", "clsFr": "Pistolero", "hp": "41 HP", "ac": "20", "file": "02-pistolero-vane-blade-and-powder.html", "optional": false}, {"id": "fighter-3", "name": "Lady Isolde the Halberdier", "shortName": "Lady Isolde", "clsFr": "Guerrier", "hp": "39 HP", "ac": "20", "file": "03-guerrier-lady-isolde-the-halberdier.html", "optional": false}, {"id": "thaumaturge-3", "name": "Alastor Gold-Chalice", "shortName": "Alastor", "clsFr": "Thaumaturge", "hp": "38 HP", "ac": "20", "file": "04-thaumaturge-alastor-gold-chalice.html", "optional": false}, {"id": "witch-3", "name": "Yaga Silent-Snow", "shortName": "Yaga", "clsFr": "Sorcière", "hp": "27 HP", "ac": "18", "file": "05-sorci-re-yaga-silent-snow.html", "optional": false}]}, {"num": 10, "slug": "groupe-10-cercle-strateges", "title": "Le Cercle des Stratèges", "difficulty": "difficile", "diffLabel": "🔴 Difficile", "sizeLabel": "4 ou 5 joueurs", "synergy": "L'Alchimiste et l'Oracle posent faiblesses et malus, la Sorcière Resentment prolonge les états sur les boss, et l'Enquêteur voit son d20 avant d'agir.", "members": [{"id": "alchemist-2", "name": "Zara Blackpowder", "shortName": "Zara", "clsFr": "Alchimiste", "hp": "36 HP", "ac": "20", "file": "01-alchimiste-zara-blackpowder.html", "optional": false}, {"id": "investigator-1", "name": "Inspector Dorian Valmont", "shortName": "Inspector Dorian", "clsFr": "Enquêteur", "hp": "35 HP", "ac": "20", "file": "02-enqu-teur-inspector-dorian-valmont.html", "optional": false}, {"id": "witch-1", "name": "Morwenna the Resentful", "shortName": "Morwenna", "clsFr": "Sorcière", "hp": "32 HP", "ac": "18", "file": "03-sorci-re-morwenna-the-resentful.html", "optional": false}, {"id": "oracle-1", "name": "Solene Ember-Heart", "shortName": "Solene", "clsFr": "Oracle", "hp": "41 HP", "ac": "20", "file": "04-oracle-solene-ember-heart.html", "optional": false}, {"id": "summoner-1", "name": "Talia & Fang (Beast Eidolon)", "shortName": "Talia", "clsFr": "Invocateur", "hp": "48 HP", "ac": "17", "file": "05-invocateur-talia-fang.html", "optional": true}]}, {"num": 11, "slug": "groupe-11-occultistes-esprits", "title": "Les Occultistes & Esprits", "difficulty": "difficile", "diffLabel": "🔴 Difficile", "sizeLabel": "4 joueurs", "synergy": "Chaque PJ pilote un système unique (Apparitions quotidiennes, Unleash Psyche, Act Together à 2 corps, Esoterica) avec un plafond tactique massif.", "members": [{"id": "animist-1", "name": "Yuna Mist-Dancer", "shortName": "Yuna", "clsFr": "Animiste", "hp": "33 HP", "ac": "20", "file": "01-animiste-yuna-mist-dancer.html", "optional": false}, {"id": "psychic-2", "name": "Sora Thermal-Wave", "shortName": "Sora", "clsFr": "Psychique", "hp": "27 HP", "ac": "18", "file": "02-psychique-sora-thermal-wave.html", "optional": false}, {"id": "summoner-2", "name": "Cyrus & Aurelia (Angel Eidolon)", "shortName": "Cyrus", "clsFr": "Invocateur", "hp": "44 HP", "ac": "17", "file": "03-invocateur-cyrus-aurelia.html", "optional": false}, {"id": "thaumaturge-1", "name": "Van Helsing the Esoteric", "shortName": "Van Helsing", "clsFr": "Thaumaturge", "hp": "38 HP", "ac": "20", "file": "04-thaumaturge-van-helsing-the-esoteric.html", "optional": false}]}, {"num": 12, "slug": "groupe-12-artificiers-preparateurs", "title": "L'Escouade d'Artificiers & Préparateurs", "difficulty": "difficile", "diffLabel": "🔴 Difficile", "sizeLabel": "5 joueurs", "synergy": "Préparation matinale chirurgicale : mutagènes, substitution de sorts, médecine légale, Ikons divins de l'Exemplar et malédiction de l'Oracle de Vie.", "members": [{"id": "alchemist-3", "name": "Malcor Sweet-Venom", "shortName": "Malcor", "clsFr": "Alchimiste", "hp": "45 HP", "ac": "20", "file": "01-alchimiste-malcor-sweet-venom.html", "optional": false}, {"id": "wizard-2", "name": "Aldous the Prepared", "shortName": "Aldous", "clsFr": "Magicien", "hp": "35 HP", "ac": "18", "file": "02-magicien-aldous-the-prepared.html", "optional": false}, {"id": "investigator-2", "name": "Dr. Clara Scalpel", "shortName": "Dr. Clara", "clsFr": "Enquêteur", "hp": "36 HP", "ac": "19", "file": "03-enqu-teur-dr-clara-scalpel.html", "optional": false}, {"id": "exemplar-2", "name": "Valeria the Invincible", "shortName": "Valeria", "clsFr": "Exemplar", "hp": "49 HP", "ac": "20 (22)", "file": "04-exemplar-valeria-the-invincible.html", "optional": false}, {"id": "oracle-3", "name": "Celeste Life-Blood", "shortName": "Celeste", "clsFr": "Oracle", "hp": "47 HP", "ac": "18 (20)", "file": "05-oracle-celeste-life-blood.html", "optional": false}]}];
+const GOBLINS = [["Berserker", "Barbare (Giant Instinct)", "fiche-berserker.html", "48 Points de vie • Classe d'armure 21"], ["Croqueacier", "Guerrier (Razortooth)", "fiche-croqueacier.html", "42 Points de vie • Classe d'armure 20"], ["Danceguerre", "Barde (Trickster)", "fiche-danceguerre.html", "37 Points de vie • Classe d'armure 19"], ["Forgelame", "Runesmith (Irongut)", "fiche-forgelame.html", "33 Points de vie • Classe d'armure 20/22"], ["Pyrochaman", "Oracle (Flames)", "fiche-pyrochaman.html", "33 Points de vie • Classe d'armure 17"], ["Traqueur", "Rôdeur (Outwit)", "fiche-traqueur.html", "39 Points de vie • Classe d'armure 20/22"]];
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "light";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    const btn = document.getElementById("themeBtn");
+    if (btn) btn.textContent = clean === "dark" ? "☀ Parchemin" : "🌙 Ardoise";
+  };
+  applyTheme(getTheme());
+  const LABELS_KEY = "pf2e-labels";
+  const getLabelMode = () => {
+    try { const m = localStorage.getItem(LABELS_KEY); if (m === "abbr" || m === "full") return m; } catch(e) {}
+    return "full";
+  };
+  const setLabelMode = mode => {
+    const clean = mode === "abbr" ? "abbr" : "full";
+    try { localStorage.setItem(LABELS_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  const T = (full, short) => (getLabelMode() === "abbr" ? short : full);
+  document.getElementById("themeBtn").addEventListener("click", () => applyTheme(getTheme() === "dark" ? "light" : "dark"));
+
+  let activeDiff = "all";
+  const FILTER_DEFS = [
+    ["all", "Tous (13 groupes • 62 fiches)"],
+    ["facile", "🟢 Facile (3 groupes)"],
+    ["intermediaire", "🟡 Intermédiaire (3 groupes)"],
+    ["avance", "🟠 Avancé (3 groupes)"],
+    ["difficile", "🔴 Difficile (3 groupes)"],
+    ["gobelins", "🎲 Équipe Gobelins (6 fiches)"]
+  ];
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function render() {
+    document.getElementById("filters").innerHTML = FILTER_DEFS.map(([k, lbl]) =>
+      `<button type="button" class="btn ${activeDiff === k ? "active" : ""}" data-diff="${k}">${lbl}</button>`
+    ).join("");
+    document.querySelectorAll("[data-diff]").forEach(b => b.addEventListener("click", () => {
+      activeDiff = b.getAttribute("data-diff");
+      render();
+    }));
+
+    const cards = [];
+    PARTIES.forEach(p => {
+      if (activeDiff !== "all" && activeDiff !== p.difficulty) return;
+      cards.push(`
+        <article class="party-card">
+          <div class="party-head">
+            <h2 class="party-title">#${p.num} — ${esc(p.title)}</h2>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <span class="pill">${esc(p.diffLabel)}</span>
+              <span class="pill pill-gold">${esc(p.sizeLabel)}</span>
+            </div>
+          </div>
+          <p class="synergy">${esc(p.synergy)}</p>
+          <div class="member-list">
+            ${p.members.map(m => `
+              <a class="member-link" href="./groupes/${p.slug}/${m.file}">
+                <span class="member-name">${esc(m.name)}${m.optional ? ` <span class="member-opt">(5e joueur)</span>` : ""}</span>
+                <span class="member-meta">${esc(m.clsFr)} • ${esc(String(m.hp).replace("HP", "Points de vie"))} • Classe d'armure ${esc(m.ac)}</span>
+              </a>`).join("")}
+          </div>
+        </article>`);
+    });
+
+    if (activeDiff === "all" || activeDiff === "gobelins") {
+      cards.push(`
+        <article class="party-card">
+          <div class="party-head">
+            <h2 class="party-title">🎲 Équipe Gobelins Niveau 3 (Fiches personnalisées)</h2>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <span class="pill">🎲 6 Gobelins</span>
+              <span class="pill pill-gold">4 à 6 PJ</span>
+            </div>
+          </div>
+          <p class="synergy">Ton équipe de 6 Gobelins personnalisés avec toggles de classe interactifs (Rage, Proie Outwit, Cursebound, Hymne de courage, Répertoire Runesmith) et descriptions 100 % en français.</p>
+          <div class="member-list">
+            ${GOBLINS.map(g => `
+              <a class="member-link" href="./${g[2]}">
+                <span class="member-name">${esc(g[0])}</span>
+                <span class="member-meta">${esc(g[1])} • ${esc(g[3])}</span>
+              </a>`).join("")}
+          </div>
+        </article>`);
+    }
+
+    document.getElementById("grid").innerHTML = cards.join("");
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

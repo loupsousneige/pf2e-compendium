@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Déchu et Mourant — Fiche de Boss (One-Shot : Le Noble Disparu)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --solar:#b45309; --solar-soft:rgba(180,83,9,.11); --solar-border:rgba(180,83,9,.42);
+  --ok:#047857; --warn:#b45309; --danger:#b91c1c; --info:#0369a1;
+  --map1:#065f46; --map2:#92400e; --map3:#991b1b;
+  --note-bg:rgba(180,130,40,.11); --note-bd:rgba(160,115,35,.38); --note-fg:#5c3d0e;
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --solar:#f59e0b; --solar-soft:rgba(245,158,11,.15); --solar-border:rgba(245,158,11,.45);
+  --ok:#34d399; --warn:#fbbf24; --danger:#f87171; --info:#38bdf8;
+  --map1:#6ee7b7; --map2:#fcd34d; --map3:#fca5a5;
+  --note-bg:rgba(216,154,88,.10); --note-bd:rgba(216,154,88,.35); --note-fg:#f5d09c;
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1080px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.btn-solar{background:var(--solar-soft); border-color:var(--solar-border); color:var(--solar); font-weight:700}
+.btn-danger{background:rgba(185,28,28,.12); border-color:rgba(185,28,28,.45); color:var(--danger); font-weight:700}
+.btn-ok{background:rgba(4,120,87,.12); border-color:rgba(4,120,87,.45); color:var(--ok); font-weight:700}
+.btn-xs{font-size:11px; padding:4px 8px; border-radius:6px}
+
+input,textarea{
+  font:inherit; color:var(--ink); background:var(--card-alt);
+  border:1px solid var(--border); border-radius:8px; padding:5px 8px;
+}
+input:focus,textarea:focus{outline:none; border-color:var(--gold)}
+input[type=number]{width:4.4em; font-variant-numeric:tabular-nums; text-align:center}
+textarea{width:100%; min-height:96px; resize:vertical}
+
+main{max-width:1080px; margin:0 auto; padding:20px 16px 64px}
+
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 58%, var(--solar-soft) 100%);
+  border:1px solid var(--solar-border); border-radius:16px;
+  padding:20px 22px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+.hero-top{display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:14px}
+.badge-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.trait{
+  display:inline-flex; align-items:center; font-size:10.5px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.04em; padding:2px 7px; border-radius:5px;
+  color:#fff8e7; background:#7f1d1d; border:1px solid #b48332;
+}
+.trait-unique{background:#581c87; border-color:#c084fc}
+.trait-holy{background:#92400e; border-color:#f59e0b}
+.pill{
+  display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700;
+  padding:3px 9px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
+}
+.pill-solar{background:var(--solar-soft); border-color:var(--solar-border); color:var(--solar)}
+h1{
+  margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.65rem,3.4vw,2.3rem); font-weight:800; color:var(--ink-strong);
+}
+.hero-sub{margin:5px 0 0; color:var(--ink-soft); font-size:13.5px; max-width:780px}
+
+/* Mode Selector */
+.mode-bar{
+  background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:11px 14px; margin-bottom:16px; box-shadow:var(--shadow);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.mode-btns{display:flex; flex-wrap:wrap; gap:6px}
+
+/* Combat Dashboard */
+.dash{display:grid; grid-template-columns:repeat(12,1fr); gap:10px; margin-bottom:16px}
+.stat-card{
+  min-width:0; background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:6px;
+  box-shadow:var(--shadow);
+}
+.span-5{grid-column:span 5}
+.span-4{grid-column:span 4}
+.span-3{grid-column:span 3}
+.span-2{grid-column:span 2}
+@media (max-width:880px){.span-5,.span-4,.span-3,.span-2{grid-column:span 6}}
+@media (max-width:540px){.span-5,.span-4,.span-3,.span-2{grid-column:span 12}}
+.stat-lbl{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--mute)}
+.stat-val{font-family:Cinzel,Georgia,serif; font-size:1.5rem; font-weight:800; color:var(--ink-strong); line-height:1.15}
+.stat-sub{font-size:11.5px; color:var(--mute)}
+.hp-bar-wrap{height:8px; background:var(--bg-deep); border-radius:999px; overflow:hidden; border:1px solid var(--border)}
+.hp-bar{height:100%; background:var(--ok); transition:width .2s, background .2s}
+.hp-controls{display:flex; flex-wrap:wrap; align-items:center; gap:5px}
+.hp-input{font-size:1.25rem; font-weight:800; width:3.8em !important; font-family:Cinzel,Georgia,serif; padding:2px 6px}
+
+.cond-strip{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
+  padding:10px 14px; margin-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+}
+.cond-chip{
+  font-size:11.5px; font-weight:600; padding:4px 9px; border-radius:999px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--mute); transition:.15s;
+}
+.cond-chip:hover{border-color:var(--gold); color:var(--ink)}
+.cond-chip.on{background:rgba(185,28,28,.16); border-color:var(--danger); color:var(--danger); font-weight:700}
+
+.card{
+  min-width:0; background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:15px 17px; margin-bottom:16px; box-shadow:var(--shadow);
+}
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.15rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 12px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.grid-6{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.grid-6.is-abbr{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:780px){.grid-2,.grid-3{grid-template-columns:1fr}}
+@media (max-width:460px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cond-group{display:inline-flex; align-items:center; gap:3px; white-space:nowrap}
+
+.mini-box{
+  min-width:0; background:var(--card-alt); border:1px solid var(--border); border-radius:10px;
+  padding:9px 8px; text-align:center; overflow-wrap:break-word;
+}
+.mini-box .k{font-size:11px; color:var(--mute); text-transform:uppercase; font-weight:700}
+.mini-box .v{font-family:Cinzel,Georgia,serif; font-size:1.3rem; font-weight:800; color:var(--ink-strong); margin:2px 0}
+.mini-box .s{font-size:11px; color:var(--mute)}
+
+.pf-act{
+  display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px; font-weight:800; padding:1px 6px; border-radius:5px;
+  color:var(--gold-bright); background:var(--gold-soft); border:1px solid var(--gold-border);
+  white-space:nowrap;
+}
+.entry-card{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px;
+  padding:12px 14px; display:flex; flex-direction:column; gap:6px;
+}
+.entry-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px}
+.entry-title{font-weight:700; color:var(--ink-strong); font-size:14px}
+.entry-desc{font-size:13px; color:var(--ink-soft); line-height:1.52; margin:0}
+
+.map-pills{display:inline-flex; gap:4px; flex-wrap:wrap}
+.map-pill{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; font-weight:700;
+  padding:2px 6px; border-radius:6px; background:var(--card); border:1px solid var(--border);
+}
+.map-1{color:var(--map1)}
+.map-2{color:var(--map2)}
+.map-3{color:var(--map3)}
+
+.alert-box{
+  border-radius:11px; padding:11px 14px; font-size:13px; line-height:1.5; margin-top:10px;
+  background:var(--note-bg); border:1px solid var(--note-bd); color:var(--note-fg);
+}
+.alert-danger{
+  background:rgba(185,28,28,.10); border:1px solid rgba(185,28,28,.4); color:var(--danger);
+}
+.alert-ok{
+  background:rgba(4,120,87,.10); border:1px solid rgba(4,120,87,.4); color:var(--ok);
+}
+
+.chain-card{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px;
+  padding:11px 13px; display:flex; flex-direction:column; gap:7px;
+}
+.chain-card.broken{border-color:var(--ok); opacity:.82}
+
+.quote{
+  border-left:3px solid var(--solar); padding:8px 12px; margin:0;
+  background:var(--card-alt); border-radius:0 8px 8px 0; font-style:italic;
+  font-size:13px; color:var(--ink-soft);
+}
+
+
+.ref-link{cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px; transition:.12s}
+.ref-link:hover{color:var(--gold-bright) !important; text-decoration-style:solid}
+.ref-clickable{cursor:pointer; transition:transform .12s, border-color .12s}
+.ref-clickable:hover{transform:translateY(-1px); border-color:var(--gold) !important}
+.ref-modal-bg{
+  position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.62); backdrop-filter:blur(3px);
+  display:none; align-items:center; justify-content:center; padding:16px;
+}
+.ref-modal-bg.open{display:flex}
+.ref-modal{
+  background:var(--card); color:var(--ink); border:1px solid var(--gold-border);
+  border-radius:16px; max-width:520px; width:100%; padding:18px 20px; box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.ref-modal-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px}
+.ref-modal-cat{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--gold-bright)}
+.ref-modal-title{margin:2px 0 0; font-family:Cinzel,Georgia,serif; font-size:1.25rem; color:var(--ink-strong)}
+.ref-modal-desc{font-size:13.5px; color:var(--ink-soft); line-height:1.58; margin:10px 0 14px}
+.ref-modal-links{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; border-top:1px solid var(--border); padding-top:12px}
+
+@media print{
+  @page{margin:11mm; size:A4}
+  body{background:#fff !important; color:#111 !important; font-size:10.5pt}
+  .topbar,.no-print,.hp-controls,.cond-strip,.mode-bar{display:none !important}
+  main{max-width:100%; padding:0}
+  .hero,.card,.stat-card,.entry-card,.mini-box,.chain-card{
+    background:#fff !important; color:#111 !important; border:1px solid #bbb !important;
+    box-shadow:none !important; break-inside:avoid;
+  }
+  h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
+  .hero-sub,.stat-lbl,.stat-sub,.entry-desc,.quote{color:#222 !important}
+  .trait,.pf-act,.pill,.map-pill{background:#f5f5f5 !important; color:#111 !important; border:1px solid #999 !important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en": "Strength", "desc": "Mesure ta puissance physique. Détermine tes jets d'attaque et de dégâts au corps à corps (sauf armes Finesse pour l'attaque), les manœuvres d'Athlétisme (Empoigner, Croc-en-jambe, Pousser, Escalader) et ta capacité de charge (Encombrement).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "dex": {"cat": "Caractéristique", "title": "Dextérité (Dexterity)", "en": "Dexterity", "desc": "Mesure ton agilité, ton équilibre et tes réflexes. Détermine ta Classe d'Armure (jusqu'au Cap Dex de ton armure), tes jets de Réflexes, les attaques à distance et Finesse, ainsi qu'Acrobaties, Discrétion et Vol.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "con": {"cat": "Caractéristique", "title": "Constitution (Constitution)", "en": "Constitution", "desc": "Mesure ton endurance et ta vitalité. Ajoute directement ton modificateur à tes Points de Vie à CHAQUE niveau et régit tes jets de sauvegarde de Vigueur (contre poisons, maladies, effets physiques et mort).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "int": {"cat": "Caractéristique", "title": "Intelligence (Intelligence)", "en": "Intelligence", "desc": "Mesure ton raisonnement, ta mémoire et ton érudition. Donne des compétences qualifiées et langues bonus, régit Arcanes, Artisanat, Occultisme, Société et toutes les Connaissances (Lores), ainsi que la magie des Magiciens/Sorcières/Runesmiths/Alchimistes.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "wis": {"cat": "Caractéristique", "title": "Sagesse (Wisdom)", "en": "Wisdom", "desc": "Mesure ton intuition, ta vigilance et ta force mentale. Régit la Perception (et donc la plupart des jets d'Initiative !), les jets de Volonté, ainsi que Médecine, Nature, Religion et Survie.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "cha": {"cat": "Caractéristique", "title": "Charisme (Charisma)", "en": "Charisma", "desc": "Mesure ta présence, ta force de personnalité et ton éloquence. Régit Diplomatie, Duperie, Intimidation (Démoraliser !) et Représentation, ainsi que la magie des Bardes, Ensorceleurs, Oracles, Invocateurs et Thaumaturges.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "fort": {"cat": "Jet de sauvegarde", "title": "Vigueur (Fortitude — Con)", "en": "Fortitude", "desc": "Résistance physique du corps : utilisé contre les poisons, maladies, dégâts de froid/nécrotique, paralysies physiques, drain de vie et effets qui altèrent le corps.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "ref": {"cat": "Jet de sauvegarde", "title": "Réflexes (Reflex — Dex)", "en": "Reflex", "desc": "Vitesse d'esquive : utilisé contre les explosions (Boule de feu, Sursaut solaire), souffles, pièges mécaniques et effets de zone. Souvent une sauvegarde basique (0 / demi / pleins / doubles dégâts).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "will": {"cat": "Jet de sauvegarde", "title": "Volonté (Will — Sag)", "en": "Will", "desc": "Solidité de l'esprit : utilisé contre la Peur (Terreur, Démoraliser), les charmes, illusions, effets mentaux et contrôles d'esprit.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "perception": {"cat": "Sens & Initiative", "title": "Perception (Sag)", "en": "Perception", "desc": "Sert par défaut pour lancer l'Initiative au début d'un combat, Chercher [1] des créatures cachées ou des pièges, et Détecter un mensonge (Sense Motive).", "local": "dictionnaire_mj_pf2e.html", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2405"}, "acrobatics": {"cat": "Compétence (Dex)", "title": "Acrobaties (Acrobatics)", "en": "Acrobatics", "desc": "Actions clés : Traverser en roulade [1] (Tumble Through : passe à travers la case d'un ennemi vs DD Réflexes), Garder l'équilibre [1], Se faufiler, Échapper [1] (Escape) à une empoignade.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=34"}, "arcana": {"cat": "Compétence (Int)", "title": "Arcanes (Arcana)", "en": "Arcana", "desc": "Actions clés : Se souvenir [1] (Recall Knowledge) sur les Bêtes, Créatures artificielles (Constructs), Dragons et phénomènes arcaniques ; Identifier la magie ; Apprendre un sort.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=35"}, "athletics": {"cat": "Compétence (For)", "title": "Athlétisme (Athletics)", "en": "Athletics", "desc": "Actions clés en combat (trait Attaque → compte dans le Malus d'attaques multiples !) : Empoigner [1] (Grapple vs DD Vig), Croc-en-jambe [1] (Trip vs DD Réf → À terre !), Pousser [1] (Shove vs DD Vig), Désarmer [1], Escalader, Nager, Sauter.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=36"}, "crafting": {"cat": "Compétence (Int)", "title": "Artisanat (Crafting)", "en": "Crafting", "desc": "Actions clés : Réparer un bouclier ou objet brisé (10 min, ou 1 min avec Réparation rapide), Fabriquer objets/alchimie/runes, Se souvenir [1] sur les Constructs et mécanismes.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=37"}, "deception": {"cat": "Compétence (Cha)", "title": "Duperie (Deception)", "en": "Deception", "desc": "Actions clés : Feinter [1] (Feint vs DD Perception → ennemi Pris par surprise contre ta prochaine attaque en mêlée !), Créer une diversion [1] (pour te cacher), Mentir, Se déguiser.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=38"}, "diplomacy": {"cat": "Compétence (Cha)", "title": "Diplomatie (Diplomacy)", "en": "Diplomacy", "desc": "Actions clés : Faire bonne impression (1 min), Solliciter [1] une faveur ou négociation, Recueillir des informations en ville (2 heures).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=39"}, "intimidation": {"cat": "Compétence (Cha)", "title": "Intimidation (Intimidation)", "en": "Intimidation", "desc": "Action reine en combat : Démoraliser [1] (vs DD Volonté à 30 ft, pas de MAP !) → inflige Effrayé 1 (Effrayé 2 sur critique), soit -1/-2 à TOUS les jets et la CA de la cible ! Aussi Contraindre (Coerce) hors combat.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=40"}, "medicine": {"cat": "Compétence (Sag)", "title": "Médecine (Medicine)", "en": "Medicine", "desc": "Indispensable dans PF2e ! Soigner les blessures (10 min, DD 15 → 2d8 PV, retire Blessé !), Premiers secours [2] (stabiliser un allié mourant), et Médecine de combat [1] (avec le don) pour soigner en plein combat.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=42"}, "nature": {"cat": "Compétence (Sag)", "title": "Nature (Nature)", "en": "Nature", "desc": "Actions clés : Se souvenir [1] sur les Animaux, Bêtes, Fées, Champignons, Leshys et Plantes ; Diriger un animal [1] ; Identifier la magie primale.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=43"}, "occultism": {"cat": "Compétence (Int)", "title": "Occultisme (Occultism)", "en": "Occultism", "desc": "Actions clés : Se souvenir [1] sur les Aberrations, Esprits, Vases (Oozes), Ombres et plans astraux/éthérés ; Identifier la magie occulte ; Déchiffrer des textes ésotériques.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=44"}, "performance": {"cat": "Compétence (Cha)", "title": "Représentation (Performance)", "en": "Performance", "desc": "Actions clés : Représenter [1] (chants, danses, musique), alimenter les compositions et Contre-représentation du Barde, Chant gobelin [1], et Gagner sa vie.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=45"}, "religion": {"cat": "Compétence (Sag)", "title": "Religion (Religion)", "en": "Religion", "desc": "Actions clés : Se souvenir [1] sur les Célestes (Anges, Solars !), Fiélons (Démons, Daemons, Diables), Morts-vivants et Veilleurs ; Identifier la magie divine.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=46"}, "society": {"cat": "Compétence (Int)", "title": "Société (Society)", "en": "Society", "desc": "Actions clés : Se souvenir [1] sur les Humanoïdes, l'histoire, la noblesse et les lois ; Déchiffrer un écrit ; Créer un faux document ; Subsistance urbaine.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=47"}, "stealth": {"cat": "Compétence (Dex)", "title": "Discrétion (Stealth)", "en": "Stealth", "desc": "Actions clés : Se cacher [1] (Hide vs Perception), Se faufiler [1] (Sneak à demi-vitesse tout en restant non détecté), Dissimuler un objet, Éviter d'être repéré (Initiative en Discrétion !).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=48"}, "survival": {"cat": "Compétence (Sag)", "title": "Survie (Survival)", "en": "Survival", "desc": "Actions clés : Pister une créature (Track), S'orienter, Subsister en milieu sauvage, Couvrir des traces.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=49"}, "thievery": {"cat": "Compétence (Dex)", "title": "Vol (Thievery)", "en": "Thievery", "desc": "Actions clés : Crocheter une serrure [2], Désamorcer un dispositif / piège [2], Escamoter (Palm an Object), Voler à la tire.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=50"}, "off-guard": {"cat": "Condition", "title": "Pris par surprise (Off-Guard)", "en": "Off-Guard", "desc": "Ex-Pris au dépourvu (Flat-Footed) : malus de circonstance de -2 à la CA ! Déclenché par la tenaille (flanking), À terre, Empoigné, Feinter ou attaquer en étant Caché.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=58"}, "frightened": {"cat": "Condition", "title": "Effrayé X (Frightened)", "en": "Frightened", "desc": "Malus de statut de -X à TOUS tes jets et DD (attaques, CA, sauvegardes, compétences, DD de sorts !). Diminue automatiquement de 1 à la fin de chacun de tes tours.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=76"}, "prone": {"cat": "Condition", "title": "À terre (Prone)", "en": "Prone", "desc": "Tu es Pris par surprise (-2 CA) et subis un malus de circonstance de -2 aux jets d'attaque. Se relever coûte 1 action [1] avec le trait Mouvement (déclenche Frappe réactive !).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=88"}, "clumsy": {"cat": "Condition", "title": "Maladroit X (Clumsy)", "en": "Clumsy", "desc": "Malus de statut de -X à tous les jets et DD basés sur la Dextérité : CA, Réflexes, attaques à distance/Finesse, Acrobaties, Discrétion et Vol.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=61"}, "enfeebled": {"cat": "Condition", "title": "Affaibli X (Enfeebled)", "en": "Enfeebled", "desc": "Malus de statut de -X aux jets et DD basés sur la Force : attaques au corps à corps (Force), dégâts au corps à corps (Force) et Athlétisme.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=71"}, "slowed": {"cat": "Condition", "title": "Ralenti X (Slowed)", "en": "Slowed", "desc": "Au début de ton tour, tu gagnes X actions de moins que la normale (Ralenti 1 = 2 actions au lieu de 3). Extrêmement fort contre un boss solo !", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=92"}, "stunned": {"cat": "Condition", "title": "Étourdi X (Stunned)", "en": "Stunned", "desc": "Tu ne peux pas agir (ni utiliser de réactions) et perds X actions au début de ton tour (Étourdi 1 consomme 1 action puis disparaît).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=93"}, "dazzled": {"cat": "Condition", "title": "Ébloui (Dazzled)", "en": "Dazzled", "desc": "Toutes les créatures et objets sont Masqués (Concealed) pour toi : tu dois réussir un test plat DD 5 avant de cibler quelqu'un, sinon ton attaque ou sort cible échoue !", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=65"}, "blinded": {"cat": "Condition", "title": "Aveuglé (Blinded)", "en": "Blinded", "desc": "Tu ne vois plus rien : toutes les cibles sont Cachées (test plat DD 11 pour toucher !), le terrain est difficile pour toi, et tu rates automatiquement les tests de Perception visuels.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=59"}, "grabbed": {"cat": "Condition", "title": "Empoigné (Grabbed)", "en": "Grabbed", "desc": "Tu es Immobilisé (ne peux plus te déplacer) et Pris par surprise (-2 CA). Toute action avec le trait Manipulation exige un test plat DD 5 pour ne pas être perdue !", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=77"}, "persistent": {"cat": "Condition", "title": "Dégâts persistants (Persistent Damage)", "en": "Persistent Damage", "desc": "À la fin de chacun de tes tours, tu subis ces dégâts (ex. 2d4 feu), puis tu fais un test plat DD 15 pour les stopper (DD 10 si un allié t'aide ou méthode adaptée).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=86"}, "wounded": {"cat": "Condition", "title": "Blessé X (Wounded)", "en": "Wounded", "desc": "Augmente de +1 chaque fois que tu reviens de 0 PV. La prochaine fois que tu tombes à 0 PV, tu commences avec une gravité accrue (+X). Se retire entièrement avec Soigner les blessures (Médecine) ou en remontant PV pleins + 10 min de repos.", "local": "guide_nouveau_mj_pf2e.html#soins-mort", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=99"}, "unique": {"cat": "Trait (Rareté)", "title": "Unique", "en": "Unique", "desc": "Entité singulière dans le monde : DD de Recall Knowledge majoré de +10 selon la règle stricte (le MJ peut l'assouplir pour un boss narratif).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=723"}, "large": {"cat": "Trait (Taille)", "title": "Grande (Large)", "en": "Large", "desc": "Occupe un espace de 2×2 cases (10 ft × 10 ft) sur la grille tactique et dispose souvent d'une allonge de 10 pieds.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2367"}, "angel": {"cat": "Trait (Créature)", "title": "Ange (Angel)", "en": "Angel", "desc": "Messager céleste des plans supérieurs (Nirvana). Identifié via Religion ; porte presque toujours Céleste + Holy et Faiblesse Unholy.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=532"}, "celestial": {"cat": "Trait (Créature)", "title": "Céleste (Celestial)", "en": "Celestial", "desc": "Créature extraplanaire des plans bienveillants (Anges, Archons, Azatas). Identifiée avec Religion ; typiquement sanctifiée Holy.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=552"}, "holy": {"cat": "Trait (Sanctification)", "title": "Sacré (Holy)", "en": "Holy", "desc": "Sanctification Remaster : déclenche les faiblesses Holy des Fiélons (Démons, Daemons, Diables) et de nombreux Morts-vivants !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=517"}, "unholy": {"cat": "Trait (Sanctification)", "title": "Impie (Unholy)", "en": "Unholy", "desc": "Sanctification Remaster : déclenche les faiblesses Unholy des Célestes (comme le Solar !) et des Champions/Prêtres sacrés.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=521"}, "fire": {"cat": "Trait (Élément)", "title": "Feu (Fire)", "en": "Fire", "desc": "Effet infligeant des dégâts de feu ou manipulant les flammes. Déclenche les faiblesses/résistances au Feu (et la synergie Brûle tout ! / Aura incendiaire).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=604"}, "light": {"cat": "Trait (Magie)", "title": "Lumière (Light)", "en": "Light", "desc": "Effet lumineux qui peut dissiper ou contrer les effets de Ténèbres (Darkness) de rang inférieur ou égal.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=640"}, "concentrate": {"cat": "Trait (Action)", "title": "Concentrer (Concentrate)", "en": "Concentrate", "desc": "Exige une attention mentale : impossible à utiliser en Rage (sauf exceptions comme Démoraliser/Chercher) et perturbé par Fasciné.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=561"}, "manipulate": {"cat": "Trait (Action)", "title": "Manipulation (Manipulate)", "en": "Manipulate", "desc": "Exige un geste physique : déclenche Frappe réactive (Reactive Strike) des ennemis à portée, et exige un test plat DD 5 si tu es Empoigné !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=645"}, "versatile": {"cat": "Trait (Arme)", "title": "Polyvalente (Versatile)", "en": "Versatile", "desc": "Permet de choisir un second type de dégâts (ex. Versatile P = perforant au lieu de tranchant) à chaque attaque pour contourner les résistances.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=724"}, "agile": {"cat": "Trait (Arme)", "title": "Agile", "en": "Agile", "desc": "Réduit le malus d'attaques multiples (MAP) à -4 sur la 2e attaque et -8 sur la 3e+ (au lieu de -5 / -10) !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=526"}, "finesse": {"cat": "Trait (Arme)", "title": "Finesse", "en": "Finesse", "desc": "Permet d'utiliser ta Dextérité à la place de ta Force sur le jet d'attaque (les dégâts restent basés sur la Force, sauf Roublard Voleur).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=602"}, "backstabber": {"cat": "Trait (Arme)", "title": "Sournoise (Backstabber)", "en": "Backstabber", "desc": "Ajoute +1 dégât de précision (+2 avec une rune de puissance +3) lorsque la cible est Prise par surprise (Off-Guard).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=541"}, "reach": {"cat": "Trait (Arme)", "title": "Allonge (Reach)", "en": "Reach", "desc": "Augmente ta portée de mêlée de +5 pieds (généralement 10 pieds / 3 m) : permet de frapper et déclencher Frappe réactive à distance sûre !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=684"}, "deadly": {"cat": "Trait (Arme)", "title": "Mortelle (Deadly)", "en": "Deadly", "desc": "Sur un coup critique, ajoute un dé de dégâts supplémentaire (ex. Deadly d8 → +1d8 après doublement des dégâts normaux !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=570"}, "fatal": {"cat": "Trait (Arme)", "title": "Fatale (Fatal)", "en": "Fatal", "desc": "Sur un coup critique, TOUS les dés d'arme passent au dé indiqué (ex. d6 → d10), puis on ajoute encore 1 dé bonus après doublement !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=597"}, "two-hand": {"cat": "Trait (Arme)", "title": "Deux mains (Two-Hand)", "en": "Two-Hand", "desc": "Arme utilisable à 1 main (avec bouclier) ou à 2 mains pour passer à un dé de dégâts supérieur (ex. Épée bâtarde d8 → d12).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=718"}, "sweep": {"cat": "Trait (Arme)", "title": "Balayage (Sweep)", "en": "Sweep", "desc": "Bonus de circonstance de +1 au jet d'attaque si tu as déjà attaqué une autre créature différente pendant ce tour.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=708"}, "shove": {"cat": "Trait (Arme)", "title": "Bousculade (Shove)", "en": "Shove", "desc": "Permet d'utiliser l'action Pousser (Athlétisme) avec cette arme même sans main libre, en ajoutant son bonus d'objet.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=693"}, "trip": {"cat": "Trait (Arme)", "title": "Croc-en-jambe (Trip)", "en": "Trip", "desc": "Permet de faire un Croc-en-jambe (Athlétisme) avec cette arme sans main libre (et à 10 ft si l'arme a Allonge !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=716"}, "parry": {"cat": "Trait (Arme)", "title": "Parade (Parry)", "en": "Parry", "desc": "Action [1] : positionne l'arme défensivement pour gagner +1 circonstance à la CA jusqu'au début de ton prochain tour.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=667"}, "forceful": {"cat": "Trait (Arme)", "title": "Puissante (Forceful)", "en": "Forceful", "desc": "Ajoute +1 dégât de circonstance par dé d'arme sur la 2e attaque du tour, et +2 par dé sur la 3e+ attaque.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=611"}, "unarmed": {"cat": "Trait (Attaque)", "title": "Mains nues (Unarmed)", "en": "Unarmed", "desc": "Attaque naturelle (mâchoires, poings, griffes) qui ne nécessite pas d'arme tenue et ne peut pas être désarmée.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=719"}, "splash": {"cat": "Trait (Alchimie)", "title": "Éclaboussure (Splash)", "en": "Splash", "desc": "Inflige des dégâts de zone à la cible ET toutes les créatures adjacentes (même sur un échec normal !). Le Bombardier peut restreindre à la cible seule.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=699"}, "alchemical": {"cat": "Trait (Objet)", "title": "Alchimique (Alchemical)", "en": "Alchemical", "desc": "Objet non magique créé par chimie/alchimie (bombes, élixirs, mutagènes, poisons) : fonctionne même dans une zone d'antimagie.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=528"}, "focus": {"cat": "Trait (Magie)", "title": "Sort focalisé (Focus)", "en": "Focus", "desc": "Sort spécial coûtant 1 Point de Focalisation (rechargé en 10 min de Refocalisation entre deux combats) et automatiquement intensifié à moitié du niveau arrondi au supérieur.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=608"}, "divine": {"cat": "Trait (Tradition)", "title": "Divine", "en": "Divine", "desc": "Magie issue des dieux et des plans extérieurs : reine des soins, protections, bénédictions et dégâts sanctifiés (Holy/Unholy).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=579"}, "arcane": {"cat": "Trait (Tradition)", "title": "Arcanique (Arcane)", "en": "Arcane", "desc": "Magie savante et polyvalente : excelle en dégâts de zone, contrôle du terrain, buffs et utilitaires (mais quasiment aucun soin).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=534"}, "occult": {"cat": "Trait (Tradition)", "title": "Occulte (Occult)", "en": "Occult", "desc": "Magie de l'esprit, du son et du mystère : reine des buffs/debuffs mentaux, illusions, peurs et sorts de soutien.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=662"}, "primal": {"cat": "Trait (Tradition)", "title": "Primale (Primal)", "en": "Primal", "desc": "Magie de la nature et des éléments : combine gros dégâts élémentaires, contrôle de terrain et accès à Guérison (Heal).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=676"}, "spirit": {"cat": "Trait (Dégâts)", "title": "Esprit (Spirit)", "en": "Spirit", "desc": "Dégâts Remaster touchant directement l'âme/l'essence spirituelle (remplace les anciens dégâts d'alignement) : touche les créatures incorporelles !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=737"}, "impulse": {"cat": "Trait (Kinétiste)", "title": "Impulsion (Impulse)", "en": "Impulse", "desc": "Capacité élémentaire à volonté du Kinétiste (ne coûte aucun emplacement de sort) ; porte le trait Concentration.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=502"}, "overflow": {"cat": "Trait (Kinétiste)", "title": "Débordement (Overflow)", "en": "Overflow", "desc": "Impulsion très puissante qui éteint ton Aura cinétique après usage : il faudra utiliser Canaliser les éléments [1] pour la rallumer.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=505"}, "goblin": {"cat": "Trait (Ascendance)", "title": "Gobelin (Goblin)", "en": "Goblin", "desc": "Élément lié à la culture ou biologie gobeline (armes, dons ou capacités accessibles aux Gobelins).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=617"}, "combination": {"cat": "Trait (Arme)", "title": "Combinée (Combination)", "en": "Combination", "desc": "Arme disposant d'un mode mêlée et d'un mode distance (1 action [1] pour basculer entre les deux formes).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=417"}, "thrown": {"cat": "Trait (Arme)", "title": "Lancer (Thrown)", "en": "Thrown", "desc": "Arme de mêlée qui peut être lancée à distance (attaque Dextérité, mais garde ton modificateur de Force aux dégâts !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=711"}, "propulsive": {"cat": "Trait (Arme)", "title": "Propulsive", "en": "Propulsive", "desc": "Ajoute la moitié de ton modificateur de Force (arrondi à l'inférieur) aux dégâts de cette arme à distance (ex. arcs longs/courts).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=677"}, "concussive": {"cat": "Trait (Arme)", "title": "Commotion (Concussive)", "en": "Concussive", "desc": "Applique automatiquement la résistance ou faiblesse la plus avantageuse pour l'attaquant entre Perforant et Contondant.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=401"}, "nonlethal": {"cat": "Trait (Arme)", "title": "Non létal (Nonlethal)", "en": "Nonlethal", "desc": "Met la cible inconsciente à 0 PV au lieu de la tuer (tu peux choisir d'infliger des dégâts létaux avec un malus de -2 à l'attaque).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=661"}, "free-hand": {"cat": "Trait (Arme)", "title": "Main libre (Free-Hand)", "en": "Free-Hand", "desc": "L'arme laisse ta main libre pour tenir un objet, lancer un sort, utiliser Médecine ou Empoigner (tant que tu n'attaques pas avec en même temps).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=613"}, "unstable": {"cat": "Trait (Inventeur)", "title": "Instable (Unstable)", "en": "Unstable", "desc": "Action puissante d'Inventeur : après usage, lance un test plat DD 15 ; en cas d'échec, tes fonctions instables surchauffent jusqu'à 10 min de réparation.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=416"}, "modular": {"cat": "Trait (Arme)", "title": "Modulaire (Modular)", "en": "Modular", "desc": "Action [1] pour changer la configuration de l'arme et basculer entre plusieurs types de dégâts (contondant, perforant, tranchant).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=653"}, "volley": {"cat": "Trait (Arme)", "title": "Volée (Volley)", "en": "Volley", "desc": "Arme longue portée (ex. Arc long) subissant un malus de -2 aux attaques contre des cibles trop proches (dans la distance indiquée, ex. ≤ 30 ft).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=730"}, "mental": {"cat": "Trait (Effet)", "title": "Mental", "en": "Mental", "desc": "Affecte l'esprit de la cible : sans effet contre les créatures Dénuées d'esprit (Mindless) comme de nombreux squelettes, zombies ou automates.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=647"}, "healing": {"cat": "Trait (Magie)", "title": "Guérison (Healing)", "en": "Healing", "desc": "Restaure des Points de Vie ou soigne une affliction.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=623"}, "cold": {"cat": "Trait (Élément)", "title": "Froid (Cold)", "en": "Cold", "desc": "Inflige des dégâts de froid / glace ; déclenche les faiblesses et résistances au Froid.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=555"}, "acid": {"cat": "Trait (Élément)", "title": "Acide (Acid)", "en": "Acid", "desc": "Inflige des dégâts d'acide corrosif ; déclenche les faiblesses et résistances à l'Acide.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=524"}, "electricity": {"cat": "Trait (Élément)", "title": "Électricité (Electricity)", "en": "Electricity", "desc": "Inflige des dégâts électriques / foudre ; déclenche les faiblesses et résistances à l'Électricité.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=586"}, "sonic": {"cat": "Trait (Élément)", "title": "Son (Sonic)", "en": "Sonic", "desc": "Inflige des dégâts soniques (très rarement résistés dans le Bestiaire !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=697"}, "void": {"cat": "Trait (Énergie)", "title": "Vide (Void)", "en": "Void", "desc": "Ex-Énergie négative (Remaster) : blesse les vivants (et déclenche la faiblesse Vide de certains célestes/créatures), soigne souvent les morts-vivants.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=510"}};
+
+  const ROOT_PREFIX = '../';
+  const REF_ALIASES = {
+    "for":"str","force":"str","strength":"str",
+    "dex":"dex","dextérité":"dex","dexterity":"dex",
+    "con":"con","constitution":"con",
+    "int":"int","intelligence":"int",
+    "sag":"wis","sagesse":"wis","wis":"wis","wisdom":"wis",
+    "cha":"cha","charisme":"cha","charisma":"cha",
+    "vigueur":"fort","fortitude":"fort","vig":"fort",
+    "réflexes":"ref","reflex":"ref","réf":"ref",
+    "volonté":"will","will":"will","vol":"will",
+    "perception":"perception",
+    "acrobaties":"acrobatics","arcanes":"arcana","artisanat":"crafting","athlétisme":"athletics",
+    "diplomatie":"diplomacy","discrétion":"stealth","duperie":"deception","intimidation":"intimidation",
+    "médecine":"medicine","nature":"nature","occultisme":"occultism","religion":"religion",
+    "représentation":"performance","société":"society","survie":"survival","vol (comp)":"thievery","thievery":"thievery",
+    "grande":"large","ange":"angel","céleste":"celestial","feu":"fire","lumière":"light",
+    "concentrer":"concentrate","concentration":"concentrate","manipulation":"manipulate",
+    "ébloui":"dazzled","aveuglé":"blinded","maladroit":"clumsy","affaibli":"enfeebled",
+    "ralenti":"slowed","étourdi":"stunned","effrayé":"frightened","à terre":"prone",
+    "pris par surprise":"off-guard","empoigné":"grabbed","blessé":"wounded","dégâts persistants":"persistent",
+    "sacré":"holy","impie":"unholy","vide":"void","esprit":"spirit","froid":"cold","acide":"acid",
+    "électricité":"electricity","son":"sonic","polyvalente":"versatile","allonge":"reach","mortelle":"deadly",
+    "fatale":"fatal","deux mains":"two-hand","balayage":"sweep","bousculade":"shove","croc-en-jambe":"trip",
+    "parade":"parry","mains nues":"unarmed","éclaboussure":"splash","alchimique":"alchemical","guérison":"healing",
+    "arcanique":"arcane","occulte":"occult","primale":"primal","lancer":"thrown","gobelin":"goblin"
+  };
+
+  function ensureRefModal() {
+    let bg = document.getElementById("refModalBg");
+    if (bg) return bg;
+    bg = document.createElement("div");
+    bg.id = "refModalBg";
+    bg.className = "ref-modal-bg no-print";
+    bg.innerHTML = '<div class="ref-modal" role="dialog" aria-modal="true"><div class="ref-modal-head"><div><div class="ref-modal-cat" id="refModalCat"></div><h3 class="ref-modal-title" id="refModalTitle"></h3></div><button type="button" class="btn btn-xs" id="refModalClose" aria-label="Fermer">✕</button></div><p class="ref-modal-desc" id="refModalDesc"></p><div class="ref-modal-links" id="refModalLinks"></div></div>';
+    document.body.appendChild(bg);
+    bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
+    bg.querySelector("#refModalClose").addEventListener("click", () => bg.classList.remove("open"));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") bg.classList.remove("open"); });
+    return bg;
+  }
+
+  function openRef(rawKey) {
+    const raw = String(rawKey || "").trim();
+    if (!raw) return;
+    const low = raw.toLowerCase();
+    const firstWord = low.split(/[\s(\[]/)[0];
+    const twoWords = low.split(/[\s(\[]/).slice(0, 2).join(" ");
+    const resolvedKey =
+      (REF[low] && low) ||
+      (REF_ALIASES[low] && REF_ALIASES[low]) ||
+      (REF[twoWords] && twoWords) ||
+      (REF_ALIASES[twoWords] && REF_ALIASES[twoWords]) ||
+      (REF[firstWord] && firstWord) ||
+      (REF_ALIASES[firstWord] && REF_ALIASES[firstWord]) ||
+      null;
+
+    const entry = resolvedKey ? REF[resolvedKey] : {
+      cat: "Référence PF2e",
+      title: raw,
+      en: raw,
+      desc: "Consulte la définition officielle dans le Guide des 561 Traits ou sur Archives of Nethys pour les règles détaillées.",
+      local: "guide_traits_pf2e.html",
+      aon: "https://2e.aonprd.com/Search.aspx?q=" + encodeURIComponent(raw)
+    };
+
+    const bg = ensureRefModal();
+    bg.querySelector("#refModalCat").textContent = entry.cat || "Référence PF2e";
+    bg.querySelector("#refModalTitle").textContent = entry.title || raw;
+    bg.querySelector("#refModalDesc").textContent = entry.desc || "";
+    const links = [];
+    if (entry.local) {
+      const localLabel = entry.local.includes("traits") ? "📖 Guide des 561 Traits ↗"
+        : entry.local.includes("skills") ? "📖 Compétences (Encyclopédie) ↗"
+        : entry.local.includes("conditions") ? "📖 Conditions (Encyclopédie) ↗"
+        : entry.local.includes("dictionnaire") ? "📖 Dictionnaire MJ ↗"
+        : "📖 Guide du MJ ↗";
+      links.push('<a class="btn btn-gold" href="' + ROOT_PREFIX + entry.local + '" target="_blank" rel="noopener">' + localLabel + '</a>');
+    }
+    links.push('<a class="btn" href="' + ROOT_PREFIX + 'dictionnaire_mj_pf2e.html" target="_blank" rel="noopener">Dictionnaire MJ ↗</a>');
+    if (entry.aon) {
+      links.push('<a class="btn" href="' + entry.aon + '" target="_blank" rel="noopener">Archives of Nethys ↗</a>');
+    }
+    bg.querySelector("#refModalLinks").innerHTML = links.join("");
+    bg.classList.add("open");
+  }
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-ref]");
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openRef(el.getAttribute("data-ref"));
+  });
+
+  const STORAGE_KEY = "pf2e-boss-solar-agonisant-noble-disparu";
+  const THEME_KEY = "pf2e-theme";
+
+  const PRESETS = {
+    lv7_full: {
+      id: "lv7_full",
+      label: "Niveau 7 — Pleine puissance (Non ralenti, 3 actions)",
+      badge: "Créature 7 • Extrême (4 joueurs — 160 XP) / Sévère+ (5 joueurs)",
+      level: 7, ac: 24, hpMax: 115, hpStart: 115,
+      perc: 15, fort: 17, ref: 12, will: 15,
+      swordAtk: 17, rayAtk: 16, danceAtk: 16,
+      swordDmg: "2d8+8", rayDmg: "2d6+6", danceDmg: "2d8+6",
+      dc: 23, auraDc: 21, rkDc: 23, actions: 3,
+      tip: "Vrai profil Niveau 7 complet (3 actions, non ralenti, 115 Points de vie pleins). Très létal contre 4 joueurs de niveau 3 ; idéal pour un gros climax à 5 joueurs."
+    },
+    lv7_5pc: {
+      id: "lv7_5pc",
+      label: "Niveau 7 Agonisant — Non ralenti (3 actions)",
+      badge: "Créature 7 • Non ralenti (3 actions) • Déjà blessé",
+      level: 7, ac: 23, hpMax: 115, hpStart: 85,
+      perc: 14, fort: 16, ref: 11, will: 14,
+      swordAtk: 15, rayAtk: 14, danceAtk: 14,
+      swordDmg: "2d8+6", rayDmg: "2d6+4", danceDmg: "2d8+5",
+      dc: 21, auraDc: 20, rkDc: 23, actions: 3,
+      tip: "Niveau 7 non ralenti (3 actions par tour), mais affaibli par la torture (démarre à 85/115 Points de vie, Classe d'armure 23, attaque +15). Idéal pour 5 joueurs ou 4 joueurs optimisés."
+    },
+    lv7_4pc: {
+      id: "lv7_4pc",
+      label: "Niveau 7 Affaibli — Ralenti 1 (2 actions)",
+      badge: "Créature 7 (Ralenti 1) • Climax 4 joueurs",
+      level: 7, ac: 23, hpMax: 115, hpStart: 85,
+      perc: 14, fort: 16, ref: 11, will: 14,
+      swordAtk: 15, rayAtk: 14, danceAtk: 14,
+      swordDmg: "2d8+6", rayDmg: "2d6+4", danceDmg: "2d8+5",
+      dc: 21, auraDc: 20, rkDc: 23, actions: 2,
+      tip: "Sécurisé pour 4 joueurs de niveau 3 : garde la stature d'un Niveau 7, mais Ralenti 1 permanent (2 actions par tour) évite une élimination totale injuste."
+    },
+    lv6_4pc: {
+      id: "lv6_4pc",
+      label: "Niveau 6 — Sévère 4 joueurs (3 actions)",
+      badge: "Créature 6 • Sévère (4 joueurs — 120 XP)",
+      level: 6, ac: 22, hpMax: 100, hpStart: 75,
+      perc: 13, fort: 15, ref: 10, will: 13,
+      swordAtk: 14, rayAtk: 13, danceAtk: 13,
+      swordDmg: "2d8+5", rayDmg: "2d6+3", danceDmg: "2d8+4",
+      dc: 20, auraDc: 19, rkDc: 22, actions: 3,
+      tip: "Option la plus sûre pour 4 joueurs de niveau 3 débutants ou peu optimisés : 3 actions complètes sans pic de coups critiques létaux."
+    }
+  };
+
+  const QUICK_CONDS = [
+    "Pris par surprise",
+    "Effrayé 1",
+    "Effrayé 2",
+    "À terre",
+    "Maladroit 1",
+    "Affaibli 1",
+    "Ralenti 1",
+    "Dégâts persistants"
+  ];
+
+  const CHAINS = [
+    {
+      id: "c1",
+      name: "Chaîne I — Entrave des Ailes",
+      subtitle: "Clouage d'Obsidienne • Danger / Objet Niveau 3",
+      traits: [["Unholy", "unholy"], ["Magique", "magical"]],
+      ac: 16, hpMax: 15, hardness: 2,
+      immunities: "Coups critiques, mental, poison, précision, saignement",
+      weaknesses: '<span class="ref-link" data-ref="holy">Sacré (Holy)</span> 5',
+      disable: [
+        '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="athletics">Athlétisme</span> (Forcer le cadenas — <strong>Difficulté 19</strong>) : arrache le maillon et brise la chaîne.',
+        '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="thievery">Vol</span> (Crocheter la serrure runique — <strong>Difficulté 19</strong>) : ouvre le fermoir sans contrecoup.'
+      ],
+      backlash: "Échec critique (compétence) : <strong>1d6 dégâts de <span class=\"ref-link\" data-ref=\"void\">Vide</span></strong> qui brûlent les mains.",
+      nerfWhileIntact: "Cloue le Solar au sol (<strong>Vol 0 pied</strong>) et lui inflige <strong class=\"ref-link\" data-ref=\"clumsy\">Maladroit 1</strong> (-1 Classe d'armure / -1 Réflexes).",
+      boostWhenBroken: "Le Solar se libère : <strong>+1 Classe d'armure, +1 Réflexes</strong> (perd Maladroit 1) et retrouve son <strong>Vol (25 pieds)</strong> !"
+    },
+    {
+      id: "c2",
+      name: "Chaîne II — Siphon du Sang Solaire",
+      subtitle: "Drain Rituel du Culte • Danger / Objet Niveau 3",
+      traits: [["Unholy", "unholy"], ["Lumière", "light"]],
+      ac: 16, hpMax: 15, hardness: 2,
+      immunities: "Feu, coups critiques, mental, poison, précision",
+      weaknesses: '<span class="ref-link" data-ref="holy">Sacré (Holy)</span> 5, Contondant 3',
+      disable: [
+        '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span> ou <span class="ref-link" data-ref="occultism">Occultisme</span> (Dissiper le siphon — <strong>Difficulté 19</strong>) : coupe le drain de sang.',
+        '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="thievery">Vol</span> (Arracher le prisme noir — <strong>Difficulté 20</strong>) : détruit le réceptacle du culte.'
+      ],
+      backlash: "Échec critique (compétence) : flash profane — le joueur est <strong class=\"ref-link\" data-ref=\"dazzled\">Ébloui</strong> 1 round.",
+      nerfWhileIntact: "Saigne le Solar (<strong>-5 Points de vie par tour</strong>), <strong>éteint son Aura vacillante</strong> et réduit son Sursaut à <strong>3d6 feu</strong>.",
+      boostWhenBroken: "La saignée cesse (<strong>0 dégât/tour</strong>), son <strong>Aura vacillante s'allume</strong> et son Sursaut passe à <strong>4d6 feu + 1d6 esprit</strong> (sans contrecoup) !"
+    },
+    {
+      id: "c3",
+      name: "Chaîne III — Joug d'Épines & Tourment",
+      subtitle: "Verrou d'Arme & d'Esprit • Danger / Objet Niveau 3",
+      traits: [["Unholy", "unholy"], ["Mental", "mental"]],
+      ac: 17, hpMax: 15, hardness: 2,
+      immunities: "Coups critiques, mental, poison, précision",
+      weaknesses: '<span class="ref-link" data-ref="holy">Sacré (Holy)</span> 5, <span class="ref-link" data-ref="spirit">Esprit</span> 3',
+      disable: [
+        '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span> ou <span class="ref-link" data-ref="arcana">Arcanes</span> (Briser le verrou — <strong>Difficulté 20</strong>) : rompt le tourment du culte.',
+        '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="diplomacy">Diplomatie</span> ou <span class="ref-link" data-ref="performance">Représentation</span> (Apaiser l\'ange — <strong>Difficulté 20</strong>, si ≥ 1 autre chaîne brisée).'
+      ],
+      backlash: "Échec critique (compétence) : murmure fanatique — <strong>1d6 dégâts mentaux</strong>.",
+      nerfWhileIntact: "Inflige <strong class=\"ref-link\" data-ref=\"enfeebled\">Affaibli 1</strong> (-1 attaque et dégâts) et <strong>verrouille la Lame dansante</strong>.",
+      boostWhenBroken: "Le Solar retrouve sa force (<strong>+1 attaque et dégâts</strong>, perd Affaibli 1) et déchaîne sa <strong>Lame dansante erratique [1]</strong> !"
+    }
+  ];
+
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { S = {}; }
+  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch(e) {} };
+  const val = (k, d) => (k in S ? S[k] : d);
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const sg = n => (n < 0 ? "−" : "+") + Math.abs(n);
+
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "light";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(getTheme());
+  const LABELS_KEY = "pf2e-labels";
+  const getLabelMode = () => {
+    try { const m = localStorage.getItem(LABELS_KEY); if (m === "abbr" || m === "full") return m; } catch(e) {}
+    return "full";
+  };
+  const setLabelMode = mode => {
+    const clean = mode === "abbr" ? "abbr" : "full";
+    try { localStorage.setItem(LABELS_KEY, clean); } catch(e) {}
+    return clean;
+  };
+
+  function render() {
+    const abbr = getLabelMode() === "abbr";
+    const T = (full, short) => abbr ? short : full;
+    const modeId = val("mode", "lv7_5pc");
+    const P = PRESETS[modeId] || PRESETS.lv7_5pc;
+    const curHp = Number(val("hp", P.hpStart));
+    const phase2 = Boolean(val("phase2", false));
+    const burstCd = Number(val("burstCd", 0));
+    const round = Number(val("round", 1));
+    const activeConds = Array.isArray(val("conds", [])) ? val("conds", []) : [];
+
+    const chainStates = CHAINS.map(c => ({
+      ...c,
+      hp: Number(val("ch_" + c.id, c.hpMax))
+    }));
+    const chain1Intact = chainStates[0].hp > 0;
+    const chain2Intact = chainStates[1].hp > 0;
+    const chain3Intact = chainStates[2].hp > 0;
+    const brokenCount = chainStates.filter(c => c.hp <= 0).length;
+    const allChainsBroken = brokenCount === CHAINS.length;
+
+    const revealName = Boolean(val("_revealName", false));
+    // Live modifiers: intact chains NERF the fallen Solar (breaking them BOOSTS him, but is required to SAVE him!)
+    const hasOffGuard = activeConds.includes("Pris par surprise") || activeConds.includes("À terre");
+    const fright = activeConds.includes("Effrayé 2") ? 2 : (activeConds.includes("Effrayé 1") ? 1 : 0);
+    const clumsy = (chain1Intact || phase2 || activeConds.includes("Maladroit 1")) ? 1 : 0;
+    const enfeebled = (chain3Intact || phase2 || activeConds.includes("Affaibli 1")) ? 1 : 0;
+
+    const effAc = P.ac - (hasOffGuard ? 2 : 0) - Math.max(fright, clumsy);
+    const effFort = P.fort - fright;
+    const effRef = P.ref - Math.max(fright, clumsy);
+    const effWill = P.will - fright;
+    const effDc = P.dc - fright;
+    const atkPen = Math.max(fright, enfeebled);
+    const swordBonus = P.swordAtk - atkPen;
+    const rayBonus = P.rayAtk - Math.max(fright, clumsy);
+    const danceBonus = P.danceAtk - atkPen;
+
+    const hpPct = Math.max(0, Math.min(100, Math.round((curHp / P.hpMax) * 100)));
+    const hpColor = curHp <= 40 ? "var(--danger)" : (curHp <= 65 ? "var(--warn)" : "var(--ok)");
+    const auraOff = chain2Intact;
+    const grounded = chain1Intact;
+    const bleedActive = chain2Intact;
+    const dancingLocked = chain3Intact;
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <div class="brand">☀ One-Shot : Le Noble Disparu — Boss Final</div>
+          <div class="top-actions">
+            <span class="pill pill-solar">Round ${round}</span>
+            <button type="button" class="btn btn-xs" id="nextRoundBtn">${bleedActive ? "Tour suivant (-5 Saignée)" : "Tour suivant (+1 Round)"}</button>
+            <button type="button" class="btn" id="labelModeBtn" title="Basculer entre mots complets et abréviations">${abbr ? "🔤 Mots complets" : "🔤 Abréviations"}</button>
+            <button type="button" class="btn" id="themeBtn">${getTheme() === "dark" ? "☀ Parchemin" : "🌙 Ardoise"}</button>
+            <a class="btn btn-xs" href="./ascendance_thymeens.html">Les Thyméens ↗</a>
+            <a class="btn btn-xs" href="../guide_traits_pf2e.html" target="_blank" rel="noopener">561 Traits ↗</a>
+            <a class="btn btn-xs" href="../dictionnaire_mj_pf2e.html" target="_blank" rel="noopener">Dictionnaire ↗</a>
+            <a class="btn btn-xs" href="../ultimate_pathfinder_2e_encyclopedia_en.html#skills" target="_blank" rel="noopener">Compétences ↗</a>
+            <button type="button" class="btn btn-gold" id="printBtn">🖨 Imprimer</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-top">
+            <div>
+              <div class="badge-row">
+                <span class="trait trait-unique ref-clickable" data-ref="unique" title="Cliquer pour la règle">Unique</span>
+                <span class="trait ref-clickable" data-ref="large" title="Cliquer pour la règle">Grande</span>
+                <span class="trait ref-clickable" data-ref="angel" title="Cliquer pour la règle">Ange</span>
+                <span class="trait ref-clickable" data-ref="celestial" title="Cliquer pour la règle">Céleste</span>
+                <span class="trait trait-holy ref-clickable" data-ref="holy" title="Cliquer pour la règle">Holy</span>
+                <span class="pill pill-solar">${esc(P.badge)}</span>
+              </div>
+              <h1>${revealName ? "Samael — " : ""}Solar Déchu et Mourant</h1>
+              <p class="hero-sub">
+                Un ange solaire déchu et agonisant, capturé par un <strong>culte fanatique</strong> qui le vénère tout en le saignant à travers trois chaînes profanes pour dérober sa puissance divine. <strong>Dilemme du combat :</strong> les chaînes l'affaiblissent, et chaque chaîne brisée le <em>renforce</em> — mais briser les 3 est la seule façon de le <strong>sauver</strong> !
+              </p>
+              <div style="margin-top:8px" class="no-print">
+                <button type="button" class="btn btn-xs" id="revealNameBtn">${revealName ? "🙈 Masquer le vrai nom" : "🔒 Identité secrète (cliquer pour révéler)"}</button>
+              </div>
+            </div>
+            <div style="text-align:right" class="stat-sub">
+              <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
+              <div>One-Shot : Le Noble Disparu</div>
+              <div>Budget : <strong>${P.actions} actions par tour</strong> + 1 Réaction</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scaling Mode Bar -->
+        <section class="mode-bar no-print">
+          <div class="mode-btns">
+            ${Object.values(PRESETS).map(pr => `
+              <button type="button" class="btn ${pr.id === modeId ? "btn-gold" : ""}" data-mode="${pr.id}">
+                ${esc(pr.label)}
+              </button>`).join("")}
+          </div>
+          <div class="stat-sub">${esc(P.tip)}</div>
+        </section>
+
+        <!-- Live Combat Dashboard -->
+        <section class="dash">
+          <div class="stat-card span-5">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="stat-lbl">${T("Points de vie", "PV")} (Départ : ${P.hpStart} / ${P.hpMax})</span>
+              <span class="stat-sub">${curHp <= 0 ? "<strong style='color:var(--danger)'>L'ANGE EST MORT</strong>" : (curHp <= 40 ? "<strong style='color:var(--danger)'>⚠ SEUIL ≤ 40 " + T("Points de vie", "PV") + " (Dernier éclat !)</strong>" : (bleedActive ? "Saignée du culte : -5 " + T("Points de vie par tour", "PV/tour") : "Saignée coupée (Chaîne II brisée)"))}</span>
+            </div>
+            <div class="hp-controls">
+              <input class="hp-input" type="number" data-k="hp" value="${curHp}" min="0" max="${P.hpMax}" aria-label="PV actuels">
+              <span class="stat-sub">/ ${P.hpMax}</span>
+              <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-10">-10</button>
+              <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-5">-5</button>
+              <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-1">-1</button>
+              <button type="button" class="btn btn-xs" data-hpdelta="5">+5</button>
+              <button type="button" class="btn btn-xs btn-solar" id="bleedBtn" ${bleedActive ? "" : "disabled style='opacity:.45;cursor:not-allowed'"}>🩸 -5 Saignée</button>
+              <button type="button" class="btn btn-xs" data-hpset="${P.hpStart}">Réinitialiser (${P.hpStart})</button>
+            </div>
+            <div class="hp-bar-wrap"><div class="hp-bar" style="width:${hpPct}%;background:${hpColor}"></div></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center" class="no-print">
+              <button type="button" class="btn btn-xs ${phase2 ? "btn-danger" : ""}" id="phase2Btn">
+                💥 Dernier éclat (≤ 40 ${T("Points de vie", "PV")}) : ${phase2 ? "DÉCLENCHÉ (Maladroit 1 + Affaibli 1)" : "Non déclenché"}
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-card span-2">
+            <span class="stat-lbl">${T("Classe d'armure", "CA")}</span>
+            <div class="stat-val" style="color:${effAc < P.ac ? "var(--danger)" : "var(--ink-strong)"}">${effAc}</div>
+            <div class="stat-sub">Base ${P.ac}${effAc !== P.ac ? ` (${sg(effAc - P.ac)})` : ""}</div>
+          </div>
+
+          <div class="stat-card span-2">
+            <span class="stat-lbl">${T("Difficulté (Sorts)", "DD Sorts")}</span>
+            <div class="stat-val">${effDc}</div>
+            <div class="stat-sub">Aura : ${T("Difficulté", "DD")} ${P.auraDc - fright} ${auraOff ? "(Éteinte)" : ""}</div>
+          </div>
+
+          <div class="stat-card span-3">
+            <span class="stat-lbl">Sursaut solaire [2]</span>
+            <div class="stat-val" style="font-size:1.15rem;color:${burstCd > 0 ? "var(--warn)" : "var(--ok)"}">
+              ${burstCd > 0 ? `Recharge : ${burstCd} round${burstCd > 1 ? "s" : ""}` : "✓ Prêt à lancer !"}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px" class="no-print">
+              <button type="button" class="btn btn-xs btn-solar" id="fireBurstBtn">${bleedActive ? "🔥 Lancer (-5 &amp; 1d4)" : "🔥 Lancer (1d4)"}</button>
+              ${burstCd > 0 ? `<button type="button" class="btn btn-xs btn-ok" id="readyBurstBtn">✓ Prêt</button>` : ""}
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Conditions -->
+        <section class="cond-strip no-print" aria-label="Conditions actives">
+          <span class="stat-lbl" style="margin-right:4px">Conditions :</span>
+          ${QUICK_CONDS.map(c => `<span class="cond-group"><button type="button" class="cond-chip ${activeConds.includes(c) ? "on" : ""}" data-cond="${esc(c)}">${esc(c)}</button><button type="button" class="btn btn-xs" style="padding:2px 5px;border-radius:999px" data-ref="${esc(c)}" title="Règle de la condition">?</button></span>`).join("")}
+        </section>
+
+        <!-- Statblock Core -->
+        <div class="grid-2">
+          <section class="card">
+            <h2 class="sec-title"><span>🛡 Défenses, Sens &amp; Déplacements</span></h2>
+            <div class="grid-3" style="margin-bottom:10px">
+              <div class="mini-box ref-clickable" data-ref="fort" title="Règle de Vigueur"><div class="k">${T("Vigueur", "Vig")} ⓘ</div><div class="v">${sg(effFort)}</div><div class="s">Haute / Modérée+</div></div>
+              <div class="mini-box ref-clickable" data-ref="ref" title="Règle de Réflexes"><div class="k">${T("Réflexes", "Réf")} ⓘ</div><div class="v" style="color:var(--danger)">${sg(effRef)}</div><div class="s">Faible (chaînes !)</div></div>
+              <div class="mini-box ref-clickable" data-ref="will" title="Règle de Volonté"><div class="k">${T("Volonté", "Vol")} ⓘ</div><div class="v">${sg(effWill)}</div><div class="s">Esprit fracturé</div></div>
+            </div>
+            <div class="grid-6 ${abbr ? "is-abbr" : ""}" style="margin-bottom:10px">
+              <div class="mini-box ref-clickable" data-ref="str" title="Règle de Force"><div class="k">${T("Force", "For")} ⓘ</div><div class="v">+5</div></div>
+              <div class="mini-box ref-clickable" data-ref="dex" title="Règle de Dextérité"><div class="k">${T("Dextérité", "Dex")} ⓘ</div><div class="v">+1</div></div>
+              <div class="mini-box ref-clickable" data-ref="con" title="Règle de Constitution"><div class="k">${T("Constitution", "Con")} ⓘ</div><div class="v">+4</div></div>
+              <div class="mini-box ref-clickable" data-ref="int" title="Règle d&#39;Intelligence"><div class="k">${T("Intelligence", "Int")} ⓘ</div><div class="v">+2</div></div>
+              <div class="mini-box ref-clickable" data-ref="wis" title="Règle de Sagesse"><div class="k">${T("Sagesse", "Sag")} ⓘ</div><div class="v">+4</div></div>
+              <div class="mini-box ref-clickable" data-ref="cha" title="Règle de Charisme"><div class="k">${T("Charisme", "Cha")} ⓘ</div><div class="v">+4</div></div>
+            </div>
+            <div class="entry-desc" style="display:flex;flex-direction:column;gap:5px">
+              <div><strong class="ref-link" data-ref="perception">Perception :</strong> ${sg(P.perc - fright)} • Vision dans le noir, <em>Vision lucide</em> affaiblie (30 pieds / 9 m).</div>
+              <div><strong>Compétences :</strong> <span class="ref-link" data-ref="athletics">Athlétisme</span> ${sg(16 - atkPen)}, <span class="ref-link" data-ref="intimidation">Intimidation</span> ${sg(15 - fright)}, <span class="ref-link" data-ref="religion">Religion</span> ${sg(15 - fright)}.</div>
+              <div><strong>Résistances :</strong> <span class="ref-link" data-ref="fire">Feu</span> 5, <span class="ref-link" data-ref="spirit">Esprit</span> 5 • <strong style="color:var(--danger)">Faiblesses :</strong> <span class="ref-link" data-ref="unholy">Unholy</span> 5, <span class="ref-link" data-ref="void">Vide</span> 5.</div>
+              <div><strong>Vitesse :</strong> 25 pieds (7,5 m) • <strong>Vol :</strong> ${grounded ? "<strong style='color:var(--warn)'>0 pied (entravé par Chaîne I — briser pour libérer !)</strong>" : "<strong style='color:var(--danger)'>25 pieds débloqués !</strong> (<em>Ailes déchirées</em> : doit finir son tour au sol ou tomber)."}</div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="sec-title"><span>✨ Capacités passives &amp; Réaction</span></h2>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <article class="entry-card">
+                <div class="entry-head">
+                  <span class="entry-title">Aura vacillante (15 pieds / 4,5 m, Lumière)</span>
+                  <span class="pill" style="color:${auraOff ? "var(--mute)" : "var(--danger)"}">${auraOff ? "Étouffée (Chaîne II intacte)" : `ACTIVE • Vigueur ${T("Degré de difficulté", "DD")} ${P.auraDc - fright}`}</span>
+                </div>
+                <p class="entry-desc">
+                  ${auraOff
+                    ? "<em>Étouffée tant que la Chaîne II (Siphon du Sang Solaire) est intacte. Si les joueurs la brisent, l'aura s'embrase immédiatement !</em>"
+                    : `<strong>ACTIVE (Chaîne II brisée) :</strong> tout ennemi qui commence son tour à 15 pieds ou moins réussit un jet de Vigueur <strong>Degré de difficulté ${P.auraDc - fright}</strong> ou est <strong class="ref-link" data-ref="dazzled">Ébloui (Dazzled)</strong> 1 round (test plat Degré de difficulté 5 pour toucher ; immunisé 1 minute en cas de succès).`}
+                </p>
+              </article>
+
+              <article class="entry-card">
+                <div class="entry-head">
+                  <span class="entry-title">Saignée du culte (Passif)</span>
+                  <span class="pill" style="color:${bleedActive ? "var(--warn)" : "var(--ok)"}">${bleedActive ? "-5 Points de vie par début de tour" : "Stoppée (Chaîne II brisée)"}</span>
+                </div>
+                <p class="entry-desc">
+                  ${bleedActive
+                    ? "Tant que la <strong>Chaîne II</strong> draine son sang pour le culte, le Solar perd <strong>5 Points de vie</strong> (non réductibles) au début de chacun de ses tours. Briser la Chaîne II arrête l'hémorragie."
+                    : "<em>La Chaîne II est brisée : le sang divin de l'ange ne se vide plus chaque tour !</em>"}
+                </p>
+              </article>
+
+              <article class="entry-card">
+                <div class="entry-head">
+                  <span class="entry-title">Dernier éclat (1/combat)</span>
+                  <span class="pf-act">[Réaction] ≤ 40 Points de vie</span>
+                </div>
+                <p class="entry-desc">
+                  <strong>Déclencheur :</strong> tombe à 40 Points de vie ou moins. Relâche une onde de lumière douloureuse (<strong>émanation 15 pieds / 4,5 m, 3d6 feu</strong>, Réflexes basique <strong>Degré de difficulté ${effDc}</strong>). Sa flamme s'éteint ensuite : il subit <strong class="ref-link" data-ref="clumsy">Maladroit 1</strong> (-1 Classe d'armure / -1 Réflexes) et <strong class="ref-link" data-ref="enfeebled">Affaibli 1</strong> (-1 attaque et dégâts) jusqu'à sa mort.
+                </p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Attacks & Offensive Actions -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>⚔ Attaques &amp; Actions du Solar (${P.actions} actions par tour)</span>
+            <span class="stat-sub">${enfeebled ? "Inclut -1 Affaibli (dégâts -1 également !)" : T("Malus d'attaques multiples pré-calculé (1re / 2e / 3e attaque)", "MAP (1re / 2e / 3e)")}</span>
+          </h2>
+          <div class="grid-2">
+            <article class="entry-card">
+              <div class="entry-head">
+                <span class="entry-title"><span class="pf-act">[1]</span> Épée à deux mains brisée</span>
+                <div class="map-pills">
+                  <span class="map-pill map-1">${sg(swordBonus)}</span>
+                  <span class="map-pill map-2">${sg(swordBonus - 5)}</span>
+                  <span class="map-pill map-3">${sg(swordBonus - 10)}</span>
+                </div>
+              </div>
+              <p class="entry-desc">
+                <strong class="ref-link" data-ref="reach">Allonge ${T("10 pieds (3 m)", "10 ft")}</strong> • Traits : <span class="trait trait-holy ref-clickable" data-ref="holy">Holy</span> <span class="trait ref-clickable" data-ref="versatile">Polyvalente (Perforant)</span><br>
+                <strong>Dégâts :</strong> <strong>${P.swordDmg} tranchants + 1d4 feu</strong>${enfeebled ? " (<strong>-1</strong> via Affaibli 1)" : ""}.
+              </p>
+            </article>
+
+            <article class="entry-card">
+              <div class="entry-head">
+                <span class="entry-title"><span class="pf-act">[1]</span> Trait solaire instable (Distance)</span>
+                <div class="map-pills">
+                  <span class="map-pill map-1">${sg(rayBonus)}</span>
+                  <span class="map-pill map-2">${sg(rayBonus - 5)}</span>
+                  <span class="map-pill map-3">${sg(rayBonus - 10)}</span>
+                </div>
+              </div>
+              <p class="entry-desc">
+                <strong>Portée ${T("60 pieds (18 m)", "60 ft")}</strong> • Traits : <span class="trait ref-clickable" data-ref="fire">Feu</span> <span class="trait trait-holy ref-clickable" data-ref="holy">Holy</span><br>
+                <strong>Dégâts :</strong> <strong>${P.rayDmg} feu</strong>. Idéal pour menacer les lanceurs sans les achever en mêlée.
+              </p>
+            </article>
+
+            <article class="entry-card" style="${dancingLocked ? "opacity:.62" : "border-color:var(--danger)"}">
+              <div class="entry-head">
+                <span class="entry-title"><span class="pf-act">[1]</span> Lame dansante erratique</span>
+                ${dancingLocked
+                  ? `<span class="pill">🔒 Verrouillée (Chaîne III intacte)</span>`
+                  : `<div class="map-pills"><span class="map-pill map-1">${sg(danceBonus)}</span><span class="map-pill map-2">${sg(danceBonus - 5)}</span></div>`}
+              </div>
+              <p class="entry-desc">
+                ${dancingLocked
+                  ? "<em>Tant que la Chaîne III (Joug d'Épines) est intacte, le Solar ne peut pas détacher son épée. Si les joueurs la brisent, cette attaque se débloque !</em>"
+                  : `<span class="trait ref-clickable" data-ref="concentrate">Concentrer</span> <strong>DÉBLOQUÉE (Chaîne III brisée) :</strong> son épée sacrée brisée se détache, <strong>vole jusqu'à 25 pieds</strong> et porte une Frappe (<strong>${P.danceDmg} tranchants</strong>${enfeebled ? ", -1 Affaibli" : ""}, compte dans le Malus d'attaques multiples).`}
+              </p>
+            </article>
+
+            <article class="entry-card" style="border-color:var(--solar-border)">
+              <div class="entry-head">
+                <span class="entry-title"><span class="pf-act">[2]</span> Sursaut solaire mourant</span>
+                <span class="pill pill-solar">${T("Réflexes basique Degré de difficulté", "Réf basique DD")} ${effDc} • ${T("Recharge 1d4 rounds", "1d4 rds")}</span>
+              </div>
+              <p class="entry-desc">
+                <strong>Émanation 15 pieds (4,5 m)</strong> <span class="trait ref-clickable" data-ref="fire">Feu</span> <span class="trait ref-clickable" data-ref="light">Lumière</span> :
+                ${bleedActive
+                  ? "<strong>3d6 feu</strong> <em>(affaibli par la Chaîne II ; passe à 4d6 feu + 1d6 esprit si brisée !)</em>."
+                  : "<strong style='color:var(--danger)'>4d6 feu + 1d6 esprit</strong> <em>(pleine puissance : Chaîne II brisée !)</em>."}<br>
+                • <strong>Échec :</strong> <span class="ref-link" data-ref="dazzled">Ébloui</span> 1 round • <strong>Échec critique :</strong> <span class="ref-link" data-ref="blinded">Aveuglé</span> 1 round.<br>
+                • <strong>Contrecoup :</strong> ${bleedActive ? "le Solar perd aussitôt <strong>5 Points de vie</strong> supplémentaires (saignée active)." : "<em>Aucun contrecoup (la saignée de la Chaîne II est coupée).</em>"}
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Interactive 3 Unholy Chains Objective (Mini-Fiches) -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>⛓ Les 3 Chaînes de Saignée du Culte (${brokenCount} / 3 brisées — ${allChainsBroken ? "SAUVETAGE POSSIBLE !" : "Briser les 3 pour sauver le Solar"})</span>
+            <span class="stat-sub">Intactes = <strong>Nerfent le Solar</strong> • Brisées = <strong>Boostent le Solar</strong> (mais seules voies pour le sauver !)</span>
+          </h2>
+          <div class="grid-3">
+            ${chainStates.map(ch => `
+              <article class="chain-card ${ch.hp <= 0 ? "broken" : ""}">
+                <div class="entry-head">
+                  <div>
+                    <div class="entry-title" style="font-size:13.5px">${esc(ch.name)}</div>
+                    <div class="stat-sub" style="font-size:11px">${esc(ch.subtitle)}</div>
+                  </div>
+                  <span class="pill" style="color:${ch.hp <= 0 ? "var(--ok)" : "var(--danger)"}">${ch.hp <= 0 ? "✓ BRISÉE" : ch.hp + " / " + ch.hpMax + " " + T("Points de vie", "PV")}</span>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">
+                  ${ch.traits.map(([lbl, ref]) => `<span class="trait ref-clickable" data-ref="${ref}" title="Cliquer pour la règle">${esc(lbl)}</span>`).join("")}
+                  <span class="pill">${T("Classe d'armure", "CA")} ${ch.ac}</span>
+                  <span class="pill">Solidité ${ch.hardness}</span>
+                </div>
+
+                <div class="hp-bar-wrap"><div class="hp-bar" style="width:${Math.round((ch.hp / ch.hpMax) * 100)}%;background:${ch.hp <= 0 ? "var(--ok)" : "var(--solar)"}"></div></div>
+
+                <div style="display:flex;gap:5px;flex-wrap:wrap" class="no-print">
+                  <button type="button" class="btn btn-xs btn-danger" data-ch="${ch.id}" data-chd="-5">-5</button>
+                  <button type="button" class="btn btn-xs btn-danger" data-ch="${ch.id}" data-chd="-1">-1</button>
+                  <button type="button" class="btn btn-xs btn-ok" data-ch="${ch.id}" data-chset="0">Briser</button>
+                  ${ch.hp < ch.hpMax ? `<button type="button" class="btn btn-xs" data-ch="${ch.id}" data-chset="${ch.hpMax}">↺</button>` : ""}
+                </div>
+
+                <div class="entry-desc" style="font-size:12px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border);padding-top:7px">
+                  <div><strong>Faiblesse :</strong> ${ch.weaknesses}</div>
+                  <div><strong>Immunités :</strong> ${esc(ch.immunities)}</div>
+                  <div><strong>Désactiver / Briser :</strong>
+                    <ul style="margin:3px 0 0;padding-left:16px">
+                      <li>Par les attaques (réduire à 0 ${T("Points de vie", "PV")}).</li>
+                      ${ch.disable.map(line => `<li>${line}</li>`).join("")}
+                    </ul>
+                  </div>
+                  <div style="color:var(--warn)"><strong>🔒 Tant qu'intacte (Nerf) :</strong> ${ch.nerfWhileIntact}</div>
+                  <div style="color:var(--danger)"><strong>🔥 Si brisée (Boost !) :</strong> ${ch.boostWhenBroken}</div>
+                  <div class="stat-sub"><strong>Contrecoup :</strong> ${ch.backlash}</div>
+                </div>
+              </article>`).join("")}
+          </div>
+          ${allChainsBroken ? `
+            <div class="alert-box alert-ok">
+              <strong>🕊 L'ANGE EST LIBÉRÉ — Condition de Sauvetage remplie (3/3 Chaînes brisées) !</strong><br>
+              Le rituel de saignée du culte s'effondre ! Si les joueurs choisissent de <strong>ne pas l'achever</strong> (optionnel : 1 test de <span class="ref-link" data-ref="diplomacy">Diplomatie</span>, <span class="ref-link" data-ref="religion">Religion</span> ou <span class="ref-link" data-ref="medicine">Médecine</span> <strong>Difficulté 18</strong> pour calmer sa douleur), le Solar baisse son épée, retombe à genoux et retrouve sa lucidité. Il révèle la vérité sur le <em>Noble Disparu</em> et le culte qui le saignait, bénit le groupe ou leur confie un fragment de sa lumière avant de pouvoir être soigné / évacué !
+            </div>` : `
+            <div class="alert-box">
+              <strong>⚖ Dilemme tactique &amp; moral :</strong> Laisser les chaînes intactes garde le Solar affaibli (<em>Maladroit 1, Affaibli 1, cloué au sol, saigné de -5 PV/tour</em>) si le groupe veut juste l'achever. <strong>Briser chaque chaîne le rend plus fort en plein combat</strong> — mais briser les 3 avant qu'il tombe à 0 PV est la <strong>seule manière de le sauver</strong> !
+            </div>`}
+        </section>
+
+        <!-- GM Guide : Recall Knowledge, Roleplay & Tactics -->
+        <div class="grid-2">
+          <section class="card">
+            <h2 class="sec-title"><span>📖 Se souvenir (Recall Knowledge — <span class="ref-link" data-ref="religion">Religion</span>)</span></h2>
+            <div class="entry-desc" style="display:flex;flex-direction:column;gap:7px">
+              <div><strong>Degré de difficulté conseillé :</strong> <strong>${P.rkDc}</strong> <em>(au lieu du +10 habituel pour Unique, afin de récompenser les joueurs !)</em>.</div>
+              <div>• <strong>Succès :</strong> C'est un <em>Solar</em> déchu (un ange quasi-divin), capturé et saigné par le culte. Ses <strong>Réflexes sont sa pire défense</strong> ; il résiste au Feu et à l'Esprit mais craint le Vide et l'Impie (Unholy).</div>
+              <div>• <strong>Succès critique :</strong> Révèle le fonctionnement exact des <strong>3 Chaînes de Saignée</strong> : elles le maintiennent faible et le tuent à petit feu. <em>Chaque chaîne brisée lui rendra une partie de sa puissance dangereuse, mais briser les 3 est la seule façon de le sauver !</em></div>
+              <div>• <strong>Échec critique :</strong> « Si vous brisez ses chaînes, il mourra instantanément ! » <em>(fausse piste : c'est l'inverse !)</em>.</div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="sec-title"><span>🎭 Mise en scène &amp; Tactique du Maître du Jeu</span></h2>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <blockquote class="quote">
+                « Des chaînes d'obsidienne sifflent en drainant un flot d'or liquide dans les rigoles de l'autel du culte. L'ange déchu, six ailes calcinées et regard noyé de douleur, lève sa lame fendue : “Encore des fidèles venus boire mon sang… ?! Laissez-moi mourir… ou brisez ce joug !” »
+              </blockquote>
+              <div class="entry-desc">
+                <strong>Comment gérer les deux choix des joueurs :</strong>
+                <ul style="margin:5px 0 0;padding-left:18px">
+                  <li><strong>Voie de l'achèvement (tuer le Solar) :</strong> les chaînes le gardent <em>Maladroit 1 + Affaibli 1 + cloué au sol + saigné (-5 PV/tour)</em>. Combat tragique mais plus accessible.</li>
+                  <li><strong>Voie du sauvetage (briser les 3 chaînes) :</strong> chaque chaîne cassée crée un pic de tension (il s'envole, son aura s'embrase, son épée danse !) — mais dès la 3e chaîne brisée, le combat peut s'arrêter sur une victoire héroïque !</li>
+                  <li><strong>Anti-élimination :</strong> quand une chaîne casse et le booste, annonce clairement sa montée en puissance pour récompenser la prise de risque sans enchaîner 2 frappes sur le même joueur fragile.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- GM Notes -->
+        <section class="card">
+          <h2 class="sec-title"><span>📝 Notes du Maître du Jeu — One-Shot « Le Noble Disparu »</span></h2>
+          <textarea data-k="gm_notes" placeholder="Lien avec le noble disparu, indices trouvés sur l'autel, répliques clés, butin final (ex: Éclat de plume solaire, Fragment de lame)...">${esc(val("gm_notes", ""))}</textarea>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px" class="no-print">
+            <span class="stat-sub">État du combat, chaînes et notes sauvegardés dans ce navigateur.</span>
+            <button type="button" class="btn btn-danger" id="resetBtn">↺ Réinitialiser le combat</button>
+          </div>
+        </section>
+      </main>
+    `;
+
+    bindEvents(P);
+  }
+
+  function bindEvents(P) {
+    const revealNameBtn = document.getElementById("revealNameBtn");
+    if (revealNameBtn) revealNameBtn.addEventListener("click", () => {
+      S._revealName = !Boolean(val("_revealName", false));
+      save(); render();
+    });
+
+    const labelModeBtn = document.getElementById("labelModeBtn");
+    if (labelModeBtn) labelModeBtn.addEventListener("click", () => {
+      setLabelMode(getLabelMode() === "abbr" ? "full" : "abbr");
+      render();
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    if (themeBtn) themeBtn.addEventListener("click", () => {
+      applyTheme(getTheme() === "dark" ? "light" : "dark");
+      render();
+    });
+
+    const printBtn = document.getElementById("printBtn");
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+    document.querySelectorAll("[data-mode]").forEach(b => {
+      b.addEventListener("click", () => {
+        const nextId = b.getAttribute("data-mode");
+        const prevP = PRESETS[val("mode", "lv7_5pc")] || PRESETS.lv7_5pc;
+        const nextP = PRESETS[nextId];
+        S.mode = nextId;
+        if (!("hp" in S) || Number(S.hp) === prevP.hpStart) S.hp = nextP.hpStart;
+        save(); render();
+      });
+    });
+
+    function setHp(newHp) {
+      const clamped = Math.max(0, Math.min(P.hpMax, newHp));
+      S.hp = clamped;
+      if (clamped <= 40 && !val("phase2", false)) {
+        // Highlight threshold without forcing silently
+      }
+      save(); render();
+    }
+
+    document.querySelectorAll("[data-hpdelta]").forEach(b => {
+      b.addEventListener("click", () => setHp(Number(val("hp", P.hpStart)) + Number(b.getAttribute("data-hpdelta"))));
+    });
+    document.querySelectorAll("[data-hpset]").forEach(b => {
+      b.addEventListener("click", () => setHp(Number(b.getAttribute("data-hpset"))));
+    });
+
+    const bleedBtn = document.getElementById("bleedBtn");
+    if (bleedBtn) bleedBtn.addEventListener("click", () => {
+      if (Number(val("ch_c2", 15)) > 0) setHp(Number(val("hp", P.hpStart)) - 5);
+    });
+
+    const nextRoundBtn = document.getElementById("nextRoundBtn");
+    if (nextRoundBtn) nextRoundBtn.addEventListener("click", () => {
+      S.round = Number(val("round", 1)) + 1;
+      if (Number(val("ch_c2", 15)) > 0) {
+        S.hp = Math.max(0, Number(val("hp", P.hpStart)) - 5);
+      }
+      const cd = Number(val("burstCd", 0));
+      if (cd > 0) S.burstCd = cd - 1;
+      save(); render();
+    });
+
+    const phase2Btn = document.getElementById("phase2Btn");
+    if (phase2Btn) phase2Btn.addEventListener("click", () => {
+      S.phase2 = !Boolean(val("phase2", false));
+      save(); render();
+    });
+
+    const fireBurstBtn = document.getElementById("fireBurstBtn");
+    if (fireBurstBtn) fireBurstBtn.addEventListener("click", () => {
+      const roll = Math.floor(Math.random() * 4) + 1;
+      S.burstCd = roll;
+      if (Number(val("ch_c2", 15)) > 0) {
+        S.hp = Math.max(0, Number(val("hp", P.hpStart)) - 5);
+      }
+      save(); render();
+    });
+
+    const readyBurstBtn = document.getElementById("readyBurstBtn");
+    if (readyBurstBtn) readyBurstBtn.addEventListener("click", () => {
+      S.burstCd = 0; save(); render();
+    });
+
+    document.querySelectorAll("[data-ch]").forEach(b => {
+      b.addEventListener("click", () => {
+        const cid = "ch_" + b.getAttribute("data-ch");
+        if (b.hasAttribute("data-chset")) {
+          S[cid] = Number(b.getAttribute("data-chset"));
+        } else {
+          S[cid] = Math.max(0, Math.min(15, Number(val(cid, 15)) + Number(b.getAttribute("data-chd"))));
+        }
+        save(); render();
+      });
+    });
+
+    document.querySelectorAll("[data-cond]").forEach(b => {
+      b.addEventListener("click", () => {
+        const c = b.getAttribute("data-cond");
+        const list = Array.isArray(val("conds", [])) ? [...val("conds", [])] : [];
+        const idx = list.indexOf(c);
+        if (idx >= 0) list.splice(idx, 1); else list.push(c);
+        S.conds = list; save(); render();
+      });
+    });
+
+    document.querySelectorAll("[data-k]").forEach(el => {
+      el.addEventListener("input", e => {
+        const k = e.target.getAttribute("data-k");
+        S[k] = e.target.value;
+        save();
+        if (k === "hp") {
+          const cur = Number(val("hp", P.hpStart));
+          const bar = document.querySelector(".hp-bar");
+          if (bar) {
+            bar.style.width = Math.max(0, Math.min(100, Math.round((cur / P.hpMax) * 100))) + "%";
+            bar.style.background = cur <= 40 ? "var(--danger)" : (cur <= 65 ? "var(--warn)" : "var(--ok)");
+          }
+        }
+      });
+    });
+
+    const resetBtn = document.getElementById("resetBtn");
+    if (resetBtn) resetBtn.addEventListener("click", () => {
+      if (confirm("Réinitialiser les Points de vie, rounds, chaînes, conditions et notes du Solar Agonisant ?")) {
+        S = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+        render();
+      }
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

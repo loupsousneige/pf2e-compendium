@@ -1,0 +1,9 @@
+{
+  "name": "Pathfinder 2e Remaster — Compendium & Fiches",
+  "short_name": "PF2e Compendium",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4eee3",
+  "theme_color": "#8c2323",
+  "lang": "fr"
+}

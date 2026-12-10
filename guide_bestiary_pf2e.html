@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas Illustré du Bestiaire PF2e Remaster — 40 Créatures, Tactiques &amp; Guide MJ Débutant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/pf2e-offline.css">
+  <link rel="stylesheet" href="./assets/pf2e-theme.css">
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Quick Preview Modal (Traits, Conditions, Skills) -->
+  <div id="bgQuickModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="bgModalTitle">
+    <div class="bg-[#161b26] border border-[#d4af37]/60 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 relative">
+      <button id="bgCloseModalBtn" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#283044] transition">✕</button>
+      <div class="pr-8">
+        <span id="bgModalCategory" class="text-[11px] font-bold uppercase tracking-wider text-[#d4af37]"></span>
+        <h3 id="bgModalTitle" class="font-serif text-xl font-bold text-white mt-0.5"></h3>
+      </div>
+      <div id="bgModalBody" class="text-sm text-[#e6e9f0] leading-relaxed space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
+      <div class="pt-3 border-t border-[#283044] flex flex-wrap items-center justify-between gap-3">
+        <a id="bgModalAonLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#eab308] hover:text-yellow-300 underline underline-offset-4">Archives of Nethys ↗</a>
+        <button id="bgCloseModalOkBtn" class="px-3.5 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-i18n="headerTitle">Atlas Illustré du Bestiaire PF2e</div>
+          <div class="text-[11px] text-[#94a3b8]" data-i18n="headerSub">Pathfinder 2e Remaster • 40 Créatures, Budget XP, Tactiques &amp; Guide MJ Débutant</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#cartographie-bestiaire" data-i18n="navIntro" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. Schémas &amp; Règles</a>
+        <a href="#gm-bestiaire" data-i18n="navGm" class="gm-only px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">2. Outils MJ Débutant</a>
+        <a href="#atlas-bestiaire" data-i18n="navAtlas" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-sky-700/60 hover:border-sky-400 text-sky-300 font-semibold transition">3. 40 Créatures (Niv. -1→23)</a>
+        <a href="#comparateur-bestiaire" data-i18n="navCompare" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">4. Comparateur</a>
+        <button id="toggleBgGmBtn" class="px-2.5 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold transition">Mode MJ : ON</button>
+        <button id="toggleBgLangBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-bold transition">Langue : FR</button>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" data-i18n="navEnc" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie ↗</a>
+        <a href="./guide_classes_subclasses_pf2e.html" data-i18n="navClasses" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">25 Classes ↗</a>
+        <a href="./guide_traits_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-amber-700/60 hover:border-amber-400 text-amber-300 font-semibold transition">561 Traits ↗</a>
+        <a href="./guide_recall_knowledge_cantrips_pf2e.html" data-i18n="navRk" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/70 hover:border-emerald-400 text-emerald-300 font-semibold transition">RK &amp; Cantrips ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-9 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-i18n="heroBadge">
+        Pathfinder 2e Remaster • Atlas du Bestiaire &amp; Compagnon du MJ Débutant
+      </div>
+      <h1 data-i18n="heroTitle" class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Maîtriser le <span class="text-[#d4af37]">Bestiaire (40 Créatures)</span> du Niveau -1 à 23
+      </h1>
+      <p data-i18n="heroLead" class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+        Lore approfondi, statblocks annotés, emblèmes SVG uniques, boucles d'actions en combat, contre-mesures (faibles sauvegardes &amp; matériaux précieux), réglages instantanés Weak / Elite et constructeur de rencontre XP pour équilibrer vos scènes sans stress.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1 text-xs">
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-i18n="heroPill1"><strong class="text-[#eab308]">40 Créatures &amp; Emblèmes SVG :</strong> Démons, Vilains, Morts-Vivants &amp; Célestes</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-i18n="heroPill2"><strong class="text-sky-300">Weak / Normal / Elite en Direct :</strong> Recalcule CA, PV, DD &amp; Attaques en 1 clic</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-i18n="heroPill3"><strong class="text-emerald-400">Constructeur de Rencontre XP :</strong> Calcule la difficulté réelle pour 3–6 PJ</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1 : CARTOGRAPHIE VISUELLE DU BESTIAIRE -->
+    <section id="cartographie-bestiaire" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 data-i18n="sec1Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">1. Cartographie Visuelle : Familles, Budget XP &amp; Statblocks</h2>
+          <p data-i18n="sec1Sub" class="text-xs sm:text-sm text-[#94a3b8] mt-1">Comprendre en un coup d'œil comment fonctionnent les monstres, leurs faiblesses Remaster et la mathématique des rencontres.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- SVG Diagram 1: 4 Bestiary Families -->
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]" data-i18n="diag1Title">1.1 Les 4 Familles &amp; Matériaux Clés</h3>
+          <div class="bg-[#0d1017] border border-[#283044] rounded-xl p-3">
+            <svg viewBox="0 0 420 252" class="w-full h-auto" role="img" aria-label="4 Bestiary Families Diagram">
+              <line x1="210" y1="14" x2="210" y2="238" stroke="#283044" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="14" y1="126" x2="406" y2="126" stroke="#283044" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+              <rect x="10" y="12" width="190" height="94" rx="10" fill="#161b26" stroke="#ef4444" stroke-width="1.5"/>
+              <text data-i18n="svgFam1T" x="20" y="30" fill="#fca5a5" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">DÉMONS &amp; DIABLES (10)</text>
+              <text data-i18n="svgFam1A" x="20" y="48" fill="#e6e9f0" font-size="9">RK : Religion • Trait : Unholy / Fiend</text>
+              <text data-i18n="svgFam1B" x="20" y="64" fill="#94a3b8" font-size="8.5">Démons = Fer Froid • Diables = Argent</text>
+              <text data-i18n="svgFam1C" x="20" y="84" fill="#f87171" font-size="9" font-weight="700">✓ Vulnérables aux sorts Holy (Saint)</text>
+
+              <rect x="220" y="12" width="190" height="94" rx="10" fill="#161b26" stroke="#f59e0b" stroke-width="1.5"/>
+              <text data-i18n="svgFam2T" x="230" y="30" fill="#fcd34d" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">VILAINS &amp; CULTISTES (10)</text>
+              <text data-i18n="svgFam2A" x="230" y="48" fill="#e6e9f0" font-size="9">RK : Society • Trait : Humanoid</text>
+              <text data-i18n="svgFam2B" x="230" y="64" fill="#94a3b8" font-size="8.5">Tenaille, sorts de contrôle &amp; gardes</text>
+              <text data-i18n="svgFam2C" x="230" y="84" fill="#fbbf24" font-size="9" font-weight="700">! Loot d'équipement &amp; indices sociaux</text>
+
+              <rect x="10" y="146" width="190" height="94" rx="10" fill="#161b26" stroke="#a855f7" stroke-width="1.5"/>
+              <text data-i18n="svgFam3T" x="20" y="164" fill="#d8b4fe" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">MORTS-VIVANTS &amp; OMBRES (10)</text>
+              <text data-i18n="svgFam3A" x="20" y="182" fill="#e6e9f0" font-size="9">RK : Religion / Occultism</text>
+              <text data-i18n="svgFam3B" x="20" y="198" fill="#94a3b8" font-size="8.5">Imm. Poison/Mort/Mental (si Sans-esprit)</text>
+              <text data-i18n="svgFam3C" x="20" y="218" fill="#34d399" font-size="9" font-weight="700">✓ Vitalité (Heal!), Argent, Force, Lumière</text>
+
+              <rect x="220" y="146" width="190" height="94" rx="10" fill="#161b26" stroke="#38bdf8" stroke-width="1.5"/>
+              <text data-i18n="svgFam4T" x="230" y="164" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">ANGES &amp; CÉLESTES (10)</text>
+              <text data-i18n="svgFam4A" x="230" y="182" fill="#e6e9f0" font-size="9">RK : Religion • Trait : Holy / Celestial</text>
+              <text data-i18n="svgFam4B" x="230" y="198" fill="#94a3b8" font-size="8.5">Alliés, épreuves morales &amp; auras +1/+2</text>
+              <text data-i18n="svgFam4C" x="230" y="218" fill="#38bdf8" font-size="9" font-weight="700">! Azatas : aussi faibles au Fer Froid</text>
+
+              <rect x="140" y="112" width="140" height="28" rx="14" fill="#0d1017" stroke="#d4af37" stroke-width="1.8"/>
+              <text data-i18n="svgCenterBestiary" x="210" y="129" text-anchor="middle" fill="#eab308" font-size="9" font-weight="700">40 CRÉATURES ANNOTÉES</text>
+            </svg>
+          </div>
+          <p class="text-xs text-[#94a3b8]" data-i18n="diag1Desc">En PF2e Remaster, l'ancien alignement est remplacé par la <strong>Sanctification (Holy / Unholy)</strong> et les dégâts <strong>Spirit / Vitality / Void</strong>.</p>
+        </div>
+
+        <!-- SVG Diagram 2: XP Encounter Budget Scale -->
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]" data-i18n="diag2Title">1.2 Échelle XP par Monstre (Pour 4 PJ)</h3>
+          <div class="bg-[#0d1017] border border-[#283044] rounded-xl p-3">
+            <svg viewBox="0 0 420 252" class="w-full h-auto" role="img" aria-label="PF2e XP Encounter Budget Scale">
+              <text data-i18n="svgXpHead" x="210" y="22" text-anchor="middle" fill="#eab308" font-family="Cinzel,serif" font-size="11" font-weight="700">COÛT XP SELON L'ÉCART DE NIVEAU (PL)</text>
+
+              <!-- Minion rows -->
+              <rect x="16" y="34" width="186" height="38" rx="7" fill="#161b26" stroke="#22c55e" stroke-width="1.2"/>
+              <text data-i18n="svgXpM4" x="26" y="51" fill="#6ee7b7" font-size="9.5" font-weight="700">PL -4 / -3 : 10–15 XP</text>
+              <text data-i18n="svgXpM4Sub" x="26" y="64" fill="#94a3b8" font-size="8.5">Horde / Sbires (tombent vite)</text>
+
+              <rect x="218" y="34" width="186" height="38" rx="7" fill="#161b26" stroke="#38bdf8" stroke-width="1.2"/>
+              <text data-i18n="svgXpM2" x="228" y="51" fill="#7dd3fc" font-size="9.5" font-weight="700">PL -2 / -1 : 20–30 XP</text>
+              <text data-i18n="svgXpM2Sub" x="228" y="64" fill="#94a3b8" font-size="8.5">Troupes fiables en nombre</text>
+
+              <rect x="16" y="82" width="186" height="42" rx="7" fill="#161b26" stroke="#eab308" stroke-width="1.4"/>
+              <text data-i18n="svgXp0" x="26" y="100" fill="#fde047" font-size="10" font-weight="700">PL +0 : 40 XP (1 pour 1)</text>
+              <text data-i18n="svgXp0Sub" x="26" y="114" fill="#94a3b8" font-size="8.5">Force égale à 1 PJ (2 = Modéré)</text>
+
+              <rect x="218" y="82" width="186" height="42" rx="7" fill="#161b26" stroke="#f59e0b" stroke-width="1.4"/>
+              <text data-i18n="svgXpP1" x="228" y="100" fill="#fcd34d" font-size="10" font-weight="700">PL +1 / +2 : 60–80 XP</text>
+              <text data-i18n="svgXpP1Sub" x="228" y="114" fill="#94a3b8" font-size="8.5">Lieutenant ou Boss idéal</text>
+
+              <rect x="16" y="134" width="388" height="42" rx="7" fill="#2a1216" stroke="#ef4444" stroke-width="1.4"/>
+              <text data-i18n="svgXpP3" x="26" y="152" fill="#fca5a5" font-size="10" font-weight="700">PL +3 (120 XP) &amp; PL +4 (160 XP) — ZONE LÉTALE</text>
+              <text data-i18n="svgXpP3Sub" x="26" y="167" fill="#e6e9f0" font-size="8.5">Boss solitaires dangereux : très haute CA &amp; critiques fréquents à bas niveau</text>
+
+              <!-- Encounter thresholds bar -->
+              <rect x="16" y="186" width="388" height="54" rx="8" fill="#11151f" stroke="#d4af37" stroke-width="1.2"/>
+              <text data-i18n="svgBudgetHead" x="26" y="203" fill="#eab308" font-size="9.5" font-weight="700">BUDGET TOTAL D'UNE RENCONTRE (4 PJ) :</text>
+              <text data-i18n="svgBudgetL1" x="26" y="218" fill="#e6e9f0" font-size="8.5">• Trivial : 40 XP   • Faible (Low) : 60 XP   • Modéré : 80 XP (standard)</text>
+              <text data-i18n="svgBudgetL2" x="26" y="232" fill="#fca5a5" font-size="8.5">• Sévère : 120 XP (boss majeur)   • Extrême : 160 XP (risque de TPK !)</text>
+            </svg>
+          </div>
+          <p class="text-xs text-[#94a3b8]" data-i18n="diag2Desc">Un combat <strong>Modéré (80 XP)</strong> composé d'<strong>1 chef PL+1 (60 XP) + 2 sbires PL-3 (2×10 XP)</strong> est presque toujours plus fun qu'un seul monstre PL+2.</p>
+        </div>
+
+        <!-- SVG Diagram 3: Reading a Statblock & Weak/Elite -->
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]" data-i18n="diag3Title">1.3 Animer un Statblock &amp; Weak / Elite</h3>
+          <div class="bg-[#0d1017] border border-[#283044] rounded-xl p-3">
+            <svg viewBox="0 0 420 252" class="w-full h-auto" role="img" aria-label="How to Run a Creature Turn">
+              <rect x="12" y="12" width="396" height="68" rx="8" fill="#161b26" stroke="#38bdf8" stroke-width="1.3"/>
+              <text data-i18n="svgTurn1T" x="22" y="30" fill="#7dd3fc" font-size="10.5" font-weight="700">ÉVITER LE PIÈGE DES « 3 FRAPPES DE SUITE »</text>
+              <text data-i18n="svgTurn1A" x="22" y="47" fill="#e6e9f0" font-size="9">Les monstres subissent la Pénalité -5 / -10 comme les PJ !</text>
+              <text data-i18n="svgTurn1B" x="22" y="63" fill="#94a3b8" font-size="8.5">Priorité : Pouvoir signature [2] + Mouvement/Intimidation [1] + Réaction [R]</text>
+
+              <rect x="12" y="90" width="192" height="78" rx="8" fill="#161b26" stroke="#22c55e" stroke-width="1.3"/>
+              <text data-i18n="svgWeakT" x="22" y="109" fill="#6ee7b7" font-size="10.5" font-weight="700">GABARIT WEAK (Niv. -1)</text>
+              <text data-i18n="svgWeakA" x="22" y="127" fill="#e6e9f0" font-size="9">• -2 Attaques, CA, DD, JS &amp; dégâts</text>
+              <text data-i18n="svgWeakB" x="22" y="143" fill="#94a3b8" font-size="8.5">• -10 / -15 / -20 PV selon niveau</text>
+              <text data-i18n="svgWeakC" x="22" y="158" fill="#94a3b8" font-size="8.5">Idéal pour groupes de 3 PJ</text>
+
+              <rect x="216" y="90" width="192" height="78" rx="8" fill="#161b26" stroke="#ef4444" stroke-width="1.3"/>
+              <text data-i18n="svgEliteT" x="226" y="109" fill="#fca5a5" font-size="10.5" font-weight="700">GABARIT ELITE (Niv. +1)</text>
+              <text data-i18n="svgEliteA" x="226" y="127" fill="#e6e9f0" font-size="9">• +2 Attaques, CA, DD, JS &amp; dégâts</text>
+              <text data-i18n="svgEliteB" x="226" y="143" fill="#94a3b8" font-size="8.5">• +10 / +15 / +20 PV selon niveau</text>
+              <text data-i18n="svgEliteC" x="226" y="158" fill="#94a3b8" font-size="8.5">Transforme un sbire en mini-boss</text>
+
+              <rect x="12" y="178" width="396" height="62" rx="8" fill="#1a1418" stroke="#d4af37" stroke-width="1.3"/>
+              <text data-i18n="svgSaveT" x="22" y="197" fill="#eab308" font-size="10" font-weight="700">CHAQUE CRÉATURE A UNE SAUVEGARDE FAIBLE</text>
+              <text data-i18n="svgSaveA" x="22" y="213" fill="#e6e9f0" font-size="9">Un colosse fort a souvent Réflexes ou Volonté bas ; un mage a Vigueur basse.</text>
+              <text data-i18n="svgSaveB" x="22" y="228" fill="#94a3b8" font-size="8.5">Récompensez Recall Knowledge [1] en révélant la pire sauvegarde ou faiblesse !</text>
+            </svg>
+          </div>
+          <p class="text-xs text-[#94a3b8]" data-i18n="diag3Desc">Chaque fiche ci-dessous intègre des boutons <strong>Weak / Normal / Elite</strong> qui recalculent automatiquement toutes les stats en direct !</p>
+        </div>
+      </div>
+
+      <!-- 1.4 Recall Knowledge & Traits Cheat Diagram -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="diag4Title">1.4 Mémo Recall Knowledge : Quelle Compétence &amp; Quel Contre par Trait ?</h3>
+          <span class="text-[11px] text-[#94a3b8]" data-i18n="diag4Badge">Rareté : Peu commun +2 DD • Rare +5 DD • Unique +10 DD</span>
+        </div>
+        <div class="rounded-xl bg-[#0d1017]/80 border border-[#283044] p-3">
+          <svg viewBox="0 0 820 218" class="w-full h-auto" role="img" aria-label="Recall Knowledge and Monster Traits Cheatsheet">
+            <rect x="0" y="0" width="820" height="218" rx="10" fill="#0d1017"/>
+            <text data-i18n="svgRkHead" x="410" y="22" text-anchor="middle" fill="#eab308" font-family="Cinzel,serif" font-size="12" font-weight="700">IDENTIFIER UN MONSTRE &amp; EXPLOITER SES FAILLES</text>
+
+            <rect x="14" y="36" width="188" height="78" rx="8" fill="#161b26" stroke="#ef4444" stroke-width="1.2"/>
+            <text data-i18n="svgRk1T" x="24" y="54" fill="#fca5a5" font-size="10" font-weight="700">DÉMONS (Unholy • Demon)</text>
+            <text data-i18n="svgRk1A" x="24" y="72" fill="#e6e9f0" font-size="9">Compétence : Religion</text>
+            <text data-i18n="svgRk1B" x="24" y="86" fill="#94a3b8" font-size="8.5">Faiblesses : Fer Froid &amp; Saint</text>
+            <text data-i18n="svgRk1C" x="24" y="100" fill="#94a3b8" font-size="8.5">Vulnérabilité de péché unique !</text>
+
+            <rect x="215" y="36" width="188" height="78" rx="8" fill="#161b26" stroke="#f59e0b" stroke-width="1.2"/>
+            <text data-i18n="svgRk2T" x="225" y="54" fill="#fcd34d" font-size="10" font-weight="700">DIABLES (Unholy • Devil)</text>
+            <text data-i18n="svgRk2A" x="225" y="72" fill="#e6e9f0" font-size="9">Compétence : Religion</text>
+            <text data-i18n="svgRk2B" x="225" y="86" fill="#94a3b8" font-size="8.5">Faiblesses : Saint • Résist. sauf Argent</text>
+            <text data-i18n="svgRk2C" x="225" y="100" fill="#94a3b8" font-size="8.5">Immunité Feu + +1 JS vs magie</text>
+
+            <rect x="416" y="36" width="188" height="78" rx="8" fill="#161b26" stroke="#a855f7" stroke-width="1.2"/>
+            <text data-i18n="svgRk3T" x="426" y="54" fill="#d8b4fe" font-size="10" font-weight="700">MORTS-VIVANTS (Undead)</text>
+            <text data-i18n="svgRk3A" x="426" y="72" fill="#e6e9f0" font-size="9">Compétence : Religion</text>
+            <text data-i18n="svgRk3B" x="426" y="86" fill="#94a3b8" font-size="8.5">Soignés par Void • Brûlés par Vitality</text>
+            <text data-i18n="svgRk3C" x="426" y="100" fill="#94a3b8" font-size="8.5">Squelette : Contondant | Zombie : Tranch.</text>
+
+            <rect x="617" y="36" width="188" height="78" rx="8" fill="#161b26" stroke="#6366f1" stroke-width="1.2"/>
+            <text data-i18n="svgRk4T" x="627" y="54" fill="#a5b4fc" font-size="10" font-weight="700">INCORPORELS &amp; OMBRES</text>
+            <text data-i18n="svgRk4A" x="627" y="72" fill="#e6e9f0" font-size="9">Compétence : Occultism / Religion</text>
+            <text data-i18n="svgRk4B" x="627" y="86" fill="#94a3b8" font-size="8.5">Résistance x2 vs armes non-magiques</text>
+            <text data-i18n="svgRk4C" x="627" y="100" fill="#94a3b8" font-size="8.5">Contres : Force, Ghost Touch, Lumière</text>
+
+            <rect x="14" y="126" width="188" height="78" rx="8" fill="#161b26" stroke="#d97706" stroke-width="1.2"/>
+            <text data-i18n="svgRk5T" x="24" y="144" fill="#fcd34d" font-size="10" font-weight="700">HUMANOÏDES &amp; SECTES</text>
+            <text data-i18n="svgRk5A" x="24" y="162" fill="#e6e9f0" font-size="9">Compétence : Society (+ Hell Lore)</text>
+            <text data-i18n="svgRk5B" x="24" y="176" fill="#94a3b8" font-size="8.5">Sensibles à Peur, Mental &amp; Contrôle</text>
+            <text data-i18n="svgRk5C" x="24" y="190" fill="#94a3b8" font-size="8.5">Peuvent fuir, se rendre ou négocier</text>
+
+            <rect x="215" y="126" width="188" height="78" rx="8" fill="#161b26" stroke="#38bdf8" stroke-width="1.2"/>
+            <text data-i18n="svgRk6T" x="225" y="144" fill="#7dd3fc" font-size="10" font-weight="700">CÉLESTES (Holy • Celestial)</text>
+            <text data-i18n="svgRk6A" x="225" y="162" fill="#e6e9f0" font-size="9">Compétence : Religion</text>
+            <text data-i18n="svgRk6B" x="225" y="176" fill="#94a3b8" font-size="8.5">Anges/Archontes : faiblesse Unholy</text>
+            <text data-i18n="svgRk6C" x="225" y="190" fill="#94a3b8" font-size="8.5">Azatas : aussi faiblesse Fer Froid !</text>
+
+            <rect x="416" y="126" width="188" height="78" rx="8" fill="#161b26" stroke="#22c55e" stroke-width="1.2"/>
+            <text data-i18n="svgRk7T" x="426" y="144" fill="#6ee7b7" font-size="10" font-weight="700">SANS-ESPRIT (Mindless)</text>
+            <text data-i18n="svgRk7A" x="426" y="162" fill="#e6e9f0" font-size="9">Squelettes, Zombies, Vases, Golems</text>
+            <text data-i18n="svgRk7B" x="426" y="176" fill="#94a3b8" font-size="8.5">Immunité TOTALE : Peur, Mental,</text>
+            <text data-i18n="svgRk7C" x="426" y="190" fill="#94a3b8" font-size="8.5">Démoraliser, Bon Mot &amp; Illusions</text>
+
+            <rect x="617" y="126" width="188" height="78" rx="8" fill="#0d1017" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="4 2"/>
+            <text data-i18n="svgRk8T" x="627" y="144" fill="#eab308" font-size="10" font-weight="700">LORE SPÉCIFIQUE = -5 DD</text>
+            <text data-i18n="svgRk8A" x="627" y="162" fill="#e6e9f0" font-size="9">Undead Lore, Fiend Lore, Hell Lore...</text>
+            <text data-i18n="svgRk8B" x="627" y="176" fill="#94a3b8" font-size="8.5">Lore précis = -5 DD • Lore large = -2</text>
+            <text data-i18n="svgRk8C" x="627" y="190" fill="#94a3b8" font-size="8.5">Énigme, Thaumaturge &amp; Ranger brillent</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 1.5 Scenario Chooser -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="sceneTitle">1.5 Quelle Créature Choisir selon Votre Scène ?</h3>
+          <span class="text-[11px] text-[#94a3b8]" data-i18n="sceneHint">Cliquez sur une créature pour ouvrir directement son dossier tactique ci-dessous</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-purple-300" data-i18n="scene1T">Crypte &amp; Premiers Donjons (Niv. 1–3)</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="scene1D">Apprendre les types de dégâts (contondant vs tranchant), la Paralysie et le Drain de Vie dans une atmosphère gothique.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#bg-creature-skeleton-guard" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Skeleton (-1)</a>
+              <a href="#bg-creature-zombie-shambler" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Zombie (-1)</a>
+              <a href="#bg-creature-ghoul" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Ghoul (1)</a>
+              <a href="#bg-creature-wight" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Wight (3)</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-amber-300" data-i18n="scene2T">Route, Ville &amp; Garnison (Niv. 1–4)</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="scene2D">Embuscades de brigands, murs de boucliers en phalange et cellules fanatiques faciles à motiver en roleplay.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#bg-creature-chelaxian-recruit" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Recruit (0)</a>
+              <a href="#bg-creature-cultist" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Cultist (1)</a>
+              <a href="#bg-creature-hellknight-armiger" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Armiger (1)</a>
+              <a href="#bg-creature-bandit" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Bandit (2)</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-red-300" data-i18n="scene3T">Infiltration &amp; Culte Fiélon (Niv. 1–5)</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="scene3D">Paranoïa en village, familiers invisibles, pactes signés, et la leçon Fer Froid (Démon) vs Argent (Diable).</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#bg-creature-quasit" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Quasit (1)</a>
+              <a href="#bg-creature-imp" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Imp (1)</a>
+              <a href="#bg-creature-vermlek" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Vermlek (3)</a>
+              <a href="#bg-creature-adiutor" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Adiutor (5)</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-teal-300" data-i18n="scene4T">Horreur Nocturne &amp; Ombres (Niv. 3–7)</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="scene4D">Jeux de lumière et d'ombres, créatures incorporelles traversant les murs, vampires et cavalier sans tête.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#bg-creature-shadow-hound" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Shadow Hound (3)</a>
+              <a href="#bg-creature-shadow-spawn" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Shadow Spawn (4)</a>
+              <a href="#bg-creature-vampire-spawn" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Vampire (4)</a>
+              <a href="#bg-creature-dullahan" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Dullahan (7)</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-sky-300" data-i18n="scene5T">Alliés Célestes &amp; Sanctuaires (Niv. 1–10)</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="scene5D">Messagers divins, épreuves morales de temples et gardiens alliés contre des invasions démoniaques.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#bg-creature-cassisian" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Cassisian (1)</a>
+              <a href="#bg-creature-lantern-archon" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Lantern Archon (1)</a>
+              <a href="#bg-creature-lyrakien" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Lyrakien (3)</a>
+              <a href="#bg-creature-hound-archon" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Hound Archon (4)</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-[#eab308]" data-i18n="scene6T">Grands Boss &amp; Fins de Campagne (Niv. 5–23)</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="scene6D">Antagonistes emblématiques de mi-campagne à épique pour des affrontements tactiques mémorables.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#bg-creature-barbazu" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Barbazu (5)</a>
+              <a href="#bg-creature-necromancer" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Necromancer (5)</a>
+              <a href="#bg-creature-lich" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Lich (12)</a>
+              <a href="#bg-creature-marilith" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Marilith (17)</a>
+              <a href="#bg-creature-solar" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Solar (23)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : BOITE A OUTILS SPECIAL MJ DEBUTANT -->
+    <section id="gm-bestiaire" class="gm-only scroll-mt-24 space-y-8 rounded-3xl bg-gradient-to-b from-[#1a1418] to-[#11151f] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#d4af37]/30 pb-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-red-950 border border-[#d4af37]/50 text-[#eab308] text-[11px] font-bold uppercase tracking-wider mb-2" data-i18n="gmBadge">
+            Spécial Maître de Jeu Débutant
+          </div>
+          <h2 data-i18n="sec2Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">2. Construire ses Rencontres &amp; Animer les Monstres</h2>
+          <p data-i18n="sec2Sub" class="text-xs sm:text-sm text-[#94a3b8] mt-1">Calculateur XP officiel, diagnostic de létalité et pièges classiques du Bestiaire pour éviter les TPK accidentels.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Encounter & Budget Analyzer -->
+      <div class="bg-[#161b26] border border-[#d4af37]/40 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-i18n="encTitle">2.1 Constructeur de Rencontre XP &amp; Analyseur de Risque</h3>
+            <p class="text-xs text-[#94a3b8]" data-i18n="encDesc">Réglez le niveau et la taille de votre groupe, puis ajoutez vos créatures (avec gabarits Weak / Elite) pour vérifier le budget XP et les alertes tactiques.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+            <select id="bgEncPresetSelect" aria-label="Encounter presets" class="bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-1.5 text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+              <option value="" data-i18n="encPresetPlaceholder">Scènes prêtes (Niv. 3–5)...</option>
+              <option value="crypt" data-i18n="encPresetCrypt">Crypte Niv. 3 (60 XP) : 1 Wight + 3 Squelettes</option>
+              <option value="cult" data-i18n="encPresetCult">Culte Niv. 3 (80 XP) : 1 Vermlek + 2 Cultistes</option>
+              <option value="ambush" data-i18n="encPresetAmbush">Ombre Niv. 3 (80 XP) : 2 Shadow Hounds</option>
+              <option value="hell" data-i18n="encPresetHell">Siège Niv. 5 (100 XP) : 1 Adiutor + 4 Recrues</option>
+            </select>
+            <button id="bgAddSlotBtn" class="px-3 py-1.5 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] font-bold transition" data-i18n="encAddBtn">+ Ajouter Monstre</button>
+            <button id="bgEncResetBtn" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] font-semibold text-[#eab308] transition" data-i18n="resetBtn">Réinitialiser</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1">
+            <label for="bgPartyLevel" class="block font-bold text-[#eab308]" data-i18n="lblPartyLevel">Niveau moyen du Groupe (PL)</label>
+            <select id="bgPartyLevel" class="w-full bg-[#161b26] border border-[#283044] rounded-lg px-2.5 py-1.5 text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]"></select>
+          </div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1">
+            <label for="bgPartySize" class="block font-bold text-[#eab308]" data-i18n="lblPartySize">Nombre de Joueurs (PJ)</label>
+            <select id="bgPartySize" class="w-full bg-[#161b26] border border-[#283044] rounded-lg px-2.5 py-1.5 text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+              <option value="3" data-i18n="opt3Pc">3 Joueurs (-25% budget)</option>
+              <option value="4" selected data-i18n="opt4Pc">4 Joueurs (Standard PF2e)</option>
+              <option value="5" data-i18n="opt5Pc">5 Joueurs (+25% budget)</option>
+              <option value="6" data-i18n="opt6Pc">6 Joueurs (+50% budget)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 p-3 rounded-xl bg-[#0d1017] border border-[#283044] flex items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="font-bold text-sky-300" data-i18n="lblRuleSummary">Rappel Budget (Base 4 PJ)</div>
+              <div class="text-[11px] text-[#94a3b8]" data-i18n="lblRuleThresholds">Trivial 40 • Faible 60 • Modéré 80 • Sévère 120 • Extrême 160</div>
+            </div>
+            <div id="bgEncXpPill" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/50 text-sm font-mono font-bold text-[#eab308] shrink-0">0 XP</div>
+          </div>
+        </div>
+
+        <div id="bgEncSlots" class="space-y-2 text-xs"></div>
+        <div id="bgEncOutput" class="p-4 rounded-xl bg-[#0d1017] border border-[#283044] text-xs space-y-2.5"></div>
+      </div>
+
+      <!-- 4 Pillars for Running Monsters -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-xs">
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+          <strong class="font-serif text-sm text-[#d4af37] block" data-i18n="gmPillar1T">1. Jouez les Pouvoirs Signature [2]</strong>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmPillar1D">Un monstre qui frappe 3 fois à 0 / -5 / -10 est ennuyeux. Utilisez ses capacités <span class="pf-act">[2]</span>, son souffle, sa toile ou une manœuvre (Croc-en-jambe / Démoraliser) pour créer du suspense !</p>
+        </div>
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+          <strong class="font-serif text-sm text-[#d4af37] block" data-i18n="gmPillar2T">2. Télégraphiez les Faiblesses &amp; Résistances</strong>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmPillar2D">Quand une épée rebondit sur un Squelette ou un Diable, décrivez-le visuellement ! Cela incite les joueurs à tenter <strong>Recall Knowledge</strong> <span class="pf-act">[1]</span> et à changer de tactique.</p>
+        </div>
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+          <strong class="font-serif text-sm text-[#d4af37] block" data-i18n="gmPillar3T">3. Laissez Briller les Réactions des PJ</strong>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmPillar3D">Si vos joueurs ont un Champion ou un Fighter, ne faites pas contourner parfaitement tous vos monstres comme des robots : laissez un goule imprudent provoquer une Frappe Réactive !</p>
+        </div>
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+          <strong class="font-serif text-sm text-[#d4af37] block" data-i18n="gmPillar4T">4. Moral &amp; Repli des Créatures</strong>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmPillar4D">Les bandits, diablotins ou goules ne se battent pas à mort sans raison. Faire fuir ou se rendre les derniers survivants raccourcit la fin de combat et crée des alliés ou témoins.</p>
+        </div>
+      </div>
+
+      <!-- 8 Classic Bestiary Traps -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+        <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="gmTrapsTitle">2.2 Les 8 Pièges du Bestiaire qui Surprennent les MJ Débutants</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap1"><strong class="text-red-300">Squelette (4 PV, Résist. 5) :</strong> <span class="text-[#e6e9f0]/90">Un coup d'arc à 5 dégâts fait 0 ! Il faut du Contondant (masse/bâton) ou de la Vitalité pour l'exploser d'un coup.</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap2"><strong class="text-emerald-300">Zombie (Slowed 1 permanent) :</strong> <span class="text-[#e6e9f0]/90">Un Zombie n'a que <strong>2 actions par tour</strong> (pas 3 !), mais sa CA 12 attire énormément de critiques gratifiants.</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap3"><strong class="text-amber-300">Barbazu (Niv. 5 tueur de Niv. 3) :</strong> <span class="text-[#e6e9f0]/90">Avec Allonge 3 m + Frappe Réactive + Résistance 5 (sauf Argent) + saignement maudit, ne le lancez jamais sans avertissement sur des PJ Niv. 3 !</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap4"><strong class="text-purple-300">Incorporel (Shadow Spawn / Wraith) :</strong> <span class="text-[#e6e9f0]/90">Double Résistance 10 vs armes non-magiques et immunité Précision (Attaque Sournoise) : donnez de l'Huile de Spectre ou Force Barrage avant !</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap5"><strong class="text-sky-300">Grab + Action Suivante (Zombie / Vampire) :</strong> <span class="text-[#e6e9f0]/90">Dans le Bestiaire Remaster, certaines attaques disent « + Grab » (action [1] auto sans jet) pour pouvoir enchaîner Morsure / Boire le Sang.</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap6"><strong class="text-red-400">Boss Solo Niv.+3 aux Niveaux 1–3 :</strong> <span class="text-[#e6e9f0]/90">À très bas niveau, les PJ manquent de PV : un boss Niv.+3 peut one-shot un mage sur un critique. Préférez 1 chef Niv.+1 + 2 sbires !</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap7"><strong class="text-teal-300">Sorts &amp; Traits Sans-Esprit (Mindless) :</strong> <span class="text-[#e6e9f0]/90">Squelettes et Zombies sont immunisés à Démoraliser, Peur, Bon Mot et Illusions mentales. Annoncez-le vite si le Barde ou Intimidateur tente sa chance !</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap8"><strong class="text-sky-400">Démon (Fer Froid) vs Diable (Argent) :</strong> <span class="text-[#e6e9f0]/90">Ne confondez pas : les Démons ont une faiblesse au <strong>Fer Froid</strong> et pas de résistance physique ; les Diables résistent au physique (sauf <strong>Argent</strong>) et sont immunisés au Feu !</span></div>
+        </div>
+      </div>
+
+      <!-- 2.3 Treasure, Materials & Encounter Pacing Table -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="gmPrepTitle">2.3 Préparer le Groupe : Matériaux Précieux &amp; Cadence de Rencontres</h3>
+          <span class="text-[11px] text-[#94a3b8]" data-i18n="gmPrepBadge">Quand distribuer Argent, Fer Froid &amp; Ghost Oil</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#283044]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-[#11151f] text-[#eab308]">
+              <tr>
+                <th class="py-2.5 px-3.5 border-b border-[#283044]" data-i18n="thPrepTier">Palier PJ</th>
+                <th class="py-2.5 px-3.5 border-b border-[#283044]" data-i18n="thPrepFoes">Menaces typiques</th>
+                <th class="py-2.5 px-3.5 border-b border-[#283044]" data-i18n="thPrepLoot">Outils &amp; Butin à glisser avant</th>
+                <th class="py-2.5 px-3.5 border-b border-[#283044]" data-i18n="thPrepTip">Réglage recommandé</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#283044] bg-[#0d1017]/80 text-[#e6e9f0]">
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-[#eab308]" data-i18n="prep1T">Niv. 1–2</td>
+                <td class="py-2.5 px-3.5" data-i18n="prep1F">Squelettes, Zombies, Goules, Bandits, Quasit/Imp</td>
+                <td class="py-2.5 px-3.5" data-i18n="prep1L">Arme contondante de secours, Torches, Eau bénite, Flèches d'argent/fer froid (5–10)</td>
+                <td class="py-2.5 px-3.5 text-[#94a3b8]" data-i18n="prep1P">Beaucoup de combats Faibles/Modérés (60–80 XP), 10 min de pause entre salles.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-[#eab308]" data-i18n="prep2T">Niv. 3–4</td>
+                <td class="py-2.5 px-3.5" data-i18n="prep2F">Wight, Vermlek, Shadow Hound/Spawn, Vampire Spawn</td>
+                <td class="py-2.5 px-3.5" data-i18n="prep2L">Runes +1 &amp; Striking, Huile de Spectre (Ghost Oil), Symbole religieux, Silversheen</td>
+                <td class="py-2.5 px-3.5 text-[#94a3b8]" data-i18n="prep2P">Introduire lumière tactique (Shadow Hound) et réactions de folklore (Vampire).</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-[#eab308]" data-i18n="prep3T">Niv. 5–9</td>
+                <td class="py-2.5 px-3.5" data-i18n="prep3F">Adiutor, Necromancer, Barbazu, Wraith, Dullahan, Succubus</td>
+                <td class="py-2.5 px-3.5" data-i18n="prep3L">Arme en Argent / Fer Froid bas grade, Rune Ghost Touch, Contre-poisons/dissipation</td>
+                <td class="py-2.5 px-3.5 text-[#94a3b8]" data-i18n="prep3P">Combiner chef + sbires ; récompenser Recall Knowledge par la pire sauvegarde !</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-[#eab308]" data-i18n="prep4T">Niv. 10+</td>
+                <td class="py-2.5 px-3.5" data-i18n="prep4F">Osyluth, Vrock, Lich, Warlord, Devas, Marilith, Solar</td>
+                <td class="py-2.5 px-3.5" data-i18n="prep4L">Armes +2/+3, Vol (ailes/potions), Dissipation, objets Apex &amp; matériaux supérieurs</td>
+                <td class="py-2.5 px-3.5 text-[#94a3b8]" data-i18n="prep4P">Terrain vertical, murs de force/glace et multiples réactions (Warlord/Marilith).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : ATLAS ILLUSTRE DES 40 CREATURES -->
+    <section id="atlas-bestiaire" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+        <div>
+          <h2 data-i18n="sec3Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">3. Atlas Illustré du Bestiaire — 40 Créatures Détaillées</h2>
+          <p data-i18n="sec3Sub" class="text-xs sm:text-sm text-[#94a3b8] mt-1">Lore, statblock interactif (Weak / Normal / Elite), emblème vectoriel, tactiques tour par tour, contre-mesures et dossier MJ débutant.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <span id="bgCountBadge" class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/40 text-[#eab308]">40 créatures affichées</span>
+          <button id="bgExpandAllBtn" data-i18n="expandDossiersBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#e6e9f0] transition">Tout déplier (Dossiers)</button>
+          <button id="bgCollapseAllBtn" data-i18n="collapseDossiersBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#e6e9f0] transition">Tout replier</button>
+          <button id="bgResetFiltersBtn" data-i18n="resetBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#eab308] transition">Réinitialiser</button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3 no-print">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <input id="bgSearchInput" type="text" placeholder="Rechercher monstre, faiblesse (cold iron, silver, vitality), sort, capacité ou conseil MJ..." class="md:col-span-5 bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+          <select id="bgTierSelect" aria-label="Filtrer par tranche de niveau" class="md:col-span-3 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+            <option value="all" data-i18n="optAllTiers">Tous Niveaux (-1 à 23)</option>
+            <option value="low" data-i18n="optTierLow">Bas Niveau (Niv. -1 à 2)</option>
+            <option value="mid-low" data-i18n="optTierMidLow">Début Aventure (Niv. 3 à 4)</option>
+            <option value="mid" data-i18n="optTierMid">Mi-Campagne (Niv. 5 à 9)</option>
+            <option value="high" data-i18n="optTierHigh">Haut Niveau (Niv. 10 à 23)</option>
+          </select>
+          <select id="bgRoleSelect" aria-label="Filtrer par rôle de menace" class="md:col-span-2 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+            <option value="all" data-i18n="optAllThreatRoles">Tous Rôles</option>
+            <option value="Boss">Boss</option>
+            <option value="Skirmisher">Skirmisher</option>
+            <option value="Controller">Controller</option>
+            <option value="Defender">Defender</option>
+            <option value="Support">Support</option>
+            <option value="Striker">Striker</option>
+            <option value="Minion">Minion</option>
+          </select>
+          <select id="bgSaveSelect" aria-label="Filtrer par sauvegarde faible" class="md:col-span-2 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+            <option value="all" data-i18n="optAllWeakSaves">Toute Faible Sauvegarde</option>
+            <option value="Fortitude" data-i18n="optWeakFort">Faible : Fortitude</option>
+            <option value="Reflex" data-i18n="optWeakRef">Faible : Reflex</option>
+            <option value="Will" data-i18n="optWeakWill">Faible : Will</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="bgThemeFilterGroup">
+          <button data-theme="all" data-i18n="optAllThemes" class="bg-theme-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">Toutes Familles (40)</button>
+          <button data-theme="Demonic" data-i18n="optThemeDemonic" class="bg-theme-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-red-300 border border-[#283044]">Démons &amp; Fiélons (10)</button>
+          <button data-theme="Villain" data-i18n="optThemeVillain" class="bg-theme-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-amber-300 border border-[#283044]">Vilains &amp; Sectes (10)</button>
+          <button data-theme="Dark" data-i18n="optThemeDark" class="bg-theme-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-purple-300 border border-[#283044]">Morts-Vivants &amp; Ombres (10)</button>
+          <button data-theme="Angel" data-i18n="optThemeAngel" class="bg-theme-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-sky-300 border border-[#283044]">Anges &amp; Célestes (10)</button>
+        </div>
+
+        <!-- Quick Index Pills -->
+        <div id="bgQuickIndex" class="flex flex-wrap gap-1.5 pt-2 border-t border-[#283044] text-[11px]"></div>
+      </div>
+
+      <div id="bgCreaturesContainer" class="space-y-8"></div>
+      <p id="bgEmptyMsg" class="hidden text-center text-sm text-[#94a3b8] py-10" data-i18n="emptyMsg">Aucune créature ne correspond à vos filtres.</p>
+    </section>
+
+    <!-- SECTION 4 : TABLEAU COMPARATIF RAPIDE -->
+    <section id="comparateur-bestiaire" class="scroll-mt-24 space-y-4 pb-8">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 data-i18n="sec4Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">4. Tableau Comparatif Rapide des 40 Créatures</h2>
+        <p data-i18n="sec4Sub" class="text-xs sm:text-sm text-[#94a3b8] mt-1">Synthèse immédiate : Niveau, Rôle, CA/PV, Pire Sauvegarde, Faiblesse/Résistance clé et DD de Recall Knowledge.</p>
+      </div>
+      <div class="overflow-x-auto bg-[#161b26] border border-[#283044] rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider bg-[#0d1017]">
+              <th class="py-3 px-3.5" data-i18n="thCreature">Créature</th>
+              <th class="py-3 px-3.5" data-i18n="thFamily">Famille</th>
+              <th class="py-3 px-3.5" data-i18n="thLv">Niv.</th>
+              <th class="py-3 px-3.5" data-i18n="thRole">Rôle</th>
+              <th class="py-3 px-3.5" data-i18n="thAcHp">CA / PV</th>
+              <th class="py-3 px-3.5" data-i18n="thWeakSave">Pire Sauvegarde</th>
+              <th class="py-3 px-3.5" data-i18n="thWeakRes">Faiblesses / Résist.</th>
+              <th class="py-3 px-3.5" data-i18n="thRk">Recall Knowledge</th>
+            </tr>
+          </thead>
+          <tbody id="bgCompareTableBody" class="divide-y divide-[#283044] text-[#e6e9f0]"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./data/compendium.js"></script>
+  <script src="./data/creatures.js"></script>
+  <script src="./data/bestiary_guide_lore.js"></script>
+  <script src="./assets/pf2e-core.js"></script>
+  <script src="./assets/pf2e-bestiary-guide.js"></script>
+</body>
+</html>

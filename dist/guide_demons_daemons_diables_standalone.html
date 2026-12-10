@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Démon, Daemon et Diable — Guide Comparatif des Fiélons (Pathfinder 2e Remaster)</title>
+  <style>
+/* Inlined: ./assets/pf2e-offline.css */
+/* Offline Tailwind Preflight & Compiled Utilities */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #283044; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+p, blockquote, ul, ol, pre { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: inherit; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button { background-color: transparent; background-image: none; cursor: pointer; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; }
+svg { display: block; vertical-align: middle; }
+
+
+/* Base & State Utilities */
+.-translate-x-full { --tw-translate-x: -100%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.absolute { position: absolute; }
+.accent-\[\#d4af37\] { accent-color: rgb(var(--c-accent)); }
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.backdrop-blur { backdrop-filter: blur(8px); }
+.backdrop-blur-md { backdrop-filter: blur(12px); }
+.backdrop-blur-xs { backdrop-filter: blur(4px); }
+.bg-\[\#0a0d13\] { background-color: rgb(var(--c-bg-deep)); }
+.bg-\[\#0a0d13\]\/95 { background-color: rgb(var(--c-bg-deep) / 0.95); }
+.bg-\[\#0d1017\] { background-color: rgb(var(--c-bg)); }
+.bg-\[\#0d1017\]\/60 { background-color: rgb(var(--c-bg) / 0.6); }
+.bg-\[\#0d1017\]\/65 { background-color: rgb(var(--c-bg) / 0.65); }
+.bg-\[\#0d1017\]\/75 { background-color: rgb(var(--c-bg) / 0.75); }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-\[\#0d1017\]\/90 { background-color: rgb(var(--c-bg) / 0.9); }
+.bg-\[\#0d1017\]\/95 { background-color: rgb(var(--c-bg) / 0.95); }
+.bg-\[\#11151f\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#111520\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#161b26\] { background-color: rgb(var(--c-surface)); }
+.bg-\[\#161b26\]\/70 { background-color: rgb(var(--c-surface) / 0.7); }
+.bg-\[\#161b26\]\/95 { background-color: rgb(var(--c-surface) / 0.95); }
+.bg-\[\#1a1f2e\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#283044\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#d4af37\] { background-color: rgb(var(--c-accent)); }
+.bg-amber-400 { background-color: #fbbf24; }
+.bg-amber-950 { background-color: rgb(var(--c-tint-amber)); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.2); }
+.bg-amber-950\/25 { background-color: rgb(var(--c-tint-amber) / 0.25); }
+.bg-amber-950\/30 { background-color: rgb(var(--c-tint-amber) / 0.3); }
+.bg-amber-950\/35 { background-color: rgb(var(--c-tint-amber) / 0.35); }
+.bg-amber-950\/40 { background-color: rgb(var(--c-tint-amber) / 0.4); }
+.bg-amber-950\/45 { background-color: rgb(var(--c-tint-amber) / 0.45); }
+.bg-amber-950\/60 { background-color: rgb(var(--c-tint-amber) / 0.6); }
+.bg-amber-950\/80 { background-color: rgb(var(--c-tint-amber) / 0.8); }
+.bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+.bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+.bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+.bg-cyan-950 { background-color: rgb(var(--c-tint-cyan)); }
+.bg-emerald-500 { background-color: #10b981; }
+.bg-emerald-900\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950 { background-color: rgb(var(--c-tint-emerald)); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.2); }
+.bg-emerald-950\/25 { background-color: rgb(var(--c-tint-emerald) / 0.25); }
+.bg-emerald-950\/35 { background-color: rgb(var(--c-tint-emerald) / 0.35); }
+.bg-emerald-950\/40 { background-color: rgb(var(--c-tint-emerald) / 0.4); }
+.bg-emerald-950\/45 { background-color: rgb(var(--c-tint-emerald) / 0.45); }
+.bg-emerald-950\/50 { background-color: rgb(var(--c-tint-emerald) / 0.5); }
+.bg-emerald-950\/60 { background-color: rgb(var(--c-tint-emerald) / 0.6); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950\/80 { background-color: rgb(var(--c-tint-emerald) / 0.8); }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+.bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+.bg-indigo-950 { background-color: rgb(var(--c-tint-indigo)); }
+.bg-indigo-950\/35 { background-color: rgb(var(--c-tint-indigo) / 0.35); }
+.bg-indigo-950\/60 { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.bg-indigo-950\/80 { background-color: rgb(var(--c-tint-indigo) / 0.8); }
+.bg-lime-950 { background-color: rgb(var(--c-tint-lime)); }
+.bg-orange-950 { background-color: rgb(var(--c-tint-orange)); }
+.bg-purple-950 { background-color: rgb(var(--c-tint-purple)); }
+.bg-purple-950\/60 { background-color: rgb(var(--c-tint-purple) / 0.6); }
+.bg-red-500 { background-color: #ef4444; }
+.bg-red-950 { background-color: rgb(var(--c-tint-red)); }
+.bg-red-950\/25 { background-color: rgb(var(--c-tint-red) / 0.25); }
+.bg-red-950\/30 { background-color: rgb(var(--c-tint-red) / 0.3); }
+.bg-red-950\/35 { background-color: rgb(var(--c-tint-red) / 0.35); }
+.bg-red-950\/40 { background-color: rgb(var(--c-tint-red) / 0.4); }
+.bg-red-950\/50 { background-color: rgb(var(--c-tint-red) / 0.5); }
+.bg-red-950\/55 { background-color: rgb(var(--c-tint-red) / 0.55); }
+.bg-red-950\/60 { background-color: rgb(var(--c-tint-red) / 0.6); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+.bg-red-950\/80 { background-color: rgb(var(--c-tint-red) / 0.8); }
+.bg-rose-950 { background-color: rgb(var(--c-tint-rose)); }
+.bg-sky-950 { background-color: rgb(var(--c-tint-sky)); }
+.bg-sky-950\/20 { background-color: rgb(var(--c-tint-sky) / 0.2); }
+.bg-sky-950\/30 { background-color: rgb(var(--c-tint-sky) / 0.3); }
+.bg-sky-950\/35 { background-color: rgb(var(--c-tint-sky) / 0.35); }
+.bg-sky-950\/45 { background-color: rgb(var(--c-tint-sky) / 0.45); }
+.bg-sky-950\/50 { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.bg-sky-950\/60 { background-color: rgb(var(--c-tint-sky) / 0.6); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-sky-950\/80 { background-color: rgb(var(--c-tint-sky) / 0.8); }
+.bg-teal-950 { background-color: rgb(var(--c-tint-teal)); }
+.bg-transparent { background-color: transparent; }
+.bg-yellow-950 { background-color: rgb(var(--c-tint-yellow)); }
+.bg-yellow-950\/20 { background-color: rgb(var(--c-tint-yellow) / 0.2); }
+.bg-yellow-950\/25 { background-color: rgb(var(--c-tint-yellow) / 0.25); }
+.bg-yellow-950\/35 { background-color: rgb(var(--c-tint-yellow) / 0.35); }
+.bg-yellow-950\/60 { background-color: rgb(var(--c-tint-yellow) / 0.6); }
+.bg-yellow-950\/80 { background-color: rgb(var(--c-tint-yellow) / 0.8); }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-\[\#283044\] { border-color: rgb(var(--c-border)); }
+.border-\[\#283044\]\/70 { border-color: rgb(var(--c-border) / 0.7); }
+.border-\[\#283044\]\/80 { border-color: rgb(var(--c-border) / 0.8); }
+.border-\[\#d4af37\] { border-color: rgb(var(--c-accent)); }
+.border-\[\#d4af37\]\/30 { border-color: rgb(var(--c-accent) / 0.3); }
+.border-\[\#d4af37\]\/35 { border-color: rgb(var(--c-accent) / 0.35); }
+.border-\[\#d4af37\]\/40 { border-color: rgb(var(--c-accent) / 0.4); }
+.border-\[\#d4af37\]\/45 { border-color: rgb(var(--c-accent) / 0.45); }
+.border-\[\#d4af37\]\/50 { border-color: rgb(var(--c-accent) / 0.5); }
+.border-\[\#d4af37\]\/60 { border-color: rgb(var(--c-accent) / 0.6); }
+.border-\[\#d4af37\]\/70 { border-color: rgb(var(--c-accent) / 0.7); }
+.border-\[\#d4af37\]\/80 { border-color: rgb(var(--c-accent) / 0.8); }
+.border-\[\#eab308\] { border-color: rgb(var(--c-accent-strong)); }
+.border-\[\#eab308\]\/60 { border-color: rgb(var(--c-accent-strong) / 0.6); }
+.border-amber-400 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-500\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-600 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-600\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-700\/45 { border-color: rgb(var(--c-bd-amber) / 0.45); }
+.border-amber-700\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-700\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-700\/75 { border-color: rgb(var(--c-bd-amber) / 0.75); }
+.border-amber-800\/40 { border-color: rgb(var(--c-bd-amber) / 0.4); }
+.border-amber-800\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-800\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-900\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-900\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-b { border-bottom-width: 1px; }
+.border-collapse { border-collapse: collapse; }
+.border-cyan-700 { border-color: rgb(var(--c-bd-cyan)); }
+.border-cyan-700\/70 { border-color: rgb(var(--c-bd-cyan) / 0.7); }
+.border-emerald-400 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-600 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-600\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-700\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-700\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-800\/40 { border-color: rgb(var(--c-bd-emerald) / 0.4); }
+.border-emerald-800\/45 { border-color: rgb(var(--c-bd-emerald) / 0.45); }
+.border-emerald-800\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-800\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-800\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-900\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-900\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-indigo-500 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-500\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-700\/45 { border-color: rgb(var(--c-bd-indigo) / 0.45); }
+.border-indigo-700\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-800\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-900\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-l { border-left-width: 1px; }
+.border-l-2 { border-left-width: 2px; }
+.border-l-4 { border-left-width: 4px; }
+.border-lime-700 { border-color: rgb(var(--c-bd-lime)); }
+.border-lime-700\/70 { border-color: rgb(var(--c-bd-lime) / 0.7); }
+.border-orange-700 { border-color: rgb(var(--c-bd-orange)); }
+.border-orange-800\/70 { border-color: rgb(var(--c-bd-orange) / 0.7); }
+.border-purple-700 { border-color: rgb(var(--c-bd-purple)); }
+.border-purple-700\/60 { border-color: rgb(var(--c-bd-purple) / 0.6); }
+.border-purple-700\/70 { border-color: rgb(var(--c-bd-purple) / 0.7); }
+.border-purple-800\/75 { border-color: rgb(var(--c-bd-purple) / 0.75); }
+.border-r { border-right-width: 1px; }
+.border-red-400 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-600 { border-color: rgb(var(--c-bd-red)); }
+.border-red-600\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700 { border-color: rgb(var(--c-bd-red)); }
+.border-red-700\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-700\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/40 { border-color: rgb(var(--c-bd-red) / 0.4); }
+.border-red-800\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-800\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-800\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/75 { border-color: rgb(var(--c-bd-red) / 0.75); }
+.border-red-900\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-900\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-rose-700 { border-color: rgb(var(--c-bd-rose)); }
+.border-rose-700\/70 { border-color: rgb(var(--c-bd-rose) / 0.7); }
+.border-sky-600 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-700 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-700\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-700\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-700\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-700\/75 { border-color: rgb(var(--c-bd-sky) / 0.75); }
+.border-sky-800\/40 { border-color: rgb(var(--c-bd-sky) / 0.4); }
+.border-sky-800\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-800\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-800\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-900\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-900\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-t { border-top-width: 1px; }
+.border-teal-700 { border-color: rgb(var(--c-bd-teal)); }
+.border-teal-700\/70 { border-color: rgb(var(--c-bd-teal) / 0.7); }
+.border-transparent { border-color: transparent; }
+.border-y { border-top-width: 1px; border-bottom-width: 1px; }
+.border-yellow-700 { border-color: rgb(var(--c-bd-yellow)); }
+.border-yellow-700\/70 { border-color: rgb(var(--c-bd-yellow) / 0.7); }
+.bottom-0 { bottom: 0px; }
+.bottom-16 { bottom: 4rem; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.cursor-pointer { cursor: pointer; }
+.decoration-\[\#283044\] { text-decoration-color: rgb(var(--c-border)); }
+.divide-\[\#283044\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border)); }
+.divide-\[\#283044\]\/80 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border) / 0.8); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+.duration-200 { transition-duration: 200ms; }
+.ease-out { transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.focus-within\:border-\[\#d4af37\]:focus-within { border-color: rgb(var(--c-accent)); }
+.focus\:border-\[\#d4af37\]:focus { border-color: rgb(var(--c-accent)); }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-medium { font-weight: 500; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.font-normal { font-weight: 400; }
+.font-sans { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.font-semibold { font-weight: 600; }
+.font-serif { font-family: 'Cinzel', ui-serif, Georgia, serif; }
+.from-\[\#161b26\] { --tw-gradient-from: rgb(var(--c-surface)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-\[\#1a1418\] { --tw-gradient-from: rgb(var(--c-hero-crimson)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/50 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/80 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/60 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/80 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/55 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.55); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/60 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-700 { --tw-gradient-from: #b91c1c; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/45 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.45); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/50 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/60 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/80 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-sky-950\/50 { --tw-gradient-from: rgb(var(--c-tint-sky) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-yellow-600 { --tw-gradient-from: #ca8a04; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-x-4 { column-gap: 1rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.group[open] .group-open\:rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.h-1\.5 { height: 0.375rem; }
+.h-10 { height: 2.5rem; }
+.h-16 { height: 4rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.hidden { display: none; }
+.hover\:bg-\[\#0d1017\]:hover { background-color: rgb(var(--c-bg)); }
+.hover\:bg-\[\#0d1017\]\/60:hover { background-color: rgb(var(--c-bg) / 0.6); }
+.hover\:bg-\[\#161b26\]:hover { background-color: rgb(var(--c-surface)); }
+.hover\:bg-\[\#1e2536\]\/40:hover { background-color: rgba(30, 37, 54, 0.4); }
+.hover\:bg-\[\#283044\]:hover { background-color: rgb(var(--c-surface-hover)); }
+.hover\:bg-\[\#d4af37\]:hover { background-color: rgb(var(--c-accent)); }
+.hover\:bg-\[\#eab308\]:hover { background-color: rgb(var(--c-accent-strong)); }
+.hover\:bg-amber-900:hover { background-color: #78350f; }
+.hover\:bg-amber-950\/55:hover { background-color: rgb(var(--c-tint-amber) / 0.55); }
+.hover\:bg-emerald-800:hover { background-color: #065f46; }
+.hover\:bg-emerald-900:hover { background-color: rgb(var(--c-tint-emerald)); }
+.hover\:bg-indigo-950\/60:hover { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.hover\:bg-red-900:hover { background-color: #7f1d1d; }
+.hover\:bg-red-950\/50:hover { background-color: rgb(var(--c-tint-red) / 0.5); }
+.hover\:bg-red-950\/60:hover { background-color: rgb(var(--c-tint-red) / 0.6); }
+.hover\:bg-sky-900:hover { background-color: #0c4a6e; }
+.hover\:bg-sky-950\/50:hover { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.hover\:border-\[\#d4af37\]:hover { border-color: rgb(var(--c-accent)); }
+.hover\:border-\[\#d4af37\]\/60:hover { border-color: rgb(var(--c-accent) / 0.6); }
+.hover\:border-\[\#eab308\]:hover { border-color: rgb(var(--c-accent-strong)); }
+.hover\:border-amber-400:hover { border-color: rgb(var(--c-bd-amber)); }
+.hover\:border-amber-700:hover { border-color: rgb(var(--c-bd-amber)); }
+.hover\:border-emerald-400:hover { border-color: rgb(var(--c-bd-emerald)); }
+.hover\:border-purple-400:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-purple-700:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-red-400:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-500:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-700:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-sky-400:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-sky-700:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-white:hover { border-color: #ffffff; }
+.hover\:decoration-\[\#eab308\]:hover { text-decoration-color: rgb(var(--c-accent-strong)); }
+.hover\:text-\[\#0d1017\]:hover { color: rgb(var(--c-on-accent)); }
+.hover\:text-\[\#eab308\]:hover { color: rgb(var(--c-accent-strong)); }
+.hover\:text-red-300:hover { color: rgb(var(--c-fg-red)); }
+.hover\:text-white:hover { color: rgb(var(--c-ink-strong)); }
+.hover\:text-yellow-200:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:text-yellow-300:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:underline:hover { text-decoration-line: underline; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
+.italic { font-style: italic; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-start { align-items: flex-start; }
+.items-stretch { align-items: stretch; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.leading-relaxed { line-height: 1.625; }
+.leading-snug { line-height: 1.375; }
+.leading-tight { line-height: 1.25; }
+.left-0 { left: 0px; }
+.left-2\.5 { left: 0.625rem; }
+.left-3\.5 { left: 0.875rem; }
+.list-decimal { list-style-type: decimal; }
+.list-disc { list-style-type: disc; }
+.list-inside { list-style-position: inside; }
+.max-h-40 { max-height: 10rem; }
+.max-h-48 { max-height: 12rem; }
+.max-h-80 { max-height: 20rem; }
+.max-h-\[55vh\] { max-height: 55vh; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.max-w-\[1580px\] { max-width: 1580px; }
+.max-w-\[1620px\] { max-width: 1620px; }
+.max-w-\[180px\] { max-width: 180px; }
+.max-w-lg { max-width: 32rem; }
+.max-w-xl { max-width: 36rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.min-h-\[48px\] { min-height: 48px; }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0px; }
+.min-w-\[130px\] { min-width: 130px; }
+.ml-0\.5 { margin-left: 0.125rem; }
+.ml-1 { margin-left: 0.25rem; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-12 { margin-top: 3rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+.opacity-75 { opacity: 0.75; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+.pb-12 { padding-bottom: 3rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-24 { padding-bottom: 6rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pb-3\.5 { padding-bottom: 0.875rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-6 { padding-bottom: 1.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+.pl-1 { padding-left: 0.25rem; }
+.pl-2 { padding-left: 0.5rem; }
+.pl-2\.5 { padding-left: 0.625rem; }
+.pl-4 { padding-left: 1rem; }
+.pl-5 { padding-left: 1.25rem; }
+.pl-8 { padding-left: 2rem; }
+.placeholder-\[\#94a3b8\]::placeholder { color: rgb(var(--c-mute)); }
+.pr-1 { padding-right: 0.25rem; }
+.pr-12 { padding-right: 3rem; }
+.pr-3 { padding-right: 0.75rem; }
+.pr-8 { padding-right: 2rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
+.pt-10 { padding-top: 2.5rem; }
+.pt-16 { padding-top: 4rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-6 { padding-top: 1.5rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.relative { position: relative; }
+.right-0 { right: 0px; }
+.right-1\.5 { right: 0.375rem; }
+.right-3\.5 { right: 0.875rem; }
+.right-4 { right: 1rem; }
+.right-6 { right: 1.5rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-r-2xl { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+.rounded-r-xl { border-top-right-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.scroll-mt-20 { scroll-margin-top: 5rem; }
+.scroll-mt-24 { scroll-margin-top: 6rem; }
+.scroll-smooth { scroll-behavior: smooth; }
+.select-none { user-select: none; }
+.selection\:bg-yellow-600\/40 ::selection { background-color: rgba(202, 138, 4, 0.4); }
+.selection\:text-yellow-100 ::selection { color: rgb(var(--c-fg-yellow)); }
+.shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.shadow-inner { box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+.shrink-0 { flex-shrink: 0; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
+.space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 3rem; }
+.space-y-14 > :not([hidden]) ~ :not([hidden]) { margin-top: 3.5rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+.space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+.sticky { position: sticky; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-\[\#0d1017\] { color: rgb(var(--c-on-accent)); }
+.text-\[\#94a3b8\] { color: rgb(var(--c-mute)); }
+.text-\[\#d4af37\] { color: rgb(var(--c-accent)); }
+.text-\[\#e6e9f0\] { color: rgb(var(--c-ink)); }
+.text-\[\#e6e9f0\]\/85 { color: rgb(var(--c-ink) / 0.85); }
+.text-\[\#e6e9f0\]\/90 { color: rgb(var(--c-ink) / 0.9); }
+.text-\[\#e6e9f0\]\/95 { color: rgb(var(--c-ink) / 0.95); }
+.text-\[\#eab308\] { color: rgb(var(--c-accent-strong)); }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[9px\] { font-size: 9px; }
+.text-amber-200 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300\/90 { color: rgb(var(--c-fg-amber) / 0.9); }
+.text-amber-400 { color: rgb(var(--c-fg-amber)); }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-center { text-align: center; }
+.text-cyan-200 { color: rgb(var(--c-fg-cyan)); }
+.text-emerald-100 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-300 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-300\/90 { color: rgb(var(--c-fg-emerald) / 0.9); }
+.text-emerald-300\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-400 { color: rgb(var(--c-fg-emerald)); }
+.text-indigo-200 { color: rgb(var(--c-fg-indigo)); }
+.text-indigo-300 { color: rgb(var(--c-fg-indigo)); }
+.text-left { text-align: left; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-lime-200 { color: rgb(var(--c-fg-lime)); }
+.text-orange-200 { color: rgb(var(--c-fg-orange)); }
+.text-orange-300 { color: rgb(var(--c-fg-orange)); }
+.text-orange-400 { color: rgb(var(--c-fg-orange)); }
+.text-purple-200 { color: rgb(var(--c-fg-purple)); }
+.text-purple-300 { color: rgb(var(--c-fg-purple)); }
+.text-red-200 { color: rgb(var(--c-fg-red)); }
+.text-red-300 { color: rgb(var(--c-fg-red)); }
+.text-red-300\/90 { color: rgb(var(--c-fg-red) / 0.9); }
+.text-red-400 { color: rgb(var(--c-fg-red)); }
+.text-red-500 { color: #ef4444; }
+.text-right { text-align: right; }
+.text-rose-200 { color: rgb(var(--c-fg-rose)); }
+.text-rose-300 { color: rgb(var(--c-fg-rose)); }
+.text-rose-400 { color: rgb(var(--c-fg-rose)); }
+.text-sky-200 { color: rgb(var(--c-fg-sky)); }
+.text-sky-200\/95 { color: rgb(var(--c-fg-sky) / 0.95); }
+.text-sky-300 { color: rgb(var(--c-fg-sky)); }
+.text-sky-400 { color: rgb(var(--c-fg-sky)); }
+.text-slate-200 { color: rgb(var(--c-fg-slate)); }
+.text-slate-300 { color: rgb(var(--c-fg-slate)); }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-teal-200 { color: rgb(var(--c-fg-teal)); }
+.text-teal-300 { color: rgb(var(--c-fg-teal)); }
+.text-white { color: rgb(var(--c-ink-strong)); }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-yellow-200 { color: rgb(var(--c-fg-yellow)); }
+.to-\[\#11151f\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#111520\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#121620\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#161b26\] { --tw-gradient-to: rgb(var(--c-surface)); }
+.to-\[\#261215\] { --tw-gradient-to: rgb(var(--c-hero-crimson)); }
+.to-emerald-900 { --tw-gradient-to: rgb(var(--c-tint-emerald)); }
+.to-red-900 { --tw-gradient-to: #7f1d1d; }
+.top-0 { top: 0px; }
+.top-1\/2 { top: 50%; }
+.top-12 { top: 3rem; }
+.top-4 { top: 1rem; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.transform { transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.underline { text-decoration-line: underline; }
+.underline-offset-4 { text-underline-offset: 4px; }
+.uppercase { text-transform: uppercase; }
+.via-\[\#121620\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface-alt)), var(--tw-gradient-to); }
+.via-\[\#121c19\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-emerald)), var(--tw-gradient-to); }
+.via-\[\#161b26\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface)), var(--tw-gradient-to); }
+.via-\[\#1b1418\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-crimson)), var(--tw-gradient-to); }
+.via-\[\#1c1711\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-amber)), var(--tw-gradient-to); }
+.via-amber-700 { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), #b45309, var(--tw-gradient-to); }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-24 { width: 6rem; }
+.w-28 { width: 7rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-36 { width: 9rem; }
+.w-4 { width: 1rem; }
+.w-48 { width: 12rem; }
+.w-5 { width: 1.25rem; }
+.w-72 { width: 18rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-fit { width: fit-content; }
+.w-full { width: 100%; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+@media (min-width: 640px) {
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:h-20 { height: 5rem; }
+  .sm\:inline { display: inline; }
+  .sm\:items-center { align-items: center; }
+  .sm\:items-end { align-items: flex-end; }
+  .sm\:items-start { align-items: flex-start; }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:p-6 { padding: 1.5rem; }
+  .sm\:p-8 { padding: 2rem; }
+  .sm\:p-9 { padding: 2.25rem; }
+  .sm\:pt-20 { padding-top: 5rem; }
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:w-20 { width: 5rem; }
+}
+
+@media (min-width: 768px) {
+  .md\:col-span-2 { grid-column: span 2 / span 2; }
+  .md\:col-span-3 { grid-column: span 3 / span 3; }
+  .md\:col-span-4 { grid-column: span 4 / span 4; }
+  .md\:col-span-5 { grid-column: span 5 / span 5; }
+  .md\:col-span-6 { grid-column: span 6 / span 6; }
+  .md\:flex-row { flex-direction: row; }
+  .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:items-center { align-items: center; }
+  .md\:items-end { align-items: flex-end; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .lg\:flex-col { flex-direction: column; }
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lg\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .lg\:hidden { display: none; }
+  .lg\:items-center { align-items: center; }
+  .lg\:items-end { align-items: flex-end; }
+  .lg\:items-start { align-items: flex-start; }
+  .lg\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .lg\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .lg\:sticky { position: sticky; }
+  .lg\:translate-x-0 { --tw-translate-x: 0px; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+}
+
+@media (min-width: 1280px) {
+  .xl\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .xl\:w-80 { width: 20rem; }
+}
+
+</style>
+  <style>
+/* Inlined: ./assets/pf2e-theme.css */
+/* ==========================================================================
+   PF2e Remaster Dual Theme — Parchemin & Encre (Clair) ↔ Ardoise Moderne (Sombre)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Core Surfaces & Ink — Parchemin & Encre */
+  --c-bg: 244 238 227;
+  --c-bg-deep: 235 227 212;
+  --c-surface: 253 251 246;
+  --c-surface-alt: 248 243 233;
+  --c-surface-hover: 236 227 211;
+  --c-border: 212 199 178;
+  --c-ink: 38 33 28;
+  --c-ink-strong: 20 16 13;
+  --c-mute: 102 92 78;
+
+  /* Primary Accent — Pathfinder Crimson */
+  --c-accent: 140 35 35;
+  --c-accent-strong: 168 42 42;
+  --c-on-accent: 255 255 255;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 240 225 217;
+  --c-hero-emerald: 227 239 231;
+  --c-hero-amber: 245 234 212;
+
+  /* Semantic Soft Tinted Backgrounds (replaces *-950 on light parchment) */
+  --c-tint-red: 232 182 182;
+  --c-tint-rose: 236 184 198;
+  --c-tint-pink: 238 188 212;
+  --c-tint-orange: 240 202 170;
+  --c-tint-amber: 238 210 156;
+  --c-tint-yellow: 240 218 152;
+  --c-tint-lime: 204 226 164;
+  --c-tint-emerald: 170 220 195;
+  --c-tint-teal: 168 218 212;
+  --c-tint-cyan: 170 216 228;
+  --c-tint-sky: 174 210 236;
+  --c-tint-indigo: 192 198 238;
+  --c-tint-purple: 210 190 238;
+  --c-tint-slate: 208 202 192;
+
+  /* Semantic Readable Foregrounds (replaces *-200/300/400 on light parchment) */
+  --c-fg-red: 153 27 27;
+  --c-fg-rose: 159 18 57;
+  --c-fg-pink: 157 23 77;
+  --c-fg-orange: 154 52 18;
+  --c-fg-amber: 146 64 14;
+  --c-fg-yellow: 133 77 14;
+  --c-fg-lime: 63 98 18;
+  --c-fg-emerald: 6 95 70;
+  --c-fg-teal: 17 94 89;
+  --c-fg-cyan: 21 94 117;
+  --c-fg-sky: 7 89 133;
+  --c-fg-indigo: 55 48 163;
+  --c-fg-purple: 107 33 168;
+  --c-fg-slate: 55 65 81;
+
+  /* Semantic Borders */
+  --c-bd-red: 196 108 108;
+  --c-bd-rose: 204 116 140;
+  --c-bd-pink: 206 122 162;
+  --c-bd-orange: 210 136 86;
+  --c-bd-amber: 198 148 76;
+  --c-bd-yellow: 196 156 68;
+  --c-bd-lime: 134 168 74;
+  --c-bd-emerald: 84 164 128;
+  --c-bd-teal: 78 160 152;
+  --c-bd-cyan: 82 158 180;
+  --c-bd-sky: 88 152 198;
+  --c-bd-indigo: 126 134 204;
+  --c-bd-purple: 156 120 206;
+  --c-bd-slate: 156 148 136;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Core Surfaces & Ink — Ardoise Moderne */
+  --c-bg: 18 20 24;
+  --c-bg-deep: 13 15 19;
+  --c-surface: 26 30 37;
+  --c-surface-alt: 21 24 30;
+  --c-surface-hover: 37 43 53;
+  --c-border: 48 56 69;
+  --c-ink: 226 231 238;
+  --c-ink-strong: 248 250 252;
+  --c-mute: 154 163 175;
+
+  /* Primary Accent — Warm Copper-Sand (sobre, lisible) */
+  --c-accent: 216 154 88;
+  --c-accent-strong: 235 178 112;
+  --c-on-accent: 18 20 24;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 40 24 27;
+  --c-hero-emerald: 21 35 30;
+  --c-hero-amber: 38 30 21;
+
+  /* Semantic Tints (Dark Slate) */
+  --c-tint-red: 66 24 28;
+  --c-tint-rose: 68 22 36;
+  --c-tint-pink: 68 24 46;
+  --c-tint-orange: 64 34 18;
+  --c-tint-amber: 62 40 18;
+  --c-tint-yellow: 58 44 18;
+  --c-tint-lime: 34 50 18;
+  --c-tint-emerald: 18 52 40;
+  --c-tint-teal: 18 50 48;
+  --c-tint-cyan: 18 48 60;
+  --c-tint-sky: 20 44 66;
+  --c-tint-indigo: 32 34 68;
+  --c-tint-purple: 48 28 68;
+  --c-tint-slate: 38 44 54;
+
+  /* Semantic Foregrounds (Dark Slate) */
+  --c-fg-red: 248 150 150;
+  --c-fg-rose: 251 158 180;
+  --c-fg-pink: 249 168 212;
+  --c-fg-orange: 253 186 116;
+  --c-fg-amber: 246 200 116;
+  --c-fg-yellow: 246 214 122;
+  --c-fg-lime: 190 242 100;
+  --c-fg-emerald: 110 231 183;
+  --c-fg-teal: 94 234 212;
+  --c-fg-cyan: 103 232 249;
+  --c-fg-sky: 125 211 252;
+  --c-fg-indigo: 165 180 252;
+  --c-fg-purple: 216 180 254;
+  --c-fg-slate: 203 213 225;
+
+  /* Semantic Borders (Dark Slate) */
+  --c-bd-red: 160 66 66;
+  --c-bd-rose: 164 66 96;
+  --c-bd-pink: 162 68 118;
+  --c-bd-orange: 168 92 48;
+  --c-bd-amber: 168 114 48;
+  --c-bd-yellow: 162 124 44;
+  --c-bd-lime: 106 142 46;
+  --c-bd-emerald: 52 138 104;
+  --c-bd-teal: 48 134 128;
+  --c-bd-cyan: 48 130 152;
+  --c-bd-sky: 56 124 168;
+  --c-bd-indigo: 92 100 176;
+  --c-bd-purple: 126 84 176;
+  --c-bd-slate: 92 104 120;
+}
+
+/* Smooth Surface Polish */
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep solid logo badges and vibrant pills strictly white text in both themes */
+.from-yellow-600.text-white,
+.from-red-700.text-white,
+.bg-emerald-500.text-white,
+.bg-red-500.text-white {
+  color: #ffffff !important;
+}
+
+/* Subtle card shadows in Light Parchment mode */
+:root:not([data-theme="dark"]) .shadow,
+:root:not([data-theme="dark"]) .shadow-lg,
+:root:not([data-theme="dark"]) .shadow-xl,
+:root:not([data-theme="dark"]) .shadow-2xl {
+  box-shadow: 0 4px 16px rgba(48, 36, 20, 0.08), 0 1px 3px rgba(48, 36, 20, 0.06);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-border)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-accent)); }
+
+/* Target highlight pulse */
+@keyframes targetPulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0.85); border-color: rgb(var(--c-accent)); background-color: rgb(var(--c-accent) / 0.16); }
+  50% { box-shadow: 0 0 24px 6px rgb(var(--c-accent) / 0.35); border-color: rgb(var(--c-accent-strong)); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0); }
+}
+.target-highlight { animation: targetPulse 2.2s ease-out; }
+
+/* Theme Toggle Button (auto-injected by pf2e-core.js) */
+.pf2e-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-border));
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.pf2e-theme-toggle:hover {
+  border-color: rgb(var(--c-accent));
+  color: rgb(var(--c-accent-strong));
+}
+.pf2e-theme-toggle-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Badges — Dual Theme */
+.badge-trait {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.44rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff8e7;
+  background-color: #7f1d1d;
+  border: 1px solid #b48332;
+  border-radius: 0.25rem;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+html[data-theme="dark"] .badge-trait {
+  color: #fef0c7;
+  background-color: #6b1d20;
+  border-color: #c28b42;
+}
+[data-quick-trait].badge-trait { cursor: pointer; }
+[data-quick-trait].badge-trait:hover { background-color: #991b1b; color: #fff; transform: translateY(-1px); }
+
+.badge-cond {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-red));
+  background-color: rgb(var(--c-tint-red) / 0.45);
+  border: 1px solid rgb(var(--c-bd-red));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-cond:hover {
+  background-color: rgb(var(--c-fg-red));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-skill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-skill:hover {
+  background-color: rgb(var(--c-fg-sky));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-info {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+}
+
+.badge-prof {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+}
+.prof-t { background: rgb(var(--c-tint-amber) / 0.45); color: rgb(var(--c-fg-amber)); border: 1px solid rgb(var(--c-bd-amber)); }
+.prof-e { background: rgb(var(--c-tint-sky) / 0.45); color: rgb(var(--c-fg-sky)); border: 1px solid rgb(var(--c-bd-sky)); }
+.prof-m { background: rgb(var(--c-tint-emerald) / 0.45); color: rgb(var(--c-fg-emerald)); border: 1px solid rgb(var(--c-bd-emerald)); }
+.prof-l { background: rgb(var(--c-tint-purple) / 0.45); color: rgb(var(--c-fg-purple)); border: 1px solid rgb(var(--c-bd-purple)); }
+
+.pf-act {
+  color: rgb(var(--c-accent));
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgb(var(--c-accent) / 0.12);
+  border: 1px solid rgb(var(--c-accent) / 0.4);
+  padding: 0.04rem 0.36rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+body.hide-pedagogy .pedagogy-box {
+  display: none !important;
+}
+
+body.hide-gm-notes .gm-only {
+  display: none !important;
+}
+
+/* Text overflow & word-wrap safety for responsive cards */
+main section,
+main article {
+  overflow-wrap: break-word;
+}
+code {
+  overflow-wrap: anywhere;
+}
+
+/* Utility helpers not emitted by offline CSS generator */
+.bg-transparent { background-color: transparent; }
+.border-transparent { border-color: transparent; }
+.invisible { visibility: hidden; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.w-16 { width: 4rem; }
+.h-16 { height: 4rem; }
+.h-auto { height: auto; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.22); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.22); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+@media (min-width: 640px) {
+  .sm\:w-20 { width: 5rem; }
+  .sm\:h-20 { height: 5rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Hub Focus Mode, Active Navigation & Command Palette */
+.hub-hidden {
+  display: none !important;
+}
+
+.hub-panel section[id],
+.hub-panel div[id],
+.hub-panel article[id],
+.hub-panel footer[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+.nav-link.is-active {
+  background-color: rgb(var(--c-accent) / 0.14);
+  color: rgb(var(--c-accent)) !important;
+  border-color: rgb(var(--c-accent) / 0.55) !important;
+  box-shadow: inset 3px 0 0 rgb(var(--c-accent));
+  font-weight: 700;
+}
+
+.hub-tab-btn.is-active {
+  background-color: rgb(var(--c-accent));
+  color: rgb(var(--c-on-accent));
+  border-color: rgb(var(--c-accent-strong));
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgb(var(--c-accent) / 0.25);
+}
+
+.sub-tab-btn.is-active {
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  color: rgb(var(--c-fg-sky));
+  border-color: rgb(var(--c-bd-sky));
+  font-weight: 700;
+}
+
+.cmd-result-item.is-selected {
+  background-color: rgb(var(--c-accent) / 0.13);
+  border-left: 3px solid rgb(var(--c-accent));
+}
+
+#partyBar.is-collapsed #partyBarBody {
+  display: none;
+}
+
+/* Table & Single-Sheet Print Optimization */
+@media print {
+  body { background: #ffffff !important; color: #111827 !important; padding-bottom: 0 !important; }
+  aside, header, #topNavBar, #partyBar, #quickModal, #presetModal, #cmdSearchModal, #mobileOverlay, #hubFooterNav, #backToTopBtn, .pf2e-theme-toggle, .no-print { display: none !important; }
+  .hub-panel.hub-hidden { display: block !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+  article, section { break-inside: avoid; border-color: #9ca3af !important; background: #ffffff !important; color: #111827 !important; box-shadow: none !important; }
+  * { color: #111827 !important; }
+
+  /* Single-sheet print isolation */
+  body.print-single-mode * { visibility: hidden !important; }
+  body.print-single-mode .print-single-target,
+  body.print-single-mode .print-single-target * {
+    visibility: visible !important;
+  }
+  body.print-single-mode .print-single-target {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+    border: 1px solid #9ca3af !important;
+  }
+}
+
+</style>
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-700 via-amber-700 to-emerald-900 border border-[#d4af37]/60 flex items-center justify-center font-serif font-extrabold text-white shadow">3F</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight">Démon, Daemon &amp; Diable</div>
+          <div class="text-[11px] text-[#94a3b8]">Pathfinder 2e Remaster • Les 3 Grandes Familles de Fiélons</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#resume-express" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">En 10 sec</a>
+        <a href="#trois-familles" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">Les 3 Familles</a>
+        <a href="#tableau-comparatif" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">Comparatif</a>
+        <a href="#exemple-village" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">Exemple concret</a>
+        <a href="#tactique-pf2e" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">Règles PF2e</a>
+        <a href="#quiz-interactif" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">Quiz</a>
+        <button id="printFiendsBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition">🖨 Imprimer</button>
+        <a href="./guide_bestiary_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition">Bestiaire ↗</a>
+        <a href="./guide_nouveau_mj_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Guide MJ ↗</a>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">Encyclopédie ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-9 shadow-2xl space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider">
+        Cosmologie &amp; Bestiaire • Pathfinder 2e Remaster
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Quelle différence entre un <span class="text-red-400">Démon</span>, un <span class="text-emerald-400">Daemon</span> et un <span class="text-amber-400">Diable</span> ?
+      </h1>
+      <p class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+        Dans Pathfinder (et plus largement dans les univers de fantasy d20), ces trois créatures appartiennent toutes à la grande famille des <strong>Fiélons</strong> (<span class="badge-trait">Fiend</span> <span class="badge-trait">Unholy</span>), mais elles viennent de <strong>trois plans différents</strong>, ont des <strong>motivations radicalement opposées</strong>, ne traitent pas les âmes de la même manière et n'ont <strong>pas les mêmes faiblesses en combat</strong>.
+      </p>
+      <div class="rounded-xl bg-[#0d1017]/90 border border-[#283044] p-3.5 text-xs text-[#94a3b8] leading-relaxed">
+        <strong class="text-[#eab308]">Petite note d'orthographe :</strong> on écrit bien <strong class="text-emerald-300">Daemon</strong> (avec « ae », issu du grec ancien <em>daimôn</em>) et non <em>deamon</em>. C'est ce « a » qui le distingue visuellement du <strong>Démon</strong>.
+      </div>
+    </section>
+
+    <!-- SECTION 1 : RÉSUMÉ EN 10 SECONDES -->
+    <section id="resume-express" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">1. L'essentiel à retenir en 10 secondes</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Si tu ne dois retenir qu'une seule phrase par créature, retiens leur rapport au monde et aux âmes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Démon -->
+        <article class="rounded-2xl bg-[#161b26] border border-red-700/60 p-5 flex flex-col justify-between gap-4 shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-red-950/80 border border-red-500/60 text-red-300 text-xs font-bold uppercase tracking-wider">Démon (Demon)</span>
+              <span class="text-xs font-mono text-[#94a3b8]">Chaos &amp; Péché</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Le Pyromane du Vice</h3>
+            <p class="text-sm text-red-200 italic font-medium">
+              « Je veux briser les règles, corrompre par le péché et tout voir brûler dans l'excès ! »
+            </p>
+            <p class="text-xs text-[#e6e9f0]/85 leading-relaxed">
+              Né d'un <strong>péché mortel</strong> (colère, luxure, orgueil, envie...), il agit par pulsion, cruauté et destruction. Il déteste l'ordre autant que le bien.
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#0d1017] border border-red-900/60 p-3 text-xs space-y-1">
+            <div><strong class="text-red-300">Origine :</strong> Failles Extérieures <em>(Outer Rifts / ex-Abysse)</em></div>
+            <div><strong class="text-red-300">Arme clé :</strong> <strong class="text-white">Fer froid (Cold Iron)</strong> + Sacré (<em>Holy</em>)</div>
+          </div>
+        </article>
+
+        <!-- Daemon -->
+        <article class="rounded-2xl bg-[#161b26] border border-emerald-700/60 p-5 flex flex-col justify-between gap-4 shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 text-xs font-bold uppercase tracking-wider">Daemon</span>
+              <span class="text-xs font-mono text-[#94a3b8]">Nihilisme &amp; Mort</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Le Dévoreur d'Âmes</h3>
+            <p class="text-sm text-emerald-200 italic font-medium">
+              « Je ne veux ni régner, ni torturer pour le plaisir : je veux que toute vie disparaisse à jamais. »
+            </p>
+            <p class="text-xs text-[#e6e9f0]/85 leading-relaxed">
+              Incarnation d'une <strong>façon de mourir</strong> (peste, famine, guerre, vieillesse...). Il chasse les âmes pour les <strong>dévorer et les anéantir</strong> définitivement.
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#0d1017] border border-emerald-900/60 p-3 text-xs space-y-1">
+            <div><strong class="text-emerald-300">Origine :</strong> Abaddon <em>(Les Quatre Cavaliers)</em></div>
+            <div><strong class="text-emerald-300">Arme clé :</strong> <strong class="text-white">Sacré (<em>Holy</em>) uniquement</strong> (ni fer froid, ni argent !)</div>
+          </div>
+        </article>
+
+        <!-- Diable -->
+        <article class="rounded-2xl bg-[#161b26] border border-amber-700/60 p-5 flex flex-col justify-between gap-4 shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-500/60 text-amber-300 text-xs font-bold uppercase tracking-wider">Diable (Devil)</span>
+              <span class="text-xs font-mono text-[#94a3b8]">Ordre &amp; Tyrannie</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Le Tyran Juriste</h3>
+            <p class="text-sm text-amber-200 italic font-medium">
+              « Signe en bas de la page. Ton âme m'appartient légalement, et le monde obéira à mon ordre. »
+            </p>
+            <p class="text-xs text-[#e6e9f0]/85 leading-relaxed">
+              Stratège froid, discipliné et procédurier. Il utilise la <strong>loi</strong>, la tentation et les <strong>contrats infernaux</strong> pour asservir plutôt que détruire.
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#0d1017] border border-amber-900/60 p-3 text-xs space-y-1">
+            <div><strong class="text-amber-300">Origine :</strong> Les Enfers <em>(Hell — 9 Cercles d'Asmodée)</em></div>
+            <div><strong class="text-amber-300">Arme clé :</strong> <strong class="text-white">Argent (Silver)</strong> + Sacré (<em>Holy</em>)</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : PORTRAIT DÉTAILLÉ DES 3 FAMILLES -->
+    <section id="trois-familles" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">2. Portrait détaillé de chaque famille</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Cosmologie, hiérarchie, psychologie et exemples emblématiques du bestiaire Pathfinder 2e.</p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- FICHE DÉMON -->
+        <section class="rounded-2xl bg-[#161b26] border border-red-700/50 overflow-hidden shadow-xl">
+          <div class="bg-gradient-to-r from-red-950/80 via-[#1b1418] to-[#161b26] px-6 py-4 border-b border-red-800/40 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-red-300">A. Le Démon (Demon) — L'Enfant du Péché et du Chaos</h3>
+              <p class="text-xs text-[#94a3b8]">Ancien alignement : Chaotique Mauvais • Remaster : <span class="badge-trait">Fiend</span> <span class="badge-trait">Demon</span> <span class="badge-trait">Unholy</span></p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-red-700/60 text-xs font-mono text-red-300">Plan : Failles Extérieures (Outer Rifts)</span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs sm:text-sm">
+            <div class="lg:col-span-7 space-y-3 leading-relaxed">
+              <p>
+                Les <strong>Démons</strong> naissent dans les <strong>Failles Extérieures</strong> (anciennement l'<em>Abysse</em>), un gouffre infini et instable où les âmes mortelles les plus corrompues se mélangent à la matière chaotique du plan. Contrairement aux diables, ils ne forment pas un empire unifié : ils se déchirent sans cesse en hordes rivales dirigées par de puissants <strong>Seigneurs Démons</strong> (Lamashtu, Pazuzu, Deskari, Baphomet, Abraxas…).
+              </p>
+              <p>
+                <strong>Leur signature unique : le Péché.</strong> Chaque espèce de démon incarne un vice précis : la <em>Succube</em> incarne la Luxure, le <em>Vrock</em> la Colère, le <em>Dretch</em> la Paresse, la <em>Marilith</em> l'Orgueil, le <em>Brimorak</em> l'Incendie criminel… Ils veulent propager ce péché chez les mortels pour engendrer toujours plus de démons.
+              </p>
+              <div class="rounded-xl bg-red-950/25 border border-red-800/50 p-3.5 text-xs">
+                <strong class="text-red-300">Point faible fascinant en jeu — La Vulnérabilité de Péché (Sin Vulnerability) :</strong> dans PF2e, chaque démon possède une faille psychologique liée à l'opposé de son péché ! Par exemple, un acte de compassion sincère blesse un démon de la colère, ou un mortel qui refuse catégoriquement la séduction d'une succube lui inflige des dégâts mentaux.
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-2 text-xs">
+                <div class="font-bold text-red-300 uppercase tracking-wider text-[11px]">Carte d'identité PF2e</div>
+                <ul class="space-y-1.5 text-[#e6e9f0]/90">
+                  <li><strong class="text-white">Faiblesses :</strong> <span class="text-sky-300 font-semibold">Fer froid (Cold Iron)</span> + <span class="text-[#eab308] font-semibold">Holy</span> + <em>Sin Vulnerability</em></li>
+                  <li><strong class="text-white">Style de combat :</strong> brutal, agressif, imprévisible, charges et sorts destructeurs</li>
+                  <li><strong class="text-white">Point faible social :</strong> orgueilleux, impulsif, facile à provoquer ou diviser</li>
+                  <li><strong class="text-white">Relation avec les Diables :</strong> haine viscérale (les démons trouvent les diables « esclaves de leurs propres lois »)</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-1.5 text-xs">
+                <div class="font-bold text-white">Exemples emblématiques</div>
+                <div class="text-[#94a3b8]">
+                  <strong class="text-red-300">Quasit</strong> (Niv. 1, Paresse/Ruse) •
+                  <strong class="text-red-300">Dretch</strong> (Niv. 2, Paresse) •
+                  <strong class="text-red-300">Brimorak</strong> (Niv. 5, Incendie) •
+                  <strong class="text-red-300">Succube</strong> (Niv. 7, Luxure) •
+                  <strong class="text-red-300">Vrock</strong> (Niv. 9, Colère) •
+                  <strong class="text-red-300">Marilith</strong> (Niv. 17, Orgueil) •
+                  <strong class="text-red-300">Balor</strong> (Niv. 20, Fureur destructrice)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FICHE DAEMON -->
+        <section class="rounded-2xl bg-[#161b26] border border-emerald-700/50 overflow-hidden shadow-xl">
+          <div class="bg-gradient-to-r from-emerald-950/80 via-[#121c19] to-[#161b26] px-6 py-4 border-b border-emerald-800/40 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-emerald-300">B. Le Daemon — L'Agent de l'Apocalypse et du Néant</h3>
+              <p class="text-xs text-[#94a3b8]">Ancien alignement : Neutre Mauvais • Remaster : <span class="badge-trait">Fiend</span> <span class="badge-trait">Daemon</span> <span class="badge-trait">Unholy</span></p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-emerald-700/60 text-xs font-mono text-emerald-300">Plan : Abaddon</span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs sm:text-sm">
+            <div class="lg:col-span-7 space-y-3 leading-relaxed">
+              <p>
+                Les <strong>Daemons</strong> hantent les plaines désolées d'<strong>Abaddon</strong>, sous la coupe des <strong>Quatre Cavaliers de l'Apocalypse</strong> : <em>Charon</em> (la Mort), <em>Apollyon</em> (la Pestilence), <em>Szuriel</em> (la Guerre) et <em>Trelmarixian</em> (la Famine). Alors que les démons adorent le chaos et les diables adorent la tyrannie, les daemons se moquent totalement de la politique : ils haïssent la <strong>vie elle-même</strong>.
+              </p>
+              <p>
+                <strong>Leur signature unique : la Mort et la consommation d'âmes.</strong> Chaque espèce de daemon correspond à une manière de mourir (maladie, famine, naufrage, trahison, guerre, vieillesse…). Là où un diable veut <em>utiliser</em> une âme et un démon la <em>corrompre</em>, un daemon veut la <strong>manger</strong> (souvent en l'enfermant dans une <em>gemme d'âme</em>) pour la détruire définitivement et la retirer du Cycle des Âmes.
+              </p>
+              <div class="rounded-xl bg-emerald-950/25 border border-emerald-800/50 p-3.5 text-xs">
+                <strong class="text-emerald-300">Pourquoi même les autres Fiélons les craignent :</strong> les démons et les diables ont besoin que les mortels continuent de vivre et de pécher pour renouveler leurs armées. Les daemons veulent <strong>éteindre la lumière partout</strong> — y compris en dévorant les âmes destinées aux Enfers ou aux Failles Extérieures !
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-2 text-xs">
+                <div class="font-bold text-emerald-300 uppercase tracking-wider text-[11px]">Carte d'identité PF2e</div>
+                <ul class="space-y-1.5 text-[#e6e9f0]/90">
+                  <li><strong class="text-white">Faiblesses :</strong> <span class="text-[#eab308] font-semibold">Holy</span> — <strong class="text-emerald-300">aucune faiblesse métal standard</strong> (ni fer froid, ni argent !)</li>
+                  <li><strong class="text-white">Immunités typiques :</strong> effets de <strong class="text-white">Mort (Death)</strong>, Maladie, Poison ; souvent résistance/immunité Acide</li>
+                  <li><strong class="text-white">Style de combat :</strong> prédateur patient, maladies, poisons, drain de vie, chasse les PJ à terre (<em>Dying</em>)</li>
+                  <li><strong class="text-white">Piège classique :</strong> acheter des armes en argent ou fer froid ne sert à rien contre eux</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-1.5 text-xs">
+                <div class="font-bold text-white">Exemples emblématiques</div>
+                <div class="text-[#94a3b8]">
+                  <strong class="text-emerald-300">Cacodaemon</strong> (Niv. 1, avale les âmes en gemmes) •
+                  <strong class="text-emerald-300">Ceustodaemon</strong> (Niv. 6, gardien lié) •
+                  <strong class="text-emerald-300">Leukodaemon</strong> (Niv. 9, Pestilence) •
+                  <strong class="text-emerald-300">Meladaemon</strong> (Niv. 11, Famine) •
+                  <strong class="text-emerald-300">Astradaemon</strong> (Niv. 16, Mort cosmique) •
+                  <strong class="text-emerald-300">Olethrodaemon</strong> (Niv. 20, Apocalypse)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FICHE DIABLE -->
+        <section class="rounded-2xl bg-[#161b26] border border-amber-700/50 overflow-hidden shadow-xl">
+          <div class="bg-gradient-to-r from-amber-950/80 via-[#1c1711] to-[#161b26] px-6 py-4 border-b border-amber-800/40 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-amber-300">C. Le Diable (Devil) — Le Stratège Infernal et le Contrat</h3>
+              <p class="text-xs text-[#94a3b8]">Ancien alignement : Loyal Mauvais • Remaster : <span class="badge-trait">Fiend</span> <span class="badge-trait">Devil</span> <span class="badge-trait">Unholy</span></p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-amber-700/60 text-xs font-mono text-amber-300">Plan : Les Enfers (Hell — 9 Cercles)</span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs sm:text-sm">
+            <div class="lg:col-span-7 space-y-3 leading-relaxed">
+              <p>
+                Les <strong>Diables</strong> règnent sur les <strong>Neuf Cercles des Enfers</strong> sous l'autorité absolue du dieu <strong>Asmodée</strong> et de ses Archidiables (Barbatos, Dispater, Mammon, Méphistophélès…). C'est une société militaire et bureaucratique impitoyable : chaque diable connaît son rang exact, obéit à ses supérieurs et complote légalement pour monter en grade.
+              </p>
+              <p>
+                <strong>Leur signature unique : le Contrat Infernal.</strong> Un diable respecte toujours la <em>lettre</em> de ses engagements — jamais l'esprit. Il adore offrir pouvoir, richesse ou sauvetage à un mortel désespéré contre une clause en petits caractères qui livre son âme (ou celle de ses proches) aux Enfers.
+              </p>
+              <div class="rounded-xl bg-amber-950/25 border border-amber-800/50 p-3.5 text-xs">
+                <strong class="text-amber-300">Particularité tactique redoutable :</strong> la quasi-totalité des diables possèdent la <strong>Vision dans le noir supérieure (Greater Darkvision)</strong> et l'<strong>Immunité au Feu</strong>. Un diable adore lancer <em>Darkness</em> (rang 4) pour aveugler même les PJ ayant <em>Darkvision</em> classique, puis les massacrer au milieu des flammes !
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-2 text-xs">
+                <div class="font-bold text-amber-300 uppercase tracking-wider text-[11px]">Carte d'identité PF2e</div>
+                <ul class="space-y-1.5 text-[#e6e9f0]/90">
+                  <li><strong class="text-white">Faiblesses / Contre :</strong> <span class="text-[#eab308] font-semibold">Holy</span> + <span class="text-slate-200 font-semibold">Argent (Silver)</span> qui perce leur résistance physique</li>
+                  <li><strong class="text-white">Immunités &amp; Sens :</strong> <strong class="text-white">Immunité Feu</strong>, résistance Poison, <strong class="text-white">Greater Darkvision</strong></li>
+                  <li><strong class="text-white">Style de combat :</strong> tactique coordonnée, formations, zones de feu et ténèbres magiques</li>
+                  <li><strong class="text-white">Levier social :</strong> on peut <em>négocier</em> avec un diable… si l'on lit chaque virgule du pacte</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-1.5 text-xs">
+                <div class="font-bold text-white">Exemples emblématiques</div>
+                <div class="text-[#94a3b8]">
+                  <strong class="text-amber-300">Imp / Diablotin</strong> (Niv. 1, tentateur) •
+                  <strong class="text-amber-300">Barbazu</strong> (Niv. 5, soldat barbu) •
+                  <strong class="text-amber-300">Erinye</strong> (Niv. 8, archère vengeresse) •
+                  <strong class="text-amber-300">Osyluth</strong> (Niv. 9, inquisiteur) •
+                  <strong class="text-amber-300">Phistophilus</strong> (Niv. 10, Diable des contrats) •
+                  <strong class="text-amber-300">Pit Fiend</strong> (Niv. 20, général infernal)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : TABLEAU COMPARATIF CÔTE À CÔTE -->
+    <section id="tableau-comparatif" class="scroll-mt-24 space-y-5">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">3. Tableau comparatif face à face</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Toutes les différences cosmologiques, narratives et mécaniques en un seul coup d'œil.</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-[#283044] bg-[#161b26] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#0a0d13] border-b border-[#283044] text-[11px] uppercase tracking-wider">
+              <th class="p-3.5 text-[#94a3b8] w-48">Critère</th>
+              <th class="p-3.5 text-red-300">Démon (Demon)</th>
+              <th class="p-3.5 text-emerald-300">Daemon</th>
+              <th class="p-3.5 text-amber-300">Diable (Devil)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#283044]/80">
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Plan d'origine</td>
+              <td class="p-3.5">Failles Extérieures <em>(Outer Rifts / ex-Abysse)</em></td>
+              <td class="p-3.5">Abaddon</td>
+              <td class="p-3.5">Les Enfers <em>(Hell, 9 Cercles)</em></td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Ancien alignement</td>
+              <td class="p-3.5">Chaotique Mauvais (CM)</td>
+              <td class="p-3.5">Neutre Mauvais (NM)</td>
+              <td class="p-3.5">Loyal Mauvais (LM)</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Dirigeants</td>
+              <td class="p-3.5">Seigneurs Démons rivaux (Lamashtu, Deskari, Pazuzu…)</td>
+              <td class="p-3.5">Les 4 Cavaliers de l'Apocalypse (Charon, Apollyon, Szuriel, Trelmarixian)</td>
+              <td class="p-3.5">Asmodée &amp; les Archidiables</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Thème central</td>
+              <td class="p-3.5"><strong class="text-red-300">Péché</strong>, chaos, excès, destruction</td>
+              <td class="p-3.5"><strong class="text-emerald-300">Mort</strong>, nihilisme, extinction, fléaux</td>
+              <td class="p-3.5"><strong class="text-amber-300">Tyrannie</strong>, loi détournée, contrats</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Que fait-il d'une âme ?</td>
+              <td class="p-3.5">La <strong>corrompt</strong> par le péché pour en faire un démon</td>
+              <td class="p-3.5">La <strong>dévore</strong> (souvent en gemme d'âme) et l'anéantit</td>
+              <td class="p-3.5">L'<strong>achète par contrat</strong> pour l'asservir aux Enfers</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Métal efficace (PF2e)</td>
+              <td class="p-3.5"><strong class="text-sky-300">Fer froid (Cold Iron)</strong> (Faiblesse)</td>
+              <td class="p-3.5"><strong class="text-emerald-300">Aucun métal spécial</strong></td>
+              <td class="p-3.5"><strong class="text-slate-200">Argent (Silver)</strong> (Perce la résistance physique)</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Sanctification (Remaster)</td>
+              <td class="p-3.5">Trait <span class="badge-trait">Unholy</span> • Faiblesse <strong class="text-[#eab308]">Holy</strong></td>
+              <td class="p-3.5">Trait <span class="badge-trait">Unholy</span> • Faiblesse <strong class="text-[#eab308]">Holy</strong></td>
+              <td class="p-3.5">Trait <span class="badge-trait">Unholy</span> • Faiblesse <strong class="text-[#eab308]">Holy</strong></td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Particularité mécanique</td>
+              <td class="p-3.5"><strong>Sin Vulnerability</strong> (vulnérable à la vertu opposée à son péché)</td>
+              <td class="p-3.5">Immunités <strong>Mort / Maladie / Poison</strong>, effets d'âme</td>
+              <td class="p-3.5"><strong>Immunité Feu</strong> + <strong>Greater Darkvision</strong></td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Peut-on négocier ?</td>
+              <td class="p-3.5">Très risqué : trahira dès qu'il s'ennuie ou a l'avantage</td>
+              <td class="p-3.5">Quasi impossible : veut ta mort à terme quoi qu'il arrive</td>
+              <td class="p-3.5">Oui ! Tiendra sa parole <em>à la lettre</em>, mais avec un piège</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Analogie rapide</td>
+              <td class="p-3.5">Un chef de gang fou furieux qui veut tout casser</td>
+              <td class="p-3.5">Un virus mortel qui veut éradiquer toute l'espèce</td>
+              <td class="p-3.5">Un avocat-dictateur qui te fait signer ta propre ruine</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : EXEMPLE CONCRET DU VILLAGE -->
+    <section id="exemple-village" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">4. Même village, trois fiélons différents</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Imagine un petit village prospère au bord d'une forêt. Voici ce qui se passe selon le fiélon qui s'y infiltre.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm">
+        <div class="rounded-2xl bg-[#161b26] border border-red-700/50 p-5 space-y-3">
+          <div class="font-serif text-lg font-bold text-red-300">Si c'est un Démon…</div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            Il attise la jalousie entre voisins, pousse le forgeron à la rage meurtrière, transforme la taverne en lieu de débauche sanglante, puis finit par <strong>mettre le feu au village</strong> juste pour le plaisir d'entendre les cris.
+          </p>
+          <div class="text-[11px] font-mono text-red-300/90 border-t border-red-900/50 pt-2.5">
+            Objectif : chaos, péché débridé et carnage.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#161b26] border border-emerald-700/50 p-5 space-y-3">
+          <div class="font-serif text-lg font-bold text-emerald-300">Si c'est un Daemon…</div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            Il empoisonne discrètement le puits avec une peste lente et brûle les greniers à blé. Quand les villageois meurent de faim et de fièvre un par un, il <strong>récolte leurs âmes</strong> dans des gemmes jusqu'à ce qu'il ne reste plus qu'un village fantôme silencieux.
+          </p>
+          <div class="text-[11px] font-mono text-emerald-300/90 border-t border-emerald-900/50 pt-2.5">
+            Objectif : extinction totale et festin d'âmes.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#161b26] border border-amber-700/50 p-5 space-y-3">
+          <div class="font-serif text-lg font-bold text-amber-300">Si c'est un Diable…</div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            Il arrive déguisé en riche magistrat. Il « sauve » le village d'une famine grâce à un prêt miraculeux… contre un contrat signé par le maire. Deux ans plus tard, le village est <strong>prospère mais totalement asservi</strong>, ses lois sont cruelles et les âmes des habitants appartiennent aux Enfers.
+          </p>
+          <div class="text-[11px] font-mono text-amber-300/90 border-t border-amber-900/50 pt-2.5">
+            Objectif : contrôle durable et moisson légale d'âmes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : RÈGLES PF2E REMASTER & RAPPEL TACTIQUE -->
+    <section id="tactique-pf2e" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">5. Mémo Tactique &amp; Règles Pathfinder 2e Remaster</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Ce que les joueurs (via <em>Recall Knowledge</em>) et le MJ doivent savoir dès que l'initiative tombe.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs sm:text-sm">
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+          <h3 class="font-serif text-base font-bold text-white">Ce qui change avec le Remaster (Player Core / Monster Core)</h3>
+          <ul class="space-y-2.5 text-xs leading-relaxed text-[#e6e9f0]/90">
+            <li>
+              <strong class="text-[#eab308]">1. Fin des alignements CM / NM / LM :</strong> les dégâts d'alignement (<em>Good damage</em>) ont disparu. Ils sont remplacés par les <strong>dégâts d'Esprit (Spirit)</strong> associés à la <strong>Sanctification</strong> (<span class="badge-trait">Holy</span> vs <span class="badge-trait">Unholy</span>). Les trois familles portent toutes <span class="badge-trait">Unholy</span> et subissent la <strong>Faiblesse Holy</strong> face aux prêtres, champions ou sorts sanctifiés <em>Holy</em> (comme <em>Divine Lance</em> ou <em>Divine Wrath</em>).
+            </li>
+            <li>
+              <strong class="text-red-300">2. Renommage de l'Abysse :</strong> dans le Remaster, le plan natal des Démons ne s'appelle plus l'<em>Abysse</em> mais les <strong>Failles Extérieures (Outer Rifts)</strong>.
+            </li>
+            <li>
+              <strong class="text-sky-300">3. Compétence d'identification :</strong> pour les trois familles, <strong>Se souvenir (Recall Knowledge)</strong> utilise <span class="badge-skill">Religion</span> (ou une Connaissance spécialisée comme <em>Fiend Lore</em> / <em>Hell Lore</em> / <em>Abaddon Lore</em>).
+            </li>
+            <li>
+              <strong class="text-emerald-300">4. Mémo rapide des métaux :</strong>
+              <span class="font-mono text-white">Démon = Fer froid</span> •
+              <span class="font-mono text-white">Diable = Argent</span> •
+              <span class="font-mono text-white">Daemon = aucun métal (miser sur Holy !)</span>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#161b26] border border-[#d4af37]/40 rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Et les autres Fiélons de Pathfinder ?</h3>
+          <p class="text-xs text-[#94a3b8] leading-relaxed">
+            Démons, Daemons et Diables forment le « trio majeur », mais le multivers de Golarion abrite d'autres familles de fiélons plus rares :
+          </p>
+          <ul class="space-y-2 text-xs text-[#e6e9f0]/90">
+            <li><strong class="text-purple-300">Qlippoths :</strong> horreurs primordiales des Failles Extérieures, antérieures aux démons (qui les ont chassés).</li>
+            <li><strong class="text-rose-300">Velstracs (ex-Kytons) :</strong> chirurgiens des chaînes et de la douleur du Plan des Ombres (<em>Netherworld</em>).</li>
+            <li><strong class="text-amber-300">Divs :</strong> esprits corrupteurs nés de génies déchus, obsédés par la destruction de tout ce que les mortels bâtissent.</li>
+            <li><strong class="text-sky-300">Asuras &amp; Rakshasas :</strong> incarnations d'erreurs divines (Asuras) et esprits réincarnés hédonistes et manipulateurs (Rakshasas).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : MINI-QUIZ INTERACTIF -->
+    <section id="quiz-interactif" class="scroll-mt-24 space-y-5 no-print">
+      <div class="border-b border-[#283044] pb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">6. Teste-toi : quel fiélon as-tu en face ?</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">6 indices tirés de situations de table. Clique sur la bonne famille pour vérifier immédiatement.</p>
+        </div>
+        <div id="quizScoreBadge" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/50 text-xs font-mono text-[#eab308]">
+          Score : 0 / 6
+        </div>
+      </div>
+
+      <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="flex justify-end">
+        <button id="quizResetBtn" class="px-3.5 py-2 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#e6e9f0] hover:text-[#eab308] transition">
+          ↺ Réinitialiser le quiz
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#283044] bg-[#0a0d13] mt-12 py-6 text-center text-xs text-[#94a3b8] no-print">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
+      <span>Pathfinder 2e Remaster Compendium — Guide comparatif Démon / Daemon / Diable</span>
+      <div class="flex flex-wrap gap-3">
+        <a href="./guide_bestiary_standalone.html" class="text-red-300 hover:underline">Bestiaire</a>
+        <a href="./guide_traits_standalone.html" class="text-amber-300 hover:underline">561 Traits</a>
+        <a href="./guide_nouveau_mj_standalone.html" class="text-[#eab308] hover:underline">Guide du Nouveau MJ</a>
+        <a href="./dictionnaire_mj_standalone.html" class="text-purple-300 hover:underline">Dictionnaire MJ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+/* Inlined: ./assets/pf2e-core.js */
+/**
+ * Shared Pathfinder 2e Remaster Core Utilities
+ * Compatible with file://, offline usage, and standalone bundles.
+ */
+(function (global) {
+  "use strict";
+
+  // Official PF2e Level-Based DCs (Levels -1 to 25)
+  const LEVEL_DC = {
+    "-1": 13, "0": 14, "1": 15, "2": 16, "3": 18, "4": 19, "5": 20,
+    "6": 22, "7": 23, "8": 24, "9": 26, "10": 27, "11": 28, "12": 30,
+    "13": 31, "14": 32, "15": 34, "16": 35, "17": 36, "18": 38, "19": 39,
+    "20": 40, "21": 42, "22": 44, "23": 46, "24": 48, "25": 50
+  };
+
+  // Trait -> Recall Knowledge Skill mapping
+  const RK_SKILL_BY_TRAIT = {
+    arcane: "Arcana",
+    beast: "Arcana / Nature",
+    construct: "Arcana / Crafting",
+    dragon: "Arcana",
+    animal: "Nature",
+    fey: "Nature",
+    fungus: "Nature",
+    leshy: "Nature",
+    plant: "Nature",
+    aberration: "Occultism",
+    astral: "Occultism",
+    dream: "Occultism",
+    ethereal: "Occultism",
+    ooze: "Occultism",
+    shadow: "Occultism",
+    spirit: "Occultism / Religion",
+    celestial: "Religion",
+    demon: "Religion",
+    devil: "Religion",
+    fiend: "Religion",
+    monitor: "Religion",
+    undead: "Religion",
+    unholy: "Religion",
+    holy: "Religion",
+    humanoid: "Society"
+  };
+
+  /**
+   * Evaluate a PF2e check using +/- 10 and natural 1 / natural 20 rules.
+   * Returns degreeIndex: 0 = Crit Fail, 1 = Fail, 2 = Success, 3 = Crit Success.
+   */
+  function evaluateDegree(rawDie, rawMod, rawDc) {
+    const die = Math.max(1, Math.min(20, parseInt(rawDie, 10) || 1));
+    const mod = parseInt(rawMod, 10) || 0;
+    const dc = parseInt(rawDc, 10);
+    const safeDc = Number.isFinite(dc) ? dc : 10;
+    const total = die + mod;
+
+    let degreeIndex = 1;
+    if (total >= safeDc + 10) degreeIndex = 3;
+    else if (total >= safeDc) degreeIndex = 2;
+    else if (total <= safeDc - 10) degreeIndex = 0;
+
+    let natType = null;
+    if (die === 20 && degreeIndex < 3) {
+      degreeIndex += 1;
+      natType = "nat20";
+    } else if (die === 1 && degreeIndex > 0) {
+      degreeIndex -= 1;
+      natType = "nat1";
+    }
+
+    return { die, mod, dc: safeDc, total, degreeIndex, natType };
+  }
+
+  /**
+   * Official PF2e Weak / Elite template adjustments.
+   * HP delta by creature base level: <=1 -> 10, 2-4 -> 15, 5-19 -> 20, 20+ -> 30.
+   */
+  function getTemplateHpDelta(baseLevel) {
+    const lvl = parseInt(baseLevel, 10) || 0;
+    if (lvl <= 1) return 10;
+    if (lvl <= 4) return 15;
+    if (lvl <= 19) return 20;
+    return 30;
+  }
+
+  function shiftSignedNumbers(text, delta) {
+    if (!delta || !text) return text;
+    return String(text).replace(/([+-]\d+)/g, (m) => {
+      const val = parseInt(m, 10) + delta;
+      return val >= 0 ? `+${val}` : String(val);
+    });
+  }
+
+  function adjustCreatureForTemplate(creature, mode) {
+    const template = mode === "weak" || mode === "elite" ? mode : "normal";
+    const lvlDelta = template === "weak" ? -1 : template === "elite" ? 1 : 0;
+    const statDelta = template === "weak" ? -2 : template === "elite" ? 2 : 0;
+    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(creature.level);
+
+    const effLevel = Math.max(-1, creature.level + lvlDelta);
+    const effAc = statDelta
+      ? String(creature.ac).replace(/\d+/g, (m) => String(Math.max(1, parseInt(m, 10) + statDelta)))
+      : String(creature.ac);
+
+    const hpMatch = String(creature.hp).match(/^(\d+)(.*)$/);
+    const effHp = hpMatch ? `${Math.max(1, parseInt(hpMatch[1], 10) + hpDelta)}${hpMatch[2]}` : creature.hp;
+
+    return {
+      template,
+      lvlDelta,
+      statDelta,
+      hpDelta,
+      effLevel,
+      effAc,
+      effHp,
+      effPerc: shiftSignedNumbers(creature.perc, statDelta),
+      effSaves: shiftSignedNumbers(creature.saves, statDelta),
+      effSkills: shiftSignedNumbers(creature.skills, statDelta),
+      effDc: LEVEL_DC[String(effLevel)] ?? LEVEL_DC["25"]
+    };
+  }
+
+  /**
+   * Calculate cantrip rank, dice, and save/attack outcome.
+   * mode: "save" (basic save: CritSucc=0, Succ=floor(dmg/2), Fail=dmg, CritFail=dmg*2)
+   *       or "attack" (spell attack: CritSucc=dmg*2, Succ=dmg, Fail=0, CritFail=0)
+   */
+  function evaluateCantrip(opts) {
+    const charLevel = Math.max(1, Math.min(20, parseInt(opts.charLevel, 10) || 1));
+    const cantripRank = Math.ceil(charLevel / 2);
+    const baseDice = parseInt(opts.baseDice, 10) || 2;
+    const dicePerRank = parseInt(opts.dicePerRank, 10) || 1;
+    const stepRanks = parseInt(opts.stepRanks, 10) || 1;
+    const dieSize = parseInt(opts.dieSize, 10) || 4;
+    const diceCount = baseDice + Math.floor((cantripRank - 1) / stepRanks) * dicePerRank;
+
+    const rolledDmg = Math.max(1, parseInt(opts.rolledDmg, 10) || Math.round(diceCount * ((dieSize + 1) / 2)));
+    const weakness = Math.max(0, parseInt(opts.weakness, 10) || 0);
+    const evalRes = evaluateDegree(opts.die, opts.mod, opts.dc);
+
+    let finalDamage = 0;
+    if (opts.mode === "attack") {
+      if (evalRes.degreeIndex === 3) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = rolledDmg + weakness;
+    } else {
+      // Basic saving throw rolled by monster against caster's DC
+      if (evalRes.degreeIndex === 0) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 1) finalDamage = rolledDmg + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = Math.floor(rolledDmg / 2) + (Math.floor(rolledDmg / 2) > 0 ? weakness : 0);
+      else finalDamage = 0;
+    }
+
+    return {
+      charLevel,
+      cantripRank,
+      diceFormula: `${diceCount}d${dieSize}`,
+      diceCount,
+      dieSize,
+      rolledDmg,
+      weakness,
+      evalRes,
+      finalDamage
+    };
+  }
+
+  function suggestRecallSkills(traits) {
+    if (!Array.isArray(traits)) return ["Arcana / Nature / Occultism / Religion"];
+    const found = new Set();
+    traits.forEach(t => {
+      const key = String(t).trim().toLowerCase();
+      if (RK_SKILL_BY_TRAIT[key]) found.add(RK_SKILL_BY_TRAIT[key]);
+    });
+    return found.size ? [...found] : ["Society / Lore"];
+  }
+
+  function setButtonActive(btn, active) {
+    btn.classList.toggle("bg-[#d4af37]", active);
+    btn.classList.toggle("text-[#0d1017]", active);
+    btn.classList.toggle("font-bold", active);
+    btn.classList.toggle("border-[#eab308]", active);
+    btn.classList.toggle("bg-[#0d1017]", !active);
+    btn.classList.toggle("text-[#e6e9f0]", !active);
+    btn.classList.toggle("border-[#283044]", !active);
+  }
+
+  function bindButtonGroup(containerOrId, btnClass, onSelect) {
+    const container = typeof containerOrId === "string"
+      ? document.getElementById(containerOrId)
+      : containerOrId;
+    if (!container) return;
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest(`.${btnClass}`);
+      if (!btn) return;
+      container.querySelectorAll(`.${btnClass}`).forEach(b => setButtonActive(b, b === btn));
+      onSelect(btn);
+    });
+  }
+
+  const storage = {
+    getJSON(key, fallback) {
+      try {
+        const raw = global.localStorage ? global.localStorage.getItem(key) : null;
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    },
+    setJSON(key, value) {
+      try {
+        if (global.localStorage) global.localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) { /* ignore */ }
+    }
+  };
+
+  function highlightElement(el, updateHash = true) {
+    if (!el) return;
+    if (updateHash && el.id && global.history && global.history.replaceState) {
+      try {
+        global.history.replaceState(null, "", `#${el.id}`);
+      } catch (_) { /* ignore */ }
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("target-highlight");
+    void el.offsetWidth;
+    el.classList.add("target-highlight");
+  }
+
+  function printSingleArticle(articleEl) {
+    if (!articleEl) return;
+    document.querySelectorAll(".print-single-target").forEach(el => el.classList.remove("print-single-target"));
+    articleEl.classList.add("print-single-target");
+    document.body.classList.add("print-single-mode");
+    const cleanup = () => {
+      document.body.classList.remove("print-single-mode");
+      articleEl.classList.remove("print-single-target");
+      global.removeEventListener("afterprint", cleanup);
+    };
+    global.addEventListener("afterprint", cleanup);
+    global.print();
+    setTimeout(cleanup, 1200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /**
+   * Creates shared lookup maps, safe HTML auto-linking for Conditions & Skills,
+   * and clickable Trait badge rendering across pages.
+   */
+  function createGlossaryHelper(conditions = [], skills = [], traits = []) {
+    const condMap = Object.fromEntries(conditions.map(c => [c.id, c]));
+    const skillMap = Object.fromEntries(skills.map(s => [s.id, s]));
+    const traitMap = Object.fromEntries(traits.map(tr => [tr.id, tr]));
+    const traitByName = {};
+    traits.forEach(tr => {
+      traitByName[tr.id.toLowerCase()] = tr;
+      traitByName[tr.name.toLowerCase()] = tr;
+    });
+
+    const glossaryTerms = {};
+    conditions.forEach(c => { glossaryTerms[c.name.toLowerCase()] = { type: "cond", id: c.id }; });
+    skills.forEach(s => { glossaryTerms[s.name.toLowerCase()] = { type: "skill", id: s.id }; });
+
+    const termKeys = Object.keys(glossaryTerms);
+    const glossaryPattern = termKeys.length
+      ? new RegExp(
+          "\\b(" +
+            termKeys
+              .sort((a, b) => b.length - a.length)
+              .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+              .join("|") +
+          ")\\b",
+          "gi"
+        )
+      : null;
+
+    function autoLinkHtml(html, withTitles = false) {
+      if (!html || !glossaryPattern) return html || "";
+      const parts = String(html).split(/(<[^>]+>)/g);
+      let skipDepth = 0;
+      return parts.map(part => {
+        if (part.startsWith("<")) {
+          const lower = part.toLowerCase();
+          if (/^<(a|button|code)\b/.test(lower) || /class="[^"]*badge-/.test(lower)) skipDepth++;
+          else if (/^<\/(a|button|code|span)>/.test(lower) && skipDepth > 0) skipDepth--;
+          return part;
+        }
+        if (skipDepth > 0) return part;
+        return part.replace(glossaryPattern, (match) => {
+          const entry = glossaryTerms[match.toLowerCase()];
+          if (!entry) return match;
+          if (entry.type === "cond") {
+            const titleAttr = withTitles ? ' title="Click for condition"' : "";
+            return `<span class="badge-cond" data-quick-cond="${entry.id}"${titleAttr}>${match}</span>`;
+          }
+          const titleAttr = withTitles ? ' title="Click for skill"' : "";
+          return `<span class="badge-skill" data-quick-skill="${entry.id}"${titleAttr}>${match}</span>`;
+        });
+      }).join("");
+    }
+
+    function resolveTrait(rawTrait) {
+      const clean = String(rawTrait || "").trim().toLowerCase();
+      if (!clean) return null;
+      if (traitByName[clean]) return traitByName[clean];
+      const baseWord = clean.split(/\s+/)[0].replace(/[^a-z-]/g, "");
+      return traitByName[baseWord] || null;
+    }
+
+    function renderTraitBadges(traitList, withTitles = false) {
+      if (!Array.isArray(traitList) || !traitList.length) return "";
+      const titleAttr = withTitles ? ' title="Click for trait rules"' : "";
+      return traitList.map(raw => {
+        const matched = resolveTrait(raw);
+        if (matched) {
+          return `<span class="badge-trait" data-quick-trait="${matched.id}"${titleAttr}>${escapeHtml(raw)}</span>`;
+        }
+        return `<span class="badge-trait">${escapeHtml(raw)}</span>`;
+      }).join("");
+    }
+
+    return {
+      condMap,
+      skillMap,
+      traitMap,
+      traitByName,
+      resolveTrait,
+      autoLinkHtml,
+      renderTraitBadges
+    };
+  }
+
+  /**
+   * Binds a flex/hidden modal with close buttons, backdrop clicks, and Escape key.
+   */
+  function bindModal(modalId, closeBtnIds = []) {
+    const el = document.getElementById(modalId);
+    if (!el) return { el: null, open: () => {}, close: () => {} };
+
+    function close() {
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function open(onOpen) {
+      if (typeof onOpen === "function") onOpen(el);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    closeBtnIds.forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", close);
+    });
+    el.addEventListener("click", (e) => { if (e.target === el) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !el.classList.contains("hidden")) close();
+    });
+
+    return { el, open, close };
+  }
+
+  // =========================================================================
+  // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
+  // =========================================================================
+  const THEME_KEY = "pf2e-theme";
+
+  function getTheme() {
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(THEME_KEY) : null;
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) { /* ignore */ }
+    return "light";
+  }
+
+  function updateThemeButtons(mode) {
+    const label = mode === "dark" ? "☀ Parchemin" : "🌙 Ardoise";
+    const title = mode === "dark"
+      ? "Passer au thème clair (Parchemin & Encre)"
+      : "Passer au thème sombre (Ardoise Moderne)";
+    document.querySelectorAll(".pf2e-theme-toggle").forEach(btn => {
+      btn.textContent = label;
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    });
+  }
+
+  function setTheme(mode) {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try {
+      if (global.localStorage) global.localStorage.setItem(THEME_KEY, clean);
+    } catch (_) { /* ignore */ }
+    updateThemeButtons(clean);
+    return clean;
+  }
+
+  function toggleTheme() {
+    return setTheme(getTheme() === "dark" ? "light" : "dark");
+  }
+
+  function createThemeButton(extraClass) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf2e-theme-toggle no-print" + (extraClass ? " " + extraClass : "");
+    btn.addEventListener("click", toggleTheme);
+    return btn;
+  }
+
+  function mountThemeToggle() {
+    if (document.querySelector(".pf2e-theme-toggle")) {
+      updateThemeButtons(getTheme());
+      return;
+    }
+    const langBtn = document.getElementById("toggleLangBtn");
+    if (langBtn && langBtn.parentElement && langBtn.parentElement.parentElement) {
+      const sideBtn = createThemeButton("w-full justify-center");
+      langBtn.parentElement.parentElement.appendChild(sideBtn);
+      const mobHeader = document.querySelector("header");
+      if (mobHeader) {
+        const mobBtn = createThemeButton("");
+        mobHeader.appendChild(mobBtn);
+      }
+    } else {
+      const headerNav = document.querySelector("header nav");
+      if (headerNav) {
+        headerNav.appendChild(createThemeButton(""));
+      } else {
+        document.body.appendChild(createThemeButton("pf2e-theme-toggle-float"));
+      }
+    }
+    updateThemeButtons(getTheme());
+  }
+
+  // Apply saved theme immediately
+  document.documentElement.setAttribute("data-theme", getTheme());
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountThemeToggle);
+  } else {
+    mountThemeToggle();
+  }
+  global.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) {
+      const mode = e.newValue === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", mode);
+      updateThemeButtons(mode);
+    }
+  });
+
+  global.PF2ECore = {
+    LEVEL_DC,
+    RK_SKILL_BY_TRAIT,
+    evaluateDegree,
+    getTemplateHpDelta,
+    adjustCreatureForTemplate,
+    evaluateCantrip,
+    suggestRecallSkills,
+    setButtonActive,
+    bindButtonGroup,
+    storage,
+    highlightElement,
+    printSingleArticle,
+    escapeHtml,
+    createGlossaryHelper,
+    bindModal,
+    getTheme,
+    setTheme,
+    toggleTheme
+  };
+})(window);
+
+</script>
+  <script>
+    (function () {
+      "use strict";
+
+      const QUESTIONS = [
+        {
+          id: 1,
+          clue: "La créature te propose de sauver ton compagnon mourant sur-le-champ, à condition de signer un parchemin rédigé avec une précision juridique extrême.",
+          answer: "diable",
+          explanation: "Diable (Devil) : maître des contrats infernaux. Il tiendra sa parole à la lettre, mais le contrat cache toujours un piège qui finira par te coûter ton âme ou ta liberté."
+        },
+        {
+          id: 2,
+          clue: "Ton arme en argent et ton arme en fer froid ne déclenchent aucune faiblesse. En revanche, la créature est immunisée au poison et aux effets de mort, et tente d'avaler l'âme d'un PNJ tombé au combat.",
+          answer: "daemon",
+          explanation: "Daemon : il n'a pas de faiblesse standard au fer froid ou à l'argent, porte souvent des immunités Poison/Mort et dévore les âmes (ex. Cacodaemon)."
+        },
+        {
+          id: 3,
+          clue: "Quand le paladin refuse sereinement sa tentation et lui répond avec bienveillance, la créature hurle de douleur mentale — et ta lame en fer froid lui inflige des dégâts supplémentaires.",
+          answer: "demon",
+          explanation: "Démon (Demon) : vulnérable au Fer froid (Cold Iron), aux dégâts Holy et surtout à sa Vulnérabilité de Péché (Sin Vulnerability)."
+        },
+        {
+          id: 4,
+          clue: "Le combat se déroule dans une zone de Darkness de rang 4 : même les nains et les elfes à vision dans le noir sont aveuglés, mais l'ennemi voit parfaitement et traverse les flammes sans une brûlure.",
+          answer: "diable",
+          explanation: "Diable (Devil) : combinaison signature des Enfers — Greater Darkvision + Immunité au Feu + discipline tactique."
+        },
+        {
+          id: 5,
+          clue: "Cette entité sert l'un des Quatre Cavaliers de l'Apocalypse et veut répandre une famine absolue pour qu'il ne reste plus aucun être vivant dans la région.",
+          answer: "daemon",
+          explanation: "Daemon : serviteur d'Abaddon et des Quatre Cavaliers (Mort, Pestilence, Guerre, Famine), motivé par le nihilisme et l'extinction totale."
+        },
+        {
+          id: 6,
+          clue: "L'ennemi vient des Failles Extérieures (ex-Abysse), obéit à un Seigneur Démon, se bat avec une fureur imprévisible et n'hésite pas à sacrifier ses propres alliés dans un accès de colère.",
+          answer: "demon",
+          explanation: "Démon (Demon) : créature chaotique des Failles Extérieures, née du péché et gouvernée par la force brute et ses pulsions."
+        }
+      ];
+
+      const CHOICES = [
+        { key: "demon", label: "Démon", activeCls: "bg-red-950/80 border-red-400 text-red-200" },
+        { key: "daemon", label: "Daemon", activeCls: "bg-emerald-950/80 border-emerald-400 text-emerald-200" },
+        { key: "diable", label: "Diable", activeCls: "bg-amber-950/80 border-amber-400 text-amber-200" }
+      ];
+
+      const container = document.getElementById("quizContainer");
+      const scoreBadge = document.getElementById("quizScoreBadge");
+      const resetBtn = document.getElementById("quizResetBtn");
+      const state = {};
+
+      function updateScore() {
+        let correct = 0;
+        let answered = 0;
+        QUESTIONS.forEach(q => {
+          if (state[q.id]) {
+            answered += 1;
+            if (state[q.id] === q.answer) correct += 1;
+          }
+        });
+        scoreBadge.textContent = "Score : " + correct + " / " + QUESTIONS.length + (answered ? " (" + answered + " répondu" + (answered > 1 ? "s" : "") + ")" : "");
+      }
+
+      function renderQuiz() {
+        container.innerHTML = "";
+        QUESTIONS.forEach(q => {
+          const picked = state[q.id];
+          const card = document.createElement("div");
+          card.className = "rounded-2xl bg-[#161b26] border border-[#283044] p-5 flex flex-col justify-between gap-4";
+
+          const top = document.createElement("div");
+          top.className = "space-y-3";
+          top.innerHTML =
+            '<div class="text-[11px] font-mono uppercase tracking-wider text-[#94a3b8]">Cas #' + q.id + '</div>' +
+            '<p class="text-xs sm:text-sm text-[#e6e9f0] leading-relaxed">' + q.clue + '</p>';
+
+          const btns = document.createElement("div");
+          btns.className = "flex flex-wrap gap-2";
+
+          CHOICES.forEach(c => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isPicked = picked === c.key;
+            btn.className = "px-3 py-1.5 rounded-lg border text-xs font-semibold transition " +
+              (isPicked ? c.activeCls : "bg-[#0d1017] border-[#283044] text-[#e6e9f0] hover:border-[#d4af37]");
+            btn.textContent = c.label;
+            btn.addEventListener("click", () => {
+              state[q.id] = c.key;
+              renderQuiz();
+            });
+            btns.appendChild(btn);
+          });
+
+          top.appendChild(btns);
+          card.appendChild(top);
+
+          if (picked) {
+            const ok = picked === q.answer;
+            const fb = document.createElement("div");
+            fb.className = "rounded-xl p-3 text-xs leading-relaxed border " +
+              (ok
+                ? "bg-emerald-950/35 border-emerald-600/60 text-emerald-200"
+                : "bg-red-950/35 border-red-600/60 text-red-200");
+            fb.innerHTML =
+              '<strong class="block mb-1">' + (ok ? "✓ Exact !" : "✗ Pas tout à fait !") + '</strong>' +
+              '<span class="text-[#e6e9f0]/90">' + q.explanation + '</span>';
+            card.appendChild(fb);
+          }
+
+          container.appendChild(card);
+        });
+        updateScore();
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          Object.keys(state).forEach(k => delete state[k]);
+          renderQuiz();
+        });
+      }
+
+      const printBtn = document.getElementById("printFiendsBtn");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

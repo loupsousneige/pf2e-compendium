@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyrochaman — Oracle Niv. 3 (PF2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --accent:#f59e0b; --accent-soft:rgba(245,158,11,0.16); --accent-border:rgba(245,158,11,0.55);
+  --on-accent:#14100d;
+  --ok:#047857; --warn:#b45309; --danger:#b91c1c; --info:#0369a1;
+  --map1-fg:#065f46; --map2-fg:#92400e; --map3-fg:#991b1b;
+  --rk2-fg:#92400e; --rk2-bg:rgba(180,83,9,.10); --rk2-bd:rgba(180,83,9,.35);
+  --rk4-fg:#075985; --rk4-bg:rgba(3,105,161,.10); --rk4-bd:rgba(3,105,161,.35);
+  --rk6-fg:#065f46; --rk6-bg:rgba(4,120,87,.10); --rk6-bd:rgba(4,120,87,.35);
+  --note-bg:rgba(180,130,40,.11); --note-bd:rgba(160,115,35,.38); --note-fg:#5c3d0e;
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --on-accent:#f8fafc;
+  --ok:#34d399; --warn:#fbbf24; --danger:#f87171; --info:#38bdf8;
+  --map1-fg:#6ee7b7; --map2-fg:#fcd34d; --map3-fg:#fca5a5;
+  --rk2-fg:#f6c874; --rk2-bg:rgba(234,179,8,.14); --rk2-bd:rgba(234,179,8,.4);
+  --rk4-fg:#7dd3fc; --rk4-bg:rgba(56,189,248,.16); --rk4-bd:rgba(56,189,248,.45);
+  --rk6-fg:#6ee7b7; --rk6-bg:rgba(52,211,153,.16); --rk6-bd:rgba(52,211,153,.45);
+  --note-bg:rgba(216,154,88,.10); --note-bd:rgba(216,154,88,.35); --note-fg:#f5d09c;
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .2s ease, color .2s ease;
+}
+a{color:var(--info); text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Top Team Bar */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:var(--topbar-bg); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1040px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.team-nav{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.team-pill{
+  font-size:12px; font-weight:600; padding:5px 10px; border-radius:8px;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; text-decoration:none;
+}
+.team-pill:hover{border-color:var(--gold); color:var(--gold-bright); text-decoration:none}
+.team-pill.current{background:var(--accent-soft); border-color:var(--accent-border); color:var(--on-accent); font-weight:700}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px}
+
+/* Buttons & Inputs */
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-accent{background:var(--accent-soft); border-color:var(--accent-border); color:var(--on-accent); font-weight:700}
+.btn-accent:hover{filter:brightness(1.08); color:var(--on-accent)}
+.btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+.btn-danger{background:rgba(185,28,28,.11); border-color:rgba(185,28,28,.45); color:var(--danger)}
+.btn-xs{font-size:11px; padding:4px 8px; border-radius:6px}
+input,textarea,select{
+  font:inherit; color:var(--ink); background:var(--card-alt);
+  border:1px solid var(--border); border-radius:8px; padding:5px 8px;
+}
+input:focus,textarea:focus{outline:none; border-color:var(--gold)}
+input[type=number]{width:4.4em; font-variant-numeric:tabular-nums; text-align:center}
+textarea{width:100%; min-height:92px; resize:vertical}
+
+/* Main container */
+main{max-width:1040px; margin:0 auto; padding:20px 16px 64px}
+
+/* Hero Card */
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 62%, var(--accent-soft) 100%);
+  border:1px solid var(--gold-border); border-radius:16px;
+  padding:20px 22px; box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+.hero-top{display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:14px}
+.badge-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.pill{
+  display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700;
+  padding:3px 9px; border-radius:999px; letter-spacing:.03em; text-transform:uppercase;
+  background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
+}
+.pill-accent{background:var(--accent-soft); border-color:var(--accent-border); color:var(--on-accent)}
+.pill-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+h1{
+  margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.65rem,3.4vw,2.3rem); font-weight:800; color:var(--ink-strong); letter-spacing:.01em;
+}
+.hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
+.hero-tagline{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:740px}
+
+/* Always-visible Combat Dashboard */
+.dash{
+  display:grid; grid-template-columns:repeat(12,1fr); gap:10px;
+  margin-bottom:16px;
+}
+.stat-card{
+  min-width:0; background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:11px 13px; display:flex; flex-direction:column; justify-content:space-between; gap:6px;
+  box-shadow:var(--shadow);
+}
+.span-4{grid-column:span 4}
+.span-3{grid-column:span 3}
+.span-2{grid-column:span 2}
+.span-6{grid-column:span 6}
+.span-12{grid-column:span 12}
+@media (max-width:860px){
+  .span-4,.span-3,.span-2{grid-column:span 6}
+}
+@media (max-width:520px){
+  .span-4,.span-3,.span-2,.span-6{grid-column:span 12}
+}
+.stat-lbl{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--mute)}
+.stat-val{font-family:Cinzel,Georgia,serif; font-size:1.55rem; font-weight:800; color:var(--ink-strong); line-height:1.15}
+.stat-sub{font-size:11.5px; color:var(--mute)}
+.hp-bar-wrap{height:7px; background:var(--bg-deep); border-radius:999px; overflow:hidden; border:1px solid var(--border)}
+.hp-bar{height:100%; background:var(--ok); transition:width .2s, background .2s}
+.hp-controls{display:flex; flex-wrap:wrap; align-items:center; gap:5px}
+.hp-input{font-size:1.25rem; font-weight:800; width:3.6em !important; font-family:Cinzel,Georgia,serif; padding:2px 6px}
+.pips{display:flex; gap:6px; align-items:center}
+.pip{
+  width:24px; height:24px; border-radius:999px; border:2px solid var(--border);
+  background:var(--bg-deep); cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800; color:var(--mute); transition:.15s;
+}
+.pip.on{background:var(--gold-soft); border-color:var(--gold-bright); color:var(--gold-bright)}
+.pip.danger.on{background:rgba(185,28,28,.20); border-color:var(--danger); color:var(--danger)}
+
+/* Class Mode Banner */
+.mode-bar{
+  background:var(--card); border:1px solid var(--accent-border); border-radius:12px;
+  padding:11px 14px; margin-bottom:16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+  box-shadow:var(--shadow);
+}
+.mode-active{
+  background:linear-gradient(90deg, var(--accent-soft), var(--card));
+  box-shadow:0 0 0 1px var(--accent-border), var(--shadow);
+}
+
+/* Quick Conditions Strip */
+.cond-strip{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
+  padding:10px 14px; margin-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+}
+.cond-chip{
+  font-size:11.5px; font-weight:600; padding:4px 9px; border-radius:999px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--mute); transition:.15s;
+}
+.cond-chip:hover{border-color:var(--gold); color:var(--ink)}
+.cond-chip.on{background:rgba(185,28,28,.16); border-color:var(--danger); color:var(--danger); font-weight:700}
+
+/* Tabs */
+.tabs{
+  display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;
+  border-bottom:1px solid var(--border); padding-bottom:10px;
+}
+.tab-btn{
+  font:700 13px/1.2 inherit; padding:8px 14px; border-radius:10px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--mute); transition:.15s;
+}
+.tab-btn:hover{border-color:var(--gold); color:var(--ink)}
+.tab-btn.active{background:var(--gold-soft); border-color:var(--gold); color:var(--gold-bright)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+body.show-all .tab-panel{display:block; margin-bottom:26px}
+
+/* Sections & Cards */
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.18rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 12px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.card{
+  min-width:0; background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:15px 16px; margin-bottom:14px; box-shadow:var(--shadow);
+}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.grid-6{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.grid-6.is-abbr{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:780px){.grid-2,.grid-3{grid-template-columns:1fr}}
+@media (max-width:460px){.grid-6,.grid-6.is-abbr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cond-group{display:inline-flex; align-items:center; gap:3px; white-space:nowrap}
+
+.mini-box{
+  min-width:0; background:var(--card-alt); border:1px solid var(--border); border-radius:10px;
+  padding:9px 8px; text-align:center; overflow-wrap:break-word;
+}
+.mini-box .k{font-size:11px; color:var(--mute); text-transform:uppercase; font-weight:700}
+.mini-box .v{font-family:Cinzel,Georgia,serif; font-size:1.35rem; font-weight:800; color:var(--ink-strong); margin:2px 0}
+.mini-box .s{font-size:11px; color:var(--mute)}
+
+/* Proficiency Badges */
+.rk{
+  display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:6px;
+  text-transform:uppercase; letter-spacing:.03em;
+}
+.rk-0{background:rgba(148,163,184,.12); color:var(--mute); border:1px solid var(--border)}
+.rk-2{background:var(--rk2-bg); color:var(--rk2-fg); border:1px solid var(--rk2-bd)}
+.rk-4{background:var(--rk4-bg); color:var(--rk4-fg); border:1px solid var(--rk4-bd)}
+.rk-6{background:var(--rk6-bg); color:var(--rk6-fg); border:1px solid var(--rk6-bd)}
+.rk-8{background:var(--gold-soft); color:var(--gold-bright); border:1px solid var(--gold-border)}
+
+/* Tables */
+.table-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:13.5px}
+th{
+  text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--mute); padding:8px 10px; border-bottom:1px solid var(--border);
+  background:var(--bg-deep);
+}
+td{padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top}
+tr:last-child td{border-bottom:none}
+.num{text-align:right; font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap}
+.map-pills{display:inline-flex; gap:4px; flex-wrap:wrap; justify-content:flex-end}
+.map-pill{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; font-weight:700;
+  padding:2px 6px; border-radius:6px; background:var(--card-alt); border:1px solid var(--border);
+}
+.map-1{color:var(--map1-fg); border-color:var(--rk6-bd)}
+.map-2{color:var(--map2-fg); border-color:var(--rk2-bd)}
+.map-3{color:var(--map3-fg); border-color:rgba(185,28,28,.35)}
+
+/* Action & Trait badges */
+.act-tag{
+  display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px; font-weight:800; padding:1px 6px; border-radius:5px;
+  color:var(--gold-bright); background:var(--gold-soft); border:1px solid var(--gold-border);
+  white-space:nowrap;
+}
+.trait-tag{
+  display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase;
+  padding:1px 6px; border-radius:4px; letter-spacing:.03em;
+  color:#fff8e7; background:#7f1d1d; border:1px solid #b48332;
+}
+.entry-card{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px;
+  padding:11px 13px; display:flex; flex-direction:column; gap:5px;
+}
+.entry-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px}
+.entry-title{font-weight:700; color:var(--ink-strong); font-size:14px}
+.entry-en{font-size:11.5px; color:var(--mute); font-weight:500}
+.entry-desc{font-size:12.5px; color:var(--ink-soft); line-height:1.5; margin:0}
+.aon-link{font-size:11px; color:var(--mute); border:1px solid var(--border); padding:1px 6px; border-radius:5px}
+.aon-link:hover{color:var(--gold-bright); border-color:var(--gold); text-decoration:none}
+
+/* Spell slots */
+.slot-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 10px}
+.slot-chk{
+  display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600;
+  background:var(--card-alt); border:1px solid var(--border); padding:4px 9px; border-radius:8px; cursor:pointer;
+}
+.slot-chk input{margin:0; accent-color:var(--gold)}
+
+/* Tactics box */
+.tactic-list{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--ink-soft)}
+.note-banner{
+  background:var(--note-bg); border:1px solid var(--note-bd);
+  border-radius:10px; padding:10px 13px; font-size:12.5px; color:var(--note-fg); margin-top:10px;
+}
+
+/* Money row */
+.money-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px}
+.money-item{
+  display:flex; align-items:center; gap:8px; background:var(--card-alt);
+  border:1px solid var(--border); padding:7px 10px; border-radius:9px; font-size:13px; font-weight:700;
+}
+
+/* Filter bar */
+.filter-bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+.filter-bar input[type=search]{flex:1; min-width:180px}
+
+
+.ref-link{cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px; transition:.12s}
+.ref-link:hover{color:var(--gold-bright) !important; text-decoration-style:solid}
+.ref-clickable{cursor:pointer; transition:transform .12s, border-color .12s}
+.ref-clickable:hover{transform:translateY(-1px); border-color:var(--gold) !important}
+.ref-modal-bg{
+  position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.62); backdrop-filter:blur(3px);
+  display:none; align-items:center; justify-content:center; padding:16px;
+}
+.ref-modal-bg.open{display:flex}
+.ref-modal{
+  background:var(--card); color:var(--ink); border:1px solid var(--gold-border);
+  border-radius:16px; max-width:520px; width:100%; padding:18px 20px; box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.ref-modal-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px}
+.ref-modal-cat{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--gold-bright)}
+.ref-modal-title{margin:2px 0 0; font-family:Cinzel,Georgia,serif; font-size:1.25rem; color:var(--ink-strong)}
+.ref-modal-desc{font-size:13.5px; color:var(--ink-soft); line-height:1.58; margin:10px 0 14px}
+.ref-modal-links{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; border-top:1px solid var(--border); padding-top:12px}
+
+/* Print optimization: crisp paper sheet showing ALL tabs */
+@media print{
+  @page{margin:12mm; size:A4}
+  body{background:#fff !important; color:#111 !important; font-size:11pt}
+  .topbar,.tabs,.no-print,.hp-controls,.cond-strip,.filter-bar,.aon-link,.tactics-gate{display:none !important}
+  main{max-width:100%; padding:0}
+  .tab-panel{display:block !important; margin-bottom:14px !important}
+  .hero,.card,.stat-card,.entry-card,.mini-box,.mode-bar{
+    background:#fff !important; color:#111 !important; border:1px solid #bbb !important;
+    box-shadow:none !important; break-inside:avoid;
+  }
+  h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
+  .hero-sub,.hero-tagline,.stat-lbl,.stat-sub,.entry-desc,.entry-en,.tactic-list,td,th{color:#222 !important}
+  .note-banner{background:#f8f6ee !important; color:#222 !important; border:1px solid #b5942d !important}
+  th{background:#f3f3f3 !important}
+  .map-pill,.act-tag,.rk,.pill{background:#f5f5f5 !important; color:#111 !important; border:1px solid #999 !important}
+  input,textarea{background:#fff !important; color:#000 !important; border:1px solid #999 !important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const D = {"role": "Blaster Feu & Soigneur Divin", "tagline": "Pyromancien gobelin béni (et maudit) par les flammes : dégâts de feu amplifiés par Brûle tout !, Aura incendiaire et Guérison d'urgence.", "name": "Pyrochaman", "cls": "Oracle", "L": 3, "anc": "Gobelin", "her": "Charhide Goblin", "bg": "Gambler", "align": "N", "size": "Petite", "ancHP": 6, "clsHP": 8, "hpPerLvl": 0, "hpFlat": 0, "speed": 25, "res": "Feu 1 (Peau-brûlée)", "ab": {"str": 10, "dex": 12, "con": 12, "int": 14, "wis": 12, "cha": 18}, "r": {"perc": 2, "fort": 2, "ref": 2, "will": 4, "cdc": 2, "armor": 2, "acrobatics": 2, "arcana": 2, "athletics": 0, "crafting": 0, "deception": 2, "diplomacy": 2, "intimidation": 2, "medicine": 0, "nature": 0, "occultism": 2, "performance": 0, "religion": 4, "society": 2, "stealth": 0, "survival": 0, "thievery": 0}, "cdcAb": "cha", "lores": [["Games", 2]], "ac": {"dexCap": 4, "item": 1, "shield": 0}, "weapons": [{"n": "Staff", "rank": 2, "pot": 0, "die": "d4", "t": "contondants", "ab": "str", "dm": 0, "agile": false, "traits": "Two-Hand d8 • Secours mêlée (préférer Ignition)"}], "casters": [{"n": "Oracle", "trad": "divine", "ab": "cha", "rank": 2, "type": "Spontanés", "perDay": [5, 4, 3], "known": [["Illuminate", "Detect Magic", "Shield", "Read Aura", "Draw Moisture", "Ignition"], ["Funeral Flames", "Bless", "Heal", "Sky Sight", "Breathe Fire"], ["Blazing Armory", "Fear the Sun", "Status", "Blazing Bolt"]]}], "focus": {"spells": ["Incendiary Aura"], "ab": "cha", "rank": 2, "note": "Synergie : Aura incendiaire + Souffle de feu / Éclair ardent + Brûle tout ! = +1 aux dégâts de feu et 2d4+1 feu persistant !"}, "specialMode": "oracle", "note": "Rappel Brûle tout ! (Burn It!) : ajoute +1 aux dégâts de feu de tes sorts (rang 1-2) et +1 aux dégâts de feu persistants ! Tu gagnes aussi les égalités d'Initiative (Jeton de pèlerin).", "tactics": ["Combo explosif : lance Éclair ardent (Blazing Bolt [2] ou [3]) ou Souffle de feu (+ Sort étendu [1] → cône de 20 ft), puis déclenche Annoncer le mal [F] pour des dégâts bonus !", "Garde toujours au moins 1 emplacement de sort pour Guérison [2] (1d8+8 PV à 30 ft, ou 2d8+16 au rang 2 si sort signature !).", "Pense à ton tour de magie Bouclier [1] (+1 CA → 18) et à Course gobeline [R] pour te repositionner gratuitement quand un allié te rejoint !"], "feats": [["Foretell Harm", "Don octroyé", 1], ["Lie to Me", "Don octroyé", 1], ["Charhide Goblin", "Héritage", 1], ["Burn It!", "Don d'ascendance", 1], ["Pilgrim's Token", "Don de compétence", 2], ["Widen Spell", "Don de classe", 2], ["Ancestral Paragon", "Don général", 3], ["Goblin Scuttle", "Don d'ascendance, via Ancestral Paragon", 3]], "specials": ["Flames Mystery", "Curse of Engulfing Flames", "Revelation Spells", "Oracular Curse", "Oracle Spellcasting", "Darkvision", "Signature Spells", "Charhide Goblin"], "gear": [["Leather Armor", 1, "Portée"], ["Backpack", 1, ""], ["Bedroll", 1, "Sac à dos"], ["Chalk", 10, "Sac à dos"], ["Flint and Steel", 1, "Sac à dos"], ["Rope", 1, "Sac à dos"], ["Rations", 2, "Sac à dos"], ["Torch", 5, "Sac à dos"], ["Waterskin", 1, "Sac à dos"], ["Soap", 1, "Sac à dos"]], "money": {"pc": 0, "pa": 5, "po": 11, "pp": 0}};
+const G = {"Ancestral Paragon": {"fr": "Parangon ancestral", "act": "Passif", "desc": "Don général niveau 3 : t'octroie un don d'ascendance supplémentaire de niveau 1 (ici Course gobeline / Goblin Scuttle)."}, "Backpack": {"fr": "Sac à dos", "desc": "Contient jusqu'à 4 d'Encombrement (les 2 premiers ne comptent pas dans ta limite)."}, "Bedroll": {"fr": "Sac de couchage", "desc": "Équipement de bivouac standard pour le repos de nuit."}, "Blazing Armory": {"fr": "Armurerie ardente", "act": "[2] Rang 2", "tag": "Portée 30 ft • 1 min", "desc": "Fait apparaître une arme de feu pur dans les mains d'un allié (ou les tiennes) : l'arme est +1 frappe et inflige des dégâts de feu !"}, "Blazing Bolt": {"fr": "Éclair ardent", "act": "[1], [2] ou [3] Rang 2", "tag": "Portée 60 ft • Attaque de sort", "desc": "Sort de burst de feu ultra-flexible ! 1 action = 1 rayon (2d6+1 feu) ; 2 actions = 1 ou 2 rayons sur des cibles différentes (4d6+1 feu chacun !) ; 3 actions = jusqu'à 3 rayons (4d6+1 feu chacun, le MAP ne s'applique qu'après tous les rayons !)."}, "Bless": {"fr": "Bénédiction", "act": "[2] Rang 1", "tag": "Émanation 15 ft • 1 min", "desc": "Toi et tes alliés dans l'émanation gagnez +1 statut aux jets d'attaque ! Action [1] Sustainer pour étendre le rayon de +10 pieds."}, "Breathe Fire": {"fr": "Souffle de feu", "act": "[2] Rang 1", "tag": "Cône 15 ft • Réflexes basique", "desc": "Ex-Mains brûlantes : cône de flammes de 15 pieds (20 pieds avec Sort étendu !) infligeant 2d6+1 dégâts de feu (avec Burn It!). Parfait en combo avec Aura incendiaire !"}, "Burn It!": {"fr": "Brûle tout !", "act": "Passif", "desc": "Don emblématique de Pyrochaman ! Tes sorts et objets alchimiques qui infligent des dégâts de feu gagnent un bonus de statut égal à la moitié du rang du sort (min. +1) aux dégâts de feu, ET +1 aux dégâts de feu persistants !"}, "Chalk": {"fr": "Craie", "desc": "Utile pour marquer un chemin dans un donjon ou dessiner un symbole rapide."}, "Charhide Goblin": {"fr": "Gobelin peau-brûlée", "act": "Passif", "desc": "Tu gagnes une Résistance au feu égale à la moitié de ton niveau (minimum 1 → Feu 1). De plus, ton test plat pour éteindre des dégâts de feu persistants est DD 10 au lieu de 15 (et DD 5 si aidé !)."}, "Curse of Engulfing Flames": {"fr": "Malédiction des flammes dévorantes", "act": "Passif", "desc": "Malédiction d'Oracle Remaster (stades Maudi / Cursebound 1 à 4) : plus tu utilises tes capacités liées à la malédiction (comme Annoncer le mal), plus les flammes t'entourent — te rendant vulnérable au feu ou réduisant ta visibilité au-delà de 30 pieds, jusqu'à te Refocaliser 10 minutes."}, "Darkvision": {"fr": "Vision dans le noir", "act": "Passif", "desc": "Tu vois parfaitement dans l'obscurité totale (en noir et blanc) ainsi qu'en lumière faible."}, "Detect Magic": {"fr": "Détection de la magie", "act": "[2] Tour de magie (Rang 2)", "tag": "Émanation 30 ft", "desc": "Détecte la présence d'auras magiques dans un rayon de 30 pieds (9 m) et indique le rang le plus élevé présent."}, "Draw Moisture": {"fr": "Aspirer l'humidité", "act": "[2] Tour de magie", "tag": "Portée 30 ft", "desc": "Assèche instantanément un objet, un vêtement ou une petite surface (ou extrait une tasse d'eau potable de l'air/des objets humides)."}, "Fear the Sun": {"fr": "Craindre le soleil", "act": "[2] Rang 2", "tag": "Portée 30 ft • Vigueur", "desc": "Maudit une cible d'une sensibilité brûlante à la lumière vive : en lumière vive elle est Éblouie (Dazzled) et peut subir des brûlures solaires."}, "Flames Mystery": {"fr": "Mystère des Flammes", "act": "Passif", "desc": "Tu incarnes le feu purificateur et dévorant. Tu accèdes aux sorts de feu (Ignition, Breathe Fire, Blazing Bolt…) et au sort de révélation Aura incendiaire."}, "Flint and Steel": {"fr": "Silex et amadou", "desc": "Permet d'allumer un feu de camp ou une torche."}, "Foretell Harm": {"fr": "Annoncer le mal", "act": "[F] Cursebound", "desc": "Don d'Oracle Remaster : juste après avoir lancé un sort (non tour de magie) qui inflige des dégâts à un ennemi, tu augmentes Cursebound de +1 pour maudire la cible : elle subit des dégâts bonus égaux à 2 × rang du sort (2 au rang 1, 4 au rang 2) au début de son prochain tour !"}, "Funeral Flames": {"fr": "Flammes funéraires", "act": "[2] Rang 1", "tag": "Portée 30 ft • Feu / Esprit", "desc": "Enflamme une cible de flammes rituelles sacrées (dégâts de feu + bonus contre les morts-vivants ; bénéficie de Burn It! pour +1 dégât)."}, "Goblin Scuttle": {"fr": "Course gobeline", "act": "[R]", "desc": "Déclencheur : un allié termine une action de déplacement sur une case adjacente à toi. Tu peux immédiatement faire un Pas (Step) de 5 pieds en réaction (sans provoquer de Frappe réactive) !"}, "Heal": {"fr": "Guérison", "act": "[1], [2] ou [3] Rang 1", "tag": "Soins • Vitalité", "desc": "Le meilleur sort de soin de PF2e ! [1] toucher : 1d8 PV ; [2] 30 ft : 1d8+8 PV (le plus rentable !) ; [3] émanation 30 ft : 1d8 PV à tous les vivants (et dégâts aux morts-vivants). En sort signature Rang 2 : 2d8+16 PV !"}, "Ignition": {"fr": "Ignition", "act": "[2] Tour de magie (Rang 2)", "tag": "Portée 30 ft • Attaque de sort", "desc": "Sort offensif principal à volonté ! Au niveau 3 (Rang 2) : 3d4+1 feu à distance (avec Burn It!), ou 3d6+1 feu en mêlée ! Sur un succès critique, double les dégâts + 2d4+1 dégâts de feu persistants !"}, "Illuminate": {"fr": "Illuminer / Lumière", "act": "[2] Tour de magie", "tag": "Portée 120 ft • Jusqu'aux prépas", "desc": "Crée un orbe lumineux (ou illumine un objet) diffusant une lumière vive sur 20 pieds et faible sur 20 pieds supplémentaires. Tu peux déplacer l'orbe."}, "Incendiary Aura": {"fr": "Aura incendiaire", "act": "[2] 1 Pt Focus (Révélation)", "tag": "Émanation 10 ft • 1 min", "desc": "Combo signature de Pyrochaman ! Tant que l'aura est active (10 ft autour de toi), TOUTE créature qui subit des dégâts de feu dans la zone s'enflamme et subit en plus 2d4 dégâts de feu persistants (+1 avec Burn It! = 2d4+1 !)."}, "Leather Armor": {"fr": "Armure de cuir", "desc": "Armure légère : +1 objet à la CA, Cap Dex +4, Encombrement 1."}, "Lie to Me": {"fr": "Mens-moi", "act": "Passif", "desc": "Don d'historique Joueur : tu peux utiliser ton modificateur de Duperie (au lieu de Perception) pour détecter si quelqu'un te ment."}, "Oracle Spellcasting": {"fr": "Incantation d'oracle", "act": "Spécial", "desc": "Lanceur de sorts spontanés de tradition Divine (Charisme), avec 4 emplacements/jour au rang 1 et 3 au rang 2 (Remaster PC2)."}, "Oracular Curse": {"fr": "Malédiction oraculaire", "act": "Spécial", "desc": "Utiliser un don/sort avec le trait Cursebound augmente ta valeur de Cursebound de +1 (max 2 au niv. 3). Se reposer / Refocaliser (10 min) réduit Cursebound de 1."}, "Pilgrim's Token": {"fr": "Jeton de pèlerin", "act": "Passif", "desc": "Tant que tu portes ton talisman sacré, tu gagnes automatiquement toutes les égalités aux jets d'Initiative !"}, "Rations": {"fr": "Rations (semaines)", "desc": "Provisions séchées de voyage."}, "Read Aura": {"fr": "Lire l'aura", "act": "1 min • Tour de magie", "tag": "Portée 30 ft", "desc": "Analyse un objet précis pendant 1 minute pour confirmer s'il est magique et identifier son type d'aura."}, "Revelation Spells": {"fr": "Sorts de révélation", "act": "Focus", "desc": "Sorts focalisés uniques à ton Mystère (ici Aura incendiaire). Ils coûtent 1 Point de Focalisation (récupérable en 10 min de Refocalisation)."}, "Rope": {"fr": "Corde (15 m)", "desc": "Corde de 50 pieds (15 m) pour escalader, attacher ou sécuriser un passage."}, "Shield": {"fr": "Bouclier", "act": "[1] Tour de magie (Rang 2)", "tag": "Personnel • 1 round", "desc": "Te donne +1 circonstance à la CA pendant 1 round. Tu peux aussi utiliser la réaction Blocage de bouclier pour réduire des dégâts de 5 (Solidité 5), mais le sort ne peut plus être relancé pendant 10 minutes ensuite."}, "Signature Spells": {"fr": "Sorts signature", "act": "Passif", "desc": "Pour chaque rang de sort que tu peux lancer, tu choisis un sort connu qui peut être lancé librement à des rangs supérieurs (intensifié) sans avoir besoin de le réapprendre."}, "Sky Sight": {"fr": "Vision céleste", "act": "[2] Rang 1", "tag": "Personnel / Divination", "desc": "Tu élèves brièvement ta perception vers le ciel pour observer les environs d'en haut, repérer des ennemis cachés ou anticiper une embuscade."}, "Soap": {"fr": "Savon", "desc": "Utile pour se nettoyer… ou rendre un sol légèrement glissant."}, "Staff": {"fr": "Bâton", "tag": "Arme simple • 1 ou 2 mains", "traits": ["Two-Hand d8"], "desc": "Bâton simple (1d4 contondant à une main, 1d8 à deux mains). Sert avant tout d'outil de secours ou de support magique pour un lanceur de sorts."}, "Status": {"fr": "État", "act": "[2] Rang 2", "tag": "Contact • 1 jour", "desc": "Tu connais en permanence la direction, la distance, les PV approximatifs et les conditions qui affectent un allié pendant toute la journée."}, "Torch": {"fr": "Torche", "desc": "Brûle 1 heure (lumière vive 20 ft, faible 20 ft). Utile pour tes alliés sans Darkvision."}, "Waterskin": {"fr": "Gourde", "desc": "Contient l'eau nécessaire pour une journée d'aventure."}, "Widen Spell": {"fr": "Sort étendu", "act": "[1] Façonnage", "desc": "Si ta prochaine action est de lancer un sort de zone (comme Souffle de feu / Breathe Fire), tu agrandis sa zone : +5 pieds au rayon d'une explosion, ou +5 pieds à un cône de 15 ft (passe à 20 ft !)."}};
+const TEAM = [["Berserker", "Barbare", "fiche-berserker.html", "#ef4444"], ["Croqueacier", "Guerrier", "fiche-croqueacier.html", "#f97316"], ["Danceguerre", "Barde", "fiche-danceguerre.html", "#a855f7"], ["Forgelame", "Runesmith", "fiche-forgelame.html", "#38bdf8"], ["Pyrochaman", "Oracle", "fiche-pyrochaman.html", "#f59e0b"], ["Traqueur", "Rôdeur", "fiche-traqueur.html", "#10b981"]];
+const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en": "Strength", "desc": "Mesure ta puissance physique. Détermine tes jets d'attaque et de dégâts au corps à corps (sauf armes Finesse pour l'attaque), les manœuvres d'Athlétisme (Empoigner, Croc-en-jambe, Pousser, Escalader) et ta capacité de charge (Encombrement).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "dex": {"cat": "Caractéristique", "title": "Dextérité (Dexterity)", "en": "Dexterity", "desc": "Mesure ton agilité, ton équilibre et tes réflexes. Détermine ta Classe d'Armure (jusqu'au Cap Dex de ton armure), tes jets de Réflexes, les attaques à distance et Finesse, ainsi qu'Acrobaties, Discrétion et Vol.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "con": {"cat": "Caractéristique", "title": "Constitution (Constitution)", "en": "Constitution", "desc": "Mesure ton endurance et ta vitalité. Ajoute directement ton modificateur à tes Points de Vie à CHAQUE niveau et régit tes jets de sauvegarde de Vigueur (contre poisons, maladies, effets physiques et mort).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "int": {"cat": "Caractéristique", "title": "Intelligence (Intelligence)", "en": "Intelligence", "desc": "Mesure ton raisonnement, ta mémoire et ton érudition. Donne des compétences qualifiées et langues bonus, régit Arcanes, Artisanat, Occultisme, Société et toutes les Connaissances (Lores), ainsi que la magie des Magiciens/Sorcières/Runesmiths/Alchimistes.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "wis": {"cat": "Caractéristique", "title": "Sagesse (Wisdom)", "en": "Wisdom", "desc": "Mesure ton intuition, ta vigilance et ta force mentale. Régit la Perception (et donc la plupart des jets d'Initiative !), les jets de Volonté, ainsi que Médecine, Nature, Religion et Survie.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "cha": {"cat": "Caractéristique", "title": "Charisme (Charisma)", "en": "Charisma", "desc": "Mesure ta présence, ta force de personnalité et ton éloquence. Régit Diplomatie, Duperie, Intimidation (Démoraliser !) et Représentation, ainsi que la magie des Bardes, Ensorceleurs, Oracles, Invocateurs et Thaumaturges.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "fort": {"cat": "Jet de sauvegarde", "title": "Vigueur (Fortitude — Constitution)", "en": "Fortitude", "desc": "Résistance physique du corps : utilisé contre les poisons, maladies, dégâts de froid/nécrotique, paralysies physiques, drain de vie et effets qui altèrent le corps.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "ref": {"cat": "Jet de sauvegarde", "title": "Réflexes (Reflex — Dextérité)", "en": "Reflex", "desc": "Vitesse d'esquive : utilisé contre les explosions (Boule de feu, Sursaut solaire), souffles, pièges mécaniques et effets de zone. Souvent une sauvegarde basique (0 / demi / pleins / doubles dégâts).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "will": {"cat": "Jet de sauvegarde", "title": "Volonté (Will — Sagesse)", "en": "Will", "desc": "Solidité de l'esprit : utilisé contre la Peur (Terreur, Démoraliser), les charmes, illusions, effets mentaux et contrôles d'esprit.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "perception": {"cat": "Sens & Initiative", "title": "Perception (Sagesse)", "en": "Perception", "desc": "Sert par défaut pour lancer l'Initiative au début d'un combat, Chercher [1 action] des créatures cachées ou des pièges, et Détecter un mensonge (Sense Motive).", "local": "dictionnaire_mj_pf2e.html", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2405"}, "acrobatics": {"cat": "Compétence (Dextérité)", "title": "Acrobaties (Acrobatics)", "en": "Acrobatics", "desc": "Actions clés : Traverser en roulade [1 action] (Tumble Through : passe à travers la case d'un ennemi contre son Degré de difficulté de Réflexes), Garder l'équilibre [1 action], Se faufiler, Échapper [1 action] (Escape) à une empoignade.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=34"}, "arcana": {"cat": "Compétence (Intelligence)", "title": "Arcanes (Arcana)", "en": "Arcana", "desc": "Actions clés : Se souvenir [1 action] (Recall Knowledge) sur les Bêtes, Créatures artificielles (Constructs), Dragons et phénomènes arcaniques ; Identifier la magie ; Apprendre un sort.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=35"}, "athletics": {"cat": "Compétence (Force)", "title": "Athlétisme (Athletics)", "en": "Athletics", "desc": "Actions clés en combat (trait Attaque → compte dans le Malus d'attaques multiples) : Empoigner [1 action] (contre Degré de difficulté de Vigueur), Croc-en-jambe [1 action] (contre Réflexes → À terre), Pousser [1 action] (contre Vigueur), Désarmer [1 action], Escalader, Nager, Sauter.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=36"}, "crafting": {"cat": "Compétence (Intelligence)", "title": "Artisanat (Crafting)", "en": "Crafting", "desc": "Actions clés : Réparer un bouclier ou objet brisé (10 minutes, ou 1 minute avec Réparation rapide), Fabriquer objets, alchimie ou runes, Se souvenir [1 action] sur les créatures artificielles et mécanismes.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=37"}, "deception": {"cat": "Compétence (Charisme)", "title": "Duperie (Deception)", "en": "Deception", "desc": "Actions clés : Feinter [1 action] (contre le Degré de difficulté de Perception → ennemi Pris par surprise contre ta prochaine attaque en mêlée), Créer une diversion [1 action] (pour te cacher), Mentir, Se déguiser.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=38"}, "diplomacy": {"cat": "Compétence (Charisme)", "title": "Diplomatie (Diplomacy)", "en": "Diplomacy", "desc": "Actions clés : Faire bonne impression (1 minute), Solliciter [1 action] une faveur ou négociation, Recueillir des informations en ville (2 heures).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=39"}, "intimidation": {"cat": "Compétence (Charisme)", "title": "Intimidation (Intimidation)", "en": "Intimidation", "desc": "Action reine en combat : Démoraliser [1 action] (contre le Degré de difficulté de Volonté à 30 pieds / 9 m, sans malus d'attaques multiples) → inflige Effrayé 1 (Effrayé 2 sur succès critique), soit -1 ou -2 à tous les jets et à la Classe d'armure de la cible ! Aussi Contraindre hors combat.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=40"}, "medicine": {"cat": "Compétence (Sagesse)", "title": "Médecine (Medicine)", "en": "Medicine", "desc": "Indispensable dans Pathfinder 2e ! Soigner les blessures (10 minutes, Degré de difficulté 15 → 2d8 Points de vie, retire l'état Blessé), Premiers secours [2 actions] (stabiliser un allié), et Médecine de combat [1 action] (avec le don) pour soigner en plein combat.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=42"}, "nature": {"cat": "Compétence (Sagesse)", "title": "Nature (Nature)", "en": "Nature", "desc": "Actions clés : Se souvenir [1 action] sur les Animaux, Bêtes, Fées, Champignons, Leshys et Plantes ; Diriger un animal [1 action] ; Identifier la magie primale.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=43"}, "occultism": {"cat": "Compétence (Intelligence)", "title": "Occultisme (Occultism)", "en": "Occultism", "desc": "Actions clés : Se souvenir [1 action] sur les Aberrations, Esprits, Vases (Oozes), Ombres et plans astraux ou éthérés ; Identifier la magie occulte ; Déchiffrer des textes ésotériques.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=44"}, "performance": {"cat": "Compétence (Charisme)", "title": "Représentation (Performance)", "en": "Performance", "desc": "Actions clés : Représenter [1 action] (chants, danses, musique), alimenter les compositions et la Contre-représentation du Barde, Chant gobelin [1 action], et Gagner sa vie.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=45"}, "religion": {"cat": "Compétence (Sagesse)", "title": "Religion (Religion)", "en": "Religion", "desc": "Actions clés : Se souvenir [1 action] sur les Célestes (Anges, Solars), Fiélons (Démons, Daemons, Diables), Morts-vivants et Veilleurs ; Identifier la magie divine.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=46"}, "society": {"cat": "Compétence (Intelligence)", "title": "Société (Society)", "en": "Society", "desc": "Actions clés : Se souvenir [1 action] sur les Humanoïdes, l'histoire, la noblesse et les lois ; Déchiffrer un écrit ; Créer un faux document ; Subsistance urbaine.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=47"}, "stealth": {"cat": "Compétence (Dextérité)", "title": "Discrétion (Stealth)", "en": "Stealth", "desc": "Actions clés : Se cacher [1 action] (contre Perception), Se faufiler [1 action] (à demi-vitesse tout en restant non détecté), Dissimuler un objet, Éviter d'être repéré (permet de lancer l'Initiative en Discrétion).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=48"}, "survival": {"cat": "Compétence (Sagesse)", "title": "Survie (Survival)", "en": "Survival", "desc": "Actions clés : Pister une créature (Track), S'orienter, Subsister en milieu sauvage, Couvrir des traces.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=49"}, "thievery": {"cat": "Compétence (Dextérité)", "title": "Vol (Thievery)", "en": "Thievery", "desc": "Actions clés : Crocheter une serrure [2 actions], Désamorcer un dispositif ou un piège [2 actions], Escamoter (Palm an Object), Voler à la tire.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=50"}, "off-guard": {"cat": "Condition", "title": "Pris par surprise (Off-Guard)", "en": "Off-Guard", "desc": "Anciennement Pris au dépourvu (Flat-Footed) : malus de circonstance de -2 à la Classe d'armure. Déclenché par la tenaille (flanking), l'état À terre, Empoigné, Feinter ou attaquer en étant Caché.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=58"}, "frightened": {"cat": "Condition", "title": "Effrayé X (Frightened)", "en": "Frightened", "desc": "Malus de statut de -X à tous tes jets et Degrés de difficulté (attaques, Classe d'armure, jets de sauvegarde, compétences, sorts). Diminue automatiquement de 1 à la fin de chacun de tes tours.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=76"}, "prone": {"cat": "Condition", "title": "À terre (Prone)", "en": "Prone", "desc": "Tu es Pris par surprise (-2 à la Classe d'armure) et subis un malus de circonstance de -2 aux jets d'attaque. Se relever coûte 1 action avec le trait Mouvement (déclenche Frappe réactive).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=88"}, "clumsy": {"cat": "Condition", "title": "Maladroit X (Clumsy)", "en": "Clumsy", "desc": "Malus de statut de -X à tous les jets et Degrés de difficulté basés sur la Dextérité : Classe d'armure, Réflexes, attaques à distance ou Finesse, Acrobaties, Discrétion et Vol.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=61"}, "enfeebled": {"cat": "Condition", "title": "Affaibli X (Enfeebled)", "en": "Enfeebled", "desc": "Malus de statut de -X aux jets et Degrés de difficulté basés sur la Force : attaques au corps à corps (Force), dégâts au corps à corps (Force) et Athlétisme.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=71"}, "slowed": {"cat": "Condition", "title": "Ralenti X (Slowed)", "en": "Slowed", "desc": "Au début de ton tour, tu gagnes X actions de moins que la normale (Ralenti 1 = 2 actions au lieu de 3). Extrêmement fort contre un boss solo !", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=92"}, "stunned": {"cat": "Condition", "title": "Étourdi X (Stunned)", "en": "Stunned", "desc": "Tu ne peux pas agir (ni utiliser de réactions) et perds X actions au début de ton tour (Étourdi 1 consomme 1 action puis disparaît).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=93"}, "dazzled": {"cat": "Condition", "title": "Ébloui (Dazzled)", "en": "Dazzled", "desc": "Toutes les créatures et objets sont Masqués (Concealed) pour toi : tu dois réussir un test plat Degré de difficulté 5 avant de cibler quelqu'un, sinon ton attaque ou sort échoue.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=65"}, "blinded": {"cat": "Condition", "title": "Aveuglé (Blinded)", "en": "Blinded", "desc": "Tu ne vois plus rien : toutes les cibles sont Cachées (test plat Degré de difficulté 11 pour toucher), le terrain est difficile pour toi, et tu rates automatiquement les tests de Perception visuels.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=59"}, "grabbed": {"cat": "Condition", "title": "Empoigné (Grabbed)", "en": "Grabbed", "desc": "Tu es Immobilisé (ne peux plus te déplacer) et Pris par surprise (-2 à la Classe d'armure). Toute action avec le trait Manipulation exige un test plat Degré de difficulté 5 pour ne pas être perdue.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=77"}, "persistent": {"cat": "Condition", "title": "Dégâts persistants (Persistent Damage)", "en": "Persistent Damage", "desc": "À la fin de chacun de tes tours, tu subis ces dégâts (par exemple 2d4 feu), puis tu fais un test plat Degré de difficulté 15 pour les stopper (Degré de difficulté 10 si un allié t'aide ou avec une méthode adaptée).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=86"}, "wounded": {"cat": "Condition", "title": "Blessé X (Wounded)", "en": "Wounded", "desc": "Augmente de +1 chaque fois que tu reviens de 0 Point de vie. La prochaine fois que tu tombes à 0 Point de vie, ton état critique démarre plus gravement (+X). Se retire entièrement avec Soigner les blessures (Médecine) ou en remontant aux Points de vie maximum avec 10 minutes de repos.", "local": "guide_nouveau_mj_pf2e.html#soins-mort", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=99"}, "unique": {"cat": "Trait (Rareté)", "title": "Unique", "en": "Unique", "desc": "Entité singulière dans le monde : DD de Recall Knowledge majoré de +10 selon la règle stricte (le MJ peut l'assouplir pour un boss narratif).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=723"}, "large": {"cat": "Trait (Taille)", "title": "Grande (Large)", "en": "Large", "desc": "Occupe un espace de 2×2 cases (10 ft × 10 ft) sur la grille tactique et dispose souvent d'une allonge de 10 pieds.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2367"}, "angel": {"cat": "Trait (Créature)", "title": "Ange (Angel)", "en": "Angel", "desc": "Messager céleste des plans supérieurs (Nirvana). Identifié via Religion ; porte presque toujours Céleste + Holy et Faiblesse Unholy.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=532"}, "celestial": {"cat": "Trait (Créature)", "title": "Céleste (Celestial)", "en": "Celestial", "desc": "Créature extraplanaire des plans bienveillants (Anges, Archons, Azatas). Identifiée avec Religion ; typiquement sanctifiée Holy.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=552"}, "holy": {"cat": "Trait (Sanctification)", "title": "Sacré (Holy)", "en": "Holy", "desc": "Sanctification Remaster : déclenche les faiblesses Holy des Fiélons (Démons, Daemons, Diables) et de nombreux Morts-vivants !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=517"}, "unholy": {"cat": "Trait (Sanctification)", "title": "Impie (Unholy)", "en": "Unholy", "desc": "Sanctification Remaster : déclenche les faiblesses Unholy des Célestes (comme le Solar !) et des Champions/Prêtres sacrés.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=521"}, "fire": {"cat": "Trait (Élément)", "title": "Feu (Fire)", "en": "Fire", "desc": "Effet infligeant des dégâts de feu ou manipulant les flammes. Déclenche les faiblesses/résistances au Feu (et la synergie Brûle tout ! / Aura incendiaire).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=604"}, "light": {"cat": "Trait (Magie)", "title": "Lumière (Light)", "en": "Light", "desc": "Effet lumineux qui peut dissiper ou contrer les effets de Ténèbres (Darkness) de rang inférieur ou égal.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=640"}, "concentrate": {"cat": "Trait (Action)", "title": "Concentrer (Concentrate)", "en": "Concentrate", "desc": "Exige une attention mentale : impossible à utiliser en Rage (sauf exceptions comme Démoraliser/Chercher) et perturbé par Fasciné.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=561"}, "manipulate": {"cat": "Trait (Action)", "title": "Manipulation (Manipulate)", "en": "Manipulate", "desc": "Exige un geste physique : déclenche Frappe réactive (Reactive Strike) des ennemis à portée, et exige un test plat DD 5 si tu es Empoigné !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=645"}, "versatile": {"cat": "Trait (Arme)", "title": "Polyvalente (Versatile)", "en": "Versatile", "desc": "Permet de choisir un second type de dégâts (ex. Versatile P = perforant au lieu de tranchant) à chaque attaque pour contourner les résistances.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=724"}, "agile": {"cat": "Trait (Arme)", "title": "Agile", "en": "Agile", "desc": "Réduit le malus d'attaques multiples (MAP) à -4 sur la 2e attaque et -8 sur la 3e+ (au lieu de -5 / -10) !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=526"}, "finesse": {"cat": "Trait (Arme)", "title": "Finesse", "en": "Finesse", "desc": "Permet d'utiliser ta Dextérité à la place de ta Force sur le jet d'attaque (les dégâts restent basés sur la Force, sauf Roublard Voleur).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=602"}, "backstabber": {"cat": "Trait (Arme)", "title": "Sournoise (Backstabber)", "en": "Backstabber", "desc": "Ajoute +1 dégât de précision (+2 avec une rune de puissance +3) lorsque la cible est Prise par surprise (Off-Guard).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=541"}, "reach": {"cat": "Trait (Arme)", "title": "Allonge (Reach)", "en": "Reach", "desc": "Augmente ta portée de mêlée de +5 pieds (généralement 10 pieds / 3 m) : permet de frapper et déclencher Frappe réactive à distance sûre !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=684"}, "deadly": {"cat": "Trait (Arme)", "title": "Mortelle (Deadly)", "en": "Deadly", "desc": "Sur un coup critique, ajoute un dé de dégâts supplémentaire (ex. Deadly d8 → +1d8 après doublement des dégâts normaux !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=570"}, "fatal": {"cat": "Trait (Arme)", "title": "Fatale (Fatal)", "en": "Fatal", "desc": "Sur un coup critique, TOUS les dés d'arme passent au dé indiqué (ex. d6 → d10), puis on ajoute encore 1 dé bonus après doublement !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=597"}, "two-hand": {"cat": "Trait (Arme)", "title": "Deux mains (Two-Hand)", "en": "Two-Hand", "desc": "Arme utilisable à 1 main (avec bouclier) ou à 2 mains pour passer à un dé de dégâts supérieur (ex. Épée bâtarde d8 → d12).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=718"}, "sweep": {"cat": "Trait (Arme)", "title": "Balayage (Sweep)", "en": "Sweep", "desc": "Bonus de circonstance de +1 au jet d'attaque si tu as déjà attaqué une autre créature différente pendant ce tour.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=708"}, "shove": {"cat": "Trait (Arme)", "title": "Bousculade (Shove)", "en": "Shove", "desc": "Permet d'utiliser l'action Pousser (Athlétisme) avec cette arme même sans main libre, en ajoutant son bonus d'objet.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=693"}, "trip": {"cat": "Trait (Arme)", "title": "Croc-en-jambe (Trip)", "en": "Trip", "desc": "Permet de faire un Croc-en-jambe (Athlétisme) avec cette arme sans main libre (et à 10 ft si l'arme a Allonge !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=716"}, "parry": {"cat": "Trait (Arme)", "title": "Parade (Parry)", "en": "Parry", "desc": "Action [1] : positionne l'arme défensivement pour gagner +1 circonstance à la CA jusqu'au début de ton prochain tour.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=667"}, "forceful": {"cat": "Trait (Arme)", "title": "Puissante (Forceful)", "en": "Forceful", "desc": "Ajoute +1 dégât de circonstance par dé d'arme sur la 2e attaque du tour, et +2 par dé sur la 3e+ attaque.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=611"}, "unarmed": {"cat": "Trait (Attaque)", "title": "Mains nues (Unarmed)", "en": "Unarmed", "desc": "Attaque naturelle (mâchoires, poings, griffes) qui ne nécessite pas d'arme tenue et ne peut pas être désarmée.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=719"}, "splash": {"cat": "Trait (Alchimie)", "title": "Éclaboussure (Splash)", "en": "Splash", "desc": "Inflige des dégâts de zone à la cible ET toutes les créatures adjacentes (même sur un échec normal !). Le Bombardier peut restreindre à la cible seule.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=699"}, "alchemical": {"cat": "Trait (Objet)", "title": "Alchimique (Alchemical)", "en": "Alchemical", "desc": "Objet non magique créé par chimie/alchimie (bombes, élixirs, mutagènes, poisons) : fonctionne même dans une zone d'antimagie.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=528"}, "focus": {"cat": "Trait (Magie)", "title": "Sort focalisé (Focus)", "en": "Focus", "desc": "Sort spécial coûtant 1 Point de Focalisation (rechargé en 10 min de Refocalisation entre deux combats) et automatiquement intensifié à moitié du niveau arrondi au supérieur.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=608"}, "divine": {"cat": "Trait (Tradition)", "title": "Divine", "en": "Divine", "desc": "Magie issue des dieux et des plans extérieurs : reine des soins, protections, bénédictions et dégâts sanctifiés (Holy/Unholy).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=579"}, "arcane": {"cat": "Trait (Tradition)", "title": "Arcanique (Arcane)", "en": "Arcane", "desc": "Magie savante et polyvalente : excelle en dégâts de zone, contrôle du terrain, buffs et utilitaires (mais quasiment aucun soin).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=534"}, "occult": {"cat": "Trait (Tradition)", "title": "Occulte (Occult)", "en": "Occult", "desc": "Magie de l'esprit, du son et du mystère : reine des buffs/debuffs mentaux, illusions, peurs et sorts de soutien.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=662"}, "primal": {"cat": "Trait (Tradition)", "title": "Primale (Primal)", "en": "Primal", "desc": "Magie de la nature et des éléments : combine gros dégâts élémentaires, contrôle de terrain et accès à Guérison (Heal).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=676"}, "spirit": {"cat": "Trait (Dégâts)", "title": "Esprit (Spirit)", "en": "Spirit", "desc": "Dégâts Remaster touchant directement l'âme/l'essence spirituelle (remplace les anciens dégâts d'alignement) : touche les créatures incorporelles !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=737"}, "impulse": {"cat": "Trait (Kinétiste)", "title": "Impulsion (Impulse)", "en": "Impulse", "desc": "Capacité élémentaire à volonté du Kinétiste (ne coûte aucun emplacement de sort) ; porte le trait Concentration.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=502"}, "overflow": {"cat": "Trait (Kinétiste)", "title": "Débordement (Overflow)", "en": "Overflow", "desc": "Impulsion très puissante qui éteint ton Aura cinétique après usage : il faudra utiliser Canaliser les éléments [1] pour la rallumer.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=505"}, "goblin": {"cat": "Trait (Ascendance)", "title": "Gobelin (Goblin)", "en": "Goblin", "desc": "Élément lié à la culture ou biologie gobeline (armes, dons ou capacités accessibles aux Gobelins).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=617"}, "combination": {"cat": "Trait (Arme)", "title": "Combinée (Combination)", "en": "Combination", "desc": "Arme disposant d'un mode mêlée et d'un mode distance (1 action [1] pour basculer entre les deux formes).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=417"}, "thrown": {"cat": "Trait (Arme)", "title": "Lancer (Thrown)", "en": "Thrown", "desc": "Arme de mêlée qui peut être lancée à distance (attaque Dextérité, mais garde ton modificateur de Force aux dégâts !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=711"}, "propulsive": {"cat": "Trait (Arme)", "title": "Propulsive", "en": "Propulsive", "desc": "Ajoute la moitié de ton modificateur de Force (arrondi à l'inférieur) aux dégâts de cette arme à distance (ex. arcs longs/courts).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=677"}, "concussive": {"cat": "Trait (Arme)", "title": "Commotion (Concussive)", "en": "Concussive", "desc": "Applique automatiquement la résistance ou faiblesse la plus avantageuse pour l'attaquant entre Perforant et Contondant.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=401"}, "nonlethal": {"cat": "Trait (Arme)", "title": "Non létal (Nonlethal)", "en": "Nonlethal", "desc": "Met la cible inconsciente à 0 PV au lieu de la tuer (tu peux choisir d'infliger des dégâts létaux avec un malus de -2 à l'attaque).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=661"}, "free-hand": {"cat": "Trait (Arme)", "title": "Main libre (Free-Hand)", "en": "Free-Hand", "desc": "L'arme laisse ta main libre pour tenir un objet, lancer un sort, utiliser Médecine ou Empoigner (tant que tu n'attaques pas avec en même temps).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=613"}, "unstable": {"cat": "Trait (Inventeur)", "title": "Instable (Unstable)", "en": "Unstable", "desc": "Action puissante d'Inventeur : après usage, lance un test plat DD 15 ; en cas d'échec, tes fonctions instables surchauffent jusqu'à 10 min de réparation.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=416"}, "modular": {"cat": "Trait (Arme)", "title": "Modulaire (Modular)", "en": "Modular", "desc": "Action [1] pour changer la configuration de l'arme et basculer entre plusieurs types de dégâts (contondant, perforant, tranchant).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=653"}, "volley": {"cat": "Trait (Arme)", "title": "Volée (Volley)", "en": "Volley", "desc": "Arme longue portée (ex. Arc long) subissant un malus de -2 aux attaques contre des cibles trop proches (dans la distance indiquée, ex. ≤ 30 ft).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=730"}, "mental": {"cat": "Trait (Effet)", "title": "Mental", "en": "Mental", "desc": "Affecte l'esprit de la cible : sans effet contre les créatures Dénuées d'esprit (Mindless) comme de nombreux squelettes, zombies ou automates.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=647"}, "healing": {"cat": "Trait (Magie)", "title": "Guérison (Healing)", "en": "Healing", "desc": "Restaure des Points de Vie ou soigne une affliction.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=623"}, "cold": {"cat": "Trait (Élément)", "title": "Froid (Cold)", "en": "Cold", "desc": "Inflige des dégâts de froid / glace ; déclenche les faiblesses et résistances au Froid.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=555"}, "acid": {"cat": "Trait (Élément)", "title": "Acide (Acid)", "en": "Acid", "desc": "Inflige des dégâts d'acide corrosif ; déclenche les faiblesses et résistances à l'Acide.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=524"}, "electricity": {"cat": "Trait (Élément)", "title": "Électricité (Electricity)", "en": "Electricity", "desc": "Inflige des dégâts électriques / foudre ; déclenche les faiblesses et résistances à l'Électricité.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=586"}, "sonic": {"cat": "Trait (Élément)", "title": "Son (Sonic)", "en": "Sonic", "desc": "Inflige des dégâts soniques (très rarement résistés dans le Bestiaire !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=697"}, "void": {"cat": "Trait (Énergie)", "title": "Vide (Void)", "en": "Void", "desc": "Ex-Énergie négative (Remaster) : blesse les vivants (et déclenche la faiblesse Vide de certains célestes/créatures), soigne souvent les morts-vivants.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=510"}};
+
+(function(){
+  "use strict";
+
+  const ROOT_PREFIX = '../';
+  const REF_ALIASES = {
+    "for":"str","force":"str","strength":"str",
+    "dex":"dex","dextérité":"dex","dexterity":"dex",
+    "con":"con","constitution":"con",
+    "int":"int","intelligence":"int",
+    "sag":"wis","sagesse":"wis","wis":"wis","wisdom":"wis",
+    "cha":"cha","charisme":"cha","charisma":"cha",
+    "vigueur":"fort","fortitude":"fort","vig":"fort",
+    "réflexes":"ref","reflex":"ref","réf":"ref",
+    "volonté":"will","will":"will","vol":"will",
+    "perception":"perception",
+    "acrobaties":"acrobatics","arcanes":"arcana","artisanat":"crafting","athlétisme":"athletics",
+    "diplomatie":"diplomacy","discrétion":"stealth","duperie":"deception","intimidation":"intimidation",
+    "médecine":"medicine","nature":"nature","occultisme":"occultism","religion":"religion",
+    "représentation":"performance","société":"society","survie":"survival","vol (comp)":"thievery","thievery":"thievery",
+    "grande":"large","ange":"angel","céleste":"celestial","feu":"fire","lumière":"light",
+    "concentrer":"concentrate","concentration":"concentrate","manipulation":"manipulate",
+    "ébloui":"dazzled","aveuglé":"blinded","maladroit":"clumsy","affaibli":"enfeebled",
+    "ralenti":"slowed","étourdi":"stunned","effrayé":"frightened","à terre":"prone",
+    "pris par surprise":"off-guard","empoigné":"grabbed","blessé":"wounded","dégâts persistants":"persistent",
+    "sacré":"holy","impie":"unholy","vide":"void","esprit":"spirit","froid":"cold","acide":"acid",
+    "électricité":"electricity","son":"sonic","polyvalente":"versatile","allonge":"reach","mortelle":"deadly",
+    "fatale":"fatal","deux mains":"two-hand","balayage":"sweep","bousculade":"shove","croc-en-jambe":"trip",
+    "parade":"parry","mains nues":"unarmed","éclaboussure":"splash","alchimique":"alchemical","guérison":"healing",
+    "arcanique":"arcane","occulte":"occult","primale":"primal","lancer":"thrown","gobelin":"goblin"
+  };
+
+  function ensureRefModal() {
+    let bg = document.getElementById("refModalBg");
+    if (bg) return bg;
+    bg = document.createElement("div");
+    bg.id = "refModalBg";
+    bg.className = "ref-modal-bg no-print";
+    bg.innerHTML = '<div class="ref-modal" role="dialog" aria-modal="true"><div class="ref-modal-head"><div><div class="ref-modal-cat" id="refModalCat"></div><h3 class="ref-modal-title" id="refModalTitle"></h3></div><button type="button" class="btn btn-xs" id="refModalClose" aria-label="Fermer">✕</button></div><p class="ref-modal-desc" id="refModalDesc"></p><div class="ref-modal-links" id="refModalLinks"></div></div>';
+    document.body.appendChild(bg);
+    bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
+    bg.querySelector("#refModalClose").addEventListener("click", () => bg.classList.remove("open"));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") bg.classList.remove("open"); });
+    return bg;
+  }
+
+  function openRef(rawKey) {
+    const raw = String(rawKey || "").trim();
+    if (!raw) return;
+    const low = raw.toLowerCase();
+    const firstWord = low.split(/[\s(\[]/)[0];
+    const twoWords = low.split(/[\s(\[]/).slice(0, 2).join(" ");
+    const resolvedKey =
+      (REF[low] && low) ||
+      (REF_ALIASES[low] && REF_ALIASES[low]) ||
+      (REF[twoWords] && twoWords) ||
+      (REF_ALIASES[twoWords] && REF_ALIASES[twoWords]) ||
+      (REF[firstWord] && firstWord) ||
+      (REF_ALIASES[firstWord] && REF_ALIASES[firstWord]) ||
+      null;
+
+    const entry = resolvedKey ? REF[resolvedKey] : {
+      cat: "Référence PF2e",
+      title: raw,
+      en: raw,
+      desc: "Consulte la définition officielle dans le Guide des 561 Traits ou sur Archives of Nethys pour les règles détaillées.",
+      local: "guide_traits_pf2e.html",
+      aon: "https://2e.aonprd.com/Search.aspx?q=" + encodeURIComponent(raw)
+    };
+
+    const bg = ensureRefModal();
+    bg.querySelector("#refModalCat").textContent = entry.cat || "Référence PF2e";
+    bg.querySelector("#refModalTitle").textContent = entry.title || raw;
+    bg.querySelector("#refModalDesc").textContent = entry.desc || "";
+    const links = [];
+    if (entry.local) {
+      const localLabel = entry.local.includes("traits") ? "📖 Guide des 561 Traits ↗"
+        : entry.local.includes("skills") ? "📖 Compétences (Encyclopédie) ↗"
+        : entry.local.includes("conditions") ? "📖 Conditions (Encyclopédie) ↗"
+        : entry.local.includes("dictionnaire") ? "📖 Dictionnaire du Maître du Jeu ↗"
+        : "📖 Guide du Maître du Jeu ↗";
+      links.push('<a class="btn btn-gold" href="' + ROOT_PREFIX + entry.local + '" target="_blank" rel="noopener">' + localLabel + '</a>');
+    }
+    links.push('<a class="btn" href="' + ROOT_PREFIX + 'dictionnaire_mj_pf2e.html" target="_blank" rel="noopener">Dictionnaire du Maître du Jeu ↗</a>');
+    if (entry.aon) {
+      links.push('<a class="btn" href="' + entry.aon + '" target="_blank" rel="noopener">Archives of Nethys ↗</a>');
+    }
+    bg.querySelector("#refModalLinks").innerHTML = links.join("");
+    bg.classList.add("open");
+  }
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-ref]");
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openRef(el.getAttribute("data-ref"));
+  });
+
+  const AB = {str:"Force",dex:"Dextérité",con:"Constitution",int:"Intelligence",wis:"Sagesse",cha:"Charisme"};
+  const RK = {0:"Non formé",2:"Qualifié",4:"Expert",6:"Maître",8:"Légendaire"};
+  const TR = {arcane:"Arcanique",primal:"Primordiale",divine:"Divine",occult:"Occulte"};
+  const SK = [
+    ["Acrobaties","acrobatics","dex","Équilibre, Roulade, Échapper"],
+    ["Arcanes","arcana","int","Se souvenir (Magie/Dragons), Identifier magie"],
+    ["Artisanat","crafting","int","Réparer bouclier/objet, Fabriquer, Se souvenir"],
+    ["Athlétisme","athletics","str","Empoigner, Croc-en-jambe, Pousser, Escalader"],
+    ["Diplomatie","diplomacy","cha","Faire bonne impression, Solliciter, Infos"],
+    ["Discrétion","stealth","dex","Se cacher, Se faufiler (Sneak), Dissimuler"],
+    ["Duperie","deception","cha","Feinter, Mentir, Créer une diversion"],
+    ["Intimidation","intimidation","cha","Démoraliser (-1/-2 ennemi !), Contraindre"],
+    ["Médecine","medicine","wis","Soigner les blessures (10 min), Premiers secours"],
+    ["Nature","nature","wis","Se souvenir (Bêtes/Plantes/Fées), Diriger animal"],
+    ["Occultisme","occultism","int","Se souvenir (Aberrations/Esprits), Identifier"],
+    ["Religion","religion","wis","Se souvenir (Morts-vivants/Fiélons/Célestes)"],
+    ["Représentation","performance","cha","Représenter, Chant gobelin, Fasciner"],
+    ["Société","society","int","Se souvenir (Humanoïdes), Déchiffrer, Faux"],
+    ["Survie","survival","wis","Pister, S'orienter, Subsister, Couvrir traces"],
+    ["Vol","thievery","dex","Crocheter, Désamorcer piège, Vol à la tire"]
+  ];
+  const QUICK_CONDS = [
+    "Pris par surprise", "Effrayé 1", "Effrayé 2",
+    "À terre", "Maladroit 1", "Affaibli 1",
+    "Empoigné", "Ralenti 1", "Dégâts persistants", "Invisible / Caché"
+  ];
+
+  const MOD = s => Math.floor((s - 10) / 2);
+  const sg = n => (n < 0 ? "−" : "+") + Math.abs(n);
+  const L = D.L;
+  const m = k => MOD(D.ab[k]);
+  const P = r => (r ? L + r : 0);
+  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const baseKey = en => en.replace(/ \(.*\)$/,"");
+  const aonUrl = en => "https://2e.aonprd.com/Search.aspx?q=" + encodeURIComponent(baseKey(en));
+  const feetToMeters = ft => String((ft * 3) / 10).replace(".", ",");
+
+  const STORAGE_KEY = "pf2e-fiche-" + D.name;
+  const THEME_KEY = "pf2e-theme";
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { S = {}; }
+  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch(e) {} };
+  const val = (k, def) => (k in S ? S[k] : def);
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "light";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(getTheme());
+  const LABELS_KEY = "pf2e-labels";
+  const getLabelMode = () => {
+    try { const m = localStorage.getItem(LABELS_KEY); if (m === "abbr" || m === "full") return m; } catch(e) {}
+    return "full";
+  };
+  const setLabelMode = mode => {
+    const clean = mode === "abbr" ? "abbr" : "full";
+    try { localStorage.setItem(LABELS_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  const T = (full, short) => (getLabelMode() === "abbr" ? short : full);
+
+  const hpMax = D.ancHP + (D.clsHP + m("con") + (D.hpPerLvl || 0)) * L + (D.hpFlat || 0);
+  const baseAc = 10 + P(D.r.armor) + Math.min(m("dex"), D.ac.dexCap) + D.ac.item;
+  const basePerc = P(D.r.perc) + m("wis");
+  const classDc = 10 + P(D.r.cdc) + m(D.cdcAb || "str");
+
+  const hasSpells = (D.casters && D.casters.length > 0) || Boolean(D.focus);
+  const isRunesmith = D.specialMode === "runesmith";
+
+  let activeTab = val("_tab", "combat");
+  if (activeTab === "tactics") activeTab = "combat";
+  let tacticsOpen = false;
+  let showAll = false;
+  let skillMode = "all";
+  let skillQuery = "";
+
+  function getActiveModifiers() {
+    let acMod = 0, speedMod = 0, dmgBonusGiant = 0, dmgBonusOther = 0;
+    const notes = [];
+    if (D.specialMode === "rage") {
+      if (val("m_giant", true)) {
+        acMod -= 1;
+        notes.push("Arme Grande : Maladroit 1 (-1 CA, -1 Réf)");
+      }
+      if (val("m_rage", false)) {
+        speedMod += 10;
+        dmgBonusGiant += 6;
+        dmgBonusOther += 2;
+        notes.push("Rage active : +6 dégâts arme Grande (+2 autre), +10 ft Vitesse (Foulées furieuses), +5 PV temp");
+      } else {
+        speedMod += 5;
+        notes.push("Foulées furieuses : +5 ft Vitesse (+10 ft en Rage)");
+      }
+    }
+    if (D.ac.shield && val("m_shield", false)) {
+      acMod += D.ac.shield;
+      notes.push("Bouclier levé : +" + D.ac.shield + " CA (Blocage prêt)");
+    }
+    if (D.specialMode === "ranger" && val("m_prey", false)) {
+      acMod += 1;
+      notes.push("Vs Proie chassée (Outwit) : +1 CA, +2 Discrétion/Intimidation/Duperie/Se souvenir");
+    }
+    if (D.specialMode === "oracle") {
+      const cb = Number(val("m_curse", 0));
+      if (cb > 0) notes.push("Cursebound " + cb + " : Flammes dévorantes actives (Refocalise 10 min pour réduire de 1)");
+      if (val("m_shield_spell", false)) {
+        acMod += 1;
+        notes.push("Sort Bouclier actif : +1 CA (Solidité 5)");
+      }
+    }
+    if (D.specialMode === "bard" && val("m_anthem", false)) {
+      notes.push("Hymne de courage actif : +1 statut attaque, dégâts & saves vs Peur (toute l'équipe !)");
+    }
+    return { acMod, speedMod, dmgBonusGiant, dmgBonusOther, notes };
+  }
+
+  function renderEntryCard(enName, metaText) {
+    const k = baseKey(enName);
+    const sfx = enName.slice(k.length);
+    const info = G[enName] || G[k] || {};
+    const titleFr = info.fr ? info.fr : k;
+    const showEn = info.fr && info.fr.toLowerCase() !== k.toLowerCase();
+    const actHtml = info.act ? `<span class="act-tag">${esc(info.act)}</span>` : "";
+    const tagHtml = info.tag ? `<span class="pill">${esc(info.tag)}</span>` : "";
+    const metaHtml = metaText ? `<span class="pill">${esc(metaText)}</span>` : "";
+    return `
+      <article class="entry-card">
+        <div class="entry-head">
+          <div>
+            <span class="entry-title">${esc(titleFr)}${esc(sfx)}</span>
+            ${showEn ? `<span class="entry-en"> (${esc(k)})</span>` : ""}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
+            ${actHtml}${tagHtml}${metaHtml}
+            <a class="aon-link" href="${aonUrl(enName)}" target="_blank" rel="noopener">${T("Archives of Nethys", "AoN")} ↗</a>
+          </div>
+        </div>
+        ${info.desc ? `<p class="entry-desc">${esc(info.desc)}</p>` : ""}
+      </article>`;
+  }
+
+  function renderModeBar(mods) {
+    if (D.specialMode === "rage") {
+      const rOn = Boolean(val("m_rage", false));
+      const gOn = Boolean(val("m_giant", true));
+      return `
+        <div class="mode-bar ${rOn ? "mode-active" : ""}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <button type="button" class="btn ${rOn ? "btn-accent" : ""}" data-toggle="m_rage">
+              🔥 Mode Rage : ${rOn ? "ACTIF (+6 dég. / +10 ft)" : "Inactif"}
+            </button>
+            <button type="button" class="btn ${gOn ? "btn-gold" : ""}" data-toggle="m_giant">
+              🗡 Arme Grande tenue (Clumsy 1) : ${gOn ? "OUI (-1 CA)" : "NON"}
+            </button>
+            ${rOn ? `<button type="button" class="btn btn-xs" id="applyRageThp">+5 PV temp</button>` : ""}
+          </div>
+          <div class="stat-sub">${mods.notes.map(esc).join(" • ")}</div>
+        </div>`;
+    }
+    if (D.specialMode === "ranger") {
+      const pOn = Boolean(val("m_prey", false));
+      const shOn = Boolean(val("m_shield", false));
+      return `
+        <div class="mode-bar ${(pOn || shOn) ? "mode-active" : ""}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <button type="button" class="btn ${pOn ? "btn-accent" : ""}" data-toggle="m_prey">
+              🎯 Proie chassée (Outwit) : ${pOn ? "ACTIVE (+1 CA / +2 ruses)" : "Inactive"}
+            </button>
+            <button type="button" class="btn ${shOn ? "btn-gold" : ""}" data-toggle="m_shield">
+              🛡 Bouclier en bois levé : ${shOn ? "OUI (+2 CA)" : "NON"}
+            </button>
+          </div>
+          <div class="stat-sub">${mods.notes.length ? mods.notes.map(esc).join(" • ") : "Clique pour appliquer Outwit ou Lever le bouclier en direct."}</div>
+        </div>`;
+    }
+    if (D.specialMode === "runesmith") {
+      const shOn = Boolean(val("m_shield", false));
+      const shHp = val("shield_hp", D.shieldStats.hpMax);
+      return `
+        <div class="mode-bar ${shOn ? "mode-active" : ""}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+            <button type="button" class="btn ${shOn ? "btn-accent" : ""}" data-toggle="m_shield">
+              🛡 Bouclier en acier levé : ${shOn ? "OUI (+2 CA)" : "NON"}
+            </button>
+            <span class="stat-sub">PV Bouclier : <input type="number" data-k="shield_hp" value="${esc(shHp)}" min="0" max="${D.shieldStats.hpMax}" style="width:3.8em"> / ${D.shieldStats.hpMax} (Solidité ${D.shieldStats.hardness}, SR ${D.shieldStats.bt})</span>
+          </div>
+          <div class="stat-sub">DD Runes (Int) : <strong style="color:var(--ink-strong)">${classDc}</strong> • Artisanat : <strong style="color:var(--ink-strong)">${sg(P(D.r.crafting)+m("int"))}</strong></div>
+        </div>`;
+    }
+    if (D.specialMode === "oracle") {
+      const cb = Number(val("m_curse", 0));
+      const shOn = Boolean(val("m_shield_spell", false));
+      return `
+        <div class="mode-bar ${(cb > 0 || shOn) ? "mode-active" : ""}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+            <span class="stat-lbl" style="color:var(--gold-bright)">🔥 Malédiction (Cursebound) :</span>
+            <div class="pips">
+              ${[0,1,2,3].map(n => `<button type="button" class="pip danger ${cb === n ? "on" : ""}" data-set="m_curse" data-val="${n}" title="Stade Cursebound ${n}">${n}</button>`).join("")}
+            </div>
+            <button type="button" class="btn ${shOn ? "btn-gold" : ""}" data-toggle="m_shield_spell">
+              ✨ Sort Bouclier [1] : ${shOn ? "ACTIF (+1 CA)" : "Inactif"}
+            </button>
+          </div>
+          <div class="stat-sub">${mods.notes.length ? mods.notes.map(esc).join(" • ") : "Brûle tout ! actif (+1 feu / +1 feu persistant)."}</div>
+        </div>`;
+    }
+    if (D.specialMode === "bard") {
+      const aOn = Boolean(val("m_anthem", false));
+      return `
+        <div class="mode-bar ${aOn ? "mode-active" : ""}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <button type="button" class="btn ${aOn ? "btn-accent" : ""}" data-toggle="m_anthem">
+              🎵 Hymne de courage [1] : ${aOn ? "ACTIF (+1 att. / +1 dég. équipe)" : "Inactif"}
+            </button>
+          </div>
+          <div class="stat-sub">${mods.notes.length ? mods.notes.map(esc).join(" • ") : "Tour de magie de composition gratuit (60 ft) — aucun Point de Focalisation requis !"}</div>
+        </div>`;
+    }
+    return "";
+  }
+
+  function renderCombatTab(mods) {
+    const anthemAtk = (D.specialMode === "bard" && val("m_anthem", false)) ? 1 : 0;
+    const anthemDmg = anthemAtk;
+    const clumsyAtk = (D.specialMode === "rage" && val("m_giant", true)) ? -1 : 0;
+
+    const weaponsRows = D.weapons.map(w => {
+      const baseAtk = P(w.rank) + m(w.ab) + (w.pot || 0) + anthemAtk + (w.ab === "dex" ? clumsyAtk : 0);
+      const step = w.agile ? 4 : 5;
+      const rageDmg = (D.specialMode === "rage" && val("m_rage", false)) ? (w.giant ? mods.dmgBonusGiant : mods.dmgBonusOther) : 0;
+      const totDm = (w.dm || 0) + rageDmg + anthemDmg;
+      const info = G[baseKey(w.n)] || {};
+      const titleFr = info.fr ? `${info.fr}${w.n.slice(baseKey(w.n).length)}` : w.n;
+      const traitBadges = (info.traits || []).map(tr => `<span class="trait-tag ref-clickable" data-ref="${esc(tr)}" title="Cliquer pour la règle du trait">${esc(tr)}</span>`).join(" ");
+      return `
+        <tr>
+          <td>
+            <div style="font-weight:700;color:var(--ink-strong)">${w.pot ? "+" + w.pot + " " : ""}${esc(titleFr)} <span class="entry-en">(${esc(baseKey(w.n))})</span></div>
+            ${traitBadges ? `<div style="margin:3px 0 2px;display:flex;flex-wrap:wrap;gap:4px">${traitBadges}</div>` : ""}
+            <div class="stat-sub">${esc(w.traits || info.desc || "")}</div>
+          </td>
+          <td class="num">
+            <div class="map-pills">
+              <span class="map-pill map-1" title="1re attaque">${sg(baseAtk)}</span>
+              <span class="map-pill map-2" title="2e attaque (${w.agile ? "Agile -4" : "-5"})">${sg(baseAtk - step)}</span>
+              <span class="map-pill map-3" title="3e attaque (${w.agile ? "Agile -8" : "-10"})">${sg(baseAtk - step * 2)}</span>
+            </div>
+          </td>
+          <td class="num" style="color:var(--gold-bright)">
+            ${esc(w.die)}${totDm ? sg(totDm) : ""} <span style="font-weight:500;color:var(--ink-soft)">${esc(w.t)}</span>
+            ${rageDmg ? `<div class="stat-sub" style="color:var(--danger)">incl. +${rageDmg} Rage</div>` : ""}
+          </td>
+        </tr>`;
+    }).join("");
+
+    const saves = [
+      ["fort", "con", "Vigueur", 0],
+      ["ref", "dex", "Réflexes", (D.specialMode === "rage" && val("m_giant", true)) ? -1 : 0],
+      ["will", "wis", "Volonté", 0]
+    ];
+
+    return `
+      <div class="card">
+        <h2 class="sec-title"><span>⚔ ${T("Attaques &amp; Malus d'attaques multiples pré-calculé", "Attaques &amp; MAP")}</span><span class="stat-sub">1re / 2e / 3e attaque</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Arme &amp; Traits</th><th class="num">${T("Bonus d'attaque (1re / 2e / 3e)", "Attaque (MAP)")}</th><th class="num">Dégâts</th></tr></thead>
+            <tbody>${weaponsRows}</tbody>
+          </table>
+        </div>
+        ${D.note ? `<div class="note-banner">💡 ${esc(D.note)}</div>` : ""}
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="sec-title"><span>📊 Caractéristiques</span></h2>
+          <div class="grid-6 ${getLabelMode() === "abbr" ? "is-abbr" : ""}">
+            ${Object.keys(AB).map(k => `
+              <div class="mini-box ref-clickable" data-ref="${k}" title="Cliquer pour la règle de ${AB[k]}">
+                <div class="k">${T(AB[k], AB[k].slice(0,3))} ⓘ</div>
+                <div class="v">${sg(m(k))}</div>
+                <div class="s">${T("Score " + D.ab[k], String(D.ab[k]))}</div>
+              </div>`).join("")}
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="sec-title"><span>🛡 Jets de sauvegarde</span></h2>
+          <div class="grid-3">
+            ${saves.map(([k, a, label, mod]) => {
+              const tot = P(D.r[k]) + m(a) + mod;
+              const shortLbl = k === "fort" ? "Vig" : (k === "ref" ? "Réf" : "Vol");
+              return `
+                <div class="mini-box ref-clickable" data-ref="${k}" title="Cliquer pour la règle de ${label}">
+                  <div class="k">${T(label, shortLbl)} ⓘ</div>
+                  <div class="v">${sg(tot)}</div>
+                  <div class="s"><span class="rk rk-${D.r[k]}">${RK[D.r[k]]}</span>${mod ? ` <span style="color:var(--danger)">(${sg(mod)})</span>` : ""}</div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderTacticsTab() {
+    if (!tacticsOpen) {
+      return `
+        <div class="card tactics-gate" style="text-align:center;padding:28px 20px;border-color:var(--gold-border)">
+          <div style="font-size:2rem;line-height:1;margin-bottom:10px">🔒</div>
+          <h2 class="sec-title" style="justify-content:center;border:none;margin-bottom:6px"><span>Confirmation d'ouverture — Boucle de tour conseillée</span></h2>
+          <p class="stat-sub" style="max-width:520px;margin:0 auto 18px;font-size:13px;color:var(--ink-soft)">
+            Cet onglet contient des conseils tactiques et une boucle de tour recommandée (3 actions) pour jouer <strong>${esc(D.name)}</strong>.
+            Veux-tu confirmer l'ouverture de cette aide ?
+          </p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+            <button type="button" class="btn btn-gold" id="unlockTacticsBtn">✓ Oui, afficher la boucle de tour</button>
+            <button type="button" class="btn" id="cancelTacticsBtn">← Non, retour au Combat</button>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="card">
+        <h2 class="sec-title">
+          <span>🧭 Boucle de tour conseillée (3 actions)</span>
+          <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">🔒 Masquer à nouveau</button>
+        </h2>
+        <ul class="tactic-list">${D.tactics.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>`;
+  }
+
+  function renderMagicOrRunesTab() {
+    if (isRunesmith) {
+      const runeKnown = val("runes_known", "Exemples à compléter selon ton choix de playtest :\n• Rune offensive (dégâts feu / foudre / entrave)\n• Rune défensive (bouclier / résistance)\n• Rune utilitaire (lumière / alarme)");
+      const runeActive = val("runes_active", "Arme de Croqueacier : ...\nMon bouclier en acier : ...\nEnnemi marqué : ...");
+      return `
+        <div class="card">
+          <h2 class="sec-title"><span>ᚱ Magie Runique (Runesmith)</span><span class="pill pill-gold">DD Runes : ${classDc} (Int)</span></h2>
+          <div class="grid-2" style="margin-bottom:14px">
+            ${renderEntryCard("Trace Runes", "Action clé")}
+            ${renderEntryCard("Invoke Rune", "Déclenchement")}
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="stat-lbl" style="display:block;margin-bottom:6px">Mon Répertoire Runique (runes connues)</label>
+              <textarea data-k="runes_known" style="min-height:130px">${esc(runeKnown)}</textarea>
+            </div>
+            <div>
+              <label class="stat-lbl" style="display:block;margin-bottom:6px">Runes actuellement gravées (sur alliés / objets / ennemis)</label>
+              <textarea data-k="runes_active" style="min-height:130px">${esc(runeActive)}</textarea>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    if (!hasSpells) return "";
+    let out = "";
+
+    if (D.focus) {
+      const fa = P(D.focus.rank) + m(D.focus.ab);
+      const focusUsed = Boolean(val("focus_used", false));
+      out += `
+        <div class="card">
+          <h2 class="sec-title">
+            <span>🔮 Sorts focalisés &amp; Compositions</span>
+            <span class="pill pill-gold">Attaque ${sg(fa)} • DD ${10 + fa}</span>
+          </h2>
+          <div class="slot-row">
+            <label class="slot-chk">
+              <input type="checkbox" data-k="focus_used" ${focusUsed ? "checked" : ""}>
+              <span>Point de Focalisation dépensé (1 / 1 — Refocalise 10 min pour recharger)</span>
+            </label>
+          </div>
+          ${D.focus.note ? `<div class="note-banner" style="margin:0 0 12px">✨ ${esc(D.focus.note)}</div>` : ""}
+          <div class="grid-2">${D.focus.spells.map(sp => renderEntryCard(sp)).join("")}</div>
+        </div>`;
+    }
+
+    (D.casters || []).forEach((c, ci) => {
+      const atk = P(c.rank) + m(c.ab);
+      out += `
+        <div class="card">
+          <h2 class="sec-title">
+            <span>✨ Sorts de ${esc(c.n)} (${TR[c.trad]}, ${c.type})</span>
+            <span class="pill pill-gold">Attaque ${sg(atk)} • DD ${10 + atk}</span>
+          </h2>`;
+      c.known.forEach((list, rankIdx) => {
+        const label = rankIdx === 0 ? "Tours de magie (à volonté • montés Rang 2 au niv. 3)" : `Sorts de Rang ${rankIdx}`;
+        let slotsHtml = "";
+        if (rankIdx > 0) {
+          slotsHtml = `<div class="slot-row"><span class="stat-sub">Emplacements utilisés (${c.perDay[rankIdx]}/jour) :</span>` +
+            Array.from({length: c.perDay[rankIdx]}, (_, j) => {
+              const sk = `s${ci}_${rankIdx}_${j}`;
+              return `<label class="slot-chk"><input type="checkbox" data-k="${sk}" ${val(sk, false) ? "checked" : ""}> #${j + 1}</label>`;
+            }).join("") + `</div>`;
+        }
+        out += `
+          <div style="margin-bottom:16px">
+            <h3 style="margin:0 0 6px;font-size:14px;color:var(--gold-bright);font-family:Cinzel,Georgia,serif">${label}</h3>
+            ${slotsHtml}
+            <div class="grid-2">${list.map(sp => renderEntryCard(sp)).join("")}</div>
+          </div>`;
+      });
+      out += `</div>`;
+    });
+
+    return out;
+  }
+
+  function renderSkillsTab() {
+    const outwit = (D.specialMode === "ranger" && val("m_prey", false));
+    const clumsy = (D.specialMode === "rage" && val("m_giant", true));
+    const outwitKeys = new Set(["deception","intimidation","stealth"]);
+
+    const rows = [];
+    SK.forEach(([label, key, ab, hint]) => {
+      const rank = D.r[key] || 0;
+      if (skillMode === "trained" && rank === 0) return;
+      if (skillQuery && !(label + " " + hint).toLowerCase().includes(skillQuery.toLowerCase())) return;
+      let bonus = P(rank) + m(ab);
+      let modNote = "";
+      if (clumsy && ab === "dex") { bonus -= 1; modNote += " (Clumsy -1)"; }
+      if (outwit && outwitKeys.has(key)) { bonus += 2; modNote += " (+2 Outwit)"; }
+      rows.push(`
+        <tr>
+          <td>
+            <strong class="ref-link" data-ref="${key}" style="color:${rank ? "var(--ink-strong)" : "var(--mute)"}" title="Cliquer pour la règle de ${label}">${label} ⓘ</strong>
+            <span class="entry-en ref-link" data-ref="${ab}" title="Caractéristique liée"> (${T(AB[ab], AB[ab].slice(0,3))})</span>
+            <div class="stat-sub">${hint}</div>
+          </td>
+          <td><span class="rk rk-${rank}">${RK[rank]}</span></td>
+          <td class="num" style="color:${rank >= 4 ? "var(--rk4-fg)" : (rank ? "var(--rk2-fg)" : "var(--mute)")}">
+            ${sg(bonus)}${modNote ? `<div class="stat-sub" style="color:var(--ok)">${modNote}</div>` : ""}
+          </td>
+        </tr>`);
+    });
+
+    D.lores.forEach(([ln, lr]) => {
+      if (skillQuery && !("connaissances " + ln).toLowerCase().includes(skillQuery.toLowerCase())) return;
+      const bonus = P(lr) + m("int");
+      rows.push(`
+        <tr>
+          <td><strong style="color:var(--ink-strong)">Connaissances : ${esc(ln)}</strong> <span class="entry-en ref-link" data-ref="int">(${T("Intelligence", "Int")})</span><div class="stat-sub">Se souvenir (${T("Degré de difficulté", "DD")} réduit) / Gagner sa vie</div></td>
+          <td><span class="rk rk-${lr}">${RK[lr]}</span></td>
+          <td class="num" style="color:var(--rk2-fg)">${sg(bonus)}</td>
+        </tr>`);
+    });
+
+    return `
+      <div class="card">
+        <h2 class="sec-title"><span>🎯 Compétences &amp; Connaissances</span></h2>
+        <div class="filter-bar">
+          <button type="button" class="btn ${skillMode === "all" ? "btn-gold" : ""}" data-skmode="all">Toutes (${SK.length + D.lores.length})</button>
+          <button type="button" class="btn ${skillMode === "trained" ? "btn-gold" : ""}" data-skmode="trained">Qualifiées et +</button>
+          <input type="search" id="skillSearch" placeholder="Filtrer une compétence ou une action (ex: Empoigner, Démoraliser)..." value="${esc(skillQuery)}">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Compétence &amp; Usages clés</th><th>Maîtrise</th><th class="num">Bonus</th></tr></thead>
+            <tbody>${rows.join("") || `<tr><td colspan="3" class="stat-sub">Aucune compétence ne correspond à ce filtre.</td></tr>`}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function renderFeatsTab() {
+    const seen = new Set();
+    const uniqueSpecials = D.specials.filter(s => {
+      if (seen.has(s)) return false;
+      seen.add(s);
+      return true;
+    });
+    return `
+      <div class="card">
+        <h2 class="sec-title"><span>📜 Dons (${D.feats.length})</span><span class="stat-sub">Descriptions complètes hors ligne + lien Archives of Nethys</span></h2>
+        <div class="grid-2">
+          ${D.feats.map(f => renderEntryCard(f[0], `${f[1]} • ${T("Niveau", "Niv.")} ${f[2]}`)).join("")}
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="sec-title"><span>⚡ Capacités de classe &amp; d'ascendance (${uniqueSpecials.length})</span></h2>
+        <div class="grid-2">
+          ${uniqueSpecials.map(s => renderEntryCard(s)).join("")}
+        </div>
+      </div>`;
+  }
+
+  function renderGearTab() {
+    const condTxt = val("cond", "");
+    const notesTxt = val("notes", "");
+    return `
+      <div class="card">
+        <h2 class="sec-title"><span>💰 Bourse</span><span class="stat-sub">Sauvegardée automatiquement</span></h2>
+        <div class="money-grid">
+          ${[["pp","Pièces de platine (PP)","PP"],["po","Pièces d'or (PO)","PO"],["pa","Pièces d'argent (PA)","PA"],["pc","Pièces de cuivre (PC)","PC"]].map(([k, fullLbl, shortLbl]) => `
+            <label class="money-item">
+              <input type="number" data-k="m${k}" value="${esc(val("m" + k, D.money[k]))}" min="0">
+              <span>${T(fullLbl, shortLbl)}</span>
+            </label>`).join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title"><span>🎒 Équipement</span></h2>
+        <div class="grid-2">
+          ${D.gear.map(g => renderEntryCard(g[0], (g[1] > 1 ? "×" + g[1] + (g[2] ? " • " : "") : "") + (g[2] || ""))).join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title"><span>📝 Conditions libres &amp; Notes de partie</span></h2>
+        <div class="grid-2">
+          <div>
+            <label class="stat-lbl" style="display:block;margin-bottom:5px">Conditions / effets en cours</label>
+            <textarea data-k="cond" placeholder="Ex: Empoisonné stade 1, Bénédiction (+1 att.)...">${esc(condTxt)}</textarea>
+          </div>
+          <div>
+            <label class="stat-lbl" style="display:block;margin-bottom:5px">Notes de session, loot &amp; quêtes</label>
+            <textarea data-k="notes" placeholder="Notes de jeu, PNJ rencontrés, idées tactiques...">${esc(notesTxt)}</textarea>
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px" class="no-print">
+          <span class="stat-sub">Toutes les modifications (PV, sorts, conditions, bourse, notes) sont enregistrées localement dans ce navigateur.</span>
+          <button type="button" class="btn btn-danger" id="resetBtn">↺ Réinitialiser la fiche</button>
+        </div>
+      </div>`;
+  }
+
+  function render() {
+    const mods = getActiveModifiers();
+    const curHp = Number(val("hp", hpMax));
+    const thp = Number(val("thp", 0));
+    const hero = Number(val("hero", 1));
+    const wounded = Number(val("wounded", 0));
+    const hpPct = Math.max(0, Math.min(100, Math.round((curHp / hpMax) * 100)));
+    const hpColor = hpPct > 55 ? "var(--ok)" : (hpPct > 25 ? "var(--warn)" : "var(--danger)");
+    const effAc = baseAc + mods.acMod;
+    const effSpeed = D.speed + mods.speedMod;
+    const activeConds = val("quick_conds", []);
+    const initTotal = basePerc + (D.initBonus || 0);
+
+    const tabs = [
+      { id: "combat", label: "⚔ Combat & Statistiques" },
+      ...(hasSpells ? [{ id: "magic", label: "✨ Sorts & Focalisation" }] : []),
+      ...(isRunesmith ? [{ id: "magic", label: "ᚱ Runes & Répertoire" }] : []),
+      { id: "skills", label: "🎯 Compétences" },
+      { id: "feats", label: "📜 Dons & Capacités" },
+      { id: "gear", label: "🎒 Équipement & Notes" },
+      { id: "tactics", label: tacticsOpen ? "🧭 Boucle de tour" : "🔒 Boucle de tour" }
+    ];
+    if (!tabs.some(t => t.id === activeTab)) activeTab = "combat";
+
+    document.body.classList.toggle("show-all", showAll);
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <nav class="team-nav" aria-label="Équipe des 6 Gobelins">
+            <a class="team-pill" href="./index.html" style="background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright);font-weight:700">← Tous les Groupes</a>
+            <span class="stat-lbl" style="margin:0 4px">Gobelins :</span>
+            ${TEAM.map(([tn, tc, tf]) => `
+              <a class="team-pill ${tn === D.name ? "current" : ""}" href="./${tf}" title="${esc(tc)}">${esc(tn)}</a>`).join("")}
+          </nav>
+          <div class="top-actions">
+            <button type="button" class="btn" id="labelModeBtn" title="Basculer entre mots complets et abréviations">${getLabelMode() === "abbr" ? "🔤 Mots complets" : "🔤 Abréviations"}</button>
+            <button type="button" class="btn" id="themeBtn">${getTheme() === "dark" ? "☀ Parchemin" : "🌙 Ardoise"}</button>
+            <button type="button" class="btn ${showAll ? "btn-gold" : ""}" id="toggleAllBtn">${showAll ? "📑 Mode Onglets" : "📄 Tout afficher"}</button>
+            <button type="button" class="btn btn-gold" id="printBtn">🖨 Imprimer</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-top">
+            <div>
+              <div class="badge-row">
+                <span class="pill pill-accent">${esc(D.cls)} • Niveau ${L}</span>
+                <span class="pill pill-gold">${esc(D.anc)} (${esc(D.her)})</span>
+                <span class="pill">${esc(D.role)}</span>
+                <span class="pill">Taille ${esc(D.size)}</span>
+              </div>
+              <h1>${esc(D.name)}</h1>
+              <p class="hero-sub">Historique : <strong>${esc(D.bg)}</strong>${D.res ? ` • Résistance : <strong style="color:var(--gold-bright)">${esc(D.res)}</strong>` : ""}</p>
+              <p class="hero-tagline">${esc(D.tagline)}</p>
+            </div>
+            <div style="text-align:right" class="stat-sub">
+              <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
+              <div>Fiche autonome 100 % hors ligne</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Combat Dashboard -->
+        <section class="dash">
+          <div class="stat-card span-4">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="stat-lbl">${T("Points de vie", "PV")}</span>
+              <span class="stat-sub">${T("Maximum", "Max")} ${hpMax}${thp > 0 ? ` <strong style="color:var(--info)">(+${thp} ${T("temporaires", "temp")})</strong>` : ""}</span>
+            </div>
+            <div class="hp-controls">
+              <input class="hp-input" type="number" data-k="hp" value="${curHp}" min="0" max="${hpMax}" aria-label="Points de vie actuels">
+              <span class="stat-sub">/ ${hpMax}</span>
+              <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-5">-5</button>
+              <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-1">-1</button>
+              <button type="button" class="btn btn-xs" data-hpdelta="1">+1</button>
+              <button type="button" class="btn btn-xs" data-hpdelta="5">+5</button>
+              <button type="button" class="btn btn-xs btn-gold" data-hpset="${hpMax}">Plein</button>
+            </div>
+            <div class="hp-bar-wrap"><div class="hp-bar" style="width:${hpPct}%;background:${hpColor}"></div></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:11.5px;color:var(--mute)">
+              <span>${T("Points de vie temporaires", "PV temp")} : <input type="number" data-k="thp" value="${thp}" min="0" style="width:3.6em;padding:2px 4px"></span>
+              <span><span class="ref-link" data-ref="wounded" title="Règle de Blessé">Blessé ⓘ</span> :
+                ${[0,1,2,3].map(n => `<button type="button" class="pip ${wounded === n ? "on" : ""}" style="width:20px;height:20px;font-size:10px" data-set="wounded" data-val="${n}">${n}</button>`).join("")}
+              </span>
+            </div>
+          </div>
+
+          <div class="stat-card span-2">
+            <span class="stat-lbl">${T("Classe d'armure", "CA")}</span>
+            <div class="stat-val" style="color:${mods.acMod > 0 ? "var(--ok)" : (mods.acMod < 0 ? "var(--danger)" : "var(--ink-strong)")}">${effAc}</div>
+            <div class="stat-sub">Base ${baseAc}${D.ac.shield ? ` • Bouclier ${baseAc + D.ac.shield}` : ""}</div>
+          </div>
+
+          <div class="stat-card span-2 ref-clickable" data-ref="perception" title="Cliquer pour la règle de Perception">
+            <span class="stat-lbl">${T("Perception &amp; Initiative", "Perc. / Init.")} ⓘ</span>
+            <div class="stat-val">${sg(basePerc)}</div>
+            <div class="stat-sub">${D.initBonus ? `<strong style="color:var(--ok)">${T("Initiative", "Init.")} ${sg(initTotal)} (+${D.initBonus})</strong>` : RK[D.r.perc]}</div>
+          </div>
+
+          <div class="stat-card span-2">
+            <span class="stat-lbl">${T("Vitesse &amp; Difficulté", "Vitesse &amp; DD")}</span>
+            <div class="stat-val">${effSpeed} <span style="font-size:13px;font-weight:600;color:var(--mute)">${T("pieds", "ft")}</span></div>
+            <div class="stat-sub">${feetToMeters(effSpeed)} m • ${T("Classe", "DD")} ${classDc}</div>
+          </div>
+
+          <div class="stat-card span-2">
+            <span class="stat-lbl">Héroïsme</span>
+            <div class="pips" style="margin:4px 0">
+              ${[1,2,3].map(n => `<button type="button" class="pip ${hero >= n ? "on" : ""}" data-hero="${n}" title="${n} point(s) d'héroïsme">★</button>`).join("")}
+            </div>
+            <div class="stat-sub">${hero} / 3 disponible${hero > 1 ? "s" : ""}</div>
+          </div>
+        </section>
+
+        ${renderModeBar(mods)}
+
+        <section class="cond-strip no-print" aria-label="Conditions rapides">
+          <span class="stat-lbl" style="margin-right:4px">Conditions :</span>
+          ${QUICK_CONDS.map(c => `<span class="cond-group"><button type="button" class="cond-chip ${activeConds.includes(c) ? "on" : ""}" data-cond="${esc(c)}">${esc(c)}</button><button type="button" class="btn btn-xs" style="padding:2px 5px;border-radius:999px" data-ref="${esc(c)}" title="Règle de la condition">?</button></span>`).join("")}
+        </section>
+
+        <nav class="tabs no-print" role="tablist">
+          ${tabs.map(t => `<button type="button" class="tab-btn ${activeTab === t.id && !showAll ? "active" : ""}" data-tab="${t.id}">${t.label}</button>`).join("")}
+        </nav>
+
+        <section class="tab-panel ${activeTab === "combat" ? "active" : ""}" data-panel="combat">${renderCombatTab(mods)}</section>
+        ${(hasSpells || isRunesmith) ? `<section class="tab-panel ${activeTab === "magic" ? "active" : ""}" data-panel="magic">${renderMagicOrRunesTab()}</section>` : ""}
+        <section class="tab-panel ${activeTab === "skills" ? "active" : ""}" data-panel="skills">${renderSkillsTab()}</section>
+        <section class="tab-panel ${activeTab === "feats" ? "active" : ""}" data-panel="feats">${renderFeatsTab()}</section>
+        <section class="tab-panel ${activeTab === "gear" ? "active" : ""}" data-panel="gear">${renderGearTab()}</section>
+        <section class="tab-panel ${activeTab === "tactics" ? "active" : ""}" data-panel="tactics">${renderTacticsTab()}</section>
+      </main>
+    `;
+
+    bindEvents();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("[data-tab]").forEach(b => {
+      b.addEventListener("click", () => {
+        showAll = false;
+        activeTab = b.getAttribute("data-tab");
+        S._tab = activeTab;
+        save();
+        render();
+      });
+    });
+
+    const labelModeBtn = document.getElementById("labelModeBtn");
+    if (labelModeBtn) labelModeBtn.addEventListener("click", () => {
+      setLabelMode(getLabelMode() === "abbr" ? "full" : "abbr");
+      render();
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    if (themeBtn) themeBtn.addEventListener("click", () => {
+      applyTheme(getTheme() === "dark" ? "light" : "dark");
+      render();
+    });
+
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    if (toggleAllBtn) toggleAllBtn.addEventListener("click", () => { showAll = !showAll; render(); });
+
+    const unlockTacticsBtn = document.getElementById("unlockTacticsBtn");
+    if (unlockTacticsBtn) unlockTacticsBtn.addEventListener("click", () => { tacticsOpen = true; render(); });
+
+    const lockTacticsBtn = document.getElementById("lockTacticsBtn");
+    if (lockTacticsBtn) lockTacticsBtn.addEventListener("click", () => { tacticsOpen = false; render(); });
+
+    const cancelTacticsBtn = document.getElementById("cancelTacticsBtn");
+    if (cancelTacticsBtn) cancelTacticsBtn.addEventListener("click", () => {
+      showAll = false;
+      activeTab = "combat";
+      S._tab = "combat";
+      save();
+      render();
+    });
+
+    const printBtn = document.getElementById("printBtn");
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+    document.querySelectorAll("[data-hpdelta]").forEach(b => {
+      b.addEventListener("click", () => {
+        const cur = Number(val("hp", hpMax));
+        const delta = Number(b.getAttribute("data-hpdelta"));
+        S.hp = Math.max(0, Math.min(hpMax, cur + delta));
+        save();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-hpset]").forEach(b => {
+      b.addEventListener("click", () => {
+        S.hp = Number(b.getAttribute("data-hpset"));
+        save();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-hero]").forEach(b => {
+      b.addEventListener("click", () => {
+        const n = Number(b.getAttribute("data-hero"));
+        const cur = Number(val("hero", 1));
+        S.hero = (cur === n) ? n - 1 : n;
+        save();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-set]").forEach(b => {
+      b.addEventListener("click", () => {
+        S[b.getAttribute("data-set")] = Number(b.getAttribute("data-val"));
+        save();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-toggle]").forEach(b => {
+      b.addEventListener("click", () => {
+        const k = b.getAttribute("data-toggle");
+        const def = (k === "m_giant");
+        S[k] = !val(k, def);
+        save();
+        render();
+      });
+    });
+
+    const rageThpBtn = document.getElementById("applyRageThp");
+    if (rageThpBtn) {
+      rageThpBtn.addEventListener("click", () => {
+        S.thp = Math.max(Number(val("thp", 0)), L + m("con"));
+        save();
+        render();
+      });
+    }
+
+    document.querySelectorAll("[data-cond]").forEach(b => {
+      b.addEventListener("click", () => {
+        const c = b.getAttribute("data-cond");
+        const list = Array.isArray(val("quick_conds", [])) ? [...val("quick_conds", [])] : [];
+        const idx = list.indexOf(c);
+        if (idx >= 0) list.splice(idx, 1); else list.push(c);
+        S.quick_conds = list;
+        save();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-skmode]").forEach(b => {
+      b.addEventListener("click", () => {
+        skillMode = b.getAttribute("data-skmode");
+        render();
+      });
+    });
+
+    const skSearch = document.getElementById("skillSearch");
+    if (skSearch) {
+      skSearch.addEventListener("input", e => {
+        skillQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const el = document.getElementById("skillSearch");
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      });
+    }
+
+    document.querySelectorAll("[data-k]").forEach(el => {
+      const evt = (el.type === "checkbox") ? "change" : "input";
+      el.addEventListener(evt, e => {
+        const k = e.target.getAttribute("data-k");
+        S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+        save();
+        if (k === "hp" || k === "thp") {
+          const cur = Number(val("hp", hpMax));
+          const bar = document.querySelector(".hp-bar");
+          if (bar) {
+            const pct = Math.max(0, Math.min(100, Math.round((cur / hpMax) * 100)));
+            bar.style.width = pct + "%";
+            bar.style.background = pct > 55 ? "var(--ok)" : (pct > 25 ? "var(--warn)" : "var(--danger)");
+          }
+        }
+      });
+    });
+
+    const resetBtn = document.getElementById("resetBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (confirm("Réinitialiser les PV, sorts utilisés, conditions, bourse et notes de " + D.name + " ?")) {
+          S = {};
+          try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

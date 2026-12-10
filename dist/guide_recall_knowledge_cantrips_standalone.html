@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recall Knowledge &amp; Cantrips — Guide &amp; Exemples de Combat (PF2e Remaster)</title>
+  <style>
+/* Inlined: ./assets/pf2e-offline.css */
+/* Offline Tailwind Preflight & Compiled Utilities */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #283044; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+p, blockquote, ul, ol, pre { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: inherit; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button { background-color: transparent; background-image: none; cursor: pointer; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; }
+svg { display: block; vertical-align: middle; }
+
+
+/* Base & State Utilities */
+.-translate-x-full { --tw-translate-x: -100%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.absolute { position: absolute; }
+.accent-\[\#d4af37\] { accent-color: rgb(var(--c-accent)); }
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.backdrop-blur { backdrop-filter: blur(8px); }
+.backdrop-blur-md { backdrop-filter: blur(12px); }
+.backdrop-blur-xs { backdrop-filter: blur(4px); }
+.bg-\[\#0a0d13\] { background-color: rgb(var(--c-bg-deep)); }
+.bg-\[\#0a0d13\]\/95 { background-color: rgb(var(--c-bg-deep) / 0.95); }
+.bg-\[\#0d1017\] { background-color: rgb(var(--c-bg)); }
+.bg-\[\#0d1017\]\/60 { background-color: rgb(var(--c-bg) / 0.6); }
+.bg-\[\#0d1017\]\/65 { background-color: rgb(var(--c-bg) / 0.65); }
+.bg-\[\#0d1017\]\/75 { background-color: rgb(var(--c-bg) / 0.75); }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-\[\#0d1017\]\/90 { background-color: rgb(var(--c-bg) / 0.9); }
+.bg-\[\#0d1017\]\/95 { background-color: rgb(var(--c-bg) / 0.95); }
+.bg-\[\#11151f\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#111520\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#161b26\] { background-color: rgb(var(--c-surface)); }
+.bg-\[\#161b26\]\/70 { background-color: rgb(var(--c-surface) / 0.7); }
+.bg-\[\#161b26\]\/95 { background-color: rgb(var(--c-surface) / 0.95); }
+.bg-\[\#1a1f2e\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#283044\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#d4af37\] { background-color: rgb(var(--c-accent)); }
+.bg-amber-400 { background-color: #fbbf24; }
+.bg-amber-950 { background-color: rgb(var(--c-tint-amber)); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.2); }
+.bg-amber-950\/25 { background-color: rgb(var(--c-tint-amber) / 0.25); }
+.bg-amber-950\/30 { background-color: rgb(var(--c-tint-amber) / 0.3); }
+.bg-amber-950\/35 { background-color: rgb(var(--c-tint-amber) / 0.35); }
+.bg-amber-950\/40 { background-color: rgb(var(--c-tint-amber) / 0.4); }
+.bg-amber-950\/45 { background-color: rgb(var(--c-tint-amber) / 0.45); }
+.bg-amber-950\/60 { background-color: rgb(var(--c-tint-amber) / 0.6); }
+.bg-amber-950\/80 { background-color: rgb(var(--c-tint-amber) / 0.8); }
+.bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+.bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+.bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+.bg-cyan-950 { background-color: rgb(var(--c-tint-cyan)); }
+.bg-emerald-500 { background-color: #10b981; }
+.bg-emerald-900\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950 { background-color: rgb(var(--c-tint-emerald)); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.2); }
+.bg-emerald-950\/25 { background-color: rgb(var(--c-tint-emerald) / 0.25); }
+.bg-emerald-950\/35 { background-color: rgb(var(--c-tint-emerald) / 0.35); }
+.bg-emerald-950\/40 { background-color: rgb(var(--c-tint-emerald) / 0.4); }
+.bg-emerald-950\/45 { background-color: rgb(var(--c-tint-emerald) / 0.45); }
+.bg-emerald-950\/50 { background-color: rgb(var(--c-tint-emerald) / 0.5); }
+.bg-emerald-950\/60 { background-color: rgb(var(--c-tint-emerald) / 0.6); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950\/80 { background-color: rgb(var(--c-tint-emerald) / 0.8); }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+.bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+.bg-indigo-950 { background-color: rgb(var(--c-tint-indigo)); }
+.bg-indigo-950\/35 { background-color: rgb(var(--c-tint-indigo) / 0.35); }
+.bg-indigo-950\/60 { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.bg-indigo-950\/80 { background-color: rgb(var(--c-tint-indigo) / 0.8); }
+.bg-lime-950 { background-color: rgb(var(--c-tint-lime)); }
+.bg-orange-950 { background-color: rgb(var(--c-tint-orange)); }
+.bg-purple-950 { background-color: rgb(var(--c-tint-purple)); }
+.bg-purple-950\/60 { background-color: rgb(var(--c-tint-purple) / 0.6); }
+.bg-red-500 { background-color: #ef4444; }
+.bg-red-950 { background-color: rgb(var(--c-tint-red)); }
+.bg-red-950\/25 { background-color: rgb(var(--c-tint-red) / 0.25); }
+.bg-red-950\/30 { background-color: rgb(var(--c-tint-red) / 0.3); }
+.bg-red-950\/35 { background-color: rgb(var(--c-tint-red) / 0.35); }
+.bg-red-950\/40 { background-color: rgb(var(--c-tint-red) / 0.4); }
+.bg-red-950\/50 { background-color: rgb(var(--c-tint-red) / 0.5); }
+.bg-red-950\/55 { background-color: rgb(var(--c-tint-red) / 0.55); }
+.bg-red-950\/60 { background-color: rgb(var(--c-tint-red) / 0.6); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+.bg-red-950\/80 { background-color: rgb(var(--c-tint-red) / 0.8); }
+.bg-rose-950 { background-color: rgb(var(--c-tint-rose)); }
+.bg-sky-950 { background-color: rgb(var(--c-tint-sky)); }
+.bg-sky-950\/20 { background-color: rgb(var(--c-tint-sky) / 0.2); }
+.bg-sky-950\/30 { background-color: rgb(var(--c-tint-sky) / 0.3); }
+.bg-sky-950\/35 { background-color: rgb(var(--c-tint-sky) / 0.35); }
+.bg-sky-950\/45 { background-color: rgb(var(--c-tint-sky) / 0.45); }
+.bg-sky-950\/50 { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.bg-sky-950\/60 { background-color: rgb(var(--c-tint-sky) / 0.6); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-sky-950\/80 { background-color: rgb(var(--c-tint-sky) / 0.8); }
+.bg-teal-950 { background-color: rgb(var(--c-tint-teal)); }
+.bg-transparent { background-color: transparent; }
+.bg-yellow-950 { background-color: rgb(var(--c-tint-yellow)); }
+.bg-yellow-950\/20 { background-color: rgb(var(--c-tint-yellow) / 0.2); }
+.bg-yellow-950\/25 { background-color: rgb(var(--c-tint-yellow) / 0.25); }
+.bg-yellow-950\/35 { background-color: rgb(var(--c-tint-yellow) / 0.35); }
+.bg-yellow-950\/60 { background-color: rgb(var(--c-tint-yellow) / 0.6); }
+.bg-yellow-950\/80 { background-color: rgb(var(--c-tint-yellow) / 0.8); }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-\[\#283044\] { border-color: rgb(var(--c-border)); }
+.border-\[\#283044\]\/70 { border-color: rgb(var(--c-border) / 0.7); }
+.border-\[\#283044\]\/80 { border-color: rgb(var(--c-border) / 0.8); }
+.border-\[\#d4af37\] { border-color: rgb(var(--c-accent)); }
+.border-\[\#d4af37\]\/30 { border-color: rgb(var(--c-accent) / 0.3); }
+.border-\[\#d4af37\]\/35 { border-color: rgb(var(--c-accent) / 0.35); }
+.border-\[\#d4af37\]\/40 { border-color: rgb(var(--c-accent) / 0.4); }
+.border-\[\#d4af37\]\/45 { border-color: rgb(var(--c-accent) / 0.45); }
+.border-\[\#d4af37\]\/50 { border-color: rgb(var(--c-accent) / 0.5); }
+.border-\[\#d4af37\]\/60 { border-color: rgb(var(--c-accent) / 0.6); }
+.border-\[\#d4af37\]\/70 { border-color: rgb(var(--c-accent) / 0.7); }
+.border-\[\#d4af37\]\/80 { border-color: rgb(var(--c-accent) / 0.8); }
+.border-\[\#eab308\] { border-color: rgb(var(--c-accent-strong)); }
+.border-\[\#eab308\]\/60 { border-color: rgb(var(--c-accent-strong) / 0.6); }
+.border-amber-400 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-500\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-600 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-600\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-700\/45 { border-color: rgb(var(--c-bd-amber) / 0.45); }
+.border-amber-700\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-700\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-700\/75 { border-color: rgb(var(--c-bd-amber) / 0.75); }
+.border-amber-800\/40 { border-color: rgb(var(--c-bd-amber) / 0.4); }
+.border-amber-800\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-800\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-900\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-900\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-b { border-bottom-width: 1px; }
+.border-collapse { border-collapse: collapse; }
+.border-cyan-700 { border-color: rgb(var(--c-bd-cyan)); }
+.border-cyan-700\/70 { border-color: rgb(var(--c-bd-cyan) / 0.7); }
+.border-emerald-400 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-600 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-600\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-700\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-700\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-800\/40 { border-color: rgb(var(--c-bd-emerald) / 0.4); }
+.border-emerald-800\/45 { border-color: rgb(var(--c-bd-emerald) / 0.45); }
+.border-emerald-800\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-800\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-800\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-900\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-900\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-indigo-500 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-500\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-700\/45 { border-color: rgb(var(--c-bd-indigo) / 0.45); }
+.border-indigo-700\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-800\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-900\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-l { border-left-width: 1px; }
+.border-l-2 { border-left-width: 2px; }
+.border-l-4 { border-left-width: 4px; }
+.border-lime-700 { border-color: rgb(var(--c-bd-lime)); }
+.border-lime-700\/70 { border-color: rgb(var(--c-bd-lime) / 0.7); }
+.border-orange-700 { border-color: rgb(var(--c-bd-orange)); }
+.border-orange-800\/70 { border-color: rgb(var(--c-bd-orange) / 0.7); }
+.border-purple-700 { border-color: rgb(var(--c-bd-purple)); }
+.border-purple-700\/60 { border-color: rgb(var(--c-bd-purple) / 0.6); }
+.border-purple-700\/70 { border-color: rgb(var(--c-bd-purple) / 0.7); }
+.border-purple-800\/75 { border-color: rgb(var(--c-bd-purple) / 0.75); }
+.border-r { border-right-width: 1px; }
+.border-red-400 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-600 { border-color: rgb(var(--c-bd-red)); }
+.border-red-600\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700 { border-color: rgb(var(--c-bd-red)); }
+.border-red-700\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-700\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/40 { border-color: rgb(var(--c-bd-red) / 0.4); }
+.border-red-800\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-800\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-800\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/75 { border-color: rgb(var(--c-bd-red) / 0.75); }
+.border-red-900\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-900\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-rose-700 { border-color: rgb(var(--c-bd-rose)); }
+.border-rose-700\/70 { border-color: rgb(var(--c-bd-rose) / 0.7); }
+.border-sky-600 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-700 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-700\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-700\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-700\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-700\/75 { border-color: rgb(var(--c-bd-sky) / 0.75); }
+.border-sky-800\/40 { border-color: rgb(var(--c-bd-sky) / 0.4); }
+.border-sky-800\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-800\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-800\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-900\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-900\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-t { border-top-width: 1px; }
+.border-teal-700 { border-color: rgb(var(--c-bd-teal)); }
+.border-teal-700\/70 { border-color: rgb(var(--c-bd-teal) / 0.7); }
+.border-transparent { border-color: transparent; }
+.border-y { border-top-width: 1px; border-bottom-width: 1px; }
+.border-yellow-700 { border-color: rgb(var(--c-bd-yellow)); }
+.border-yellow-700\/70 { border-color: rgb(var(--c-bd-yellow) / 0.7); }
+.bottom-0 { bottom: 0px; }
+.bottom-16 { bottom: 4rem; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.cursor-pointer { cursor: pointer; }
+.decoration-\[\#283044\] { text-decoration-color: rgb(var(--c-border)); }
+.divide-\[\#283044\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border)); }
+.divide-\[\#283044\]\/80 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border) / 0.8); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+.duration-200 { transition-duration: 200ms; }
+.ease-out { transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.focus-within\:border-\[\#d4af37\]:focus-within { border-color: rgb(var(--c-accent)); }
+.focus\:border-\[\#d4af37\]:focus { border-color: rgb(var(--c-accent)); }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-medium { font-weight: 500; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.font-normal { font-weight: 400; }
+.font-sans { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.font-semibold { font-weight: 600; }
+.font-serif { font-family: 'Cinzel', ui-serif, Georgia, serif; }
+.from-\[\#161b26\] { --tw-gradient-from: rgb(var(--c-surface)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-\[\#1a1418\] { --tw-gradient-from: rgb(var(--c-hero-crimson)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/50 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/80 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/60 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/80 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/55 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.55); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/60 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-700 { --tw-gradient-from: #b91c1c; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/45 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.45); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/50 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/60 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/80 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-sky-950\/50 { --tw-gradient-from: rgb(var(--c-tint-sky) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-yellow-600 { --tw-gradient-from: #ca8a04; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-x-4 { column-gap: 1rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.group[open] .group-open\:rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.h-1\.5 { height: 0.375rem; }
+.h-10 { height: 2.5rem; }
+.h-16 { height: 4rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.hidden { display: none; }
+.hover\:bg-\[\#0d1017\]:hover { background-color: rgb(var(--c-bg)); }
+.hover\:bg-\[\#0d1017\]\/60:hover { background-color: rgb(var(--c-bg) / 0.6); }
+.hover\:bg-\[\#161b26\]:hover { background-color: rgb(var(--c-surface)); }
+.hover\:bg-\[\#1e2536\]\/40:hover { background-color: rgba(30, 37, 54, 0.4); }
+.hover\:bg-\[\#283044\]:hover { background-color: rgb(var(--c-surface-hover)); }
+.hover\:bg-\[\#d4af37\]:hover { background-color: rgb(var(--c-accent)); }
+.hover\:bg-\[\#eab308\]:hover { background-color: rgb(var(--c-accent-strong)); }
+.hover\:bg-amber-900:hover { background-color: #78350f; }
+.hover\:bg-amber-950\/55:hover { background-color: rgb(var(--c-tint-amber) / 0.55); }
+.hover\:bg-emerald-800:hover { background-color: #065f46; }
+.hover\:bg-emerald-900:hover { background-color: rgb(var(--c-tint-emerald)); }
+.hover\:bg-indigo-950\/60:hover { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.hover\:bg-red-900:hover { background-color: #7f1d1d; }
+.hover\:bg-red-950\/50:hover { background-color: rgb(var(--c-tint-red) / 0.5); }
+.hover\:bg-red-950\/60:hover { background-color: rgb(var(--c-tint-red) / 0.6); }
+.hover\:bg-sky-900:hover { background-color: #0c4a6e; }
+.hover\:bg-sky-950\/50:hover { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.hover\:border-\[\#d4af37\]:hover { border-color: rgb(var(--c-accent)); }
+.hover\:border-\[\#d4af37\]\/60:hover { border-color: rgb(var(--c-accent) / 0.6); }
+.hover\:border-\[\#eab308\]:hover { border-color: rgb(var(--c-accent-strong)); }
+.hover\:border-amber-400:hover { border-color: rgb(var(--c-bd-amber)); }
+.hover\:border-amber-700:hover { border-color: rgb(var(--c-bd-amber)); }
+.hover\:border-emerald-400:hover { border-color: rgb(var(--c-bd-emerald)); }
+.hover\:border-purple-400:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-purple-700:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-red-400:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-500:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-700:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-sky-400:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-sky-700:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-white:hover { border-color: #ffffff; }
+.hover\:decoration-\[\#eab308\]:hover { text-decoration-color: rgb(var(--c-accent-strong)); }
+.hover\:text-\[\#0d1017\]:hover { color: rgb(var(--c-on-accent)); }
+.hover\:text-\[\#eab308\]:hover { color: rgb(var(--c-accent-strong)); }
+.hover\:text-red-300:hover { color: rgb(var(--c-fg-red)); }
+.hover\:text-white:hover { color: rgb(var(--c-ink-strong)); }
+.hover\:text-yellow-200:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:text-yellow-300:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:underline:hover { text-decoration-line: underline; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
+.italic { font-style: italic; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-start { align-items: flex-start; }
+.items-stretch { align-items: stretch; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.leading-relaxed { line-height: 1.625; }
+.leading-snug { line-height: 1.375; }
+.leading-tight { line-height: 1.25; }
+.left-0 { left: 0px; }
+.left-2\.5 { left: 0.625rem; }
+.left-3\.5 { left: 0.875rem; }
+.list-decimal { list-style-type: decimal; }
+.list-disc { list-style-type: disc; }
+.list-inside { list-style-position: inside; }
+.max-h-40 { max-height: 10rem; }
+.max-h-48 { max-height: 12rem; }
+.max-h-80 { max-height: 20rem; }
+.max-h-\[55vh\] { max-height: 55vh; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.max-w-\[1580px\] { max-width: 1580px; }
+.max-w-\[1620px\] { max-width: 1620px; }
+.max-w-\[180px\] { max-width: 180px; }
+.max-w-lg { max-width: 32rem; }
+.max-w-xl { max-width: 36rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.min-h-\[48px\] { min-height: 48px; }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0px; }
+.min-w-\[130px\] { min-width: 130px; }
+.ml-0\.5 { margin-left: 0.125rem; }
+.ml-1 { margin-left: 0.25rem; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-12 { margin-top: 3rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+.opacity-75 { opacity: 0.75; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+.pb-12 { padding-bottom: 3rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-24 { padding-bottom: 6rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pb-3\.5 { padding-bottom: 0.875rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-6 { padding-bottom: 1.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+.pl-1 { padding-left: 0.25rem; }
+.pl-2 { padding-left: 0.5rem; }
+.pl-2\.5 { padding-left: 0.625rem; }
+.pl-4 { padding-left: 1rem; }
+.pl-5 { padding-left: 1.25rem; }
+.pl-8 { padding-left: 2rem; }
+.placeholder-\[\#94a3b8\]::placeholder { color: rgb(var(--c-mute)); }
+.pr-1 { padding-right: 0.25rem; }
+.pr-12 { padding-right: 3rem; }
+.pr-3 { padding-right: 0.75rem; }
+.pr-8 { padding-right: 2rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
+.pt-10 { padding-top: 2.5rem; }
+.pt-16 { padding-top: 4rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-6 { padding-top: 1.5rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.relative { position: relative; }
+.right-0 { right: 0px; }
+.right-1\.5 { right: 0.375rem; }
+.right-3\.5 { right: 0.875rem; }
+.right-4 { right: 1rem; }
+.right-6 { right: 1.5rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-r-2xl { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+.rounded-r-xl { border-top-right-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.scroll-mt-20 { scroll-margin-top: 5rem; }
+.scroll-mt-24 { scroll-margin-top: 6rem; }
+.scroll-smooth { scroll-behavior: smooth; }
+.select-none { user-select: none; }
+.selection\:bg-yellow-600\/40 ::selection { background-color: rgba(202, 138, 4, 0.4); }
+.selection\:text-yellow-100 ::selection { color: rgb(var(--c-fg-yellow)); }
+.shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.shadow-inner { box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+.shrink-0 { flex-shrink: 0; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
+.space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 3rem; }
+.space-y-14 > :not([hidden]) ~ :not([hidden]) { margin-top: 3.5rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+.space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+.sticky { position: sticky; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-\[\#0d1017\] { color: rgb(var(--c-on-accent)); }
+.text-\[\#94a3b8\] { color: rgb(var(--c-mute)); }
+.text-\[\#d4af37\] { color: rgb(var(--c-accent)); }
+.text-\[\#e6e9f0\] { color: rgb(var(--c-ink)); }
+.text-\[\#e6e9f0\]\/85 { color: rgb(var(--c-ink) / 0.85); }
+.text-\[\#e6e9f0\]\/90 { color: rgb(var(--c-ink) / 0.9); }
+.text-\[\#e6e9f0\]\/95 { color: rgb(var(--c-ink) / 0.95); }
+.text-\[\#eab308\] { color: rgb(var(--c-accent-strong)); }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[9px\] { font-size: 9px; }
+.text-amber-200 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300\/90 { color: rgb(var(--c-fg-amber) / 0.9); }
+.text-amber-400 { color: rgb(var(--c-fg-amber)); }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-center { text-align: center; }
+.text-cyan-200 { color: rgb(var(--c-fg-cyan)); }
+.text-emerald-100 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-300 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-300\/90 { color: rgb(var(--c-fg-emerald) / 0.9); }
+.text-emerald-300\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-400 { color: rgb(var(--c-fg-emerald)); }
+.text-indigo-200 { color: rgb(var(--c-fg-indigo)); }
+.text-indigo-300 { color: rgb(var(--c-fg-indigo)); }
+.text-left { text-align: left; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-lime-200 { color: rgb(var(--c-fg-lime)); }
+.text-orange-200 { color: rgb(var(--c-fg-orange)); }
+.text-orange-300 { color: rgb(var(--c-fg-orange)); }
+.text-orange-400 { color: rgb(var(--c-fg-orange)); }
+.text-purple-200 { color: rgb(var(--c-fg-purple)); }
+.text-purple-300 { color: rgb(var(--c-fg-purple)); }
+.text-red-200 { color: rgb(var(--c-fg-red)); }
+.text-red-300 { color: rgb(var(--c-fg-red)); }
+.text-red-300\/90 { color: rgb(var(--c-fg-red) / 0.9); }
+.text-red-400 { color: rgb(var(--c-fg-red)); }
+.text-red-500 { color: #ef4444; }
+.text-right { text-align: right; }
+.text-rose-200 { color: rgb(var(--c-fg-rose)); }
+.text-rose-300 { color: rgb(var(--c-fg-rose)); }
+.text-rose-400 { color: rgb(var(--c-fg-rose)); }
+.text-sky-200 { color: rgb(var(--c-fg-sky)); }
+.text-sky-200\/95 { color: rgb(var(--c-fg-sky) / 0.95); }
+.text-sky-300 { color: rgb(var(--c-fg-sky)); }
+.text-sky-400 { color: rgb(var(--c-fg-sky)); }
+.text-slate-200 { color: rgb(var(--c-fg-slate)); }
+.text-slate-300 { color: rgb(var(--c-fg-slate)); }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-teal-200 { color: rgb(var(--c-fg-teal)); }
+.text-teal-300 { color: rgb(var(--c-fg-teal)); }
+.text-white { color: rgb(var(--c-ink-strong)); }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-yellow-200 { color: rgb(var(--c-fg-yellow)); }
+.to-\[\#11151f\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#111520\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#121620\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#161b26\] { --tw-gradient-to: rgb(var(--c-surface)); }
+.to-\[\#261215\] { --tw-gradient-to: rgb(var(--c-hero-crimson)); }
+.to-emerald-900 { --tw-gradient-to: rgb(var(--c-tint-emerald)); }
+.to-red-900 { --tw-gradient-to: #7f1d1d; }
+.top-0 { top: 0px; }
+.top-1\/2 { top: 50%; }
+.top-12 { top: 3rem; }
+.top-4 { top: 1rem; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.transform { transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.underline { text-decoration-line: underline; }
+.underline-offset-4 { text-underline-offset: 4px; }
+.uppercase { text-transform: uppercase; }
+.via-\[\#121620\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface-alt)), var(--tw-gradient-to); }
+.via-\[\#121c19\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-emerald)), var(--tw-gradient-to); }
+.via-\[\#161b26\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface)), var(--tw-gradient-to); }
+.via-\[\#1b1418\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-crimson)), var(--tw-gradient-to); }
+.via-\[\#1c1711\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-amber)), var(--tw-gradient-to); }
+.via-amber-700 { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), #b45309, var(--tw-gradient-to); }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-24 { width: 6rem; }
+.w-28 { width: 7rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-36 { width: 9rem; }
+.w-4 { width: 1rem; }
+.w-48 { width: 12rem; }
+.w-5 { width: 1.25rem; }
+.w-72 { width: 18rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-fit { width: fit-content; }
+.w-full { width: 100%; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+@media (min-width: 640px) {
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:h-20 { height: 5rem; }
+  .sm\:inline { display: inline; }
+  .sm\:items-center { align-items: center; }
+  .sm\:items-end { align-items: flex-end; }
+  .sm\:items-start { align-items: flex-start; }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:p-6 { padding: 1.5rem; }
+  .sm\:p-8 { padding: 2rem; }
+  .sm\:p-9 { padding: 2.25rem; }
+  .sm\:pt-20 { padding-top: 5rem; }
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:w-20 { width: 5rem; }
+}
+
+@media (min-width: 768px) {
+  .md\:col-span-2 { grid-column: span 2 / span 2; }
+  .md\:col-span-3 { grid-column: span 3 / span 3; }
+  .md\:col-span-4 { grid-column: span 4 / span 4; }
+  .md\:col-span-5 { grid-column: span 5 / span 5; }
+  .md\:col-span-6 { grid-column: span 6 / span 6; }
+  .md\:flex-row { flex-direction: row; }
+  .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:items-center { align-items: center; }
+  .md\:items-end { align-items: flex-end; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .lg\:flex-col { flex-direction: column; }
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lg\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .lg\:hidden { display: none; }
+  .lg\:items-center { align-items: center; }
+  .lg\:items-end { align-items: flex-end; }
+  .lg\:items-start { align-items: flex-start; }
+  .lg\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .lg\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .lg\:sticky { position: sticky; }
+  .lg\:translate-x-0 { --tw-translate-x: 0px; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+}
+
+@media (min-width: 1280px) {
+  .xl\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .xl\:w-80 { width: 20rem; }
+}
+
+</style>
+  <style>
+/* Inlined: ./assets/pf2e-theme.css */
+/* ==========================================================================
+   PF2e Remaster Dual Theme — Parchemin & Encre (Clair) ↔ Ardoise Moderne (Sombre)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Core Surfaces & Ink — Parchemin & Encre */
+  --c-bg: 244 238 227;
+  --c-bg-deep: 235 227 212;
+  --c-surface: 253 251 246;
+  --c-surface-alt: 248 243 233;
+  --c-surface-hover: 236 227 211;
+  --c-border: 212 199 178;
+  --c-ink: 38 33 28;
+  --c-ink-strong: 20 16 13;
+  --c-mute: 102 92 78;
+
+  /* Primary Accent — Pathfinder Crimson */
+  --c-accent: 140 35 35;
+  --c-accent-strong: 168 42 42;
+  --c-on-accent: 255 255 255;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 240 225 217;
+  --c-hero-emerald: 227 239 231;
+  --c-hero-amber: 245 234 212;
+
+  /* Semantic Soft Tinted Backgrounds (replaces *-950 on light parchment) */
+  --c-tint-red: 232 182 182;
+  --c-tint-rose: 236 184 198;
+  --c-tint-pink: 238 188 212;
+  --c-tint-orange: 240 202 170;
+  --c-tint-amber: 238 210 156;
+  --c-tint-yellow: 240 218 152;
+  --c-tint-lime: 204 226 164;
+  --c-tint-emerald: 170 220 195;
+  --c-tint-teal: 168 218 212;
+  --c-tint-cyan: 170 216 228;
+  --c-tint-sky: 174 210 236;
+  --c-tint-indigo: 192 198 238;
+  --c-tint-purple: 210 190 238;
+  --c-tint-slate: 208 202 192;
+
+  /* Semantic Readable Foregrounds (replaces *-200/300/400 on light parchment) */
+  --c-fg-red: 153 27 27;
+  --c-fg-rose: 159 18 57;
+  --c-fg-pink: 157 23 77;
+  --c-fg-orange: 154 52 18;
+  --c-fg-amber: 146 64 14;
+  --c-fg-yellow: 133 77 14;
+  --c-fg-lime: 63 98 18;
+  --c-fg-emerald: 6 95 70;
+  --c-fg-teal: 17 94 89;
+  --c-fg-cyan: 21 94 117;
+  --c-fg-sky: 7 89 133;
+  --c-fg-indigo: 55 48 163;
+  --c-fg-purple: 107 33 168;
+  --c-fg-slate: 55 65 81;
+
+  /* Semantic Borders */
+  --c-bd-red: 196 108 108;
+  --c-bd-rose: 204 116 140;
+  --c-bd-pink: 206 122 162;
+  --c-bd-orange: 210 136 86;
+  --c-bd-amber: 198 148 76;
+  --c-bd-yellow: 196 156 68;
+  --c-bd-lime: 134 168 74;
+  --c-bd-emerald: 84 164 128;
+  --c-bd-teal: 78 160 152;
+  --c-bd-cyan: 82 158 180;
+  --c-bd-sky: 88 152 198;
+  --c-bd-indigo: 126 134 204;
+  --c-bd-purple: 156 120 206;
+  --c-bd-slate: 156 148 136;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Core Surfaces & Ink — Ardoise Moderne */
+  --c-bg: 18 20 24;
+  --c-bg-deep: 13 15 19;
+  --c-surface: 26 30 37;
+  --c-surface-alt: 21 24 30;
+  --c-surface-hover: 37 43 53;
+  --c-border: 48 56 69;
+  --c-ink: 226 231 238;
+  --c-ink-strong: 248 250 252;
+  --c-mute: 154 163 175;
+
+  /* Primary Accent — Warm Copper-Sand (sobre, lisible) */
+  --c-accent: 216 154 88;
+  --c-accent-strong: 235 178 112;
+  --c-on-accent: 18 20 24;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 40 24 27;
+  --c-hero-emerald: 21 35 30;
+  --c-hero-amber: 38 30 21;
+
+  /* Semantic Tints (Dark Slate) */
+  --c-tint-red: 66 24 28;
+  --c-tint-rose: 68 22 36;
+  --c-tint-pink: 68 24 46;
+  --c-tint-orange: 64 34 18;
+  --c-tint-amber: 62 40 18;
+  --c-tint-yellow: 58 44 18;
+  --c-tint-lime: 34 50 18;
+  --c-tint-emerald: 18 52 40;
+  --c-tint-teal: 18 50 48;
+  --c-tint-cyan: 18 48 60;
+  --c-tint-sky: 20 44 66;
+  --c-tint-indigo: 32 34 68;
+  --c-tint-purple: 48 28 68;
+  --c-tint-slate: 38 44 54;
+
+  /* Semantic Foregrounds (Dark Slate) */
+  --c-fg-red: 248 150 150;
+  --c-fg-rose: 251 158 180;
+  --c-fg-pink: 249 168 212;
+  --c-fg-orange: 253 186 116;
+  --c-fg-amber: 246 200 116;
+  --c-fg-yellow: 246 214 122;
+  --c-fg-lime: 190 242 100;
+  --c-fg-emerald: 110 231 183;
+  --c-fg-teal: 94 234 212;
+  --c-fg-cyan: 103 232 249;
+  --c-fg-sky: 125 211 252;
+  --c-fg-indigo: 165 180 252;
+  --c-fg-purple: 216 180 254;
+  --c-fg-slate: 203 213 225;
+
+  /* Semantic Borders (Dark Slate) */
+  --c-bd-red: 160 66 66;
+  --c-bd-rose: 164 66 96;
+  --c-bd-pink: 162 68 118;
+  --c-bd-orange: 168 92 48;
+  --c-bd-amber: 168 114 48;
+  --c-bd-yellow: 162 124 44;
+  --c-bd-lime: 106 142 46;
+  --c-bd-emerald: 52 138 104;
+  --c-bd-teal: 48 134 128;
+  --c-bd-cyan: 48 130 152;
+  --c-bd-sky: 56 124 168;
+  --c-bd-indigo: 92 100 176;
+  --c-bd-purple: 126 84 176;
+  --c-bd-slate: 92 104 120;
+}
+
+/* Smooth Surface Polish */
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep solid logo badges and vibrant pills strictly white text in both themes */
+.from-yellow-600.text-white,
+.from-red-700.text-white,
+.bg-emerald-500.text-white,
+.bg-red-500.text-white {
+  color: #ffffff !important;
+}
+
+/* Subtle card shadows in Light Parchment mode */
+:root:not([data-theme="dark"]) .shadow,
+:root:not([data-theme="dark"]) .shadow-lg,
+:root:not([data-theme="dark"]) .shadow-xl,
+:root:not([data-theme="dark"]) .shadow-2xl {
+  box-shadow: 0 4px 16px rgba(48, 36, 20, 0.08), 0 1px 3px rgba(48, 36, 20, 0.06);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-border)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-accent)); }
+
+/* Target highlight pulse */
+@keyframes targetPulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0.85); border-color: rgb(var(--c-accent)); background-color: rgb(var(--c-accent) / 0.16); }
+  50% { box-shadow: 0 0 24px 6px rgb(var(--c-accent) / 0.35); border-color: rgb(var(--c-accent-strong)); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0); }
+}
+.target-highlight { animation: targetPulse 2.2s ease-out; }
+
+/* Theme Toggle Button (auto-injected by pf2e-core.js) */
+.pf2e-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-border));
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.pf2e-theme-toggle:hover {
+  border-color: rgb(var(--c-accent));
+  color: rgb(var(--c-accent-strong));
+}
+.pf2e-theme-toggle-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Badges — Dual Theme */
+.badge-trait {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.44rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff8e7;
+  background-color: #7f1d1d;
+  border: 1px solid #b48332;
+  border-radius: 0.25rem;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+html[data-theme="dark"] .badge-trait {
+  color: #fef0c7;
+  background-color: #6b1d20;
+  border-color: #c28b42;
+}
+[data-quick-trait].badge-trait { cursor: pointer; }
+[data-quick-trait].badge-trait:hover { background-color: #991b1b; color: #fff; transform: translateY(-1px); }
+
+.badge-cond {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-red));
+  background-color: rgb(var(--c-tint-red) / 0.45);
+  border: 1px solid rgb(var(--c-bd-red));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-cond:hover {
+  background-color: rgb(var(--c-fg-red));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-skill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-skill:hover {
+  background-color: rgb(var(--c-fg-sky));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-info {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+}
+
+.badge-prof {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+}
+.prof-t { background: rgb(var(--c-tint-amber) / 0.45); color: rgb(var(--c-fg-amber)); border: 1px solid rgb(var(--c-bd-amber)); }
+.prof-e { background: rgb(var(--c-tint-sky) / 0.45); color: rgb(var(--c-fg-sky)); border: 1px solid rgb(var(--c-bd-sky)); }
+.prof-m { background: rgb(var(--c-tint-emerald) / 0.45); color: rgb(var(--c-fg-emerald)); border: 1px solid rgb(var(--c-bd-emerald)); }
+.prof-l { background: rgb(var(--c-tint-purple) / 0.45); color: rgb(var(--c-fg-purple)); border: 1px solid rgb(var(--c-bd-purple)); }
+
+.pf-act {
+  color: rgb(var(--c-accent));
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgb(var(--c-accent) / 0.12);
+  border: 1px solid rgb(var(--c-accent) / 0.4);
+  padding: 0.04rem 0.36rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+body.hide-pedagogy .pedagogy-box {
+  display: none !important;
+}
+
+body.hide-gm-notes .gm-only {
+  display: none !important;
+}
+
+/* Text overflow & word-wrap safety for responsive cards */
+main section,
+main article {
+  overflow-wrap: break-word;
+}
+code {
+  overflow-wrap: anywhere;
+}
+
+/* Utility helpers not emitted by offline CSS generator */
+.bg-transparent { background-color: transparent; }
+.border-transparent { border-color: transparent; }
+.invisible { visibility: hidden; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.w-16 { width: 4rem; }
+.h-16 { height: 4rem; }
+.h-auto { height: auto; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.22); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.22); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+@media (min-width: 640px) {
+  .sm\:w-20 { width: 5rem; }
+  .sm\:h-20 { height: 5rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Hub Focus Mode, Active Navigation & Command Palette */
+.hub-hidden {
+  display: none !important;
+}
+
+.hub-panel section[id],
+.hub-panel div[id],
+.hub-panel article[id],
+.hub-panel footer[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+.nav-link.is-active {
+  background-color: rgb(var(--c-accent) / 0.14);
+  color: rgb(var(--c-accent)) !important;
+  border-color: rgb(var(--c-accent) / 0.55) !important;
+  box-shadow: inset 3px 0 0 rgb(var(--c-accent));
+  font-weight: 700;
+}
+
+.hub-tab-btn.is-active {
+  background-color: rgb(var(--c-accent));
+  color: rgb(var(--c-on-accent));
+  border-color: rgb(var(--c-accent-strong));
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgb(var(--c-accent) / 0.25);
+}
+
+.sub-tab-btn.is-active {
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  color: rgb(var(--c-fg-sky));
+  border-color: rgb(var(--c-bd-sky));
+  font-weight: 700;
+}
+
+.cmd-result-item.is-selected {
+  background-color: rgb(var(--c-accent) / 0.13);
+  border-left: 3px solid rgb(var(--c-accent));
+}
+
+#partyBar.is-collapsed #partyBarBody {
+  display: none;
+}
+
+/* Table & Single-Sheet Print Optimization */
+@media print {
+  body { background: #ffffff !important; color: #111827 !important; padding-bottom: 0 !important; }
+  aside, header, #topNavBar, #partyBar, #quickModal, #presetModal, #cmdSearchModal, #mobileOverlay, #hubFooterNav, #backToTopBtn, .pf2e-theme-toggle, .no-print { display: none !important; }
+  .hub-panel.hub-hidden { display: block !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+  article, section { break-inside: avoid; border-color: #9ca3af !important; background: #ffffff !important; color: #111827 !important; box-shadow: none !important; }
+  * { color: #111827 !important; }
+
+  /* Single-sheet print isolation */
+  body.print-single-mode * { visibility: hidden !important; }
+  body.print-single-mode .print-single-target,
+  body.print-single-mode .print-single-target * {
+    visibility: visible !important;
+  }
+  body.print-single-mode .print-single-target {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+    border: 1px solid #9ca3af !important;
+  }
+}
+
+</style>
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight">Recall Knowledge &amp; Cantrips</div>
+          <div class="text-[11px] text-[#94a3b8]">Pathfinder 2e Remaster • Fiche Pratique &amp; Exemples de Combat</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#recall-knowledge" data-i18n="navRk" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. Recall Knowledge</a>
+        <a href="#cantrips" data-i18n="navCantrips" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">2. Cantrips</a>
+        <a href="#exemples" data-i18n="navExamples" class="px-3 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">3. Exemples de Combat</a>
+        <a href="#simulateur-rk" data-i18n="navSim" class="gm-only px-3 py-1.5 rounded-lg bg-[#161b26] border border-sky-700/60 hover:border-sky-400 text-sky-300 font-semibold transition">Simulateur MJ</a>
+        <button id="toggleRkGmBtn" class="px-2.5 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold transition">Mode MJ : ON</button>
+        <button id="toggleRkLangBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-bold transition">Langue : FR</button>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_standalone.html" data-i18n="navEnc" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie EN ↗</a>
+        <a href="./guide_classes_subclasses_standalone.html" data-i18n="navClassesGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">Guide 25 Classes ↗</a>
+        <a href="./guide_bestiary_standalone.html" data-i18n="navBestiaryGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition">Bestiaire 40 ↗</a>
+        <a href="./guide_traits_standalone.html" data-i18n="navTraitsGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/60 hover:border-emerald-400 text-emerald-300 font-semibold transition">561 Traits ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-9 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider">
+        Pathfinder 2e Remaster • Guide Tactique &amp; Exemples Niveau 3
+      </div>
+      <h1 data-i18n="heroTitle" class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Maîtriser <span class="text-[#d4af37]">Recall Knowledge</span> &amp; les <span class="text-[#d4af37]">Cantrips</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+        Deux mécaniques piliers pour jouer efficacement un lanceur de sorts (et faire briller les jets secrets côté MJ) : identifier les points faibles d'un monstre sans subir de Pénalité d'Attaques Multiples, puis exploiter sa sauvegarde la plus basse avec des tours de magie auto-intensifiés gratuits.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1 text-xs">
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-[#eab308]">Recall Knowledge :</strong> <span class="pf-act">[1]</span> • Jet Secret du MJ • Sans PAM</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-[#eab308]">Cantrips :</strong> À volonté • Rang = ⌈Niveau / 2⌉</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-emerald-400">3 Scènes complètes :</strong> Yuna vs Wight • Lyra vs Shadow Hound • Échec Critique MJ</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1 : RECALL KNOWLEDGE -->
+    <section id="recall-knowledge" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 data-i18n="rkTitle" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">1. Recall Knowledge (Se souvenir)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">L'action d'information tactique pour ne jamais taper à l'aveugle.</p>
+        </div>
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2367" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#eab308] hover:underline">Règle officielle (AoN) ↗</a>
+      </div>
+
+      <!-- Mécanique de base -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs sm:text-sm">
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="font-serif text-base text-white">Coût &amp; Traits</strong>
+            <span class="pf-act">[1]</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge-trait">Concentrate</span>
+            <span class="badge-trait">Secret</span>
+          </div>
+          <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+            <strong>Pas de trait Attaque :</strong> n'augmente pas et ne subit pas la Pénalité d'Attaques Multiples (PAM / MAP). C'est l'une des meilleures 1re ou 3e actions du jeu.
+          </p>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2.5">
+          <strong class="font-serif text-base text-white block">Le Jet Secret du MJ</strong>
+          <p class="text-[#e6e9f0]/90 text-xs leading-relaxed">
+            C'est le <strong>MJ qui lance le d20 derrière son écran</strong> en ajoutant le bonus de compétence du joueur. Ainsi, si le jet donne un <code class="text-red-400 font-bold">1</code> naturel, le joueur ne sait pas hors-jeu que l'information reçue est une fausse piste !
+          </p>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#d4af37]/35 rounded-2xl p-5 space-y-2.5">
+          <strong class="font-serif text-base text-[#eab308] block">Calcul du DD &amp; Rareté</strong>
+          <ul class="space-y-1 text-xs text-[#e6e9f0]/90">
+            <li>• <strong>Base :</strong> DD du niveau de la créature (ex. Niv. 1 = 15, Niv. 2 = 16, <strong>Niv. 3 = 18</strong>, Niv. 5 = 20).</li>
+            <li>• <strong>Rareté :</strong> Peu commun <code class="text-amber-300">+2</code> • Rare <code class="text-orange-400">+5</code> • Unique <code class="text-red-400">+10</code>.</li>
+            <li>• <strong>Retenter après un succès :</strong> DD <code class="text-sky-300">+2 → +5 → +10</code> jusqu'au premier échec.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tableau des compétences + 4 degrés -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Quelle compétence utiliser ?</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider">
+                  <th class="py-2 pr-3">Compétence</th>
+                  <th class="py-2">Types de créatures / sujets</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#283044] text-[#e6e9f0]/95">
+                <tr><td class="py-2 pr-3 font-bold text-white">Arcanes <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Dragons, Bêtes, Créatures artificielles (<em>Constructs</em>), magie arcanique</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Nature <span class="text-[#94a3b8] font-normal">(Sag)</span></td><td class="py-2">Animaux, Bêtes, Fées, Plantes, Champignons, Leshys</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Occultisme <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Aberrations, Esprits, Vases (<em>Oozes</em>), ombres et phénomènes astraux</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Religion <span class="text-[#94a3b8] font-normal">(Sag)</span></td><td class="py-2">Morts-vivants, Fiélons (démons, diables), Célestes (anges), Veilleurs</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Société <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Humanoïdes, histoire, noblesse, lois et organisations</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-white">Artisanat <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Objets alchimiques, pièges mécaniques, matériaux précieux</td></tr>
+                <tr class="bg-yellow-950/20"><td class="py-2 pr-3 font-bold text-[#eab308]">Connaissances / Lore <span class="text-[#94a3b8] font-normal">(Int)</span></td><td class="py-2">Sujet ciblé (ex. <em>Undead Lore</em>, <em>Hell Lore</em>) : <strong>DD -2</strong> (large) ou <strong>-5</strong> (très précis) !</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Les 4 Degrés de Succès (Remaster)</h3>
+          <p class="text-xs text-[#94a3b8]">Le joueur pose une question précise (sauvegarde la plus faible, faiblesses/résistances, capacité signature...).</p>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-emerald-950/45 border border-emerald-700/60">
+              <strong class="text-emerald-400">Succès Critique (≥ DD + 10) :</strong>
+              <p class="mt-0.5 text-[#e6e9f0]/90">Réponse exacte à la question + <strong>une 2e information utile</strong> offerte par le MJ.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-950/45 border border-sky-700/60">
+              <strong class="text-sky-400">Succès (≥ DD) :</strong>
+              <p class="mt-0.5 text-[#e6e9f0]/90"><strong>1 information précise et fiable</strong> répondant à la question.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-700/60">
+              <strong class="text-amber-400">Échec (&lt; DD) :</strong>
+              <p class="mt-0.5 text-[#e6e9f0]/90">Rien d'exploitable ne revient en mémoire (impossible de retenter sur cette créature).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-red-950/50 border border-red-800/70">
+              <strong class="text-red-400">Échec Critique (≤ DD - 10) :</strong>
+              <p class="mt-0.5 text-[#e6e9f0]/90">Le MJ livre avec sérieux une <strong>fausse information crédible</strong> (ex. inverser une résistance et une faiblesse).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : LES CANTRIPS -->
+    <section id="cantrips" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 data-i18n="cantripTitle" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">2. Les Cantrips (Tours de magie)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Les sorts à volonté auto-intensifiés qui forment l'arsenal quotidien des lanceurs de sorts.</p>
+        </div>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2227" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#eab308] hover:underline">Règles Cantrips (AoN) ↗</a>
+      </div>
+
+      <!-- Intensification automatique + Remaster -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Intensification Automatique (Auto-Heightening)</h3>
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            Un cantrip ne consomme <strong>aucun emplacement de sort</strong> et monte automatiquement au rang maximal du lanceur : <strong>Rang = ⌈Niveau / 2⌉</strong>.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse bg-[#0d1017] rounded-xl overflow-hidden font-mono">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#d4af37]">
+                  <th class="py-2 px-2">Niveau PJ</th>
+                  <th class="py-2 px-2">1–2</th>
+                  <th class="py-2 px-2 bg-yellow-950/35 text-[#eab308]">3–4</th>
+                  <th class="py-2 px-2">5–6</th>
+                  <th class="py-2 px-2">7–8</th>
+                  <th class="py-2 px-2">9–10</th>
+                  <th class="py-2 px-2">11–12</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#283044]">
+                <tr>
+                  <td class="py-2 px-2 font-sans font-semibold text-white">Rang du Cantrip</td>
+                  <td class="py-2">Rang 1</td>
+                  <td class="py-2 bg-yellow-950/25 text-[#eab308] font-bold">Rang 2</td>
+                  <td class="py-2">Rang 3</td>
+                  <td class="py-2">Rang 4</td>
+                  <td class="py-2">Rang 5</td>
+                  <td class="py-2">Rang 6</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-sans text-[#94a3b8]">Ex. <em>Electric Arc</em></td>
+                  <td class="py-2">2d4</td>
+                  <td class="py-2 bg-yellow-950/25 text-emerald-400 font-bold">3d4</td>
+                  <td class="py-2">4d4</td>
+                  <td class="py-2">5d4</td>
+                  <td class="py-2">6d4</td>
+                  <td class="py-2">7d4</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-sans text-[#94a3b8]">Ex. <em>Telekinetic Proj.</em></td>
+                  <td class="py-2">2d6</td>
+                  <td class="py-2 bg-yellow-950/25 text-emerald-400 font-bold">3d6</td>
+                  <td class="py-2">4d6</td>
+                  <td class="py-2">5d6</td>
+                  <td class="py-2">6d6</td>
+                  <td class="py-2">7d6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#d4af37]/30 text-[#e6e9f0]/90">
+            <strong class="text-[#eab308]">Changement Remaster :</strong> On n'ajoute plus son modificateur de caractéristique (Int/Sag/Cha) aux dégâts des cantrips, mais on gagne <strong>+1 dé de dégâts dès le Rang 1</strong> (ex. <code>2d4</code> au lieu de <code>1d4+4</code>).
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Les 3 Familles + Cantrips de Classe</h3>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]">
+              <strong class="text-rose-300">Jet d'Attaque de sort</strong> <span class="text-[#94a3b8]">(<em>Telekinetic Projectile, Ignition, Divine Lance</em>)</span>
+              <p class="mt-1 text-[#e6e9f0]/85"><code>1d20 + attaque de sort</code> vs CA. Porte le trait <em>Attack</em> (subit la PAM), peut faire des crits ×2, mais 0 dégât sur un échec.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]">
+              <strong class="text-emerald-300">Jet de Sauvegarde basique</strong> <span class="text-[#94a3b8]">(<em>Electric Arc, Frostbite, Void Warp, Daze</em>)</span>
+              <p class="mt-1 text-[#e6e9f0]/85">Le monstre lance contre votre DD. Sans trait <em>Attack</em>, inflige <strong>demi-dégâts même si le monstre réussit sa sauvegarde</strong> !</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]">
+              <strong class="text-sky-300">Utilitaires &amp; Spéciaux de classe</strong>
+              <p class="mt-1 text-[#e6e9f0]/85"><em>Shield</em> <span class="pf-act">[1]</span> (+1 CA + blocage), <em>Guidance</em> <span class="pf-act">[1]</span> (+1 statut), <em>Light</em>, <em>Detect Magic</em>, <em>Stabilize</em> — plus les cantrips uniques : <strong>Composition</strong> (Barde), <strong>Hex</strong> (Sorcière) et <strong>Psi</strong> (Psychique).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tableau Cantrips par Tradition (généré depuis data/rules.js) -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-base font-bold text-[#d4af37]">Arsenal Cantrips par Tradition &amp; Défense Ciblée</h3>
+            <p class="text-xs text-[#94a3b8]">Choisis le cantrip adapté juste après le verdict de <em>Recall Knowledge</em>.</p>
+          </div>
+          <div id="cantripTradFilters" class="flex flex-wrap gap-1.5 text-xs">
+            <button data-trad="all" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold border border-[#eab308]">Toutes</button>
+            <button data-trad="Arcane" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Arcane</button>
+            <button data-trad="Divine" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Divine</button>
+            <button data-trad="Occult" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Occult</button>
+            <button data-trad="Primal" class="cantrip-trad-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Primal</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#283044]">
+          <table class="w-full text-xs text-left border-collapse bg-[#0d1017]">
+            <thead>
+              <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider bg-[#161b26]/70">
+                <th class="py-2.5 px-3">Cantrip</th>
+                <th class="py-2.5 px-3">Traditions</th>
+                <th class="py-2.5 px-3">Défense ciblée</th>
+                <th class="py-2.5 px-3">Portée</th>
+                <th class="py-2.5 px-3">Intérêt tactique</th>
+              </tr>
+            </thead>
+            <tbody id="cantripsTableBody" class="divide-y divide-[#283044]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Calculateur interactif de Cantrip (Rang, Dégâts & Jet de Sauvegarde/Attaque) -->
+      <div class="bg-[#161b26] border border-[#d4af37]/45 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#283044] pb-3">
+          <div>
+            <h3 data-i18n="cantripCalcTitle" class="font-serif text-base font-bold text-[#d4af37]">Calculateur Cantrip : Rang, Dégâts &amp; Sauvegarde</h3>
+            <p class="text-xs text-[#94a3b8]">Calcule automatiquement le rang (⌈Niveau / 2⌉), les dés, le degré de succès et les dégâts finaux.</p>
+          </div>
+          <button id="ccRollBtn" data-i18n="rollCantrip" class="px-3.5 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition shadow">Lancer le d20</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 text-xs">
+          <div>
+            <label for="ccLevel" class="block text-[#94a3b8] mb-1">Niveau PJ (1–20)</label>
+            <input id="ccLevel" type="number" min="1" max="20" value="3" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div class="col-span-2 sm:col-span-2">
+            <label for="ccSpell" class="block text-[#94a3b8] mb-1">Cantrip</label>
+            <select id="ccSpell" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white"></select>
+          </div>
+          <div>
+            <label id="ccModLabel" for="ccTargetMod" class="block text-[#94a3b8] mb-1">Bonus Sauv. monstre</label>
+            <input id="ccTargetMod" type="number" min="-5" max="45" value="7" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div>
+            <label id="ccDcLabel" for="ccDc" class="block text-[#94a3b8] mb-1">DD de Sort du PJ</label>
+            <input id="ccDc" type="number" min="10" max="60" value="19" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div>
+            <label for="ccDie" class="block text-[#94a3b8] mb-1">d20</label>
+            <input id="ccDie" type="number" min="1" max="20" value="10" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div>
+            <label for="ccDmg" class="block text-[#94a3b8] mb-1">Jet dégâts</label>
+            <input id="ccDmg" type="number" min="1" max="150" value="9" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+          <div>
+            <label for="ccWeakness" class="block text-[#94a3b8] mb-1">Faiblesse cible</label>
+            <input id="ccWeakness" type="number" min="0" max="30" value="0" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+          </div>
+        </div>
+        <div id="ccOutput" class="p-3.5 rounded-xl bg-[#0d1017] border border-[#283044] space-y-1"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : LES 3 EXEMPLES DETAILLES DE COMBAT -->
+    <section id="exemples" class="scroll-mt-20 space-y-8">
+      <div class="rounded-2xl bg-gradient-to-r from-red-950/45 via-[#161b26] to-[#121620] border border-[#d4af37]/50 p-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#eab308] mb-1">Mise en Pratique • Scènes Complètes Niveau 3</div>
+        <h2 data-i18n="examplesTitle" class="font-serif text-2xl sm:text-3xl font-bold text-white">3. Exemples de Tours de Combat : Recall Knowledge + Cantrips</h2>
+        <p class="text-sm text-[#e6e9f0]/85 mt-1">Trois situations concrètes illustrant un Succès, un Succès Critique décisif et la gestion d'un Échec Critique derrière l'écran du MJ.</p>
+      </div>
+
+      <!-- EXEMPLE 1 -->
+      <article class="bg-[#161b26] border border-emerald-700/60 rounded-2xl overflow-hidden shadow-xl">
+        <div class="bg-gradient-to-r from-emerald-950/60 to-[#161b26] px-6 py-4 border-b border-[#283044] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Exemple 1 • Combo Pur 0 Emplacement Dépensé</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">Yuna (Animiste Niv. 3) vs Wight (Mort-vivant Niv. 3)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-emerald-700/60 text-emerald-300 font-semibold">Religion +11 (E)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#eab308] font-semibold">DD Sort 19</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-red-800/60 text-red-300 font-semibold">Wight : 50 PV • DD Info 18</span>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-5 text-xs sm:text-sm">
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            <strong>Contexte :</strong> Dans une crypte, Yuna fait face à un <em>Wight</em> (Niveau 3, 50 PV). Elle veut infliger des dégâts fiables dès le Round 1 sans consommer ses précieux emplacements de sorts de Rang 1 ou 2.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#0d1017] border border-sky-800/60 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong class="text-sky-300 font-serif">Étape 1 — Recall Knowledge</strong>
+                <span class="pf-act">[1]</span>
+              </div>
+              <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">
+                Yuna observe le mort-vivant et demande : <em>« Quelle est sa sauvegarde la plus faible ? »</em>
+              </p>
+              <div class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] font-mono text-xs space-y-1">
+                <div>Jet secret MJ (1d20) : <strong class="text-white">11</strong> + Religion <strong class="text-sky-300">+11</strong> = <strong class="text-emerald-400">22</strong></div>
+                <div>Cible : DD Niveau 3 = <strong class="text-[#eab308]">18</strong> → <span class="text-sky-400 font-bold">SUCCÈS</span></div>
+              </div>
+              <p class="text-xs italic text-sky-200/95">
+                MJ : « Ce Wight est robuste en Vigueur (+10) et en Volonté (+10), mais ses articulations raidies rendent ses <strong>Réflexes faibles (+7)</strong> ! »
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#0d1017] border border-emerald-800/60 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong class="text-emerald-300 font-serif">Étape 2 — Cantrip <em>Electric Arc</em></strong>
+                <span class="pf-act">[2]</span>
+              </div>
+              <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">
+                Yuna exploite immédiatement la faille avec <em>Electric Arc</em> (auto-intensifié <strong>Rang 2</strong> au niveau 3 : <code>3d4</code> électricité, sauvegarde basique <strong>Réflexes DD 19</strong>, jusqu'à 2 cibles à 30 ft).
+              </p>
+              <div class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] font-mono text-xs">
+                Jet de dégâts (<code class="text-[#eab308]">3d4</code>) : <strong class="text-white">9 points d'électricité</strong> (coût : 0 emplacement !)
+              </div>
+              <p class="text-xs text-[#94a3b8]">
+                Même si un second squelette se trouvait dans les 30 ft, il subirait aussi l'arc électrique gratuitement.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-serif text-sm font-bold text-[#d4af37]">Étape 3 — Résolution du jet de Réflexes du Wight (<code>1d20 + 7</code> vs DD 19)</h4>
+            <div class="overflow-x-auto rounded-xl border border-[#283044]">
+              <table class="w-full text-xs text-left border-collapse bg-[#0d1017]">
+                <thead>
+                  <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider bg-[#161b26]/70">
+                    <th class="py-2.5 px-3.5">Résultat du d20</th>
+                    <th class="py-2.5 px-3.5">Total (+7)</th>
+                    <th class="py-2.5 px-3.5">Degré de succès</th>
+                    <th class="py-2.5 px-3.5">Dégâts subis (base 9)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#283044]">
+                  <tr class="bg-red-950/25">
+                    <td class="py-2 px-3.5 font-mono font-bold text-red-400">1 à 2</td>
+                    <td class="py-2 px-3.5 font-mono">8 à 9 (≤ 19 - 10)</td>
+                    <td class="py-2 px-3.5 font-bold text-red-400">Échec Critique</td>
+                    <td class="py-2 px-3.5"><strong class="text-white">18 dégâts</strong> (dégâts doublés !)</td>
+                  </tr>
+                  <tr class="bg-amber-950/20">
+                    <td class="py-2 px-3.5 font-mono font-bold text-amber-400">3 à 11</td>
+                    <td class="py-2 px-3.5 font-mono">10 à 18 (&lt; 19)</td>
+                    <td class="py-2 px-3.5 font-bold text-amber-400">Échec</td>
+                    <td class="py-2 px-3.5"><strong class="text-white">9 dégâts</strong> (pleins dégâts)</td>
+                  </tr>
+                  <tr class="bg-sky-950/20">
+                    <td class="py-2 px-3.5 font-mono font-bold text-sky-400">12 à 19</td>
+                    <td class="py-2 px-3.5 font-mono">19 à 26 (≥ 19)</td>
+                    <td class="py-2 px-3.5 font-bold text-sky-400">Succès</td>
+                    <td class="py-2 px-3.5"><strong class="text-white">4 dégâts</strong> (demi-dégâts, arrondi à l'inférieur)</td>
+                  </tr>
+                  <tr class="bg-emerald-950/25">
+                    <td class="py-2 px-3.5 font-mono font-bold text-emerald-400">20 naturel</td>
+                    <td class="py-2 px-3.5 font-mono">27 (Succès + 1 cran)</td>
+                    <td class="py-2 px-3.5 font-bold text-emerald-400">Succès Critique</td>
+                    <td class="py-2 px-3.5"><strong class="text-white">0 dégât</strong> (le 20 naturel fait passer de Succès à Critique)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXEMPLE 2 -->
+      <article class="bg-[#161b26] border border-indigo-700/60 rounded-2xl overflow-hidden shadow-xl">
+        <div class="bg-gradient-to-r from-indigo-950/60 to-[#161b26] px-6 py-4 border-b border-[#283044] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Exemple 2 • Le Succès Critique Qui Renverse le Combat</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">Lyra (Magicienne Niv. 3) vs Shadow Hound (Bête d'Ombre Niv. 3)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-indigo-700/60 text-indigo-300 font-semibold">Arcanes +11 (E)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#eab308] font-semibold">DD Sort 19</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-purple-700/60 text-purple-300 font-semibold">Shadow Hound : CA 19 • Pénombre</span>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-5 text-xs sm:text-sm">
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            <strong>Contexte :</strong> Le groupe pénètre dans un couloir plongé dans la pénombre où rôde un <em>Shadow Hound</em>. Sans information préalable, Lyra aurait probablement lancé <em>Electric Arc</em> (Réflexes) ou <em>Telekinetic Projectile</em> (CA) à l'aveugle — deux mauvais choix contre ce prédateur.
+          </p>
+
+          <div class="p-4 rounded-xl bg-[#0d1017] border border-emerald-700/60 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <strong class="text-emerald-400 font-serif text-base">Action 1 — Recall Knowledge : SUCCÈS CRITIQUE !</strong>
+              <span class="pf-act">[1]</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] font-mono text-xs flex flex-wrap justify-between gap-2">
+              <span>Jet secret MJ : <strong class="text-white">17</strong> + Arcanes (trait <em>Bête</em>) <strong class="text-indigo-300">+11</strong> = <strong class="text-emerald-400">28</strong></span>
+              <span>DD Niveau 3 = <strong class="text-[#eab308]">18</strong> (<code class="text-emerald-400">28 ≥ 18 + 10</code>) → <strong class="text-emerald-400">SUCCÈS CRITIQUE</strong></span>
+            </div>
+            <p class="text-xs text-[#e6e9f0]/90">Le MJ récompense le critique avec <strong>2 informations tactiques majeures</strong> :</p>
+            <ul class="space-y-1.5 text-xs text-[#e6e9f0]/95 pl-1">
+              <li>• <strong class="text-[#eab308]">Info 1 (Sauvegardes) :</strong> Sa sauvegarde la plus faible est la <strong>Volonté (+8)</strong>, alors que ses <strong>Réflexes sont très élevés (+10)</strong>.</li>
+              <li>• <strong class="text-[#eab308]">Info 2 (Capacité / Faiblesse) :</strong> Dans la pénombre, il est automatiquement <strong>Camouflé</strong> (<em>Concealed</em> : test nu DD 5 pour le toucher), mais il subit une <strong>Faiblesse à la Lumière 5</strong> !</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-serif text-sm font-bold text-[#d4af37]">Actions 2 &amp; 3 <span class="pf-act">[2]</span> — Lyra change immédiatement de plan</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#0d1017] border border-[#d4af37]/50 space-y-2">
+                <div class="flex items-center justify-between">
+                  <strong class="text-[#eab308]">Option A : Cantrip <em>Light</em> (0 slot)</strong>
+                  <span class="badge-info">Économie d'équipe</span>
+                </div>
+                <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">
+                  Lyra lance le cantrip <em>Light</em> <span class="pf-act">[2]</span> sur le bouclier du Guerrier juste devant le molosse. La lumière vive <strong>annule instantanément <em>Shadow Blend</em></strong> (plus de test nu DD 5 à 20% d'échec pour tout le groupe !) et expose sa faiblesse à la lumière.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0d1017] border border-purple-700/60 space-y-2">
+                <div class="flex items-center justify-between">
+                  <strong class="text-purple-300">Option B : Sort ciblant la Volonté (+8)</strong>
+                  <span class="badge-trait">Contrôle Boss</span>
+                </div>
+                <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">
+                  Si un allié porte déjà une torche, Lyra punit la Volonté faible (+8 vs DD 19) avec <em>Fear</em> (Rang 1 : <em>Frightened 1/2</em> sur toutes les stats) ou <em>Laughing Fit</em> (Rang 2 : lui coupe toute réaction même s'il réussit sa sauvegarde !).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXEMPLE 3 : ECHEC CRITIQUE COTE MJ -->
+      <article class="gm-only bg-[#161b26] border border-red-800/70 rounded-2xl overflow-hidden shadow-xl">
+        <div class="bg-gradient-to-r from-red-950/60 to-[#161b26] px-6 py-4 border-b border-[#283044] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Exemple 3 • Côté Game Master</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">Que faire quand le jet secret donne un Échec Critique ?</h3>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-red-700/60 text-red-300 font-mono text-xs font-bold">1 naturel + 11 = 12 → Échec Critique</span>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs sm:text-sm">
+          <div class="lg:col-span-7 space-y-3">
+            <p class="text-[#e6e9f0]/90 leading-relaxed">
+              Si le MJ avait obtenu un <strong>1 naturel</strong> derrière son écran pour Lyra : <code>1 + 11 = 12</code> (Échec face au DD 18), que le 1 naturel descend d'un cran en <strong>Échec Critique</strong>.
+            </p>
+            <blockquote class="border-l-4 border-red-500 bg-[#0d1017] rounded-r-xl p-4 italic text-[#e6e9f0]">
+              « Tu reconnais immédiatement les écrits d'un vieux grimoire sur les molosses d'ombre : ces bêtes se nourrissent de lumière magique ! Évite absolument de l'éclairer et vise plutôt ses Réflexes, sa silhouette est pataude ! »
+            </blockquote>
+            <p class="text-xs text-[#94a3b8]">
+              Le MJ ne dit <strong>jamais</strong> « Tu as raté ton jet ». La table croit l'information jusqu'à ce que le premier sort ou la première torche dévoile la vérité en plein combat — un grand moment de jeu de rôle !
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 p-4 rounded-xl bg-[#0d1017] border border-[#d4af37]/35 space-y-2 text-xs">
+            <strong class="font-serif text-[#eab308] block">3 Règles d'Or du MJ sur l'Échec Critique</strong>
+            <ul class="space-y-1.5 text-[#e6e9f0]/90">
+              <li>• <strong>Reste plausible :</strong> inverse une faiblesse ou désigne la sauvegarde forte comme étant la faible.</li>
+              <li>• <strong>Ne tue pas un PJ par piège gratuit :</strong> la fausse piste doit coûter 1 ou 2 actions ou un sort sub-optimal, pas déclencher un TPK instantané.</li>
+              <li>• <strong>Révèle vite par la fiction :</strong> dès que le monstre résiste ou esquive avec facilité, décris-le clairement pour que les joueurs corrigent le tir !</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SIMULATEUR INTERACTIF MJ -->
+    <section id="simulateur-rk" class="gm-only scroll-mt-20 bg-[#161b26] border border-[#d4af37]/50 rounded-2xl p-6 space-y-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#283044] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Outil Interactif pour la Table (Niveaux -1 à 25)</span>
+          <h2 data-i18n="simTitle" class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]">Simulateur de Jet Secret — Recall Knowledge</h2>
+          <p id="rkTargetContext" class="hidden text-xs text-emerald-300 font-semibold mt-1"></p>
+        </div>
+        <button id="rollRkBtn" data-i18n="rollRk" class="px-4 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition shadow">
+          Lancer le d20 secret du MJ
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div>
+          <label for="rkLevel" class="block text-[#94a3b8] mb-1">Niveau de la créature</label>
+          <select id="rkLevel" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white"></select>
+        </div>
+
+        <div>
+          <label for="rkRarity" class="block text-[#94a3b8] mb-1">Rareté</label>
+          <select id="rkRarity" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white">
+            <option value="0" selected>Commune (+0)</option>
+            <option value="2">Peu commune (+2)</option>
+            <option value="5">Rare (+5)</option>
+            <option value="10">Unique (+10)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="rkLore" class="block text-[#94a3b8] mb-1">Type de compétence</label>
+          <select id="rkLore" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white">
+            <option value="0" selected>Standard (Arcanes/Relig... +0)</option>
+            <option value="-2">Lore large (-2 DD)</option>
+            <option value="-5">Lore très spécifique (-5 DD)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="rkMod" class="block text-[#94a3b8] mb-1">Bonus du joueur</label>
+          <input id="rkMod" type="number" min="-5" max="45" value="11" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+        </div>
+
+        <div>
+          <label for="rkDie" class="block text-[#94a3b8] mb-1">Dé secret (1–20)</label>
+          <input id="rkDie" type="number" min="1" max="20" value="11" class="w-full bg-[#0d1017] border border-[#283044] rounded-lg px-2.5 py-2 text-white font-mono">
+        </div>
+      </div>
+
+      <div id="rkOutput" class="p-4 rounded-xl bg-[#0d1017] border border-[#283044] text-xs sm:text-sm"></div>
+    </section>
+
+    <footer class="border-t border-[#283044] pt-6 pb-8 text-center text-xs text-[#94a3b8] space-y-1">
+      <p>Guide Pathfinder 2e Remaster — Recall Knowledge &amp; Cantrips • Sources : <a href="https://2e.aonprd.com/Actions.aspx?ID=2367" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Recall Knowledge (AoN)</a> • <a href="https://2e.aonprd.com/Rules.aspx?ID=2227" target="_blank" rel="noopener noreferrer" class="text-[#eab308] hover:underline">Cantrips (AoN)</a> • <a href="./ultimate_pathfinder_2e_encyclopedia_standalone.html" class="text-sky-300 hover:underline">Encyclopédie Complète (EN)</a></p>
+    </footer>
+  </main>
+
+  <script>
+/* Inlined: ./data/rules.js */
+window.PF2E_DATA = window.PF2E_DATA || {};
+window.PF2E_DATA.COMBAT_ACTIONS = [
+      { name: "Strike", cost: "[1]", traits: ["attack"], desc: "Attack with a weapon or unarmed attack against a target's AC within reach or range. Advances your MAP.", descFr: "Attaquer avec une arme ou à mains nues contre la CA d'une cible à portée. Augmente votre pénalité d'attaques multiples (MAP).", url: "https://2e.aonprd.com/Actions.aspx?ID=2306" },
+      { name: "Stride", cost: "[1]", traits: ["move"], desc: "Move up to your Speed across the battlefield. Triggers movement-based reactions.", descFr: "Se déplacer jusqu'à sa Vitesse sur le champ de bataille. Déclenche les réactions liées au mouvement.", url: "https://2e.aonprd.com/Actions.aspx?ID=2305" },
+      { name: "Step", cost: "[1]", traits: ["move"], desc: "Carefully move 5 feet (1 square) without triggering reactions (such as Reactive Strike). Cannot be used in difficult terrain.", descFr: "Se déplacer prudemment de 1,5 m (1 case) sans déclencher de réactions (comme Reactive Strike). Impossible en terrain difficile.", url: "https://2e.aonprd.com/Actions.aspx?ID=2304" },
+      { name: "Interact", cost: "[1]", traits: ["manipulate"], desc: "Draw/stow a weapon, open a door, draw a potion, or operate a mechanism. Triggers Manipulate reactions.", descFr: "Dégainer/rengainer une arme, ouvrir une porte, sortir une potion ou actionner un mécanisme. Déclenche les réactions Manipulate.", url: "https://2e.aonprd.com/Actions.aspx?ID=2297" },
+      { name: "Raise a Shield", cost: "[1]", traits: [], desc: "Gain your shield's circumstance bonus to AC (typically +2) until the start of your next turn. Prerequisite for Shield Block.", descFr: "Gagner le bonus de circonstance du bouclier à la CA (+2 typiquement) jusqu'au début du prochain tour. Prérequis pour Shield Block.", url: "https://2e.aonprd.com/Actions.aspx?ID=2316" },
+      { name: "Shield Block", cost: "[R]", traits: [], desc: "Trigger: You have a shield raised and would take physical damage. Reduce damage by the shield's Hardness; both you and the shield take any remaining damage.", descFr: "Déclencheur : bouclier levé et dégâts physiques subis. Réduit les dégâts de la Solidité (Hardness) du bouclier ; vous et le bouclier subissez le reste.", url: "https://2e.aonprd.com/Feats.aspx?ID=5212" },
+      { name: "Take Cover", cost: "[1]", traits: [], desc: "Upgrade Standard Cover (+2) to Greater Cover (+4 AC/Reflex/Stealth), or gain Standard Cover (+2) against ranged attacks while Prone.", descFr: "Améliore un Abri standard (+2) en Abri important (+4 CA/Réflexes/Discrétion), ou confère Abri standard (+2) à distance si À terre.", url: "https://2e.aonprd.com/Actions.aspx?ID=2307" },
+      { name: "Demoralize", cost: "[1]", traits: ["auditory", "concentrate", "emotion", "fear", "mental"], desc: "Intimidation vs. Will DC (30 ft): Success → Frightened 1; Crit Success → Frightened 2. Target becomes immune for 10 minutes.", descFr: "Intimidation vs DD Volonté (9 m) : Succès → Effrayé 1 ; Succès Crit → Effrayé 2. Cible immunisée 10 min.", url: "https://2e.aonprd.com/Actions.aspx?ID=2395" },
+      { name: "Feint", cost: "[1]", traits: ["mental"], desc: "Deception vs. Perception DC (melee reach): Success → target is Off-Guard against your next melee attack this turn; Crit Success → until the end of your next turn.", descFr: "Duperie vs DD Perception (allonge) : Succès → cible Prise au dépourvu (Off-Guard) face à votre prochaine attaque en mêlée ; Succès Crit → jusqu'à fin du prochain tour.", url: "https://2e.aonprd.com/Actions.aspx?ID=2390" },
+      { name: "Trip", cost: "[1]", traits: ["attack"], desc: "Athletics vs. Reflex DC (free hand or Trip weapon): Success → target falls Prone; Crit Success → Prone + 1d6 bludgeoning damage; Crit Failure → you fall Prone.", descFr: "Athlétisme vs DD Réflexes (main libre ou arme Croc-en-jambe) : Succès → cible À terre (Prone) ; Crit → +1d6 contondants ; Échec Crit → vous tombez À terre.", url: "https://2e.aonprd.com/Actions.aspx?ID=2382" },
+      { name: "Grapple", cost: "[1]", traits: ["attack"], desc: "Athletics vs. Fortitude DC (free hand or Grapple weapon): Success → target is Grabbed until end of your next turn; Crit Success → Restrained.", descFr: "Athlétisme vs DD Vigueur (main libre ou arme Grapple) : Succès → cible Agrippée (Grabbed) jusqu'à fin du prochain tour ; Crit → Entravée (Restrained).", url: "https://2e.aonprd.com/Actions.aspx?ID=2376" },
+      { name: "Shove", cost: "[1]", traits: ["attack"], desc: "Athletics vs. Fortitude DC: Success → push target 5 feet away (and you can Stride after it); Crit Success → push 10 feet.", descFr: "Athlétisme vs DD Vigueur : Succès → repousse la cible de 1,5 m (et vous pouvez la suivre) ; Crit → repousse de 3 m.", url: "https://2e.aonprd.com/Actions.aspx?ID=2380" },
+      { name: "Disarm", cost: "[1]", traits: ["attack"], desc: "Trained Athletics vs. Reflex DC: Success (Remaster) → target takes -2 circumstance penalty to attacks with the item and others get +2 to Disarm it until the start of the target's next turn; Crit Success → item falls to the ground.", descFr: "Athlétisme (Formé) vs DD Réflexes : Succès (Remaster) → -2 circonstance aux attaques avec l'objet et +2 pour la Désarmer ; Crit → l'objet tombe au sol.", url: "https://2e.aonprd.com/Actions.aspx?ID=2383" },
+      { name: "Aid", cost: "[1] then [R]", traits: [], desc: "Prepare [1] to help an ally's check, then spend [R] when they roll (standard DC 15): Success → +1 circumstance bonus (+2/+3/+4 on Crit Success depending on your proficiency).", descFr: "Prépare [1] puis dépense [R] au jet de l'allié (DD 15 standard) : Succès → +1 circonstance (+2/+3/+4 sur Crit selon votre maîtrise).", url: "https://2e.aonprd.com/Actions.aspx?ID=2292" },
+      { name: "Recall Knowledge", cost: "[1]", traits: ["concentrate", "secret"], desc: "Roll an appropriate skill (Arcana, Nature, Occultism, Religion, Society, Crafting, Lore) to identify a creature's weakest save, immunities, resistances, or special abilities.", descFr: "Jet secret de compétence (Arcane, Nature, Occultisme, Religion, Société, Artisanat, Connaissance) pour identifier la plus faible sauvegarde, faiblesses ou capacités d'un monstre.", url: "https://2e.aonprd.com/Actions.aspx?ID=2367" },
+      { name: "Seek", cost: "[1]", traits: ["concentrate", "secret"], desc: "Roll Perception against Stealth DC in a 30-ft cone or 15-ft burst to locate Hidden or Undetected creatures or hidden hazards.", descFr: "Perception vs DD Discrétion (cône 9 m ou zone 4,5 m) pour repérer créatures Cachées/Indétectées ou pièges dissimulés.", url: "https://2e.aonprd.com/Actions.aspx?ID=2301" },
+      { name: "Hide", cost: "[1]", traits: ["secret"], desc: "Stealth vs. Perception DC while behind Cover or Concealed: Success → you become Hidden instead of Observed.", descFr: "Discrétion vs DD Perception derrière un Abri ou Masqué (Concealed) : Succès → vous devenez Caché (Hidden) au lieu d'Observé.", url: "https://2e.aonprd.com/Actions.aspx?ID=2404" },
+      { name: "Sneak", cost: "[1]", traits: ["move", "secret"], desc: "Move up to half Speed while Hidden/Undetected, rolling Stealth vs. Perception DC to remain Undetected at the end of movement.", descFr: "Se déplacer jusqu'à demi-vitesse tout en étant Caché/Indétecté (Discrétion vs DD Perception) pour rester Indétecté.", url: "https://2e.aonprd.com/Actions.aspx?ID=2405" },
+      { name: "Escape", cost: "[1]", traits: ["attack"], desc: "Roll unarmed attack, Acrobatics, or Athletics vs. the DC of an effect holding you Grabbed, Immobilized, or Restrained.", descFr: "Attaque à mains nues, Acrobaties ou Athlétisme vs le DD de l'effet qui vous retient Agrippé, Immobilisé ou Entravé.", url: "https://2e.aonprd.com/Actions.aspx?ID=2296" },
+      { name: "Cast a Spell", cost: "[1] to [3]", traits: ["concentrate", "manipulate"], desc: "Spend the spell's listed actions to manifest magical effects. Most spells provoke Reactive Strike due to the Manipulate trait.", descFr: "Dépenser les actions indiquées du sort pour lancer un effet magique. La plupart provoquent Reactive Strike (trait Manipulate).", url: "https://2e.aonprd.com/Actions.aspx?ID=2734" }
+    ];
+
+window.PF2E_DATA.CANTRIPS_QUICK_REF = [
+  { id: "electric-arc", name: "Electric Arc", traditions: ["Arcane", "Primal"], defense: "Réflexes (basique)", defenseEn: "Reflex (basic)", mode: "save", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "30 ft (2 cibles)", summary: "Le roi des cantrips de dégâts multi-cibles ; demi-dégâts même sur sauvegarde réussie.", summaryEn: "Top multi-target damage cantrip; still deals half damage on a successful save." },
+  { id: "frostbite", name: "Frostbite", traditions: ["Arcane", "Primal"], defense: "Vigueur (basique)", defenseEn: "Fortitude (basic)", mode: "save", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "60 ft", summary: "Dégâts de froid + faiblesse au froid (crit fail) ; idéal si les Réflexes de la cible sont forts.", summaryEn: "Cold damage + weakness to bludgeoning/cold on crit fail; great vs high-Reflex foes." },
+  { id: "void-warp", name: "Void Warp", traditions: ["Divine", "Occult"], defense: "Vigueur (basique)", defenseEn: "Fortitude (basic)", mode: "save", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "30 ft", summary: "Dégâts de vide contre les créatures vivantes ; cible la Vigueur sur les listes Divine et Occult.", summaryEn: "Void damage vs living foes; targets Fortitude on Divine and Occult lists." },
+  { id: "daze", name: "Daze", traditions: ["Arcane", "Divine", "Occult"], defense: "Volonté (basique)", defenseEn: "Will (basic)", mode: "save", baseDice: 1, dicePerRank: 1, stepRanks: 2, dieSize: 6, action: "[2]", range: "60 ft", summary: "Dégâts mentaux non-létaux + Étourdi 1 sur échec critique ; parfait contre brutes à faible Volonté.", summaryEn: "Nonlethal mental damage + Stunned 1 on crit fail; great vs low-Will brutes." },
+  { id: "telekinetic-projectile", name: "Telekinetic Projectile", traditions: ["Arcane", "Occult"], defense: "CA (Attaque de sort)", defenseEn: "AC (Spell Attack)", mode: "attack", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 6, action: "[2]", range: "30 ft", summary: "Choix tranchant/perforant/contondant pour contourner résistances ou exploiter une faiblesse physique.", summaryEn: "Choose B/P/S damage to bypass resistances or trigger physical weaknesses." },
+  { id: "ignition", name: "Ignition", traditions: ["Arcane", "Primal"], defense: "CA (Attaque de sort)", defenseEn: "AC (Spell Attack)", mode: "attack", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "30 ft / Mêlée", summary: "Dégâts de feu (d4 à distance, d6 en mêlée) + feu persistant sur critique ; idéal vs Trolls.", summaryEn: "Fire damage (d4 ranged, d6 melee) + persistent fire on crit; ideal vs Trolls." },
+  { id: "divine-lance", name: "Divine Lance", traditions: ["Divine"], defense: "CA (Attaque de sort)", defenseEn: "AC (Spell Attack)", mode: "attack", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "60 ft", summary: "Dégâts Spirit (Sanctifié Holy/Unholy) — déclenche les faiblesses des fiélons et célestes !", summaryEn: "Spirit damage (Holy/Unholy sanctified) — triggers fiend and celestial weaknesses!" },
+  { id: "utility", name: "Light / Shield / Guidance", traditions: ["Toutes"], defense: "Utilitaire / Soutien", defenseEn: "Utility / Support", mode: null, action: "[1]–[2]", range: "Touch / 30 ft", summary: "Annule Shadow Blend (Light), +1 CA & blocage (Shield [1]), +1 statut (Guidance [1]).", summaryEn: "Counters Shadow Blend (Light), +1 AC & block (Shield [1]), +1 status (Guidance [1])." }
+];
+
+
+</script>
+  <script>
+/* Inlined: ./assets/pf2e-core.js */
+/**
+ * Shared Pathfinder 2e Remaster Core Utilities
+ * Compatible with file://, offline usage, and standalone bundles.
+ */
+(function (global) {
+  "use strict";
+
+  // Official PF2e Level-Based DCs (Levels -1 to 25)
+  const LEVEL_DC = {
+    "-1": 13, "0": 14, "1": 15, "2": 16, "3": 18, "4": 19, "5": 20,
+    "6": 22, "7": 23, "8": 24, "9": 26, "10": 27, "11": 28, "12": 30,
+    "13": 31, "14": 32, "15": 34, "16": 35, "17": 36, "18": 38, "19": 39,
+    "20": 40, "21": 42, "22": 44, "23": 46, "24": 48, "25": 50
+  };
+
+  // Trait -> Recall Knowledge Skill mapping
+  const RK_SKILL_BY_TRAIT = {
+    arcane: "Arcana",
+    beast: "Arcana / Nature",
+    construct: "Arcana / Crafting",
+    dragon: "Arcana",
+    animal: "Nature",
+    fey: "Nature",
+    fungus: "Nature",
+    leshy: "Nature",
+    plant: "Nature",
+    aberration: "Occultism",
+    astral: "Occultism",
+    dream: "Occultism",
+    ethereal: "Occultism",
+    ooze: "Occultism",
+    shadow: "Occultism",
+    spirit: "Occultism / Religion",
+    celestial: "Religion",
+    demon: "Religion",
+    devil: "Religion",
+    fiend: "Religion",
+    monitor: "Religion",
+    undead: "Religion",
+    unholy: "Religion",
+    holy: "Religion",
+    humanoid: "Society"
+  };
+
+  /**
+   * Evaluate a PF2e check using +/- 10 and natural 1 / natural 20 rules.
+   * Returns degreeIndex: 0 = Crit Fail, 1 = Fail, 2 = Success, 3 = Crit Success.
+   */
+  function evaluateDegree(rawDie, rawMod, rawDc) {
+    const die = Math.max(1, Math.min(20, parseInt(rawDie, 10) || 1));
+    const mod = parseInt(rawMod, 10) || 0;
+    const dc = parseInt(rawDc, 10);
+    const safeDc = Number.isFinite(dc) ? dc : 10;
+    const total = die + mod;
+
+    let degreeIndex = 1;
+    if (total >= safeDc + 10) degreeIndex = 3;
+    else if (total >= safeDc) degreeIndex = 2;
+    else if (total <= safeDc - 10) degreeIndex = 0;
+
+    let natType = null;
+    if (die === 20 && degreeIndex < 3) {
+      degreeIndex += 1;
+      natType = "nat20";
+    } else if (die === 1 && degreeIndex > 0) {
+      degreeIndex -= 1;
+      natType = "nat1";
+    }
+
+    return { die, mod, dc: safeDc, total, degreeIndex, natType };
+  }
+
+  /**
+   * Official PF2e Weak / Elite template adjustments.
+   * HP delta by creature base level: <=1 -> 10, 2-4 -> 15, 5-19 -> 20, 20+ -> 30.
+   */
+  function getTemplateHpDelta(baseLevel) {
+    const lvl = parseInt(baseLevel, 10) || 0;
+    if (lvl <= 1) return 10;
+    if (lvl <= 4) return 15;
+    if (lvl <= 19) return 20;
+    return 30;
+  }
+
+  function shiftSignedNumbers(text, delta) {
+    if (!delta || !text) return text;
+    return String(text).replace(/([+-]\d+)/g, (m) => {
+      const val = parseInt(m, 10) + delta;
+      return val >= 0 ? `+${val}` : String(val);
+    });
+  }
+
+  function adjustCreatureForTemplate(creature, mode) {
+    const template = mode === "weak" || mode === "elite" ? mode : "normal";
+    const lvlDelta = template === "weak" ? -1 : template === "elite" ? 1 : 0;
+    const statDelta = template === "weak" ? -2 : template === "elite" ? 2 : 0;
+    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(creature.level);
+
+    const effLevel = Math.max(-1, creature.level + lvlDelta);
+    const effAc = statDelta
+      ? String(creature.ac).replace(/\d+/g, (m) => String(Math.max(1, parseInt(m, 10) + statDelta)))
+      : String(creature.ac);
+
+    const hpMatch = String(creature.hp).match(/^(\d+)(.*)$/);
+    const effHp = hpMatch ? `${Math.max(1, parseInt(hpMatch[1], 10) + hpDelta)}${hpMatch[2]}` : creature.hp;
+
+    return {
+      template,
+      lvlDelta,
+      statDelta,
+      hpDelta,
+      effLevel,
+      effAc,
+      effHp,
+      effPerc: shiftSignedNumbers(creature.perc, statDelta),
+      effSaves: shiftSignedNumbers(creature.saves, statDelta),
+      effSkills: shiftSignedNumbers(creature.skills, statDelta),
+      effDc: LEVEL_DC[String(effLevel)] ?? LEVEL_DC["25"]
+    };
+  }
+
+  /**
+   * Calculate cantrip rank, dice, and save/attack outcome.
+   * mode: "save" (basic save: CritSucc=0, Succ=floor(dmg/2), Fail=dmg, CritFail=dmg*2)
+   *       or "attack" (spell attack: CritSucc=dmg*2, Succ=dmg, Fail=0, CritFail=0)
+   */
+  function evaluateCantrip(opts) {
+    const charLevel = Math.max(1, Math.min(20, parseInt(opts.charLevel, 10) || 1));
+    const cantripRank = Math.ceil(charLevel / 2);
+    const baseDice = parseInt(opts.baseDice, 10) || 2;
+    const dicePerRank = parseInt(opts.dicePerRank, 10) || 1;
+    const stepRanks = parseInt(opts.stepRanks, 10) || 1;
+    const dieSize = parseInt(opts.dieSize, 10) || 4;
+    const diceCount = baseDice + Math.floor((cantripRank - 1) / stepRanks) * dicePerRank;
+
+    const rolledDmg = Math.max(1, parseInt(opts.rolledDmg, 10) || Math.round(diceCount * ((dieSize + 1) / 2)));
+    const weakness = Math.max(0, parseInt(opts.weakness, 10) || 0);
+    const evalRes = evaluateDegree(opts.die, opts.mod, opts.dc);
+
+    let finalDamage = 0;
+    if (opts.mode === "attack") {
+      if (evalRes.degreeIndex === 3) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = rolledDmg + weakness;
+    } else {
+      // Basic saving throw rolled by monster against caster's DC
+      if (evalRes.degreeIndex === 0) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 1) finalDamage = rolledDmg + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = Math.floor(rolledDmg / 2) + (Math.floor(rolledDmg / 2) > 0 ? weakness : 0);
+      else finalDamage = 0;
+    }
+
+    return {
+      charLevel,
+      cantripRank,
+      diceFormula: `${diceCount}d${dieSize}`,
+      diceCount,
+      dieSize,
+      rolledDmg,
+      weakness,
+      evalRes,
+      finalDamage
+    };
+  }
+
+  function suggestRecallSkills(traits) {
+    if (!Array.isArray(traits)) return ["Arcana / Nature / Occultism / Religion"];
+    const found = new Set();
+    traits.forEach(t => {
+      const key = String(t).trim().toLowerCase();
+      if (RK_SKILL_BY_TRAIT[key]) found.add(RK_SKILL_BY_TRAIT[key]);
+    });
+    return found.size ? [...found] : ["Society / Lore"];
+  }
+
+  function setButtonActive(btn, active) {
+    btn.classList.toggle("bg-[#d4af37]", active);
+    btn.classList.toggle("text-[#0d1017]", active);
+    btn.classList.toggle("font-bold", active);
+    btn.classList.toggle("border-[#eab308]", active);
+    btn.classList.toggle("bg-[#0d1017]", !active);
+    btn.classList.toggle("text-[#e6e9f0]", !active);
+    btn.classList.toggle("border-[#283044]", !active);
+  }
+
+  function bindButtonGroup(containerOrId, btnClass, onSelect) {
+    const container = typeof containerOrId === "string"
+      ? document.getElementById(containerOrId)
+      : containerOrId;
+    if (!container) return;
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest(`.${btnClass}`);
+      if (!btn) return;
+      container.querySelectorAll(`.${btnClass}`).forEach(b => setButtonActive(b, b === btn));
+      onSelect(btn);
+    });
+  }
+
+  const storage = {
+    getJSON(key, fallback) {
+      try {
+        const raw = global.localStorage ? global.localStorage.getItem(key) : null;
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    },
+    setJSON(key, value) {
+      try {
+        if (global.localStorage) global.localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) { /* ignore */ }
+    }
+  };
+
+  function highlightElement(el, updateHash = true) {
+    if (!el) return;
+    if (updateHash && el.id && global.history && global.history.replaceState) {
+      try {
+        global.history.replaceState(null, "", `#${el.id}`);
+      } catch (_) { /* ignore */ }
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("target-highlight");
+    void el.offsetWidth;
+    el.classList.add("target-highlight");
+  }
+
+  function printSingleArticle(articleEl) {
+    if (!articleEl) return;
+    document.querySelectorAll(".print-single-target").forEach(el => el.classList.remove("print-single-target"));
+    articleEl.classList.add("print-single-target");
+    document.body.classList.add("print-single-mode");
+    const cleanup = () => {
+      document.body.classList.remove("print-single-mode");
+      articleEl.classList.remove("print-single-target");
+      global.removeEventListener("afterprint", cleanup);
+    };
+    global.addEventListener("afterprint", cleanup);
+    global.print();
+    setTimeout(cleanup, 1200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /**
+   * Creates shared lookup maps, safe HTML auto-linking for Conditions & Skills,
+   * and clickable Trait badge rendering across pages.
+   */
+  function createGlossaryHelper(conditions = [], skills = [], traits = []) {
+    const condMap = Object.fromEntries(conditions.map(c => [c.id, c]));
+    const skillMap = Object.fromEntries(skills.map(s => [s.id, s]));
+    const traitMap = Object.fromEntries(traits.map(tr => [tr.id, tr]));
+    const traitByName = {};
+    traits.forEach(tr => {
+      traitByName[tr.id.toLowerCase()] = tr;
+      traitByName[tr.name.toLowerCase()] = tr;
+    });
+
+    const glossaryTerms = {};
+    conditions.forEach(c => { glossaryTerms[c.name.toLowerCase()] = { type: "cond", id: c.id }; });
+    skills.forEach(s => { glossaryTerms[s.name.toLowerCase()] = { type: "skill", id: s.id }; });
+
+    const termKeys = Object.keys(glossaryTerms);
+    const glossaryPattern = termKeys.length
+      ? new RegExp(
+          "\\b(" +
+            termKeys
+              .sort((a, b) => b.length - a.length)
+              .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+              .join("|") +
+          ")\\b",
+          "gi"
+        )
+      : null;
+
+    function autoLinkHtml(html, withTitles = false) {
+      if (!html || !glossaryPattern) return html || "";
+      const parts = String(html).split(/(<[^>]+>)/g);
+      let skipDepth = 0;
+      return parts.map(part => {
+        if (part.startsWith("<")) {
+          const lower = part.toLowerCase();
+          if (/^<(a|button|code)\b/.test(lower) || /class="[^"]*badge-/.test(lower)) skipDepth++;
+          else if (/^<\/(a|button|code|span)>/.test(lower) && skipDepth > 0) skipDepth--;
+          return part;
+        }
+        if (skipDepth > 0) return part;
+        return part.replace(glossaryPattern, (match) => {
+          const entry = glossaryTerms[match.toLowerCase()];
+          if (!entry) return match;
+          if (entry.type === "cond") {
+            const titleAttr = withTitles ? ' title="Click for condition"' : "";
+            return `<span class="badge-cond" data-quick-cond="${entry.id}"${titleAttr}>${match}</span>`;
+          }
+          const titleAttr = withTitles ? ' title="Click for skill"' : "";
+          return `<span class="badge-skill" data-quick-skill="${entry.id}"${titleAttr}>${match}</span>`;
+        });
+      }).join("");
+    }
+
+    function resolveTrait(rawTrait) {
+      const clean = String(rawTrait || "").trim().toLowerCase();
+      if (!clean) return null;
+      if (traitByName[clean]) return traitByName[clean];
+      const baseWord = clean.split(/\s+/)[0].replace(/[^a-z-]/g, "");
+      return traitByName[baseWord] || null;
+    }
+
+    function renderTraitBadges(traitList, withTitles = false) {
+      if (!Array.isArray(traitList) || !traitList.length) return "";
+      const titleAttr = withTitles ? ' title="Click for trait rules"' : "";
+      return traitList.map(raw => {
+        const matched = resolveTrait(raw);
+        if (matched) {
+          return `<span class="badge-trait" data-quick-trait="${matched.id}"${titleAttr}>${escapeHtml(raw)}</span>`;
+        }
+        return `<span class="badge-trait">${escapeHtml(raw)}</span>`;
+      }).join("");
+    }
+
+    return {
+      condMap,
+      skillMap,
+      traitMap,
+      traitByName,
+      resolveTrait,
+      autoLinkHtml,
+      renderTraitBadges
+    };
+  }
+
+  /**
+   * Binds a flex/hidden modal with close buttons, backdrop clicks, and Escape key.
+   */
+  function bindModal(modalId, closeBtnIds = []) {
+    const el = document.getElementById(modalId);
+    if (!el) return { el: null, open: () => {}, close: () => {} };
+
+    function close() {
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function open(onOpen) {
+      if (typeof onOpen === "function") onOpen(el);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    closeBtnIds.forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", close);
+    });
+    el.addEventListener("click", (e) => { if (e.target === el) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !el.classList.contains("hidden")) close();
+    });
+
+    return { el, open, close };
+  }
+
+  // =========================================================================
+  // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
+  // =========================================================================
+  const THEME_KEY = "pf2e-theme";
+
+  function getTheme() {
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(THEME_KEY) : null;
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) { /* ignore */ }
+    return "light";
+  }
+
+  function updateThemeButtons(mode) {
+    const label = mode === "dark" ? "☀ Parchemin" : "🌙 Ardoise";
+    const title = mode === "dark"
+      ? "Passer au thème clair (Parchemin & Encre)"
+      : "Passer au thème sombre (Ardoise Moderne)";
+    document.querySelectorAll(".pf2e-theme-toggle").forEach(btn => {
+      btn.textContent = label;
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    });
+  }
+
+  function setTheme(mode) {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try {
+      if (global.localStorage) global.localStorage.setItem(THEME_KEY, clean);
+    } catch (_) { /* ignore */ }
+    updateThemeButtons(clean);
+    return clean;
+  }
+
+  function toggleTheme() {
+    return setTheme(getTheme() === "dark" ? "light" : "dark");
+  }
+
+  function createThemeButton(extraClass) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf2e-theme-toggle no-print" + (extraClass ? " " + extraClass : "");
+    btn.addEventListener("click", toggleTheme);
+    return btn;
+  }
+
+  function mountThemeToggle() {
+    if (document.querySelector(".pf2e-theme-toggle")) {
+      updateThemeButtons(getTheme());
+      return;
+    }
+    const langBtn = document.getElementById("toggleLangBtn");
+    if (langBtn && langBtn.parentElement && langBtn.parentElement.parentElement) {
+      const sideBtn = createThemeButton("w-full justify-center");
+      langBtn.parentElement.parentElement.appendChild(sideBtn);
+      const mobHeader = document.querySelector("header");
+      if (mobHeader) {
+        const mobBtn = createThemeButton("");
+        mobHeader.appendChild(mobBtn);
+      }
+    } else {
+      const headerNav = document.querySelector("header nav");
+      if (headerNav) {
+        headerNav.appendChild(createThemeButton(""));
+      } else {
+        document.body.appendChild(createThemeButton("pf2e-theme-toggle-float"));
+      }
+    }
+    updateThemeButtons(getTheme());
+  }
+
+  // Apply saved theme immediately
+  document.documentElement.setAttribute("data-theme", getTheme());
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountThemeToggle);
+  } else {
+    mountThemeToggle();
+  }
+  global.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) {
+      const mode = e.newValue === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", mode);
+      updateThemeButtons(mode);
+    }
+  });
+
+  global.PF2ECore = {
+    LEVEL_DC,
+    RK_SKILL_BY_TRAIT,
+    evaluateDegree,
+    getTemplateHpDelta,
+    adjustCreatureForTemplate,
+    evaluateCantrip,
+    suggestRecallSkills,
+    setButtonActive,
+    bindButtonGroup,
+    storage,
+    highlightElement,
+    printSingleArticle,
+    escapeHtml,
+    createGlossaryHelper,
+    bindModal,
+    getTheme,
+    setTheme,
+    toggleTheme
+  };
+})(window);
+
+</script>
+  <script>
+/* Inlined: ./assets/pf2e-rk-guide.js */
+/**
+ * Recall Knowledge & Cantrips Guide — Modular UI Controller
+ * Depends on: PF2ECore (assets/pf2e-core.js) and PF2E_DATA.CANTRIPS_QUICK_REF (data/rules.js).
+ */
+(function () {
+  "use strict";
+
+  const {
+    LEVEL_DC,
+    evaluateDegree,
+    evaluateCantrip,
+    bindButtonGroup,
+    storage,
+    escapeHtml
+  } = window.PF2ECore;
+  const CANTRIPS = (window.PF2E_DATA && window.PF2E_DATA.CANTRIPS_QUICK_REF) || [];
+
+  // =========================================================================
+  // 0. PLAYER / GM TOGGLE & FR/EN LANGUAGE SWITCHER
+  // =========================================================================
+  const LANG_KEY = "pf2e_rk_lang_v1";
+  const GM_KEY = "pf2e_rk_gm_v1";
+  let lang = storage.getJSON(LANG_KEY, "fr") === "en" ? "en" : "fr";
+  let showGm = storage.getJSON(GM_KEY, true);
+
+  const toggleGmBtn = document.getElementById("toggleRkGmBtn");
+  const toggleLangBtn = document.getElementById("toggleRkLangBtn");
+
+  const UI_STRINGS = {
+    fr: {
+      gmOn: "Mode MJ : ON",
+      gmOff: "Mode Joueur",
+      langBtn: "Langue : FR",
+      navRk: "1. Recall Knowledge",
+      navCantrips: "2. Cantrips",
+      navExamples: "3. Exemples de Combat",
+      navSim: "Simulateur MJ",
+      navEnc: "Encyclopédie EN ↗",
+      navClassesGuide: "Guide 25 Classes ↗",
+      navBestiaryGuide: "Bestiaire 40 ↗",
+      navTraitsGuide: "561 Traits ↗",
+      heroTitle: 'Maîtriser <span class="text-[#d4af37]">Recall Knowledge</span> &amp; les <span class="text-[#d4af37]">Cantrips</span>',
+      rkTitle: "1. Recall Knowledge (Se souvenir)",
+      cantripTitle: "2. Les Cantrips (Tours de magie)",
+      cantripCalcTitle: "Calculateur Cantrip : Rang, Dégâts &amp; Sauvegarde",
+      examplesTitle: "3. Exemples de Tours de Combat : Recall Knowledge + Cantrips",
+      simTitle: "Simulateur de Jet Secret — Recall Knowledge",
+      rollRk: "Lancer le d20 secret du MJ",
+      rollCantrip: "Lancer le d20"
+    },
+    en: {
+      gmOn: "GM Mode: ON",
+      gmOff: "Player Mode",
+      langBtn: "Lang: EN",
+      navRk: "1. Recall Knowledge",
+      navCantrips: "2. Cantrips",
+      navExamples: "3. Combat Examples",
+      navSim: "GM Simulator",
+      navEnc: "Encyclopedia EN ↗",
+      navClassesGuide: "25 Classes Guide ↗",
+      navBestiaryGuide: "40 Creatures Bestiary ↗",
+      navTraitsGuide: "561 Traits ↗",
+      heroTitle: 'Mastering <span class="text-[#d4af37]">Recall Knowledge</span> &amp; <span class="text-[#d4af37]">Cantrips</span>',
+      rkTitle: "1. Recall Knowledge",
+      cantripTitle: "2. Cantrips (Auto-Heightened Spells)",
+      cantripCalcTitle: "Cantrip Calculator: Rank, Damage &amp; Save",
+      examplesTitle: "3. Combat Turn Examples: Recall Knowledge + Cantrips",
+      simTitle: "Secret Roll Simulator — Recall Knowledge",
+      rollRk: "Roll GM Secret d20",
+      rollCantrip: "Roll d20"
+    }
+  };
+
+  function applyI18n() {
+    const s = UI_STRINGS[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (s[key]) el.innerHTML = s[key];
+    });
+    if (toggleLangBtn) toggleLangBtn.textContent = s.langBtn;
+    if (toggleGmBtn) {
+      toggleGmBtn.textContent = showGm ? s.gmOn : s.gmOff;
+      toggleGmBtn.classList.toggle("bg-[#d4af37]", showGm);
+      toggleGmBtn.classList.toggle("text-[#0d1017]", showGm);
+      toggleGmBtn.classList.toggle("bg-[#161b26]", !showGm);
+      toggleGmBtn.classList.toggle("text-[#eab308]", !showGm);
+    }
+    document.body.classList.toggle("hide-gm-notes", !showGm);
+  }
+
+  // =========================================================================
+  // 1. CANTRIPS BY TRADITION & TARGET DEFENSE TABLE
+  // =========================================================================
+  const cantripsBody = document.getElementById("cantripsTableBody");
+  let activeTradition = "all";
+
+  function renderCantripsTable() {
+    if (!cantripsBody) return;
+    const filtered = CANTRIPS.filter(c => activeTradition === "all" || c.traditions.includes("Toutes") || c.traditions.includes(activeTradition));
+    cantripsBody.innerHTML = filtered.map(c => `
+      <tr class="hover:bg-[#0d1017]/60">
+        <td class="py-2.5 px-3 font-semibold text-white">${escapeHtml(c.name)} <span class="pf-act text-[10px] ml-1">${escapeHtml(c.action)}</span></td>
+        <td class="py-2.5 px-3 text-sky-300">${escapeHtml(c.traditions.join(", "))}</td>
+        <td class="py-2.5 px-3 font-semibold text-[#eab308]">${escapeHtml(lang === "en" ? (c.defenseEn || c.defense) : c.defense)}</td>
+        <td class="py-2.5 px-3 font-mono text-[#94a3b8]">${escapeHtml(c.range)}</td>
+        <td class="py-2.5 px-3 text-[#e6e9f0]/90">${escapeHtml(lang === "en" ? (c.summaryEn || c.summary) : c.summary)}</td>
+      </tr>
+    `).join("");
+  }
+
+  bindButtonGroup("cantripTradFilters", "cantrip-trad-btn", (btn) => {
+    activeTradition = btn.dataset.trad;
+    renderCantripsTable();
+  });
+
+  // =========================================================================
+  // 2. CANTRIP RANK, DAMAGE & SAVE CALCULATOR
+  // =========================================================================
+  const ccLevel = document.getElementById("ccLevel");
+  const ccSpell = document.getElementById("ccSpell");
+  const ccDc = document.getElementById("ccDc");
+  const ccTargetMod = document.getElementById("ccTargetMod");
+  const ccDie = document.getElementById("ccDie");
+  const ccDmg = document.getElementById("ccDmg");
+  const ccWeakness = document.getElementById("ccWeakness");
+  const ccOutput = document.getElementById("ccOutput");
+  const ccRollBtn = document.getElementById("ccRollBtn");
+
+  const DAMAGE_CANTRIPS = CANTRIPS.filter(c => c.mode === "save" || c.mode === "attack");
+  if (ccSpell && DAMAGE_CANTRIPS.length) {
+    ccSpell.innerHTML = DAMAGE_CANTRIPS.map(c => `<option value="${c.id}">${c.name} (${c.mode === "save" ? c.defense : c.defense})</option>`).join("");
+  }
+
+  function updateCantripLabelsForMode(spell) {
+    const modLabel = document.getElementById("ccModLabel");
+    const dcLabel = document.getElementById("ccDcLabel");
+    if (!modLabel || !dcLabel) return;
+    if (spell.mode === "attack") {
+      modLabel.textContent = lang === "en" ? "Spell Attack Mod" : "Attaque de sort";
+      dcLabel.textContent = lang === "en" ? "Target AC" : "CA de la cible";
+    } else {
+      modLabel.textContent = lang === "en" ? "Monster Save Mod" : "Bonus Sauv. monstre";
+      dcLabel.textContent = lang === "en" ? "Caster Spell DC" : "DD de Sort du PJ";
+    }
+  }
+
+  function evalCantripCalc(rerollDmg = false) {
+    if (!ccSpell) return;
+    const spell = DAMAGE_CANTRIPS.find(c => c.id === ccSpell.value) || DAMAGE_CANTRIPS[0];
+    updateCantripLabelsForMode(spell);
+
+    const charLevel = Math.max(1, Math.min(20, parseInt(ccLevel.value, 10) || 3));
+    const cantripRank = Math.ceil(charLevel / 2);
+    const diceCount = spell.baseDice + Math.floor((cantripRank - 1) / spell.stepRanks) * spell.dicePerRank;
+
+    if (rerollDmg) {
+      let sum = 0;
+      for (let i = 0; i < diceCount; i++) sum += Math.floor(Math.random() * spell.dieSize) + 1;
+      ccDmg.value = String(sum);
+    }
+
+    const res = evaluateCantrip({
+      charLevel,
+      baseDice: spell.baseDice,
+      dicePerRank: spell.dicePerRank,
+      stepRanks: spell.stepRanks,
+      dieSize: spell.dieSize,
+      rolledDmg: ccDmg.value,
+      weakness: ccWeakness.value,
+      mode: spell.mode,
+      die: ccDie.value,
+      mod: spell.mode === "attack" ? ccTargetMod.value : ccTargetMod.value,
+      dc: ccDc.value
+    });
+
+    const degNames = lang === "en"
+      ? ["Critical Failure", "Failure", "Success", "Critical Success"]
+      : ["Échec Critique", "Échec", "Succès", "Succès Critique"];
+    const degColors = ["text-red-400", "text-amber-400", "text-sky-400", "text-emerald-400"];
+    const degLabel = degNames[res.evalRes.degreeIndex];
+    const degColor = degColors[res.evalRes.degreeIndex];
+
+    const rollSummary = spell.mode === "attack"
+      ? (lang === "en"
+          ? `Spell Attack ${res.evalRes.die} + (${res.evalRes.mod}) = ${res.evalRes.total} vs AC ${res.evalRes.dc}`
+          : `Attaque de sort ${res.evalRes.die} + (${res.evalRes.mod}) = ${res.evalRes.total} vs CA ${res.evalRes.dc}`)
+      : (lang === "en"
+          ? `Monster Save ${res.evalRes.die} + (${res.evalRes.mod}) = ${res.evalRes.total} vs DC ${res.evalRes.dc}`
+          : `Sauvegarde monstre ${res.evalRes.die} + (${res.evalRes.mod}) = ${res.evalRes.total} vs DD ${res.evalRes.dc}`);
+
+    ccOutput.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <span class="px-2 py-0.5 rounded bg-[#161b26] border border-[#d4af37]/40 text-[#eab308] font-bold">${lang === "en" ? "Rank" : "Rang"} ${res.cantripRank} (${res.diceFormula})</span>
+          <span class="text-[#94a3b8]">${rollSummary}</span>
+        </div>
+        <div class="font-serif font-extrabold ${degColor} text-sm">${degLabel}</div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+        <span class="text-[#94a3b8]">Base: <strong class="text-white font-mono">${res.rolledDmg}</strong>${res.weakness ? ` • ${lang === "en" ? "Weakness" : "Faiblesse"} +${res.weakness}` : ""}</span>
+        <span class="text-sm font-bold text-emerald-400">${lang === "en" ? "Final Damage" : "Dégâts finaux"} : <strong class="font-mono text-base text-white">${res.finalDamage}</strong></span>
+      </div>
+    `;
+  }
+
+  if (ccSpell) {
+    ccSpell.addEventListener("change", () => {
+      const spell = DAMAGE_CANTRIPS.find(c => c.id === ccSpell.value);
+      if (spell && spell.mode === "attack") {
+        ccTargetMod.value = "9";
+        ccDc.value = "19";
+      } else {
+        ccTargetMod.value = "7";
+        ccDc.value = "19";
+      }
+      evalCantripCalc(true);
+    });
+    [ccLevel, ccDc, ccTargetMod, ccDie, ccDmg, ccWeakness].forEach(el => el.addEventListener("input", () => evalCantripCalc(false)));
+    ccRollBtn.addEventListener("click", () => {
+      ccDie.value = String(Math.floor(Math.random() * 20) + 1);
+      evalCantripCalc(true);
+    });
+  }
+
+  // =========================================================================
+  // 3. RECALL KNOWLEDGE SECRET ROLL SIMULATOR (Powered by PF2ECore)
+  // =========================================================================
+  const rkLevel = document.getElementById("rkLevel");
+  const rkRarity = document.getElementById("rkRarity");
+  const rkLore = document.getElementById("rkLore");
+  const rkMod = document.getElementById("rkMod");
+  const rkDie = document.getElementById("rkDie");
+  const rkOutput = document.getElementById("rkOutput");
+  const rollRkBtn = document.getElementById("rollRkBtn");
+  const rkTargetContext = document.getElementById("rkTargetContext");
+
+  const sortedLevels = Object.keys(LEVEL_DC).map(Number).sort((a, b) => a - b);
+  rkLevel.innerHTML = sortedLevels.map(lvl => {
+    const dc = LEVEL_DC[String(lvl)];
+    return `<option value="${dc}" data-lvl="${lvl}">Niv. ${lvl} (DD ${dc})</option>`;
+  }).join("");
+
+  const params = new URLSearchParams(window.location.search);
+  const reqLevel = params.get("level");
+  const reqName = params.get("name");
+  if (reqLevel && LEVEL_DC[String(reqLevel)] !== undefined) {
+    rkLevel.value = String(LEVEL_DC[String(reqLevel)]);
+  } else {
+    rkLevel.value = String(LEVEL_DC["3"]);
+  }
+  if (reqName && rkTargetContext) {
+    rkTargetContext.textContent = `Cible préchargée depuis le Bestiaire : ${reqName} (Niveau ${reqLevel || "?"})`;
+    rkTargetContext.classList.remove("hidden");
+  }
+
+  const RK_LABELS = {
+    fr: [
+      { title: "ÉCHEC CRITIQUE", color: "text-red-400", border: "border-red-700/70", guidance: "Le MJ donne avec sérieux une fausse information plausible (ex. inverser une résistance et une faiblesse)." },
+      { title: "ÉCHEC", color: "text-amber-400", border: "border-amber-700/70", guidance: "Le personnage ne se souvient de rien d'exploitable et ne peut plus retenter sur cette créature." },
+      { title: "SUCCÈS", color: "text-sky-400", border: "border-sky-700/70", guidance: "Le MJ répond précisément à la question du joueur (1 info fiable, ex. sauvegarde la plus faible)." },
+      { title: "SUCCÈS CRITIQUE", color: "text-emerald-400", border: "border-emerald-700/70", guidance: "Le MJ répond précisément à la question ET ajoute une 2e information tactique majeure !" }
+    ],
+    en: [
+      { title: "CRITICAL FAILURE", color: "text-red-400", border: "border-red-700/70", guidance: "The GM confidently gives plausible misinformation (e.g., swapping a resistance and a weakness)." },
+      { title: "FAILURE", color: "text-amber-400", border: "border-amber-700/70", guidance: "Nothing useful comes to mind; cannot retry Recall Knowledge on this creature." },
+      { title: "SUCCESS", color: "text-sky-400", border: "border-sky-700/70", guidance: "The GM gives 1 accurate, useful answer to the player's question (e.g., weakest save)." },
+      { title: "CRITICAL SUCCESS", color: "text-emerald-400", border: "border-emerald-700/70", guidance: "The GM answers accurately AND gives a 2nd high-value tactical detail!" }
+    ]
+  };
+
+  function evalRecallKnowledge() {
+    const baseDc = parseInt(rkLevel.value, 10) || 18;
+    const rarity = parseInt(rkRarity.value, 10) || 0;
+    const loreAdj = parseInt(rkLore.value, 10) || 0;
+    const finalDc = baseDc + rarity + loreAdj;
+
+    const evalRes = evaluateDegree(rkDie.value, rkMod.value, finalDc);
+    const res = RK_LABELS[lang][evalRes.degreeIndex];
+    const natNote = evalRes.natType === "nat20"
+      ? (lang === "en" ? " (Nat 20: +1 degree!)" : " (20 naturel : +1 degré !)")
+      : evalRes.natType === "nat1"
+        ? (lang === "en" ? " (Nat 1: -1 degree!)" : " (1 naturel : -1 degré !)")
+        : "";
+
+    rkOutput.className = `p-4 rounded-xl bg-[#0d1017] border ${res.border} text-xs sm:text-sm space-y-1.5`;
+    rkOutput.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="font-mono">${lang === "en" ? "Die" : "Dé"} <strong class="text-white">${evalRes.die}</strong> + Bonus <strong class="text-[#eab308]">${evalRes.mod >= 0 ? "+" + evalRes.mod : evalRes.mod}</strong> = <strong class="text-white text-base">${evalRes.total}</strong> vs ${lang === "en" ? "Final DC" : "DD final"} <strong class="text-[#eab308] text-base">${evalRes.dc}</strong></div>
+        <div class="font-serif font-extrabold ${res.color} text-base">${res.title}${natNote}</div>
+      </div>
+      <p class="text-[#e6e9f0]/90 text-xs">${res.guidance}</p>
+    `;
+  }
+
+  [rkLevel, rkRarity, rkLore, rkMod, rkDie].forEach(el => el.addEventListener("input", evalRecallKnowledge));
+  rollRkBtn.addEventListener("click", () => {
+    rkDie.value = Math.floor(Math.random() * 20) + 1;
+    evalRecallKnowledge();
+  });
+
+  if (toggleGmBtn) {
+    toggleGmBtn.addEventListener("click", () => {
+      showGm = !showGm;
+      storage.setJSON(GM_KEY, showGm);
+      applyI18n();
+    });
+  }
+  if (toggleLangBtn) {
+    toggleLangBtn.addEventListener("click", () => {
+      lang = lang === "fr" ? "en" : "fr";
+      storage.setJSON(LANG_KEY, lang);
+      applyI18n();
+      renderCantripsTable();
+      evalCantripCalc(false);
+      evalRecallKnowledge();
+    });
+  }
+
+  applyI18n();
+  renderCantripsTable();
+  evalCantripCalc(false);
+  evalRecallKnowledge();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Thyméens — Héritage Polyvalent &amp; Bestiaire (Pathfinder 2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --sin:#b91c1c; --sin-soft:rgba(185,28,28,.09); --sin-bd:rgba(185,28,28,.38);
+  --virtue:#047857; --virtue-soft:rgba(4,120,87,.09); --virtue-bd:rgba(4,120,87,.38);
+  --emo:#0369a1; --emo-soft:rgba(3,105,161,.09); --emo-bd:rgba(3,105,161,.38);
+  --solar:#b45309; --solar-soft:rgba(180,83,9,.11); --solar-bd:rgba(180,83,9,.42);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --sin:#f87171; --sin-soft:rgba(248,113,113,.13); --sin-bd:rgba(248,113,113,.42);
+  --virtue:#34d399; --virtue-soft:rgba(52,211,153,.13); --virtue-bd:rgba(52,211,153,.42);
+  --emo:#38bdf8; --emo-soft:rgba(56,189,248,.13); --emo-bd:rgba(56,189,248,.42);
+  --solar:#f59e0b; --solar-soft:rgba(245,158,11,.15); --solar-bd:rgba(245,158,11,.45);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1100px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15.5px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.btn-xs{font-size:11px; padding:4px 8px; border-radius:6px}
+select,input{
+  font:inherit; color:var(--ink); background:var(--card-alt);
+  border:1px solid var(--border); border-radius:8px; padding:6px 9px;
+}
+select:focus,input:focus{outline:none; border-color:var(--gold)}
+
+main{max-width:1100px; margin:0 auto; padding:22px 16px 64px}
+
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 58%, var(--solar-soft) 100%);
+  border:1px solid var(--solar-bd); border-radius:16px;
+  padding:22px 24px; box-shadow:var(--shadow); margin-bottom:20px;
+}
+.badge-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px}
+.trait{
+  display:inline-flex; align-items:center; font-size:10.5px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.04em; padding:2px 7px; border-radius:5px;
+  color:#fff8e7; background:#7f1d1d; border:1px solid #b48332;
+}
+.trait-rare{background:#1e3a8a; border-color:#60a5fa}
+.trait-cel{background:#92400e; border-color:#f59e0b}
+.pill{
+  display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700;
+  padding:3px 9px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
+}
+.pill-sin{background:var(--sin-soft); border-color:var(--sin-bd); color:var(--sin)}
+.pill-virtue{background:var(--virtue-soft); border-color:var(--virtue-bd); color:var(--virtue)}
+.pill-emo{background:var(--emo-soft); border-color:var(--emo-bd); color:var(--emo)}
+.pill-solar{background:var(--solar-soft); border-color:var(--solar-bd); color:var(--solar)}
+
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.7rem,3.6vw,2.45rem); color:var(--ink-strong)}
+.hero-sub{margin:8px 0 0; color:var(--ink-soft); font-size:14.5px; max-width:860px}
+
+.card{
+  min-width:0; background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:16px 18px; margin-bottom:18px; box-shadow:var(--shadow);
+}
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.2rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 13px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+@media (max-width:860px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+.entry-card{
+  min-width:0; background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
+  padding:13px 14px; display:flex; flex-direction:column; gap:7px;
+}
+.entry-sin{border-color:var(--sin-bd); background:linear-gradient(180deg, var(--sin-soft), var(--card-alt) 55%)}
+.entry-virtue{border-color:var(--virtue-bd); background:linear-gradient(180deg, var(--virtue-soft), var(--card-alt) 55%)}
+.entry-emo{border-color:var(--emo-bd); background:linear-gradient(180deg, var(--emo-soft), var(--card-alt) 55%)}
+.entry-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px}
+.entry-title{font-weight:800; color:var(--ink-strong); font-size:14.5px; font-family:Cinzel,Georgia,serif}
+.entry-desc{font-size:13px; color:var(--ink-soft); line-height:1.52; margin:0}
+.stat-sub{font-size:12px; color:var(--mute)}
+.pf-act{
+  display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px; font-weight:800; padding:1px 6px; border-radius:5px;
+  color:var(--gold-bright); background:var(--gold-soft); border:1px solid var(--gold-border);
+  white-space:nowrap;
+}
+
+.filter-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:13px}
+.secret-box{
+  margin-top:12px; border-radius:11px; padding:12px 14px;
+  background:var(--solar-soft); border:1px dashed var(--solar-bd); font-size:13px; color:var(--ink-soft);
+}
+.gen-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:14px}
+@media (max-width:900px){.gen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gen-grid{grid-template-columns:1fr}}
+.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px}
+@media (max-width:960px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid-4{grid-template-columns:1fr}}
+.stage-card{
+  min-width:0; background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
+  padding:13px 14px; display:flex; flex-direction:column; gap:7px;
+}
+.crack-bar{display:flex; gap:4px; margin:2px 0}
+.crack-seg{height:5px; flex:1; border-radius:999px; background:var(--border)}
+.crack-seg.on{background:linear-gradient(90deg, var(--solar), var(--gold-bright))}
+.gen-field label{display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); margin-bottom:4px}
+.gen-field select,.gen-field input{width:100%}
+.gen-output{
+  background:var(--card-alt); border:1px solid var(--gold-border); border-radius:12px;
+  padding:15px 16px; display:flex; flex-direction:column; gap:8px;
+}
+
+@media print{
+  @page{margin:11mm; size:A4}
+  body{background:#fff !important; color:#111 !important; font-size:10.5pt}
+  .topbar,.no-print,.filter-row{display:none !important}
+  main{max-width:100%; padding:0}
+  .hero,.card,.entry-card,.gen-output{
+    background:#fff !important; color:#111 !important; border:1px solid #bbb !important;
+    box-shadow:none !important; break-inside:avoid;
+  }
+  h1,.entry-title{color:#000 !important}
+  .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "light";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(getTheme());
+
+  const FACETS = [
+    // === PÉCHÉS ===
+    {
+      id: "colere", pole: "sin", poleLabel: "🔥 Péché", name: "Colère", title: "Thyméen de Fureur",
+      statName: "Athlétisme & dégâts de mêlée", statAttr: "Force",
+      mark: "Veines d'or incandescentes sur les avant-bras, souffle brûlant quand la tension monte.",
+      passive: "Après avoir subi des dégâts d'un ennemi, ta prochaine attaque au corps à corps avant la fin de ton prochain tour gagne <strong>+1 dégât de circonstance</strong> (<em>+2 au niveau 9</em>).",
+      active: "<span class='pf-act'>[1]</span> <strong>Cri de Braise (1/heure) :</strong> tente de Démoraliser une créature à 30 pieds (9 m) avec un bonus de circonstance de <strong>+1</strong> (ignore la barrière de langue).",
+      flaw: "A du mal à laisser passer une offense ou à reculer tant qu'un ennemi le provoque."
+    },
+    {
+      id: "orgueil", pole: "sin", poleLabel: "🔥 Péché", name: "Orgueil", title: "Thyméen de Couronne",
+      statName: "Intimidation & Volonté contre la Peur", statAttr: "Charisme",
+      mark: "Port altier, reflets métalliques dans les yeux, halo fendu visible dans les miroirs.",
+      passive: "Bonus de circonstance de <strong>+1</strong> aux jets de Volonté contre les effets de <em>Contrainte</em> et de <em>Domination</em>.",
+      active: "<span class='pf-act'>[F]</span> <strong>Refus de l'Échec (1/jour) :</strong> relance un test raté de Diplomatie, Intimidation ou Représentation et garde le second résultat.",
+      flaw: "Supporte mal d'être humilié ou ignoré ; cherche instinctivement à mener."
+    },
+    {
+      id: "envie", pole: "sin", poleLabel: "🔥 Péché", name: "Envie & Avarice", title: "Thyméen de Soif",
+      statName: "Vol (Thievery) & Duperie", statAttr: "Dextérité",
+      mark: "Pupilles dorées qui se dilatent devant la magie ou l'or, bout des doigts légèrement cendrés.",
+      passive: "Tu connais le tour de magie divin inné <strong>Détection de la magie</strong> (Charisme ou Sagesse).",
+      active: "<span class='pf-act'>[R]</span> <strong>Éclat Dérobé (1/jour) :</strong> lorsqu'une créature à 30 pieds (9 m) reçoit un bonus de statut, tu gagnes un bonus de circonstance de <strong>+1</strong> à ton prochain jet avant la fin de ton prochain tour.",
+      flaw: "Obsédé par ce que les autres possèdent — objets, talents ou reconnaissance."
+    },
+
+    // === QUALITÉS ===
+    {
+      id: "compassion", pole: "virtue", poleLabel: "💎 Qualité", name: "Compassion", title: "Thyméen de Baume",
+      statName: "Médecine & Points de vie soignés", statAttr: "Sagesse",
+      mark: "Paumes perpétuellement tièdes, larmes aux reflets d'ambre clair.",
+      passive: "Tu peux utiliser <strong>Médecine</strong> pour stabiliser un allié (<em>Premiers secours</em>) en 1 seule action au lieu de 2.",
+      active: "<span class='pf-act'>[1]</span> <strong>Main d'Or (1/jour) :</strong> touche un allié vivant adjacent pour lui restaurer <strong>1d6 Points de vie</strong> (<em>+1d6 aux niveaux 5, 9, 13 et 17</em>).",
+      flaw: "Peine à abandonner un blessé ou à achever un ennemi qui supplie."
+    },
+    {
+      id: "courage", pole: "virtue", poleLabel: "💎 Qualité", name: "Courage", title: "Thyméen de Flamme",
+      statName: "Vigueur & sauvegardes contre la Peur", statAttr: "Constitution",
+      mark: "Regard droit et lumineux, ombre légèrement plus grande dans la pénombre.",
+      passive: "Chaque fois que tu reçois l'état <strong>Effrayé</strong>, réduis sa valeur de <strong>1</strong> (minimum 0).",
+      active: "<span class='pf-act'>[1]</span> <strong>Flamme Partagée (1/jour) :</strong> encourage un allié à 30 pieds (9 m), qui gagne <strong>+1 de statut</strong> sur son prochain jet d'attaque ou de sauvegarde avant la fin de son prochain tour.",
+      flaw: "Se jette parfois en première ligne avant d'évaluer le danger."
+    },
+    {
+      id: "verite", pole: "virtue", poleLabel: "💎 Qualité", name: "Vérité & Lucidité", title: "Thyméen de Clarté",
+      statName: "Perception & Se souvenir (Recall Knowledge)", statAttr: "Intelligence",
+      mark: "Iris blanc-or très clairs, voix qui résonne étrangement juste quand il affirme un fait.",
+      passive: "Bonus de circonstance de <strong>+1</strong> en Perception pour <em>Détecter un mensonge</em> et aux sauvegardes contre les <em>Illusions</em>.",
+      active: "Tu connais le tour de magie divin inné <strong>Illuminer</strong> ou <strong>Lire l'aura</strong> (au choix à la création).",
+      flaw: "Détecte maladroitement les faux-semblants mondains et déteste mentir."
+    },
+
+    // === ÉMOTIONS BRUTES ===
+    {
+      id: "melancolie", pole: "emo", poleLabel: "🌊 Émotion", name: "Mélancolie", title: "Thyméen de Cendre",
+      statName: "Volonté & Occultisme", statAttr: "Sagesse",
+      mark: "Voix posée, fines poussières dorées tombant des épaules ou des cils dans les moments calmes.",
+      passive: "Ta résistance d'Écho Solaire peut s'appliquer au <strong>Vide</strong> ou au <strong>Mental</strong> (au lieu de Feu/Esprit).",
+      active: "<span class='pf-act'>[2]</span> <strong>Soupir de Cendre (1/jour) :</strong> une cible à 30 pieds (9 m) fait un jet de Volonté (Degré de difficulté de classe/sort) : Échec = <strong>Ralenti 1</strong> pendant 1 round (ou apaise un allié <em>Effrayé</em> en réduisant l'état de 1).",
+      flaw: "Hanté par un sentiment diffus de perte qui ne lui appartient pas tout à fait."
+    },
+    {
+      id: "exaltation", pole: "emo", poleLabel: "🌊 Émotion", name: "Exaltation & Joie", title: "Thyméen d'Étincelle",
+      statName: "Représentation & Acrobaties", statAttr: "Charisme",
+      mark: "Rire lumineux, minuscules étincelles dorées dans les cheveux ou au bout des doigts.",
+      passive: "Lorsque toi ou un allié à 30 pieds (9 m) obtenez un <strong>Succès critique</strong>, ta Vitesse augmente de <strong>+5 pieds (+1,5 m)</strong> jusqu'à la fin de ton prochain tour.",
+      active: "Tu connais le tour de magie divin inné <strong>Assistance (Guidance)</strong>.",
+      flaw: "S'enthousiasme vite et sous-estime parfois la gravité d'une menace."
+    },
+    {
+      id: "angoisse", pole: "emo", poleLabel: "🌊 Émotion", name: "Angoisse & Vigilance", title: "Thyméen de Chute",
+      statName: "Réflexes & Initiative", statAttr: "Dextérité",
+      mark: "Pupilles nerveuses, sursaute aux éclats de lumière vive, peau parcourue de frissons dorés.",
+      passive: "Tu ne peux pas être pris <em>Pris par surprise (Off-Guard)</em> par des ennemis avant d'avoir joué ton premier tour au début d'un combat.",
+      active: "<span class='pf-act'>[R]</span> <strong>Réflexe de Survie (1/jour) :</strong> lorsqu'un ennemi termine un déplacement à 10 pieds (3 m) ou moins de toi, tu peux immédiatement faire un <strong>Pas (Step)</strong> gratuit.",
+      flaw: "S'attend toujours à une trahison ou à un effondrement imminent."
+    }
+  ];
+
+  const FEATS = [
+    { lvl: 1, name: "Lecture d'Éclat", act: "Passif", desc: "Tu sens les courants émotionnels : bonus de circonstance de +1 en Perception et Diplomatie pour deviner l'émotion dominante d'une créature, et tu reconnais instinctivement un autre Thyméen (même dissimulé)." },
+    { lvl: 1, name: "Étincelle de la Chute", act: "Passif", desc: "Tu gagnes un tour de magie divin inné lié à ta Facette au choix parmi : Ignition, Hébétement (Daze), Bouclier (Shield), Assistance (Guidance) ou Illuminer." },
+    { lvl: 1, name: "Cœur Fissuré", act: "Passif", desc: "L'énergie solaire renforce ton esprit : +1 circonstance aux sauvegardes contre les effets ayant le trait Émotion (Emotion)." },
+    { lvl: 5, name: "Ailes de Braise", act: "[1] ou [R]", desc: "1/heure : des ailes dorées fracturées jaillissent un instant. Utilisé en [1] : Saut de 25 pieds sans test. Utilisé en [R] lors d'une chute : divise les dégâts de chute par deux et tu atterris debout." },
+    { lvl: 5, name: "Résonance Contagieuse", act: "[1]", desc: "1/jour (Émanation 15 pieds / 4,5 m, 1 round) : projette ta Facette autour de toi. Choisis : tes alliés gagnent +1 de statut sur leur prochain jet lié à ta Facette, OU les ennemis font un jet de Volonté (Degré de difficulté de classe) pour éviter un malus de -1 de statut pendant 1 round." },
+    { lvl: 5, name: "Sang d'Or Tenace", act: "Passif", desc: "Ta résistance d'Écho Solaire passe à la moitié de ton niveau + 2 (minimum 4), et ton test plat pour arrêter des dégâts de feu persistants est Degré de difficulté 10 au lieu de 15." },
+    { lvl: 9, name: "Incarnation Fracturée", act: "[2]", desc: "1/jour (1 minute) : ton auréole brisée s'embrase pleinement. Tu gagnes une Vitesse de Vol de 20 pieds (doit finir ton tour au sol) et les ennemis à 10 pieds qui ratent un jet de Vigueur (Degré de difficulté de classe) sont Éblouis 1 round." },
+    { lvl: 9, name: "Double Éclat", act: "Passif", desc: "Ton âme s'est stabilisée autour d'une seconde nuance : choisis une 2e Facette (dans un autre Pôle ou le même) et gagne son bonus passif !" },
+    { lvl: 9, name: "Briser les Chaînes", act: "Passif", desc: "Écho de la captivité céleste : +2 circonstance pour Échapper (Escape) et aux sauvegardes contre Immobilisé, Empoigné et Paralysé." },
+    { lvl: 13, name: "Couronne d'Or Brisée", act: "Passif", desc: "Tu peux utiliser le pouvoir actif 1/jour de ta Facette une fois par heure (1/heure) au lieu d'une fois par jour." },
+    { lvl: 17, name: "Apothéose du Thymós", act: "[2]", desc: "1/jour (1 minute) : tu manifestes la splendeur d'un ange solaire — Vol 40 pieds permanent, Résistance 10 au Feu et à l'Esprit, et tes armes gagnent le trait Sacré (Holy) + 1d6 dégâts de feu." }
+  ];
+
+  const STAGES = [
+    {
+      num: 1, name: "Stade I — L'Effleurement", tag: "1 à 2 failles fines", statBonus: "+1 statut", attrVariant: "+0 Caractéristique",
+      origin: "Contamination indirecte (eau, relique, prière) ou jeune Thyméen (Niveaux 1–4).",
+      visual: "Forme d'origine intacte. Une ou deux minuscules fissures dorées (tempe, paume, clavicule), presque invisibles au repos : elles s'allument brièvement quand l'émotion déborde ou sur un critique.",
+      mech: "Bonus de Faille : +1 de statut sur la stat liée à la Facette. Héritage de base (Vision nocturne, Écho Solaire, 1 Facette)."
+    },
+    {
+      num: 2, name: "Stade II — L'Éveil", tag: "Réseau de failles ramifiées", statBonus: "+2 statut", attrVariant: "+1 Caractéristique (variante)",
+      origin: "Exposition répétée, rituel mineur du culte ou Thyméen aguerri (Niveaux 5–8).",
+      visual: "Les failles se multiplient en réseau lumineux sur les bras, le cou ou la moitié du visage (effet porcelaine craquelée d'or/braise/cendre). Premiers signes morphologiques : yeux luisants, voix résonnante, posture altérée.",
+      mech: "Bonus de Faille : +2 de statut sur la stat liée à la Facette. Résistance renforcée, accès aux dons de Niveau 5 (Ailes de Braise, Résonance)."
+    },
+    {
+      num: 3, name: "Stade III — L'Incarnation", tag: "Corps fracturé & forme altérée", statBonus: "+3 statut", attrVariant: "+1 Caractéristique (variante)",
+      origin: "Ingestion directe de sang divin, lieutenant du culte ou Thyméen puissant (Niveaux 9–14).",
+      visual: "La silhouette commence à se remodeler librement selon la Facette : membres allongés ou massifs, éclats lévitant près des épaules, halo fendu visible, moitié du corps parcourue de failles incandescentes.",
+      mech: "Bonus de Faille : +3 de statut sur la stat liée à la Facette. Accès à Incarnation Fracturée / Double Éclat ; les PNJ deviennent vulnérables à l'émotion opposée."
+    },
+    {
+      num: 4, name: "Stade IV — La Fracture Totale", tag: "Métamorphose complète (Toute forme)", statBonus: "+4 statut", attrVariant: "+2 Caractéristique (variante)",
+      origin: "Surdose rituelle, Apothéose (Niveaux 15–20) ou boss tragique dévoré par sa Facette.",
+      visual: "Toute forme possible ! L'enveloppe d'origine n'est plus qu'un souvenir : colosse de braise fendue, silhouette ailée de verre et de cendre, créature chimérique ou séraphin brisé tenant ensemble par la seule lumière des failles.",
+      mech: "Bonus de Faille : +4 de statut sur la stat liée à la Facette (quasi-mythique !). Apothéose du Thymós ; risque de perte d'identité totale pour un PNJ."
+    }
+  ];
+
+  const CULT_NPCS = [
+    {
+      name: "Zélote Thyméen de l'Orgueil", lvl: "Créature 1", pole: "sin",
+      stats: "Classe d'armure 16 • 18 Points de vie • Résistance Feu 2 • Attaque : Dague rituelle +7 (1d4+2)",
+      ability: "<strong>Couronne Fanatique :</strong> immunisé à Effrayé 1 ; 1/combat peut relancer un jet d'Intimidation ou d'attaque raté en criant la gloire de l'idole."
+    },
+    {
+      name: "Garde Thyméen de la Colère", lvl: "Créature 2", pole: "sin",
+      stats: "Classe d'armure 18 • 32 Points de vie • Résistance Feu 2 • Attaque : Hallebarde +10 (1d10+4)",
+      ability: "<strong>Sang Bouillant :</strong> dès qu'il passe sous 50 % Points de vie, ses veines s'illuminent d'or : il gagne +2 dégâts de feu sur toutes ses frappes."
+    },
+    {
+      name: "Domestique Thyméen de Mélancolie", lvl: "PNJ Niveau 2", pole: "emo",
+      stats: "Classe d'armure 15 • 24 Points de vie • Résistance Mental 2 • Compétences : Société +7, Discrétion +7",
+      ability: "<strong>Cendre Silencieuse :</strong> contaminé indirectement par l'eau du manoir ; ses pleurs dorés servent d'indice aux joueurs avant de découvrir le rituel du culte."
+    }
+  ];
+
+  let activePole = "all";
+  let activeFeatLvl = "all";
+  let showSecret = false;
+  let genAnc = "Humain (le plus courant)";
+  let genLvl = 3;
+  let genFacetId = "colere";
+  let genStage = 1;
+  let genMode = "pc";
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function render() {
+    const fObj = FACETS.find(f => f.id === genFacetId) || FACETS[0];
+    const stObj = STAGES.find(s => s.num === Number(genStage)) || STAGES[0];
+    const lvlNum = Math.max(1, Math.min(20, Number(genLvl) || 3));
+    const resVal = Math.max(1, Math.floor(lvlNum / 2) + (stObj.num >= 3 ? 2 : 0));
+    const dcEst = 14 + lvlNum + (lvlNum >= 5 ? 1 : 0);
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <div class="brand">✦ Les Thyméens — Héritage Polyvalent (Pathfinder 2e Remaster)</div>
+          <div class="top-actions">
+            <button type="button" class="btn" id="themeBtn">${getTheme() === "dark" ? "☀ Parchemin" : "🌙 Ardoise"}</button>
+            <a class="btn btn-xs" href="./boss_solar_agonisant.html">Boss : Solar Déchu ↗</a>
+            <a class="btn btn-xs" href="../guide_demons_daemons_diables_pf2e.html">Démon / Daemon / Diable ↗</a>
+            <a class="btn btn-xs" href="../guide_traits_pf2e.html">561 Traits ↗</a>
+            <a class="btn btn-xs" href="../dictionnaire_mj_pf2e.html">Dictionnaire ↗</a>
+            <button type="button" class="btn btn-gold" id="printBtn">🖨 Imprimer</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="badge-row">
+            <span class="trait trait-rare">Peu commun / Rare</span>
+            <span class="trait">Thyméen</span>
+            <span class="trait trait-cel">Céleste (Latent)</span>
+            <span class="pill pill-solar">Héritage polyvalent • Du grec θυμός (âme ardente)</span>
+          </div>
+          <h1>Les Thyméens</h1>
+          <p class="hero-sub">
+            Créatures pouvant prendre <strong>toutes les formes</strong> — issues le plus souvent d'<strong>Humains</strong>, mais aussi de n'importe quelle autre ascendance ou créature vivante — touchées directement ou indirectement par l'énergie fracturée d'une grâce solaire déchue. Leur âme se cristallise autour d'une <strong>Émotion</strong>, d'un <strong>Péché</strong> ou d'une <strong>Vertu</strong>, et des <strong>failles lumineuses se multiplient sur leur corps</strong> à mesure que la contamination s'approfondit ou que leur incarnation devient plus puissante.
+          </p>
+          <div style="margin-top:12px" class="no-print">
+            <button type="button" class="btn btn-xs" id="secretBtn">${showSecret ? "🙈 Masquer la note secrète du Maître du Jeu" : "🔒 Note secrète du Maître du Jeu (Origine réelle)"}</button>
+          </div>
+          ${showSecret ? `
+            <div class="secret-box">
+              <strong>🔒 Secret du Maître du Jeu — Lien avec Samael &amp; « Le Noble Disparu » :</strong><br>
+              Tous les Thyméens doivent leur existence à la chute de <strong>Samael</strong> (le Solar déchu) et surtout au <strong>culte qui le saigne</strong> pour absorber sa puissance divine. Certains ont bu son sang dilué lors de rituels (<em>contamination directe → souvent un Péché ou une Qualité intense</em>) ; d'autres ont simplement vécu près de l'autel, touché une relique ou bu l'eau contaminée du domaine (<em>contamination indirecte → souvent une Émotion brute</em>). Les fissures dorées sur leur peau constituent un indice visuel majeur avant la révélation finale !
+            </div>` : ""}
+        </section>
+
+        <!-- Les 4 Stades de Failles & Métamorphose -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>⚡ Échelle des Failles — Profondeur de Contamination &amp; Métamorphose</span>
+            <span class="stat-sub">Plus l'incarnation est forte, plus les failles se multiplient et remodèlent librement le corps</span>
+          </h2>
+          <p class="entry-desc" style="margin-bottom:12px">
+            Les Thyméens n'ont <strong>aucune morphologie figée</strong> : un effleurement laisse l'apparence d'origine intacte, tandis qu'une contamination profonde ou une incarnation intense fissure toute la silhouette et peut la transformer en <strong>n'importe quelle forme</strong> reflétant son Péché, sa Vertu ou son Émotion (humanoïde altéré, silhouette ailée, colosse de braise, bête marquée d'or, être fragmenté…).
+          </p>
+          <div class="grid-4">
+            ${STAGES.map(st => `
+              <article class="stage-card" style="${st.num >= 3 ? "border-color:var(--solar-bd)" : ""}">
+                <div class="entry-head">
+                  <span class="entry-title" style="font-size:13.5px">${esc(st.name)}</span>
+                </div>
+                <div class="crack-bar" aria-label="Intensité des failles ${st.num}/4">
+                  ${[1,2,3,4].map(i => `<span class="crack-seg ${i <= st.num ? "on" : ""}"></span>`).join("")}
+                </div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap">
+                  <span class="pill pill-solar">${esc(st.tag)}</span>
+                  <span class="pill pill-virtue">Bonus Facette : ${esc(st.statBonus)}</span>
+                </div>
+                <p class="stat-sub" style="margin:0"><strong>Origine :</strong> ${esc(st.origin)}</p>
+                <p class="entry-desc" style="font-size:12.5px"><strong>Apparence &amp; Forme :</strong> ${esc(st.visual)}</p>
+                <p class="entry-desc" style="font-size:12px;border-top:1px solid var(--border);padding-top:6px"><strong>En jeu :</strong> ${esc(st.mech)}</p>
+              </article>`).join("")}
+          </div>
+          <div class="secret-box" style="margin-top:12px">
+            <strong>📈 Règle de progression du Bonus de Faille :</strong> chaque Facette est associée à une statistique précise (compétence, sauvegarde ou dégâts) et à une caractéristique. Le bonus de <strong>statut</strong> augmente avec la profondeur des failles : <strong>Stade I = +1</strong> • <strong>Stade II = +2</strong> • <strong>Stade III = +3</strong> • <strong>Stade IV = +4</strong>. <em>(Option Maître du Jeu pour PNJ/Boss : tu peux aussi ajouter +1 au modificateur de la caractéristique liée aux Stades II–III, et +2 au Stade IV !)</em>
+          </div>
+        </section>
+
+        <!-- Identité & Rejet du terme Fiélon -->
+        <section class="card" style="border-color:var(--sin-bd)">
+          <h2 class="sec-title">
+            <span>🚫 « Nous ne sommes ni Démons, ni Daemons, ni Diables ! »</span>
+            <a class="btn btn-xs no-print" href="../guide_demons_daemons_diables_pf2e.html">Voir le guide des Fiélons ↗</a>
+          </h2>
+          <div class="grid-2">
+            <article class="entry-card">
+              <div class="entry-title">Un malentendu tragique (Apparence vs Nature)</div>
+              <p class="entry-desc">
+                Aux Stades II à IV — surtout lorsqu'ils incarnent un Péché ou une Émotion sombre — les Thyméens développent souvent des <strong>ailes carbonisées, des cornes d'éclats, des yeux de braise ou une silhouette monstrueuse</strong> qui rappellent terriblement un <strong>Démon</strong>, un <strong>Diable</strong> ou un <strong>Daemon</strong>. Pourtant, ils <strong>refusent catégoriquement</strong> ces appellations et les vivent comme la pire des insultes : leur étincelle est <strong>mortelle et céleste</strong>, jamais née des Enfers, d'Abaddon ni des Failles Extérieures.
+              </p>
+            </article>
+            <article class="entry-card">
+              <div class="entry-title">Conséquences concrètes en jeu (Règles &amp; Rôleplay)</div>
+              <p class="entry-desc">
+                • <strong>Preuve mécanique :</strong> un Thyméen ne porte <strong>JAMAIS</strong> les traits <em>Fiélon (Fiend)</em> ni <em>Impie (Unholy)</em>. Il n'a <strong>aucune faiblesse au Sacré (Holy), au Fer froid ou à l'Argent</strong> — un prêtre qui lance un sort <em>Holy</em> pour « exorciser le démon » réalise vite son erreur !<br>
+                • <strong>Réaction sociale :</strong> traiter un Thyméen de démon, diable ou daemon dégrade immédiatement son attitude d'<strong>un cran</strong> (et fait flamber ses failles de colère ou de douleur).<br>
+                • <strong>Se souvenir (Recall Knowledge) :</strong> un test de <em>Religion</em> ou <em>Société</em> réussi permet aux joueurs de repérer les failles dorées et de comprendre qu'ils n'ont <strong>pas</strong> affaire à un Fiélon.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Règles de base -->
+        <section class="card">
+          <h2 class="sec-title"><span>📜 Règles de l'Héritage Polyvalent (Pathfinder 2e Remaster)</span><span class="stat-sub">Applicable sur toute ascendance (Humain par défaut)</span></h2>
+          <div class="grid-2">
+            <article class="entry-card">
+              <div class="entry-title">Traits, Sens &amp; Résistance</div>
+              <p class="entry-desc">
+                • <strong>Traits :</strong> tu gagnes le trait <strong>Thyméen</strong> (et comptes comme ayant une ascendance céleste latente pour les prérequis).<br>
+                • <strong>Sens :</strong> tu gagnes la <strong>Vision nocturne</strong> (ou <strong>Vision dans le noir</strong> si ton ascendance de base possède déjà Vision nocturne).<br>
+                • <strong>Écho Solaire :</strong> tu gagnes une <strong>Résistance au Feu ou à l'Esprit</strong> (au choix à la création) égale à la <strong>moitié de ton niveau (minimum 1)</strong>.
+              </p>
+            </article>
+            <article class="entry-card">
+              <div class="entry-title">Lueur du Thymós &amp; Choix de Facette</div>
+              <p class="entry-desc">
+                • <strong>Fissures dorées (Passif) :</strong> quand tu obtiens un <em>Succès critique</em> ou un <em>Échec critique</em>, de fines lignes dorées brillent sous ta peau (lumière faible 5 pieds / 1,5 m) pendant 1 round, trahissant ton émotion dominante.<br>
+                • <strong>Facette d'Âme :</strong> choisis <strong>1 Facette</strong> ci-dessous (Pôle Péché, Qualité ou Émotion). Tu reçois immédiatement son <strong>bonus passif</strong> et son <strong>pouvoir signature</strong>, ainsi que l'accès aux dons d'ascendance Thyméens.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Les 9 Facettes -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>✦ Les 9 Facettes du Thymós (3 Pôles)</span>
+            <span class="stat-sub">Choisis 1 Facette lors de la création</span>
+          </h2>
+          <div class="filter-row no-print">
+            ${[
+              ["all", "Toutes les Facettes (9)"],
+              ["sin", "🔥 Péchés (3)"],
+              ["virtue", "💎 Qualités (3)"],
+              ["emo", "🌊 Émotions brutes (3)"]
+            ].map(([k, lbl]) => `<button type="button" class="btn ${activePole === k ? "btn-gold" : ""}" data-pole="${k}">${lbl}</button>`).join("")}
+          </div>
+          <div class="grid-3">
+            ${FACETS.filter(f => activePole === "all" || f.pole === activePole).map(f => `
+              <article class="entry-card entry-${f.pole}">
+                <div class="entry-head">
+                  <span class="entry-title">${esc(f.name)}</span>
+                  <span class="pill pill-${f.pole}">${f.poleLabel}</span>
+                </div>
+                <div class="stat-sub"><strong>${esc(f.title)}</strong> • Caractéristique : <strong>${esc(f.statAttr)}</strong></div>
+                <div class="pill pill-solar" style="align-self:flex-start">📈 +1 / +2 / +3 / +4 (Stades I→IV) : ${esc(f.statName)}</div>
+                <p class="entry-desc"><strong>Signe :</strong> ${esc(f.mark)}</p>
+                <p class="entry-desc"><strong>Passif :</strong> ${f.passive}</p>
+                <p class="entry-desc"><strong>Pouvoir :</strong> ${f.active}</p>
+                <p class="stat-sub" style="border-top:1px solid var(--border);padding-top:6px;margin:0"><em>Fissure : ${esc(f.flaw)}</em></p>
+              </article>`).join("")}
+          </div>
+        </section>
+
+        <!-- Dons d'ascendance -->
+        <section class="card">
+          <h2 class="sec-title"><span>⚡ Dons d'Ascendance Thyméens (Niveaux 1 à 17)</span></h2>
+          <div class="filter-row no-print">
+            ${[
+              ["all", "Tous les niveaux (11)"],
+              ["1", "Niveau 1"],
+              ["5", "Niveau 5"],
+              ["9", "Niveau 9"],
+              ["13", "Niveau 13+"]
+            ].map(([k, lbl]) => `<button type="button" class="btn ${activeFeatLvl === k ? "btn-gold" : ""}" data-flvl="${k}">${lbl}</button>`).join("")}
+          </div>
+          <div class="grid-2">
+            ${FEATS.filter(ft => {
+              if (activeFeatLvl === "all") return true;
+              if (activeFeatLvl === "13") return ft.lvl >= 13;
+              return String(ft.lvl) === activeFeatLvl;
+            }).map(ft => `
+              <article class="entry-card">
+                <div class="entry-head">
+                  <span class="entry-title">${esc(ft.name)}</span>
+                  <div style="display:flex;gap:5px">
+                    <span class="pf-act">${esc(ft.act)}</span>
+                    <span class="pill">Niveau ${ft.lvl}</span>
+                  </div>
+                </div>
+                <p class="entry-desc">${esc(ft.desc)}</p>
+              </article>`).join("")}
+          </div>
+        </section>
+
+        <!-- Générateur rapide PJ / PNJ -->
+        <section class="card">
+          <h2 class="sec-title"><span>🛠 Générateur rapide de Thyméen (Joueur ou PNJ / Cultiste)</span></h2>
+          <div class="gen-grid no-print">
+            <div class="gen-field">
+              <label for="gAnc">Forme / Ascendance d'origine</label>
+              <select id="gAnc">
+                ${["Humain (le plus courant)", "Elfe", "Nain", "Gobelin", "Gnome", "Halfelin", "Orc", "Animal / Bête touchée", "Forme libre / Chimérique"].map(a =>
+                  `<option value="${a}" ${genAnc === a ? "selected" : ""}>${a}</option>`).join("")}
+              </select>
+            </div>
+            <div class="gen-field">
+              <label for="gFacet">Facette du Thymós</label>
+              <select id="gFacet">
+                ${FACETS.map(f => `<option value="${f.id}" ${genFacetId === f.id ? "selected" : ""}>${f.poleLabel} — ${f.name}</option>`).join("")}
+              </select>
+            </div>
+            <div class="gen-field">
+              <label for="gStage">Profondeur des Failles</label>
+              <select id="gStage">
+                ${STAGES.map(st => `<option value="${st.num}" ${Number(genStage) === st.num ? "selected" : ""}>Stade ${st.num} — ${st.tag}</option>`).join("")}
+              </select>
+            </div>
+            <div class="gen-field">
+              <label for="gLvl">Niveau (1 à 20)</label>
+              <input id="gLvl" type="number" min="1" max="20" value="${lvlNum}">
+            </div>
+            <div class="gen-field">
+              <label for="gMode">Usage</label>
+              <select id="gMode">
+                <option value="pc" ${genMode === "pc" ? "selected" : ""}>Personnage Joueur</option>
+                <option value="npc" ${genMode === "npc" ? "selected" : ""}>Template PNJ / Cultiste</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="gen-output">
+            <div class="entry-head">
+              <span class="entry-title">${esc(genAnc.split(" (")[0])} — ${esc(fObj.title)} (Niveau ${lvlNum})</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap">
+                <span class="pill pill-${fObj.pole}">${fObj.poleLabel} • ${esc(fObj.name)}</span>
+                <span class="pill pill-solar">${esc(stObj.name)} (${esc(stObj.tag)})</span>
+              </div>
+            </div>
+            <div class="entry-desc">
+              <strong>Traits :</strong> Thyméen, Céleste (latent) <em>— jamais Fiélon ni Unholy (aucune faiblesse Sacré / Fer froid / Argent)</em> • <strong>Vision :</strong> Vision nocturne (ou Vision dans le noir si déjà Vision nocturne).<br>
+              <strong>Bonus de Faille (${esc(stObj.name)}) :</strong> <strong style="color:var(--gold-bright)">${esc(stObj.statBonus)}</strong> en <strong>${esc(fObj.statName)}</strong> <em>(Caractéristique liée : ${esc(fObj.statAttr)}${stObj.num >= 2 ? " • Variante PNJ/Héroïque : " + stObj.attrVariant : ""})</em>.<br>
+              <strong>Résistance :</strong> ${fObj.id === "melancolie" ? `Vide ou Mental ${resVal}` : `Feu ou Esprit ${resVal}`} •
+              <strong>Degré de difficulté estimé (capacités) :</strong> ${dcEst}.<br>
+              <strong>Failles &amp; Morphologie :</strong> ${esc(stObj.visual)}<br>
+              <strong>Signe de Facette :</strong> ${esc(fObj.mark)}<br>
+              <strong>Passif :</strong> ${fObj.passive}<br>
+              <strong>Pouvoir :</strong> ${fObj.active}
+              ${genMode === "npc" ? `<br><strong>Note Maître du Jeu (PNJ) :</strong> Ajoute ce bloc sur n'importe quelle créature (humain, bête ou monstre) ; aux Stades III–IV, sa forme physique peut être profondément transformée autour de sa Facette !` : ""}
+            </div>
+          </div>
+        </section>
+
+        <!-- Exemples prêts à jouer pour Le Noble Disparu -->
+        <section class="card">
+          <h2 class="sec-title"><span>🕯 3 PNJ Thyméens prêts à jouer pour « Le Noble Disparu »</span></h2>
+          <div class="grid-3">
+            ${CULT_NPCS.map(n => `
+              <article class="entry-card entry-${n.pole}">
+                <div class="entry-head">
+                  <span class="entry-title" style="font-size:13.5px">${esc(n.name)}</span>
+                  <span class="pill">${esc(n.lvl)}</span>
+                </div>
+                <div class="stat-sub">${esc(n.stats)}</div>
+                <p class="entry-desc">${n.ability}</p>
+              </article>`).join("")}
+          </div>
+        </section>
+      </main>
+    `;
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme(getTheme() === "dark" ? "light" : "dark");
+      render();
+    });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("secretBtn").addEventListener("click", () => { showSecret = !showSecret; render(); });
+    document.querySelectorAll("[data-pole]").forEach(b => b.addEventListener("click", () => { activePole = b.getAttribute("data-pole"); render(); }));
+    document.querySelectorAll("[data-flvl]").forEach(b => b.addEventListener("click", () => { activeFeatLvl = b.getAttribute("data-flvl"); render(); }));
+    document.getElementById("gAnc").addEventListener("change", e => { genAnc = e.target.value; render(); });
+    document.getElementById("gFacet").addEventListener("change", e => { genFacetId = e.target.value; render(); });
+    document.getElementById("gStage").addEventListener("change", e => { genStage = Number(e.target.value); render(); });
+    document.getElementById("gLvl").addEventListener("input", e => { genLvl = e.target.value; render(); });
+    document.getElementById("gMode").addEventListener("change", e => { genMode = e.target.value; render(); });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

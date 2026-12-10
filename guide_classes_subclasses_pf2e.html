@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide Illustré des 25 Classes &amp; 147 Sous-classes (PF2e Remaster) — Lore, Mécaniques &amp; Conseils MJ Débutant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/pf2e-offline.css">
+  <link rel="stylesheet" href="./assets/pf2e-theme.css">
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Quick Preview Modal (Traits, Conditions, Skills) -->
+  <div id="cgQuickModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="cgModalTitle">
+    <div class="bg-[#161b26] border border-[#d4af37]/60 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 relative">
+      <button id="cgCloseModalBtn" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#283044] transition">✕</button>
+      <div class="pr-8">
+        <span id="cgModalCategory" class="text-[11px] font-bold uppercase tracking-wider text-[#d4af37]"></span>
+        <h3 id="cgModalTitle" class="font-serif text-xl font-bold text-white mt-0.5"></h3>
+      </div>
+      <div id="cgModalBody" class="text-sm text-[#e6e9f0] leading-relaxed space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
+      <div class="pt-3 border-t border-[#283044] flex flex-wrap items-center justify-between gap-3">
+        <a id="cgModalAonLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#eab308] hover:text-yellow-300 underline underline-offset-4">Archives of Nethys ↗</a>
+        <button id="cgCloseModalOkBtn" class="px-3.5 py-2 rounded-lg bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] text-xs font-bold transition">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-i18n="headerTitle">Atlas des 25 Classes &amp; Sous-classes</div>
+          <div class="text-[11px] text-[#94a3b8]" data-i18n="headerSub">Pathfinder 2e Remaster • Lore, Mécaniques, Blasons &amp; Guide MJ Débutant</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#roles-traditions" data-i18n="navIntro" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. Rôles &amp; Schémas</a>
+        <a href="#gm-debutant" data-i18n="navGm" class="gm-only px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">2. Guide MJ Débutant</a>
+        <a href="#atlas-classes" data-i18n="navAtlas" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-sky-700/60 hover:border-sky-400 text-sky-300 font-semibold transition">3. 25 Classes (147 Sous-classes)</a>
+        <a href="#tableau-comparatif" data-i18n="navCompare" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">4. Comparateur</a>
+        <button id="toggleCgGmBtn" class="px-2.5 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold transition">Mode MJ : ON</button>
+        <button id="toggleCgLangBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-bold transition">Langue : FR</button>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" data-i18n="navEnc" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie ↗</a>
+        <a href="./guide_bestiary_pf2e.html" data-i18n="navBestiary" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/75 hover:border-[#eab308] text-red-300 font-semibold transition">Bestiaire ↗</a>
+        <a href="./guide_traits_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-amber-700/60 hover:border-amber-400 text-amber-300 font-semibold transition">561 Traits ↗</a>
+        <a href="./guide_recall_knowledge_cantrips_pf2e.html" data-i18n="navRk" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">Guide RK &amp; Cantrips ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-9 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-i18n="heroBadge">
+        Pathfinder 2e Remaster • Atlas Illustré &amp; Compagnon du MJ Débutant
+      </div>
+      <h1 data-i18n="heroTitle" class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Comprendre les <span class="text-[#d4af37]">25 Classes</span> &amp; <span class="text-[#d4af37]">147 Sous-classes</span>
+      </h1>
+      <p data-i18n="heroLead" class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+        Lore de chaque classe, boucle tactique en 3 actions, spécificités techniques Remaster, blasons illustrés, décryptage complet des 147 sous-classes et encarts pratiques pour aider un Maître de Jeu débutant à arbitrer et faire briller toute sa table.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1 text-xs">
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-i18n="heroPill1"><strong class="text-[#eab308]">25 Blasons SVG :</strong> Identité visuelle &amp; lore de chaque classe</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-i18n="heroPill2"><strong class="text-sky-300">147 Sous-classes :</strong> Instincts, Muses, Causes, Lignages, Patrons...</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-i18n="heroPill3"><strong class="text-emerald-400">Analyseur de Table MJ :</strong> Diagnostique la compo de vos 4 joueurs</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1 : SCHEMAS VISUELS (ROLES, TRADITIONS, COMPLEXITE) -->
+    <section id="roles-traditions" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 data-i18n="sec1Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">1. Cartographie Visuelle : Rôles, Traditions &amp; Complexité</h2>
+          <p data-i18n="sec1Sub" class="text-xs sm:text-sm text-[#94a3b8] mt-1">Trois schémas pour situer instantanément comment chaque classe fonctionne dans Pathfinder 2e.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- SVG Diagram 1: 4 Magic Traditions + Martial -->
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]" data-i18n="diag1Title">1.1 Les 4 Traditions Magiques (et Martiaux)</h3>
+          <div class="bg-[#0d1017] border border-[#283044] rounded-xl p-3">
+            <svg viewBox="0 0 420 252" class="w-full h-auto" role="img" aria-label="4 Magic Traditions Diagram">
+              <defs>
+                <radialGradient id="tradCenter" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#d4af37" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#0d1017" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="210" cy="126" r="105" fill="url(#tradCenter)"/>
+              <line x1="210" y1="16" x2="210" y2="236" stroke="#283044" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="16" y1="126" x2="404" y2="126" stroke="#283044" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Arcane -->
+              <rect x="10" y="12" width="190" height="92" rx="10" fill="#161b26" stroke="#38bdf8" stroke-width="1.5"/>
+              <text data-i18n="svgArcTitle" x="20" y="31" fill="#38bdf8" font-family="Inter,sans-serif" font-size="11" font-weight="700">ARCANE (Matière / Esprit)</text>
+              <text data-i18n="svgArcSub" x="20" y="48" fill="#e6e9f0" font-size="9.5">AoE, Murs, Téléportation, Illusions</text>
+              <text x="20" y="64" fill="#94a3b8" font-size="9">Wizard, Magus, Sorcerer, Witch</text>
+              <text data-i18n="svgArcNote" x="20" y="84" fill="#f87171" font-size="9" font-weight="700">✗ Aucun sort de soin (Heal)</text>
+              <!-- Divine -->
+              <rect x="220" y="12" width="190" height="92" rx="10" fill="#161b26" stroke="#eab308" stroke-width="1.5"/>
+              <text data-i18n="svgDivTitle" x="230" y="31" fill="#eab308" font-family="Inter,sans-serif" font-size="11" font-weight="700">DIVINE (Esprit / Vie)</text>
+              <text data-i18n="svgDivSub" x="230" y="48" fill="#e6e9f0" font-size="9.5">Soins (Heal), Buffs, Anti-Mal</text>
+              <text x="230" y="64" fill="#94a3b8" font-size="9">Cleric, Oracle, Animist, Champion</text>
+              <text data-i18n="svgDivNote" x="230" y="84" fill="#34d399" font-size="9" font-weight="700">✓ Meilleure survie &amp; dissipation</text>
+              <!-- Occult -->
+              <rect x="10" y="148" width="190" height="92" rx="10" fill="#161b26" stroke="#c084fc" stroke-width="1.5"/>
+              <text data-i18n="svgOccTitle" x="20" y="167" fill="#c084fc" font-family="Inter,sans-serif" font-size="11" font-weight="700">OCCULTE (Esprit / Temps)</text>
+              <text data-i18n="svgOccSub" x="20" y="184" fill="#e6e9f0" font-size="9.5">Contrôle Volonté, Soothe, Temps</text>
+              <text x="20" y="200" fill="#94a3b8" font-size="9">Bard, Psychic, Sorcerer, Witch</text>
+              <text data-i18n="svgOccNote" x="20" y="220" fill="#fbbf24" font-size="9" font-weight="700">! Faible vs Sans-Esprit (vases)</text>
+              <!-- Primal -->
+              <rect x="220" y="148" width="190" height="92" rx="10" fill="#161b26" stroke="#22c55e" stroke-width="1.5"/>
+              <text data-i18n="svgPriTitle" x="230" y="167" fill="#22c55e" font-family="Inter,sans-serif" font-size="11" font-weight="700">PRIMORDIALE (Nature / Vie)</text>
+              <text data-i18n="svgPriSub" x="230" y="184" fill="#e6e9f0" font-size="9.5">Éléments, Météo, Métamorphose</text>
+              <text x="230" y="200" fill="#94a3b8" font-size="9">Druid, Kineticist*, Sorcerer, Witch</text>
+              <text data-i18n="svgPriNote" x="230" y="220" fill="#34d399" font-size="9" font-weight="700">✓ AoE élémentaires + Heal !</text>
+              <!-- Center badge -->
+              <rect x="148" y="112" width="124" height="28" rx="14" fill="#0d1017" stroke="#d4af37" stroke-width="1.8"/>
+              <text data-i18n="svgCenterTrad" x="210" y="129" text-anchor="middle" fill="#eab308" font-size="9" font-weight="700">4 ESSENCES + MARTIAUX</text>
+            </svg>
+          </div>
+          <p class="text-xs text-[#94a3b8]" data-i18n="diag1Desc">En PF2e, <strong>Sorcerer</strong>, <strong>Witch</strong> et <strong>Summoner</strong> changent de tradition selon leur sous-classe. Les martiaux n'ont pas de sorts mais portent la précision et les PV du groupe.</p>
+        </div>
+
+        <!-- SVG Diagram 2: Team Synergy & +/-10 Golden Triangle -->
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]" data-i18n="diag2Title">1.2 Le Cercle d'Or d'une Équipe PF2e</h3>
+          <div class="bg-[#0d1017] border border-[#283044] rounded-xl p-3">
+            <svg viewBox="0 0 420 252" class="w-full h-auto" role="img" aria-label="PF2e Team Roles Triangle">
+              <!-- Connections -->
+              <polygon points="210,44 96,200 324,200" fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="2"/>
+              <line x1="210" y1="44" x2="210" y2="142" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <line x1="96" y1="200" x2="210" y2="142" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <line x1="324" y1="200" x2="210" y2="142" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <!-- Top: Support & Controller -->
+              <rect x="95" y="12" width="230" height="50" rx="10" fill="#161b26" stroke="#a855f7" stroke-width="1.5"/>
+              <text data-i18n="svgTriTop" x="210" y="33" text-anchor="middle" fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">SUPPORT &amp; CONTRÔLE</text>
+              <text data-i18n="svgTriTopSub" x="210" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5">+1/+2 Statut • Soins • Slow / Fear</text>
+              <!-- Bottom Left: Defender -->
+              <rect x="12" y="180" width="176" height="54" rx="10" fill="#161b26" stroke="#eab308" stroke-width="1.5"/>
+              <text data-i18n="svgTriDef" x="100" y="201" text-anchor="middle" fill="#fef08a" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">DÉFENSEUR</text>
+              <text data-i18n="svgTriDefSub" x="100" y="218" text-anchor="middle" fill="#94a3b8" font-size="9.5">Tenaille • Bouclier • Réactions</text>
+              <!-- Bottom Right: Striker -->
+              <rect x="232" y="180" width="176" height="54" rx="10" fill="#161b26" stroke="#ef4444" stroke-width="1.5"/>
+              <text x="320" y="201" text-anchor="middle" fill="#fecaca" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">STRIKER</text>
+              <text data-i18n="svgTriStrSub" x="320" y="218" text-anchor="middle" fill="#94a3b8" font-size="9.5">Exploite Off-Guard → Crits !</text>
+              <!-- Center: Skill/Utility -->
+              <rect x="118" y="110" width="184" height="48" rx="24" fill="#0d1017" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="210" y="130" text-anchor="middle" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="11" font-weight="700">SKILL / EXPLORATION</text>
+              <text data-i18n="svgTriMidSub" x="210" y="146" text-anchor="middle" fill="#94a3b8" font-size="9.5">Treat Wounds • Pièges • RK</text>
+            </svg>
+          </div>
+          <p class="text-xs text-[#94a3b8]" data-i18n="diag2Desc">Dans PF2e, un héros isolé rate souvent. Mais <strong>Tenaille (-2 CA) + Chant (+1) + Peur (-1) = +4 d'écart</strong>, quadruplant les chances de coup critique !</p>
+        </div>
+
+        <!-- SVG Diagram 3: Complexity Ladder -->
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]" data-i18n="diag3Title">1.3 Courbe de Complexité (Prise en Main)</h3>
+          <div class="bg-[#0d1017] border border-[#283044] rounded-xl p-3">
+            <svg viewBox="0 0 420 252" class="w-full h-auto" role="img" aria-label="Class Complexity Tiers">
+              <!-- Tier 1 -->
+              <rect x="10" y="10" width="400" height="72" rx="10" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.5"/>
+              <text data-i18n="svgTier1Title" x="22" y="29" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="11" font-weight="700">★ NIVEAU 1 — ACCESSIBLE (Idéal 1re Partie)</text>
+              <text x="22" y="46" fill="#e6e9f0" font-size="9.5">Fighter • Barbarian • Champion • Ranger</text>
+              <text x="22" y="59" fill="#e6e9f0" font-size="9.5">Rogue • Monk • Cleric • Sorcerer</text>
+              <text data-i18n="svgTier1Sub" x="22" y="74" fill="#94a3b8" font-size="8.5">Boucle d'action claire, peu de micro-ressources à suivre.</text>
+              <!-- Tier 2 -->
+              <rect x="10" y="90" width="400" height="72" rx="10" fill="#0c4a6e" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.5"/>
+              <text data-i18n="svgTier2Title" x="22" y="109" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="11" font-weight="700">★★ NIVEAU 2 — TACTIQUE (Sous-systèmes clairs)</text>
+              <text x="22" y="126" fill="#e6e9f0" font-size="9.5">Bard • Druid • Gunslinger • Kineticist</text>
+              <text x="22" y="139" fill="#e6e9f0" font-size="9.5">Swashbuckler • Witch • Wizard • Exemplar</text>
+              <text data-i18n="svgTier2Sub" x="22" y="154" fill="#94a3b8" font-size="8.5">Gestion de Panache, Familier, Préparation ou Rechargement.</text>
+              <!-- Tier 3 -->
+              <rect x="10" y="170" width="400" height="72" rx="10" fill="#7f1d1d" fill-opacity="0.35" stroke="#f87171" stroke-width="1.5"/>
+              <text data-i18n="svgTier3Title" x="22" y="189" fill="#fca5a5" font-family="Inter,sans-serif" font-size="11" font-weight="700">★★★ NIVEAU 3 — AVANCÉ (Joueurs / MJ habitués)</text>
+              <text x="22" y="206" fill="#e6e9f0" font-size="9.5">Alchemist • Animist • Inventor • Investigator • Magus</text>
+              <text x="22" y="219" fill="#e6e9f0" font-size="9.5">Oracle • Psychic • Summoner • Thaumaturge</text>
+              <text data-i18n="svgTier3Sub" x="22" y="234" fill="#94a3b8" font-size="8.5">Économie d'actions exigeante, double entité ou malédictions.</text>
+            </svg>
+          </div>
+          <p class="text-xs text-[#94a3b8]" data-i18n="diag3Desc">Toutes les classes sont <strong>équilibrées</strong> en puissance : la complexité mesure uniquement le nombre de règles et de choix à gérer à la table.</p>
+        </div>
+      </div>
+
+      <!-- 1.4 Progression Timeline SVG -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="diag4Title">1.4 Courbe de Progression d'un Personnage (Niv. 1 → 20)</h3>
+          <span class="text-[11px] text-[#94a3b8]" data-i18n="diag4Badge">Paliers clés communs à toutes les classes PF2e</span>
+        </div>
+        <div class="rounded-xl bg-[#0d1017]/80 border border-[#283044] p-3">
+          <svg viewBox="0 0 820 218" class="w-full h-auto" role="img" aria-label="PF2e Class Progression Timeline">
+            <rect x="0" y="0" width="820" height="218" rx="10" fill="#0d1017"/>
+            <text data-i18n="svgProgHead" x="410" y="22" text-anchor="middle" fill="#eab308" font-family="Cinzel,serif" font-size="12" font-weight="700">PALIERS DE PUISSANCE AUTOMATIQUES &amp; ÉQUIPEMENT</text>
+
+            <rect x="14" y="36" width="188" height="78" rx="8" fill="#161b26" stroke="#475569" stroke-width="1.2"/>
+            <text data-i18n="svgProg1T" x="24" y="54" fill="#eab308" font-family="Inter,sans-serif" font-size="10" font-weight="700">NIV. 1 — FONDATIONS</text>
+            <text data-i18n="svgProg1A" x="24" y="72" fill="#e6e9f0" font-size="9">4 Boosts (+4 carac. clé)</text>
+            <text data-i18n="svgProg1B" x="24" y="86" fill="#94a3b8" font-size="8.5">Qualifié attaque / défense</text>
+            <text data-i18n="svgProg1C" x="24" y="100" fill="#94a3b8" font-size="8.5">Sous-classe + Sorts rang 1</text>
+
+            <rect x="215" y="36" width="188" height="78" rx="8" fill="#161b26" stroke="#10b981" stroke-width="1.2"/>
+            <text data-i18n="svgProg2T" x="225" y="54" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="10" font-weight="700">NIV. 2–4 — PREMIÈRES RUNES</text>
+            <text data-i18n="svgProg2A" x="225" y="72" fill="#e6e9f0" font-size="9">Niv. 2 : Arme +1 (Précision)</text>
+            <text data-i18n="svgProg2B" x="225" y="86" fill="#94a3b8" font-size="8.5">Niv. 4 : Rune Striking (2 dés)</text>
+            <text data-i18n="svgProg2C" x="225" y="100" fill="#94a3b8" font-size="8.5">Dons d'archétype &amp; Bâtons</text>
+
+            <rect x="416" y="36" width="188" height="78" rx="8" fill="#161b26" stroke="#38bdf8" stroke-width="1.2"/>
+            <text data-i18n="svgProg3T" x="426" y="54" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10" font-weight="700">NIV. 5–6 — PALIER MARTIAL</text>
+            <text data-i18n="svgProg3A" x="426" y="72" fill="#e6e9f0" font-size="9">Niv. 5 : +4 Boosts (CA/PV/Atk)</text>
+            <text data-i18n="svgProg3B" x="426" y="86" fill="#94a3b8" font-size="8.5">Martiaux : Armes Expert</text>
+            <text data-i18n="svgProg3C" x="426" y="100" fill="#94a3b8" font-size="8.5">Armure +1 (Niv. 5)</text>
+
+            <rect x="617" y="36" width="188" height="78" rx="8" fill="#161b26" stroke="#a855f7" stroke-width="1.2"/>
+            <text data-i18n="svgProg4T" x="627" y="54" fill="#d8b4fe" font-family="Inter,sans-serif" font-size="10" font-weight="700">NIV. 7–9 — SORTS &amp; RÉSILIENCE</text>
+            <text data-i18n="svgProg4A" x="627" y="72" fill="#e6e9f0" font-size="9">Niv. 7 : Lanceurs Expert (DD)</text>
+            <text data-i18n="svgProg4B" x="627" y="86" fill="#94a3b8" font-size="8.5">Niv. 8 : Armure Résiliente (+1 JS)</text>
+            <text data-i18n="svgProg4C" x="627" y="100" fill="#94a3b8" font-size="8.5">Spécialisation d'arme/comp.</text>
+
+            <rect x="14" y="126" width="188" height="78" rx="8" fill="#161b26" stroke="#f59e0b" stroke-width="1.2"/>
+            <text data-i18n="svgProg5T" x="24" y="144" fill="#fcd34d" font-family="Inter,sans-serif" font-size="10" font-weight="700">NIV. 10–12 — HÉROS CONFIRMÉS</text>
+            <text data-i18n="svgProg5A" x="24" y="162" fill="#e6e9f0" font-size="9">Niv. 10 : +4 Boosts (+5 clé)</text>
+            <text data-i18n="svgProg5B" x="24" y="176" fill="#94a3b8" font-size="8.5">Arme +2 (Niv. 10), Striking Sup. (12)</text>
+            <text data-i18n="svgProg5C" x="24" y="190" fill="#94a3b8" font-size="8.5">Vol, Téléportation &amp; Anneaux</text>
+
+            <rect x="215" y="126" width="188" height="78" rx="8" fill="#161b26" stroke="#ec4899" stroke-width="1.2"/>
+            <text data-i18n="svgProg6T" x="225" y="144" fill="#f9a8d4" font-family="Inter,sans-serif" font-size="10" font-weight="700">NIV. 13–16 — MAÎTRISE ÉLITE</text>
+            <text data-i18n="svgProg6A" x="225" y="162" fill="#e6e9f0" font-size="9">Niv. 13 : Armes Maître / Armures</text>
+            <text data-i18n="svgProg6B" x="225" y="176" fill="#94a3b8" font-size="8.5">Niv. 15 : Sorts Maître + Comp. Lég.</text>
+            <text data-i18n="svgProg6C" x="225" y="190" fill="#94a3b8" font-size="8.5">Boosts de carac. Niv. 15</text>
+
+            <rect x="416" y="126" width="188" height="78" rx="8" fill="#161b26" stroke="#d4af37" stroke-width="1.4"/>
+            <text data-i18n="svgProg7T" x="426" y="144" fill="#eab308" font-family="Inter,sans-serif" font-size="10" font-weight="700">NIV. 17–20 — SOMMET MYTHIQUE</text>
+            <text data-i18n="svgProg7A" x="426" y="162" fill="#e6e9f0" font-size="9">Niv. 17 : Objets Apex (+1/+4)</text>
+            <text data-i18n="svgProg7B" x="426" y="176" fill="#94a3b8" font-size="8.5">Sorts Rang 10 &amp; Arme Maj. (19)</text>
+            <text data-i18n="svgProg7C" x="426" y="190" fill="#94a3b8" font-size="8.5">Niv. 20 : +4 Boosts &amp; Don ultime</text>
+
+            <rect x="617" y="126" width="188" height="78" rx="8" fill="#0d1017" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="4 2"/>
+            <text data-i18n="svgProg8T" x="627" y="144" fill="#eab308" font-family="Inter,sans-serif" font-size="10" font-weight="700">RÈGLE D'OR DES MATHS</text>
+            <text data-i18n="svgProg8A" x="627" y="162" fill="#e6e9f0" font-size="9">Chaque +1 compte (~15% impact)</text>
+            <text data-i18n="svgProg8B" x="627" y="176" fill="#94a3b8" font-size="8.5">Maîtrise = Niveau + 2/4/6/8</text>
+            <text data-i18n="svgProg8C" x="627" y="190" fill="#94a3b8" font-size="8.5">Pas de build "raté" si carac. clé max</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 1.5 Playstyle Chooser -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="styleTitle">1.5 Quelle Classe Choisir selon Votre Style de Jeu ?</h3>
+          <span class="text-[11px] text-[#94a3b8]" data-i18n="styleHint">Cliquez sur une classe pour ouvrir directement sa fiche détaillée ci-dessous</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-amber-300" data-i18n="style1T">Bouclier &amp; Ligne de Front</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="style1D">Tenir la position, absorber les coups, protéger les alliés avec des réactions d'opportunité ou de rétribution.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#cg-class-fighter" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Fighter</a>
+              <a href="#cg-class-champion" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Champion</a>
+              <a href="#cg-class-monk" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Monk</a>
+              <a href="#cg-class-exemplar" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Exemplar</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-red-300" data-i18n="style2T">Brute, Critique &amp; Tir d'Élite</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="style2D">Maximiser les gros chiffres sur un coup critique, foncer au contact ou éliminer une cible prioritaire à distance.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#cg-class-barbarian" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Barbarian</a>
+              <a href="#cg-class-gunslinger" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Gunslinger</a>
+              <a href="#cg-class-swashbuckler" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Swashbuckler</a>
+              <a href="#cg-class-magus" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Magus</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-sky-300" data-i18n="style3T">Grimoires, Arcanes &amp; Contrôle</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="style3D">Façonner le champ de bataille avec des murs, des zones élémentaires, des illusions et des affaiblissements ciblés.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#cg-class-wizard" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Wizard</a>
+              <a href="#cg-class-sorcerer" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Sorcerer</a>
+              <a href="#cg-class-witch" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Witch</a>
+              <a href="#cg-class-psychic" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Psychic</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-emerald-300" data-i18n="style4T">Soins, Auras &amp; Soutien d'Équipe</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="style4D">Multiplier l'efficacité de tout le groupe avec des +1 vitaux, des soins massifs d'urgence et des dissipations.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#cg-class-cleric" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Cleric</a>
+              <a href="#cg-class-bard" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Bard</a>
+              <a href="#cg-class-oracle" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Oracle</a>
+              <a href="#cg-class-animist" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Animist</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-purple-300" data-i18n="style5T">Ruse, Enquête &amp; Précision</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="style5D">Dominer les compétences hors combat, désamorcer les pièges, lire les faiblesses et attaquer au point faible.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#cg-class-rogue" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Rogue</a>
+              <a href="#cg-class-ranger" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Ranger</a>
+              <a href="#cg-class-investigator" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Investigator</a>
+              <a href="#cg-class-thaumaturge" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Thaumaturge</a>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#11151f] border border-[#283044] space-y-2">
+            <div class="font-bold text-[#eab308]" data-i18n="style6T">Éléments, Alchimie &amp; Duo</div>
+            <p class="text-[#94a3b8] leading-relaxed" data-i18n="style6D">Briller par la polyvalence : magie sans emplacements, gadgets, compagnons ou créatures liées au combat.</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <a href="#cg-class-kineticist" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Kineticist</a>
+              <a href="#cg-class-druid" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Druid</a>
+              <a href="#cg-class-alchemist" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Alchemist</a>
+              <a href="#cg-class-inventor" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Inventor</a>
+              <a href="#cg-class-summoner" class="px-2 py-0.5 rounded bg-[#0d1017]/80 border border-[#283044] hover:border-[#d4af37]/60 text-[#e6e9f0]">Summoner</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : BOITE A OUTILS SPECIAL MJ DEBUTANT -->
+    <section id="gm-debutant" class="gm-only scroll-mt-24 space-y-8 rounded-3xl bg-gradient-to-b from-[#1a1418] to-[#11151f] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#d4af37]/30 pb-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-red-950 border border-[#d4af37]/50 text-[#eab308] text-[11px] font-bold uppercase tracking-wider mb-2" data-i18n="gmBadge">
+            Spécial Maître de Jeu Débutant
+          </div>
+          <h2 data-i18n="sec2Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">2. Préparer sa Table &amp; Éviter les Pièges de Classes</h2>
+          <p data-i18n="sec2Sub" class="text-xs sm:text-sm text-[#94a3b8] mt-1">Tout ce qu'un MJ débutant gagne à savoir dès la Session 0 sur les classes de ses joueurs.</p>
+        </div>
+      </div>
+
+      <!-- Interactive 4-PC Table Analyzer -->
+      <div class="bg-[#161b26] border border-[#d4af37]/40 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-[#d4af37]" data-i18n="analyzerTitle">2.1 Analyseur de Groupe MJ (Choisissez jusqu'à 4 Classes)</h3>
+            <p class="text-xs text-[#94a3b8]" data-i18n="analyzerDesc">Sélectionnez les classes de vos joueurs pour obtenir un diagnostic d'équilibre, des alertes de règles et des idées de trésors.</p>
+          </div>
+          <button id="cgAnalyzerResetBtn" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#eab308] shrink-0" data-i18n="resetBtn">Réinitialiser</button>
+        </div>
+        <div id="cgAnalyzerSelectors" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+        <div id="cgAnalyzerOutput" class="p-4 rounded-xl bg-[#0d1017] border border-[#283044] text-xs space-y-2.5"></div>
+      </div>
+
+      <!-- 4 Pillars for Beginner GMs -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-xs">
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+          <strong class="font-serif text-sm text-[#d4af37] block" data-i18n="gmCard1Title">1. Le Soin Hors-Combat (Vital !)</strong>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmCard1Desc">
+            L'équilibrage PF2e suppose que le groupe remonte ses PV entre les combats. Assurez-vous qu'<strong>au moins 1 PJ</strong> ait <strong>Médecine (Treat Wounds)</strong>, <em>Lay on Hands</em>, un <em>Familier Leshy</em> ou <em>Ocean's Balm</em> — sinon, donnez des potions de soin !
+          </p>
+        </div>
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+          <strong class="font-serif text-sm text-[#d4af37] block" data-i18n="gmCard2Title">2. Les Runes Fondamentales</strong>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmCard2Desc">
+            Les monstres sont calibrés en supposant que vos martiaux (et le Moine via ses <em>Handwraps</em> !) obtiennent : <strong>+1 Arme</strong> (Niv. 2), <strong>Striking 2dX</strong> (Niv. 4), <strong>+1 Armure</strong> (Niv. 5), <strong>Resilient</strong> (Niv. 8).
+          </p>
+        </div>
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+          <strong class="font-serif text-sm text-[#d4af37] block" data-i18n="gmCard3Title">3. Parchemins, Bâtons &amp; Formules</strong>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmCard3Desc">
+            Les lanceurs préparés (<em>Wizard, Cleric, Druid, Witch</em>) et l'<em>Alchemist</em> adorent trouver des <strong>parchemins</strong>, <strong>grimoires ennemis</strong>, <strong>formules</strong> et un <strong>Bâton magique (Staff)</strong> dans le butin dès le Niveau 3.
+          </p>
+        </div>
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2">
+          <strong class="font-serif text-sm text-[#d4af37] block" data-i18n="gmCard4Title">4. Rareté : Commun vs Rare</strong>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmCard4Desc">
+            Les classes <strong>Peu Communes</strong> (<em>Gunslinger, Inventor</em>) ou <strong>Rares</strong> (<em>Exemplar</em>) sont équilibrées mécaniquement, mais vérifiez en Session 0 si les armes à feu ou étincelles divines collent à l'ambiance de votre monde.
+          </p>
+        </div>
+      </div>
+
+      <!-- 8 Classic Beginner GM Traps -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+        <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="gmTrapsTitle">2.2 Les 8 Règles de Classes qui Surprennent les MJ Débutants</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap1"><strong class="text-red-300">Fighter — Frappe Réactive dès le Niv. 1 :</strong> <span class="text-[#e6e9f0]/90">Seule classe à l'avoir au Niv. 1 (avec des monstres rares). Tout mouvement imprudent ou sort au contact déclenche une attaque gratuite !</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap2"><strong class="text-amber-300">Champion — Frapper ses alliés :</strong> <span class="text-[#e6e9f0]/90">Si vos monstres n'attaquent que le Champion, sa Réaction ne sert jamais. Visez parfois ses alliés dans son aura de 4,5 m pour qu'il brille !</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap3"><strong class="text-red-400">Barbarian Remaster — Rage gratuite :</strong> <span class="text-[#e6e9f0]/90">Plus de malus de -1 CA en Remaster, et la Rage se lance gratuitement sur l'Initiative. Mais attention : pas d'actions Concentration (sorts, Recall Knowledge).</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap4"><strong class="text-sky-300">Investigator — Pursue a Lead :</strong> <span class="text-[#e6e9f0]/90">Donnez-lui un indice avant l'action (empreinte, sceau, note) pour qu'il déclenche son Stratagème en Action Gratuite.</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap5"><strong class="text-teal-300">Kineticist — Pas des sorts :</strong> <span class="text-[#e6e9f0]/90">Ses Impulsions ne consomment aucun emplacement et ne sont pas des sorts (seules celles avec le trait Manipulation provoquent Frappe Réactive).</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap6"><strong class="text-purple-300">Summoner — Dégâts de zone (AoE) :</strong> <span class="text-[#e6e9f0]/90">Une Boule de Feu qui touche Summoner + Eidolon fait faire deux sauvegardes mais n'applique que le pire dégât UNE SEULE fois sur leurs PV communs !</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap7"><strong class="text-emerald-300">Witch — Ne tuez pas le Familier :</strong> <span class="text-[#e6e9f0]/90">Ne focus-firez pas le familier gratuitement (et même s'il meurt, le Patron le ressuscite le lendemain matin).</span></div>
+          <div class="p-3 rounded-xl bg-[#0d1017] border border-[#283044]" data-i18n="gmTrap8"><strong class="text-sky-400">Rogue — Surprise Attack au Tour 1 :</strong> <span class="text-[#e6e9f0]/90">Si le Roublard roule l'Initiative avec Discrétion ou Duperie, tous les ennemis n'ayant pas encore agi sont Pris au dépourvu contre lui !</span></div>
+        </div>
+      </div>
+
+      <!-- 2.3 Rest Cadence & Fundamental Runes Progression -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="gmCadenceTitle">2.3 Pauses de 10 Minutes, Ressources &amp; Runes Fondamentales (Niv. 1–10)</h3>
+          <span class="text-[11px] text-[#94a3b8]" data-i18n="gmCadenceBadge">Équilibre vital pour le MJ débutant</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-800/50 space-y-1.5">
+            <div class="font-bold text-emerald-300" data-i18n="gmRest10T">Ce qui se recharge en 10 minutes (Hors Combat)</div>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmRest10D">• <strong>Points de Vie</strong> via <em>Soigner les blessures</em> (Médecine DD 15) ou sorts de Focus.<br>• <strong>Points de Focalisation (Focus)</strong> : 1 point récupéré par tranche de 10 min de pause.<br>• <strong>Bouclier &amp; Gadgets</strong> : réparation via Artisanat ou recharge de fioles polyvalentes.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/50 space-y-1.5">
+            <div class="font-bold text-amber-300" data-i18n="gmRestDailyT">Ce qui ne revient qu'au Repos Long (8h)</div>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-i18n="gmRestDailyD">• <strong>Emplacements de sorts</strong> (Wizard, Cleric, Sorcerer...) et <strong>Fontaine Divine</strong>.<br>• <strong>Réactifs quotidiens</strong> de l'Alchemist et préparations du matin.<br>• <strong>État Blessé / Condamné</strong> et parchemins/potions dépensés. Laissez souvent 10–30 min entre deux combats !</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#283044]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-[#11151f] text-[#eab308]">
+              <tr>
+                <th class="py-2.5 px-3.5 border-b border-[#283044]" data-i18n="thRuneLv">Niveau</th>
+                <th class="py-2.5 px-3.5 border-b border-[#283044]" data-i18n="thRuneMartial">Martiaux (Armes &amp; Armures)</th>
+                <th class="py-2.5 px-3.5 border-b border-[#283044]" data-i18n="thRuneCaster">Lanceurs &amp; Spécialistes</th>
+                <th class="py-2.5 px-3.5 border-b border-[#283044]" data-i18n="thRuneWhy">Pourquoi c'est obligatoire</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#283044] bg-[#0d1017]/80 text-[#e6e9f0]">
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-[#eab308]" data-i18n="rune2Lv">Niv. 2</td>
+                <td class="py-2.5 px-3.5" data-i18n="rune2M">Rune d'arme <strong>+1</strong> (Potency, ~35 po)</td>
+                <td class="py-2.5 px-3.5" data-i18n="rune2C">Parchemins rang 1, potions, outils +1</td>
+                <td class="py-2.5 px-3.5 text-[#94a3b8]" data-i18n="rune2W">Compense la montée d'Armure des monstres Niv. 2–3.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-[#eab308]" data-i18n="rune4Lv">Niv. 4</td>
+                <td class="py-2.5 px-3.5" data-i18n="rune4M">Rune <strong>Striking</strong> (2 dés de dégâts, ~65 po)</td>
+                <td class="py-2.5 px-3.5" data-i18n="rune4C">Bâton magique (Staff) &amp; Baguette (Wand)</td>
+                <td class="py-2.5 px-3.5 text-[#94a3b8]" data-i18n="rune4W">Saut de PV ennemis : sans Striking, les combats traînent x2.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-[#eab308]" data-i18n="rune5Lv">Niv. 5</td>
+                <td class="py-2.5 px-3.5" data-i18n="rune5M">Rune d'armure <strong>+1</strong> (~160 po)</td>
+                <td class="py-2.5 px-3.5" data-i18n="rune5C">Objets de compétence +1 (~60–100 po)</td>
+                <td class="py-2.5 px-3.5 text-[#94a3b8]" data-i18n="rune5W">Maintient l'écart critique face aux boss Niv. 6–7.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3.5 font-bold text-[#eab308]" data-i18n="rune8Lv">Niv. 8–10</td>
+                <td class="py-2.5 px-3.5" data-i18n="rune8M">Armure <strong>Resilient</strong> (Niv.8) + Arme <strong>+2</strong> (Niv.10)</td>
+                <td class="py-2.5 px-3.5" data-i18n="rune8C">Bâtons supérieurs, Grimoires, Objets +2</td>
+                <td class="py-2.5 px-3.5 text-[#94a3b8]" data-i18n="rune8W">Protège les jets de sauvegarde contre sorts &amp; poisons mortels.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2.4 Session 0 & Table Scaling -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+        <h3 class="font-serif text-base font-bold text-[#eab308]" data-i18n="gmScaleTitle">2.4 Adapter sa Table : Taille de Groupe, Rôles Manquants &amp; Boss</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[#11151f] border border-[#283044] space-y-1">
+            <div class="font-bold text-[#e6e9f0]" data-i18n="scale1T">1. Groupe de 3 ou 5+ Joueurs</div>
+            <p class="text-[#94a3b8]" data-i18n="scale1D">La règle PF2e est calibrée pour <strong>4 PJ</strong>. À 3 PJ : retirez 1 sbire ou appliquez le gabarit <em>Weak (-2 à tout, -10 à -20 PV)</em> au boss. À 5 PJ : ajoutez 1 sbire plutôt que de monter le boss d'un niveau.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[#11151f] border border-[#283044] space-y-1">
+            <div class="font-bold text-[#e6e9f0]" data-i18n="scale2T">2. Aucun Soigneur Magique dans l'Équipe ?</div>
+            <p class="text-[#94a3b8]" data-i18n="scale2D">Ne forcez personne à jouer Cleric ! Demandez à <strong>deux PJ</strong> d'être Qualifiés en <em>Médecine</em> avec des Dons comme <em>Continual Recovery</em>, et glissez des Élixirs de Vie dans le butin.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[#11151f] border border-[#283044] space-y-1">
+            <div class="font-bold text-[#e6e9f0]" data-i18n="scale3T">3. Attention au Boss Solo Niv.+3 aux Niveaux 1–3</div>
+            <p class="text-[#94a3b8]" data-i18n="scale3D">À bas niveau, un ennemi Niv.+3 peut one-shot un mage sur un critique. Préférez un chef <strong>Niv.+1 ou +2 avec 2 sbires Niv.-1</strong> : combat plus fluide et tactique !</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[#11151f] border border-[#283044] space-y-1">
+            <div class="font-bold text-[#e6e9f0]" data-i18n="scale4T">4. Se Souvenir des Connaissances (Recall Knowledge)</div>
+            <p class="text-[#94a3b8]" data-i18n="scale4D">Encouragez Investigator, Wizard, Bard, Ranger et Thaumaturge à identifier les monstres : révélez toujours leur <strong>pire sauvegarde</strong>, leurs <strong>immunités</strong> ou leur <strong>pouvoir signature</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : ATLAS ILLUSTRE DES 25 CLASSES & 147 SOUS-CLASSES -->
+    <section id="atlas-classes" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#283044] pb-4">
+        <div>
+          <h2 data-i18n="sec3Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">3. Atlas Illustré des 25 Classes &amp; 147 Sous-classes</h2>
+          <p data-i18n="sec3Sub" class="text-xs sm:text-sm text-[#94a3b8] mt-1">Lore immersif, blason vectoriel unique, spécificités techniques, forces/vigilance, conseils MJ et toutes les sous-classes détaillées.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="cgCountBadge" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/50 text-[#eab308]">25 classes</span>
+          <button id="cgToggleAllSubsBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#eab308] transition" data-i18n="expandSubsBtn">Tout déplier (Sous-classes)</button>
+          <button id="cgResetFiltersBtn" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#e6e9f0] transition" data-i18n="resetBtn">Réinitialiser</button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 space-y-3 no-print">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <input id="cgSearchInput" type="text" placeholder="Rechercher classe, sous-classe, lore, mécanique ou conseil MJ..." class="md:col-span-5 bg-[#0d1017] border border-[#283044] rounded-lg px-3.5 py-2 text-sm text-[#e6e9f0] placeholder-[#94a3b8] focus:outline-none focus:border-[#d4af37]">
+          <select id="cgTradSelect" aria-label="Filtrer par tradition" class="md:col-span-3 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+            <option value="all" data-i18n="optAllTrad">Toutes Traditions</option>
+            <option value="Non-Magical" data-i18n="optNonMag">Non-Magique (Martial)</option>
+            <option value="Arcane">Arcane</option>
+            <option value="Divine">Divine</option>
+            <option value="Occult" data-i18n="optOccult">Occulte</option>
+            <option value="Primal" data-i18n="optPrimal">Primordiale</option>
+            <option value="Variable" data-i18n="optVariable">Variable (au choix)</option>
+          </select>
+          <select id="cgCompSelect" aria-label="Filtrer par complexité" class="md:col-span-2 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+            <option value="all" data-i18n="optAllComp">Toute complexité</option>
+            <option value="1" data-i18n="optComp1">★ Accessible (Niv. 1)</option>
+            <option value="2" data-i18n="optComp2">★★ Tactique (Niv. 2)</option>
+            <option value="3" data-i18n="optComp3">★★★ Avancée (Niv. 3)</option>
+          </select>
+          <select id="cgSourceSelect" aria-label="Filtrer par livre source" class="md:col-span-2 bg-[#0d1017] border border-[#283044] rounded-lg px-3 py-2 text-sm text-[#e6e9f0] focus:outline-none focus:border-[#d4af37]">
+            <option value="all" data-i18n="optAllSources">Tous les Livres</option>
+            <option value="Player Core 1">Player Core 1</option>
+            <option value="Player Core 2">Player Core 2</option>
+            <option value="War of Immortals">War of Immortals</option>
+            <option value="Secrets of Magic">Secrets of Magic</option>
+            <option value="Guns & Gears">Guns &amp; Gears</option>
+            <option value="Dark Archive">Dark Archive</option>
+            <option value="Rage of Elements">Rage of Elements</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="cgRoleFilterGroup">
+          <button data-role="all" data-i18n="optAllRoles" class="cg-role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d4af37] text-[#0d1017] border border-[#eab308]">Tous Rôles (25)</button>
+          <button data-role="Striker" class="cg-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Striker</button>
+          <button data-role="Defender" class="cg-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Defender</button>
+          <button data-role="Support" class="cg-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Support</button>
+          <button data-role="Controller" class="cg-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Controller</button>
+          <button data-role="Skill/Utility" class="cg-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d1017] text-[#e6e9f0] border border-[#283044]">Skill / Utility</button>
+        </div>
+
+        <!-- Quick Index Pills -->
+        <div id="cgQuickIndex" class="flex flex-wrap gap-1.5 pt-2 border-t border-[#283044] text-[11px]"></div>
+      </div>
+
+      <div id="cgClassesContainer" class="space-y-8"></div>
+      <p id="cgEmptyMsg" class="hidden text-center text-sm text-[#94a3b8] py-10" data-i18n="emptyMsg">Aucune classe ne correspond à vos filtres.</p>
+    </section>
+
+    <!-- SECTION 4 : TABLEAU COMPARATIF RAPIDE -->
+    <section id="tableau-comparatif" class="scroll-mt-24 space-y-4 pb-8">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 data-i18n="sec4Title" class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">4. Tableau Comparatif Rapide des 25 Classes</h2>
+        <p data-i18n="sec4Sub" class="text-xs sm:text-sm text-[#94a3b8] mt-1">Vue synthétique pour comparer PV, attribut clé, tradition, complexité et sourcebook en un coup d'œil.</p>
+      </div>
+      <div class="overflow-x-auto bg-[#161b26] border border-[#283044] rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider bg-[#0d1017]">
+              <th class="py-3 px-3.5" data-i18n="thClass">Classe</th>
+              <th class="py-3 px-3.5" data-i18n="thRole">Rôle</th>
+              <th class="py-3 px-3.5" data-i18n="thTrad">Tradition</th>
+              <th class="py-3 px-3.5" data-i18n="thKey">Clé</th>
+              <th class="py-3 px-3.5" data-i18n="thHp">PV/niv</th>
+              <th class="py-3 px-3.5" data-i18n="thComp">Complexité</th>
+              <th class="py-3 px-3.5" data-i18n="thSubs">Sous-classes</th>
+              <th class="py-3 px-3.5" data-i18n="thSource">Source</th>
+            </tr>
+          </thead>
+          <tbody id="cgCompareTableBody" class="divide-y divide-[#283044] text-[#e6e9f0]"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./data/compendium.js"></script>
+  <script src="./data/classes_guide_lore.js"></script>
+  <script src="./assets/pf2e-core.js"></script>
+  <script src="./assets/pf2e-classes-guide.js"></script>
+</body>
+</html>

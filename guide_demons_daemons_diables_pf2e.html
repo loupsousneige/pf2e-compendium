@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Démon, Daemon et Diable — Guide Comparatif des Fiélons (Pathfinder 2e Remaster)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/pf2e-offline.css">
+  <link rel="stylesheet" href="./assets/pf2e-theme.css">
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-700 via-amber-700 to-emerald-900 border border-[#d4af37]/60 flex items-center justify-center font-serif font-extrabold text-white shadow">3F</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight">Démon, Daemon &amp; Diable</div>
+          <div class="text-[11px] text-[#94a3b8]">Pathfinder 2e Remaster • Les 3 Grandes Familles de Fiélons</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#resume-express" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">En 10 sec</a>
+        <a href="#trois-familles" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">Les 3 Familles</a>
+        <a href="#tableau-comparatif" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">Comparatif</a>
+        <a href="#exemple-village" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">Exemple concret</a>
+        <a href="#tactique-pf2e" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">Règles PF2e</a>
+        <a href="#quiz-interactif" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">Quiz</a>
+        <button id="printFiendsBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition">🖨 Imprimer</button>
+        <a href="./guide_bestiary_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition">Bestiaire ↗</a>
+        <a href="./guide_nouveau_mj_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Guide MJ ↗</a>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">Encyclopédie ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-9 shadow-2xl space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider">
+        Cosmologie &amp; Bestiaire • Pathfinder 2e Remaster
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Quelle différence entre un <span class="text-red-400">Démon</span>, un <span class="text-emerald-400">Daemon</span> et un <span class="text-amber-400">Diable</span> ?
+      </h1>
+      <p class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+        Dans Pathfinder (et plus largement dans les univers de fantasy d20), ces trois créatures appartiennent toutes à la grande famille des <strong>Fiélons</strong> (<span class="badge-trait">Fiend</span> <span class="badge-trait">Unholy</span>), mais elles viennent de <strong>trois plans différents</strong>, ont des <strong>motivations radicalement opposées</strong>, ne traitent pas les âmes de la même manière et n'ont <strong>pas les mêmes faiblesses en combat</strong>.
+      </p>
+      <div class="rounded-xl bg-[#0d1017]/90 border border-[#283044] p-3.5 text-xs text-[#94a3b8] leading-relaxed">
+        <strong class="text-[#eab308]">Petite note d'orthographe :</strong> on écrit bien <strong class="text-emerald-300">Daemon</strong> (avec « ae », issu du grec ancien <em>daimôn</em>) et non <em>deamon</em>. C'est ce « a » qui le distingue visuellement du <strong>Démon</strong>.
+      </div>
+    </section>
+
+    <!-- SECTION 1 : RÉSUMÉ EN 10 SECONDES -->
+    <section id="resume-express" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">1. L'essentiel à retenir en 10 secondes</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Si tu ne dois retenir qu'une seule phrase par créature, retiens leur rapport au monde et aux âmes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Démon -->
+        <article class="rounded-2xl bg-[#161b26] border border-red-700/60 p-5 flex flex-col justify-between gap-4 shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-red-950/80 border border-red-500/60 text-red-300 text-xs font-bold uppercase tracking-wider">Démon (Demon)</span>
+              <span class="text-xs font-mono text-[#94a3b8]">Chaos &amp; Péché</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Le Pyromane du Vice</h3>
+            <p class="text-sm text-red-200 italic font-medium">
+              « Je veux briser les règles, corrompre par le péché et tout voir brûler dans l'excès ! »
+            </p>
+            <p class="text-xs text-[#e6e9f0]/85 leading-relaxed">
+              Né d'un <strong>péché mortel</strong> (colère, luxure, orgueil, envie...), il agit par pulsion, cruauté et destruction. Il déteste l'ordre autant que le bien.
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#0d1017] border border-red-900/60 p-3 text-xs space-y-1">
+            <div><strong class="text-red-300">Origine :</strong> Failles Extérieures <em>(Outer Rifts / ex-Abysse)</em></div>
+            <div><strong class="text-red-300">Arme clé :</strong> <strong class="text-white">Fer froid (Cold Iron)</strong> + Sacré (<em>Holy</em>)</div>
+          </div>
+        </article>
+
+        <!-- Daemon -->
+        <article class="rounded-2xl bg-[#161b26] border border-emerald-700/60 p-5 flex flex-col justify-between gap-4 shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 text-xs font-bold uppercase tracking-wider">Daemon</span>
+              <span class="text-xs font-mono text-[#94a3b8]">Nihilisme &amp; Mort</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Le Dévoreur d'Âmes</h3>
+            <p class="text-sm text-emerald-200 italic font-medium">
+              « Je ne veux ni régner, ni torturer pour le plaisir : je veux que toute vie disparaisse à jamais. »
+            </p>
+            <p class="text-xs text-[#e6e9f0]/85 leading-relaxed">
+              Incarnation d'une <strong>façon de mourir</strong> (peste, famine, guerre, vieillesse...). Il chasse les âmes pour les <strong>dévorer et les anéantir</strong> définitivement.
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#0d1017] border border-emerald-900/60 p-3 text-xs space-y-1">
+            <div><strong class="text-emerald-300">Origine :</strong> Abaddon <em>(Les Quatre Cavaliers)</em></div>
+            <div><strong class="text-emerald-300">Arme clé :</strong> <strong class="text-white">Sacré (<em>Holy</em>) uniquement</strong> (ni fer froid, ni argent !)</div>
+          </div>
+        </article>
+
+        <!-- Diable -->
+        <article class="rounded-2xl bg-[#161b26] border border-amber-700/60 p-5 flex flex-col justify-between gap-4 shadow-lg">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-500/60 text-amber-300 text-xs font-bold uppercase tracking-wider">Diable (Devil)</span>
+              <span class="text-xs font-mono text-[#94a3b8]">Ordre &amp; Tyrannie</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Le Tyran Juriste</h3>
+            <p class="text-sm text-amber-200 italic font-medium">
+              « Signe en bas de la page. Ton âme m'appartient légalement, et le monde obéira à mon ordre. »
+            </p>
+            <p class="text-xs text-[#e6e9f0]/85 leading-relaxed">
+              Stratège froid, discipliné et procédurier. Il utilise la <strong>loi</strong>, la tentation et les <strong>contrats infernaux</strong> pour asservir plutôt que détruire.
+            </p>
+          </div>
+          <div class="rounded-xl bg-[#0d1017] border border-amber-900/60 p-3 text-xs space-y-1">
+            <div><strong class="text-amber-300">Origine :</strong> Les Enfers <em>(Hell — 9 Cercles d'Asmodée)</em></div>
+            <div><strong class="text-amber-300">Arme clé :</strong> <strong class="text-white">Argent (Silver)</strong> + Sacré (<em>Holy</em>)</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : PORTRAIT DÉTAILLÉ DES 3 FAMILLES -->
+    <section id="trois-familles" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">2. Portrait détaillé de chaque famille</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Cosmologie, hiérarchie, psychologie et exemples emblématiques du bestiaire Pathfinder 2e.</p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- FICHE DÉMON -->
+        <section class="rounded-2xl bg-[#161b26] border border-red-700/50 overflow-hidden shadow-xl">
+          <div class="bg-gradient-to-r from-red-950/80 via-[#1b1418] to-[#161b26] px-6 py-4 border-b border-red-800/40 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-red-300">A. Le Démon (Demon) — L'Enfant du Péché et du Chaos</h3>
+              <p class="text-xs text-[#94a3b8]">Ancien alignement : Chaotique Mauvais • Remaster : <span class="badge-trait">Fiend</span> <span class="badge-trait">Demon</span> <span class="badge-trait">Unholy</span></p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-red-700/60 text-xs font-mono text-red-300">Plan : Failles Extérieures (Outer Rifts)</span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs sm:text-sm">
+            <div class="lg:col-span-7 space-y-3 leading-relaxed">
+              <p>
+                Les <strong>Démons</strong> naissent dans les <strong>Failles Extérieures</strong> (anciennement l'<em>Abysse</em>), un gouffre infini et instable où les âmes mortelles les plus corrompues se mélangent à la matière chaotique du plan. Contrairement aux diables, ils ne forment pas un empire unifié : ils se déchirent sans cesse en hordes rivales dirigées par de puissants <strong>Seigneurs Démons</strong> (Lamashtu, Pazuzu, Deskari, Baphomet, Abraxas…).
+              </p>
+              <p>
+                <strong>Leur signature unique : le Péché.</strong> Chaque espèce de démon incarne un vice précis : la <em>Succube</em> incarne la Luxure, le <em>Vrock</em> la Colère, le <em>Dretch</em> la Paresse, la <em>Marilith</em> l'Orgueil, le <em>Brimorak</em> l'Incendie criminel… Ils veulent propager ce péché chez les mortels pour engendrer toujours plus de démons.
+              </p>
+              <div class="rounded-xl bg-red-950/25 border border-red-800/50 p-3.5 text-xs">
+                <strong class="text-red-300">Point faible fascinant en jeu — La Vulnérabilité de Péché (Sin Vulnerability) :</strong> dans PF2e, chaque démon possède une faille psychologique liée à l'opposé de son péché ! Par exemple, un acte de compassion sincère blesse un démon de la colère, ou un mortel qui refuse catégoriquement la séduction d'une succube lui inflige des dégâts mentaux.
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-2 text-xs">
+                <div class="font-bold text-red-300 uppercase tracking-wider text-[11px]">Carte d'identité PF2e</div>
+                <ul class="space-y-1.5 text-[#e6e9f0]/90">
+                  <li><strong class="text-white">Faiblesses :</strong> <span class="text-sky-300 font-semibold">Fer froid (Cold Iron)</span> + <span class="text-[#eab308] font-semibold">Holy</span> + <em>Sin Vulnerability</em></li>
+                  <li><strong class="text-white">Style de combat :</strong> brutal, agressif, imprévisible, charges et sorts destructeurs</li>
+                  <li><strong class="text-white">Point faible social :</strong> orgueilleux, impulsif, facile à provoquer ou diviser</li>
+                  <li><strong class="text-white">Relation avec les Diables :</strong> haine viscérale (les démons trouvent les diables « esclaves de leurs propres lois »)</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-1.5 text-xs">
+                <div class="font-bold text-white">Exemples emblématiques</div>
+                <div class="text-[#94a3b8]">
+                  <strong class="text-red-300">Quasit</strong> (Niv. 1, Paresse/Ruse) •
+                  <strong class="text-red-300">Dretch</strong> (Niv. 2, Paresse) •
+                  <strong class="text-red-300">Brimorak</strong> (Niv. 5, Incendie) •
+                  <strong class="text-red-300">Succube</strong> (Niv. 7, Luxure) •
+                  <strong class="text-red-300">Vrock</strong> (Niv. 9, Colère) •
+                  <strong class="text-red-300">Marilith</strong> (Niv. 17, Orgueil) •
+                  <strong class="text-red-300">Balor</strong> (Niv. 20, Fureur destructrice)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FICHE DAEMON -->
+        <section class="rounded-2xl bg-[#161b26] border border-emerald-700/50 overflow-hidden shadow-xl">
+          <div class="bg-gradient-to-r from-emerald-950/80 via-[#121c19] to-[#161b26] px-6 py-4 border-b border-emerald-800/40 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-emerald-300">B. Le Daemon — L'Agent de l'Apocalypse et du Néant</h3>
+              <p class="text-xs text-[#94a3b8]">Ancien alignement : Neutre Mauvais • Remaster : <span class="badge-trait">Fiend</span> <span class="badge-trait">Daemon</span> <span class="badge-trait">Unholy</span></p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-emerald-700/60 text-xs font-mono text-emerald-300">Plan : Abaddon</span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs sm:text-sm">
+            <div class="lg:col-span-7 space-y-3 leading-relaxed">
+              <p>
+                Les <strong>Daemons</strong> hantent les plaines désolées d'<strong>Abaddon</strong>, sous la coupe des <strong>Quatre Cavaliers de l'Apocalypse</strong> : <em>Charon</em> (la Mort), <em>Apollyon</em> (la Pestilence), <em>Szuriel</em> (la Guerre) et <em>Trelmarixian</em> (la Famine). Alors que les démons adorent le chaos et les diables adorent la tyrannie, les daemons se moquent totalement de la politique : ils haïssent la <strong>vie elle-même</strong>.
+              </p>
+              <p>
+                <strong>Leur signature unique : la Mort et la consommation d'âmes.</strong> Chaque espèce de daemon correspond à une manière de mourir (maladie, famine, naufrage, trahison, guerre, vieillesse…). Là où un diable veut <em>utiliser</em> une âme et un démon la <em>corrompre</em>, un daemon veut la <strong>manger</strong> (souvent en l'enfermant dans une <em>gemme d'âme</em>) pour la détruire définitivement et la retirer du Cycle des Âmes.
+              </p>
+              <div class="rounded-xl bg-emerald-950/25 border border-emerald-800/50 p-3.5 text-xs">
+                <strong class="text-emerald-300">Pourquoi même les autres Fiélons les craignent :</strong> les démons et les diables ont besoin que les mortels continuent de vivre et de pécher pour renouveler leurs armées. Les daemons veulent <strong>éteindre la lumière partout</strong> — y compris en dévorant les âmes destinées aux Enfers ou aux Failles Extérieures !
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-2 text-xs">
+                <div class="font-bold text-emerald-300 uppercase tracking-wider text-[11px]">Carte d'identité PF2e</div>
+                <ul class="space-y-1.5 text-[#e6e9f0]/90">
+                  <li><strong class="text-white">Faiblesses :</strong> <span class="text-[#eab308] font-semibold">Holy</span> — <strong class="text-emerald-300">aucune faiblesse métal standard</strong> (ni fer froid, ni argent !)</li>
+                  <li><strong class="text-white">Immunités typiques :</strong> effets de <strong class="text-white">Mort (Death)</strong>, Maladie, Poison ; souvent résistance/immunité Acide</li>
+                  <li><strong class="text-white">Style de combat :</strong> prédateur patient, maladies, poisons, drain de vie, chasse les PJ à terre (<em>Dying</em>)</li>
+                  <li><strong class="text-white">Piège classique :</strong> acheter des armes en argent ou fer froid ne sert à rien contre eux</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-1.5 text-xs">
+                <div class="font-bold text-white">Exemples emblématiques</div>
+                <div class="text-[#94a3b8]">
+                  <strong class="text-emerald-300">Cacodaemon</strong> (Niv. 1, avale les âmes en gemmes) •
+                  <strong class="text-emerald-300">Ceustodaemon</strong> (Niv. 6, gardien lié) •
+                  <strong class="text-emerald-300">Leukodaemon</strong> (Niv. 9, Pestilence) •
+                  <strong class="text-emerald-300">Meladaemon</strong> (Niv. 11, Famine) •
+                  <strong class="text-emerald-300">Astradaemon</strong> (Niv. 16, Mort cosmique) •
+                  <strong class="text-emerald-300">Olethrodaemon</strong> (Niv. 20, Apocalypse)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FICHE DIABLE -->
+        <section class="rounded-2xl bg-[#161b26] border border-amber-700/50 overflow-hidden shadow-xl">
+          <div class="bg-gradient-to-r from-amber-950/80 via-[#1c1711] to-[#161b26] px-6 py-4 border-b border-amber-800/40 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-amber-300">C. Le Diable (Devil) — Le Stratège Infernal et le Contrat</h3>
+              <p class="text-xs text-[#94a3b8]">Ancien alignement : Loyal Mauvais • Remaster : <span class="badge-trait">Fiend</span> <span class="badge-trait">Devil</span> <span class="badge-trait">Unholy</span></p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-amber-700/60 text-xs font-mono text-amber-300">Plan : Les Enfers (Hell — 9 Cercles)</span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs sm:text-sm">
+            <div class="lg:col-span-7 space-y-3 leading-relaxed">
+              <p>
+                Les <strong>Diables</strong> règnent sur les <strong>Neuf Cercles des Enfers</strong> sous l'autorité absolue du dieu <strong>Asmodée</strong> et de ses Archidiables (Barbatos, Dispater, Mammon, Méphistophélès…). C'est une société militaire et bureaucratique impitoyable : chaque diable connaît son rang exact, obéit à ses supérieurs et complote légalement pour monter en grade.
+              </p>
+              <p>
+                <strong>Leur signature unique : le Contrat Infernal.</strong> Un diable respecte toujours la <em>lettre</em> de ses engagements — jamais l'esprit. Il adore offrir pouvoir, richesse ou sauvetage à un mortel désespéré contre une clause en petits caractères qui livre son âme (ou celle de ses proches) aux Enfers.
+              </p>
+              <div class="rounded-xl bg-amber-950/25 border border-amber-800/50 p-3.5 text-xs">
+                <strong class="text-amber-300">Particularité tactique redoutable :</strong> la quasi-totalité des diables possèdent la <strong>Vision dans le noir supérieure (Greater Darkvision)</strong> et l'<strong>Immunité au Feu</strong>. Un diable adore lancer <em>Darkness</em> (rang 4) pour aveugler même les PJ ayant <em>Darkvision</em> classique, puis les massacrer au milieu des flammes !
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-2 text-xs">
+                <div class="font-bold text-amber-300 uppercase tracking-wider text-[11px]">Carte d'identité PF2e</div>
+                <ul class="space-y-1.5 text-[#e6e9f0]/90">
+                  <li><strong class="text-white">Faiblesses / Contre :</strong> <span class="text-[#eab308] font-semibold">Holy</span> + <span class="text-slate-200 font-semibold">Argent (Silver)</span> qui perce leur résistance physique</li>
+                  <li><strong class="text-white">Immunités &amp; Sens :</strong> <strong class="text-white">Immunité Feu</strong>, résistance Poison, <strong class="text-white">Greater Darkvision</strong></li>
+                  <li><strong class="text-white">Style de combat :</strong> tactique coordonnée, formations, zones de feu et ténèbres magiques</li>
+                  <li><strong class="text-white">Levier social :</strong> on peut <em>négocier</em> avec un diable… si l'on lit chaque virgule du pacte</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 space-y-1.5 text-xs">
+                <div class="font-bold text-white">Exemples emblématiques</div>
+                <div class="text-[#94a3b8]">
+                  <strong class="text-amber-300">Imp / Diablotin</strong> (Niv. 1, tentateur) •
+                  <strong class="text-amber-300">Barbazu</strong> (Niv. 5, soldat barbu) •
+                  <strong class="text-amber-300">Erinye</strong> (Niv. 8, archère vengeresse) •
+                  <strong class="text-amber-300">Osyluth</strong> (Niv. 9, inquisiteur) •
+                  <strong class="text-amber-300">Phistophilus</strong> (Niv. 10, Diable des contrats) •
+                  <strong class="text-amber-300">Pit Fiend</strong> (Niv. 20, général infernal)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : TABLEAU COMPARATIF CÔTE À CÔTE -->
+    <section id="tableau-comparatif" class="scroll-mt-24 space-y-5">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">3. Tableau comparatif face à face</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Toutes les différences cosmologiques, narratives et mécaniques en un seul coup d'œil.</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-[#283044] bg-[#161b26] shadow-xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#0a0d13] border-b border-[#283044] text-[11px] uppercase tracking-wider">
+              <th class="p-3.5 text-[#94a3b8] w-48">Critère</th>
+              <th class="p-3.5 text-red-300">Démon (Demon)</th>
+              <th class="p-3.5 text-emerald-300">Daemon</th>
+              <th class="p-3.5 text-amber-300">Diable (Devil)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#283044]/80">
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Plan d'origine</td>
+              <td class="p-3.5">Failles Extérieures <em>(Outer Rifts / ex-Abysse)</em></td>
+              <td class="p-3.5">Abaddon</td>
+              <td class="p-3.5">Les Enfers <em>(Hell, 9 Cercles)</em></td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Ancien alignement</td>
+              <td class="p-3.5">Chaotique Mauvais (CM)</td>
+              <td class="p-3.5">Neutre Mauvais (NM)</td>
+              <td class="p-3.5">Loyal Mauvais (LM)</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Dirigeants</td>
+              <td class="p-3.5">Seigneurs Démons rivaux (Lamashtu, Deskari, Pazuzu…)</td>
+              <td class="p-3.5">Les 4 Cavaliers de l'Apocalypse (Charon, Apollyon, Szuriel, Trelmarixian)</td>
+              <td class="p-3.5">Asmodée &amp; les Archidiables</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Thème central</td>
+              <td class="p-3.5"><strong class="text-red-300">Péché</strong>, chaos, excès, destruction</td>
+              <td class="p-3.5"><strong class="text-emerald-300">Mort</strong>, nihilisme, extinction, fléaux</td>
+              <td class="p-3.5"><strong class="text-amber-300">Tyrannie</strong>, loi détournée, contrats</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Que fait-il d'une âme ?</td>
+              <td class="p-3.5">La <strong>corrompt</strong> par le péché pour en faire un démon</td>
+              <td class="p-3.5">La <strong>dévore</strong> (souvent en gemme d'âme) et l'anéantit</td>
+              <td class="p-3.5">L'<strong>achète par contrat</strong> pour l'asservir aux Enfers</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Métal efficace (PF2e)</td>
+              <td class="p-3.5"><strong class="text-sky-300">Fer froid (Cold Iron)</strong> (Faiblesse)</td>
+              <td class="p-3.5"><strong class="text-emerald-300">Aucun métal spécial</strong></td>
+              <td class="p-3.5"><strong class="text-slate-200">Argent (Silver)</strong> (Perce la résistance physique)</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Sanctification (Remaster)</td>
+              <td class="p-3.5">Trait <span class="badge-trait">Unholy</span> • Faiblesse <strong class="text-[#eab308]">Holy</strong></td>
+              <td class="p-3.5">Trait <span class="badge-trait">Unholy</span> • Faiblesse <strong class="text-[#eab308]">Holy</strong></td>
+              <td class="p-3.5">Trait <span class="badge-trait">Unholy</span> • Faiblesse <strong class="text-[#eab308]">Holy</strong></td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Particularité mécanique</td>
+              <td class="p-3.5"><strong>Sin Vulnerability</strong> (vulnérable à la vertu opposée à son péché)</td>
+              <td class="p-3.5">Immunités <strong>Mort / Maladie / Poison</strong>, effets d'âme</td>
+              <td class="p-3.5"><strong>Immunité Feu</strong> + <strong>Greater Darkvision</strong></td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Peut-on négocier ?</td>
+              <td class="p-3.5">Très risqué : trahira dès qu'il s'ennuie ou a l'avantage</td>
+              <td class="p-3.5">Quasi impossible : veut ta mort à terme quoi qu'il arrive</td>
+              <td class="p-3.5">Oui ! Tiendra sa parole <em>à la lettre</em>, mais avec un piège</td>
+            </tr>
+            <tr class="hover:bg-[#1e2536]/40 transition">
+              <td class="p-3.5 font-bold text-white">Analogie rapide</td>
+              <td class="p-3.5">Un chef de gang fou furieux qui veut tout casser</td>
+              <td class="p-3.5">Un virus mortel qui veut éradiquer toute l'espèce</td>
+              <td class="p-3.5">Un avocat-dictateur qui te fait signer ta propre ruine</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : EXEMPLE CONCRET DU VILLAGE -->
+    <section id="exemple-village" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">4. Même village, trois fiélons différents</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Imagine un petit village prospère au bord d'une forêt. Voici ce qui se passe selon le fiélon qui s'y infiltre.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm">
+        <div class="rounded-2xl bg-[#161b26] border border-red-700/50 p-5 space-y-3">
+          <div class="font-serif text-lg font-bold text-red-300">Si c'est un Démon…</div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            Il attise la jalousie entre voisins, pousse le forgeron à la rage meurtrière, transforme la taverne en lieu de débauche sanglante, puis finit par <strong>mettre le feu au village</strong> juste pour le plaisir d'entendre les cris.
+          </p>
+          <div class="text-[11px] font-mono text-red-300/90 border-t border-red-900/50 pt-2.5">
+            Objectif : chaos, péché débridé et carnage.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#161b26] border border-emerald-700/50 p-5 space-y-3">
+          <div class="font-serif text-lg font-bold text-emerald-300">Si c'est un Daemon…</div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            Il empoisonne discrètement le puits avec une peste lente et brûle les greniers à blé. Quand les villageois meurent de faim et de fièvre un par un, il <strong>récolte leurs âmes</strong> dans des gemmes jusqu'à ce qu'il ne reste plus qu'un village fantôme silencieux.
+          </p>
+          <div class="text-[11px] font-mono text-emerald-300/90 border-t border-emerald-900/50 pt-2.5">
+            Objectif : extinction totale et festin d'âmes.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#161b26] border border-amber-700/50 p-5 space-y-3">
+          <div class="font-serif text-lg font-bold text-amber-300">Si c'est un Diable…</div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed">
+            Il arrive déguisé en riche magistrat. Il « sauve » le village d'une famine grâce à un prêt miraculeux… contre un contrat signé par le maire. Deux ans plus tard, le village est <strong>prospère mais totalement asservi</strong>, ses lois sont cruelles et les âmes des habitants appartiennent aux Enfers.
+          </p>
+          <div class="text-[11px] font-mono text-amber-300/90 border-t border-amber-900/50 pt-2.5">
+            Objectif : contrôle durable et moisson légale d'âmes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : RÈGLES PF2E REMASTER & RAPPEL TACTIQUE -->
+    <section id="tactique-pf2e" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-[#283044] pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">5. Mémo Tactique &amp; Règles Pathfinder 2e Remaster</h2>
+        <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Ce que les joueurs (via <em>Recall Knowledge</em>) et le MJ doivent savoir dès que l'initiative tombe.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs sm:text-sm">
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+          <h3 class="font-serif text-base font-bold text-white">Ce qui change avec le Remaster (Player Core / Monster Core)</h3>
+          <ul class="space-y-2.5 text-xs leading-relaxed text-[#e6e9f0]/90">
+            <li>
+              <strong class="text-[#eab308]">1. Fin des alignements CM / NM / LM :</strong> les dégâts d'alignement (<em>Good damage</em>) ont disparu. Ils sont remplacés par les <strong>dégâts d'Esprit (Spirit)</strong> associés à la <strong>Sanctification</strong> (<span class="badge-trait">Holy</span> vs <span class="badge-trait">Unholy</span>). Les trois familles portent toutes <span class="badge-trait">Unholy</span> et subissent la <strong>Faiblesse Holy</strong> face aux prêtres, champions ou sorts sanctifiés <em>Holy</em> (comme <em>Divine Lance</em> ou <em>Divine Wrath</em>).
+            </li>
+            <li>
+              <strong class="text-red-300">2. Renommage de l'Abysse :</strong> dans le Remaster, le plan natal des Démons ne s'appelle plus l'<em>Abysse</em> mais les <strong>Failles Extérieures (Outer Rifts)</strong>.
+            </li>
+            <li>
+              <strong class="text-sky-300">3. Compétence d'identification :</strong> pour les trois familles, <strong>Se souvenir (Recall Knowledge)</strong> utilise <span class="badge-skill">Religion</span> (ou une Connaissance spécialisée comme <em>Fiend Lore</em> / <em>Hell Lore</em> / <em>Abaddon Lore</em>).
+            </li>
+            <li>
+              <strong class="text-emerald-300">4. Mémo rapide des métaux :</strong>
+              <span class="font-mono text-white">Démon = Fer froid</span> •
+              <span class="font-mono text-white">Diable = Argent</span> •
+              <span class="font-mono text-white">Daemon = aucun métal (miser sur Holy !)</span>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#161b26] border border-[#d4af37]/40 rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#d4af37]">Et les autres Fiélons de Pathfinder ?</h3>
+          <p class="text-xs text-[#94a3b8] leading-relaxed">
+            Démons, Daemons et Diables forment le « trio majeur », mais le multivers de Golarion abrite d'autres familles de fiélons plus rares :
+          </p>
+          <ul class="space-y-2 text-xs text-[#e6e9f0]/90">
+            <li><strong class="text-purple-300">Qlippoths :</strong> horreurs primordiales des Failles Extérieures, antérieures aux démons (qui les ont chassés).</li>
+            <li><strong class="text-rose-300">Velstracs (ex-Kytons) :</strong> chirurgiens des chaînes et de la douleur du Plan des Ombres (<em>Netherworld</em>).</li>
+            <li><strong class="text-amber-300">Divs :</strong> esprits corrupteurs nés de génies déchus, obsédés par la destruction de tout ce que les mortels bâtissent.</li>
+            <li><strong class="text-sky-300">Asuras &amp; Rakshasas :</strong> incarnations d'erreurs divines (Asuras) et esprits réincarnés hédonistes et manipulateurs (Rakshasas).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : MINI-QUIZ INTERACTIF -->
+    <section id="quiz-interactif" class="scroll-mt-24 space-y-5 no-print">
+      <div class="border-b border-[#283044] pb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">6. Teste-toi : quel fiélon as-tu en face ?</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">6 indices tirés de situations de table. Clique sur la bonne famille pour vérifier immédiatement.</p>
+        </div>
+        <div id="quizScoreBadge" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/50 text-xs font-mono text-[#eab308]">
+          Score : 0 / 6
+        </div>
+      </div>
+
+      <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="flex justify-end">
+        <button id="quizResetBtn" class="px-3.5 py-2 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-[#e6e9f0] hover:text-[#eab308] transition">
+          ↺ Réinitialiser le quiz
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#283044] bg-[#0a0d13] mt-12 py-6 text-center text-xs text-[#94a3b8] no-print">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
+      <span>Pathfinder 2e Remaster Compendium — Guide comparatif Démon / Daemon / Diable</span>
+      <div class="flex flex-wrap gap-3">
+        <a href="./guide_bestiary_pf2e.html" class="text-red-300 hover:underline">Bestiaire</a>
+        <a href="./guide_traits_pf2e.html" class="text-amber-300 hover:underline">561 Traits</a>
+        <a href="./guide_nouveau_mj_pf2e.html" class="text-[#eab308] hover:underline">Guide du Nouveau MJ</a>
+        <a href="./dictionnaire_mj_pf2e.html" class="text-purple-300 hover:underline">Dictionnaire MJ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/pf2e-core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const QUESTIONS = [
+        {
+          id: 1,
+          clue: "La créature te propose de sauver ton compagnon mourant sur-le-champ, à condition de signer un parchemin rédigé avec une précision juridique extrême.",
+          answer: "diable",
+          explanation: "Diable (Devil) : maître des contrats infernaux. Il tiendra sa parole à la lettre, mais le contrat cache toujours un piège qui finira par te coûter ton âme ou ta liberté."
+        },
+        {
+          id: 2,
+          clue: "Ton arme en argent et ton arme en fer froid ne déclenchent aucune faiblesse. En revanche, la créature est immunisée au poison et aux effets de mort, et tente d'avaler l'âme d'un PNJ tombé au combat.",
+          answer: "daemon",
+          explanation: "Daemon : il n'a pas de faiblesse standard au fer froid ou à l'argent, porte souvent des immunités Poison/Mort et dévore les âmes (ex. Cacodaemon)."
+        },
+        {
+          id: 3,
+          clue: "Quand le paladin refuse sereinement sa tentation et lui répond avec bienveillance, la créature hurle de douleur mentale — et ta lame en fer froid lui inflige des dégâts supplémentaires.",
+          answer: "demon",
+          explanation: "Démon (Demon) : vulnérable au Fer froid (Cold Iron), aux dégâts Holy et surtout à sa Vulnérabilité de Péché (Sin Vulnerability)."
+        },
+        {
+          id: 4,
+          clue: "Le combat se déroule dans une zone de Darkness de rang 4 : même les nains et les elfes à vision dans le noir sont aveuglés, mais l'ennemi voit parfaitement et traverse les flammes sans une brûlure.",
+          answer: "diable",
+          explanation: "Diable (Devil) : combinaison signature des Enfers — Greater Darkvision + Immunité au Feu + discipline tactique."
+        },
+        {
+          id: 5,
+          clue: "Cette entité sert l'un des Quatre Cavaliers de l'Apocalypse et veut répandre une famine absolue pour qu'il ne reste plus aucun être vivant dans la région.",
+          answer: "daemon",
+          explanation: "Daemon : serviteur d'Abaddon et des Quatre Cavaliers (Mort, Pestilence, Guerre, Famine), motivé par le nihilisme et l'extinction totale."
+        },
+        {
+          id: 6,
+          clue: "L'ennemi vient des Failles Extérieures (ex-Abysse), obéit à un Seigneur Démon, se bat avec une fureur imprévisible et n'hésite pas à sacrifier ses propres alliés dans un accès de colère.",
+          answer: "demon",
+          explanation: "Démon (Demon) : créature chaotique des Failles Extérieures, née du péché et gouvernée par la force brute et ses pulsions."
+        }
+      ];
+
+      const CHOICES = [
+        { key: "demon", label: "Démon", activeCls: "bg-red-950/80 border-red-400 text-red-200" },
+        { key: "daemon", label: "Daemon", activeCls: "bg-emerald-950/80 border-emerald-400 text-emerald-200" },
+        { key: "diable", label: "Diable", activeCls: "bg-amber-950/80 border-amber-400 text-amber-200" }
+      ];
+
+      const container = document.getElementById("quizContainer");
+      const scoreBadge = document.getElementById("quizScoreBadge");
+      const resetBtn = document.getElementById("quizResetBtn");
+      const state = {};
+
+      function updateScore() {
+        let correct = 0;
+        let answered = 0;
+        QUESTIONS.forEach(q => {
+          if (state[q.id]) {
+            answered += 1;
+            if (state[q.id] === q.answer) correct += 1;
+          }
+        });
+        scoreBadge.textContent = "Score : " + correct + " / " + QUESTIONS.length + (answered ? " (" + answered + " répondu" + (answered > 1 ? "s" : "") + ")" : "");
+      }
+
+      function renderQuiz() {
+        container.innerHTML = "";
+        QUESTIONS.forEach(q => {
+          const picked = state[q.id];
+          const card = document.createElement("div");
+          card.className = "rounded-2xl bg-[#161b26] border border-[#283044] p-5 flex flex-col justify-between gap-4";
+
+          const top = document.createElement("div");
+          top.className = "space-y-3";
+          top.innerHTML =
+            '<div class="text-[11px] font-mono uppercase tracking-wider text-[#94a3b8]">Cas #' + q.id + '</div>' +
+            '<p class="text-xs sm:text-sm text-[#e6e9f0] leading-relaxed">' + q.clue + '</p>';
+
+          const btns = document.createElement("div");
+          btns.className = "flex flex-wrap gap-2";
+
+          CHOICES.forEach(c => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isPicked = picked === c.key;
+            btn.className = "px-3 py-1.5 rounded-lg border text-xs font-semibold transition " +
+              (isPicked ? c.activeCls : "bg-[#0d1017] border-[#283044] text-[#e6e9f0] hover:border-[#d4af37]");
+            btn.textContent = c.label;
+            btn.addEventListener("click", () => {
+              state[q.id] = c.key;
+              renderQuiz();
+            });
+            btns.appendChild(btn);
+          });
+
+          top.appendChild(btns);
+          card.appendChild(top);
+
+          if (picked) {
+            const ok = picked === q.answer;
+            const fb = document.createElement("div");
+            fb.className = "rounded-xl p-3 text-xs leading-relaxed border " +
+              (ok
+                ? "bg-emerald-950/35 border-emerald-600/60 text-emerald-200"
+                : "bg-red-950/35 border-red-600/60 text-red-200");
+            fb.innerHTML =
+              '<strong class="block mb-1">' + (ok ? "✓ Exact !" : "✗ Pas tout à fait !") + '</strong>' +
+              '<span class="text-[#e6e9f0]/90">' + q.explanation + '</span>';
+            card.appendChild(fb);
+          }
+
+          container.appendChild(card);
+        });
+        updateScore();
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          Object.keys(state).forEach(k => delete state[k]);
+          renderQuiz();
+        });
+      }
+
+      const printBtn = document.getElementById("printFiendsBtn");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
