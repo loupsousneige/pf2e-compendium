@@ -114,6 +114,16 @@ h1{
   margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
   font-size:clamp(1.6rem,3.3vw,2.2rem); font-weight:800; color:var(--ink-strong);
 }
+.name-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 4px}
+.name-input{
+  font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.45rem,3vw,2.05rem); font-weight:800; color:var(--ink-strong);
+  background:transparent; border:none; border-bottom:2px dashed var(--gold-border);
+  border-radius:4px 4px 0 0; padding:2px 8px 2px 0; min-width:210px; width:min(100%, 420px);
+  transition:.15s;
+}
+.name-input::placeholder{color:var(--mute); opacity:.72; font-weight:600; font-size:clamp(1rem,2vw,1.28rem)}
+.name-input:focus{outline:none; border-bottom-style:solid; border-bottom-color:var(--gold); background:var(--card-alt); padding-left:6px}
 .hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
 .hero-bio{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:780px; line-height:1.55}
 
@@ -275,6 +285,8 @@ tr:last-child td{border-bottom:none}
     box-shadow:none !important; break-inside:avoid;
   }
   h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .name-input{color:#000 !important; background:transparent !important; border-bottom:1.5px solid #555 !important; width:100% !important}
+  .name-input::placeholder{color:transparent !important}
   .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
   .hero-sub,.hero-bio,.stat-lbl,.stat-sub,.entry-desc,td,th{color:#222 !important}
   th{background:#f3f3f3 !important}
@@ -286,7 +298,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "wizard-2", "buildIdx": 2, "classId": "wizard", "className": "Wizard", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=39", "sourceBook": "Player Core 1", "tradition": "Arcane", "name": "Aldous the Prepared", "level": 3, "role": "Controller", "subclass": "School of Civic Wizardry + Spell Substitution Thesis", "ancestry": "Human (Versatile)", "bg": "Artisan / Architect", "keyAttr": "Int", "attrs": {"Str": "+0", "Dex": "+3", "Con": "+2", "Int": "+4", "Wis": "+0", "Cha": "+0"}, "attrNote": "9 boosts: Human (+Int, +Dex) + Artisan (+Int, +Con) + Class (+Int) + 4 Free (+Int, +Dex, +Dex, +Con).", "hp": "35 HP", "hpNum": 35, "hpFormula": "8 Human + 3×(6 Cl. + 2 Con) + 3 Tough.", "ac": "18", "acFormula": "Explorer's Clothing (+1 Mystic Armor = AC 19): 10 +3 Dex +5 T", "perc": "+5", "percRank": "T", "percFormula": "Wis +0 + T +5", "speed": "25 ft", "dc": "DC 19", "dcFormula": "10 + Int +4 + T +5", "saves": {"Fort": {"val": "+7", "rank": "T"}, "Ref": {"val": "+8", "rank": "T"}, "Will": {"val": "+7", "rank": "E"}}, "savesNote": "Fort (Con +2 + T +5), Ref (Dex +3 + T +5), Will (Wis +0 + E +7)", "attacks": [{"name": "Grease / Web / Mist (Rank 1–2 Battlefield Control)", "bonus": "DC 19", "traits": ["Arcane"], "dmg": "Terrain control (DC 19): immobilizes, trips, or blinds enemy lines!"}, {"name": "Electric Arc / Telekinetic Projectile (Rank 2)", "bonus": "DC 19", "traits": ["Arcane"], "dmg": "3d4 electricity (2 targets, DC 19) or 3d6 (+9)"}], "skills": [{"name": "Arcana", "mod": "+11", "rank": "E", "item": 0}, {"name": "Crafting", "mod": "+9", "rank": "T", "item": 0}, {"name": "Society", "mod": "+9", "rank": "T", "item": 0}, {"name": "Occultism", "mod": "+9", "rank": "T", "item": 0}], "feats": [{"label": "Spell Substitution (10-min Swap!)", "url": "https://2e.aonprd.com/Search.aspx?q=Spell+Substitution"}, {"label": "Counterspell", "url": "https://2e.aonprd.com/Search.aspx?q=Counterspell"}, {"label": "Toughness (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Toughness"}], "gear": "18-spell utility & control Spellbook (Dispel Magic, Invisibility, Web, Grease, Translate, See the Unseen).", "why": "The <strong>Spell Substitution Thesis</strong> removes the prepared caster's biggest headache: by spending <strong>10 minutes</strong> out of combat (while allies Treat Wounds and Refocus), Aldous swaps any prepared spell for another spell from his spellbook!", "turn": "<span class='pf-act'>[2]</span> Rank 2 <em>Web</em> (10-ft burst difficult terrain that immobilizes foes, Athletics/Reflex DC 19) → <span class='pf-act'>[1]</span> <em>Shield</em> (+1 AC).", "sources": [{"label": "Class: Wizard", "url": "https://2e.aonprd.com/Classes.aspx?ID=39"}, {"label": "Subclass: School of Civic Wizardry", "url": "https://2e.aonprd.com/Search.aspx?q=School+of+Civic+Wizardry"}, {"label": "Ancestry: Human", "url": "https://2e.aonprd.com/Search.aspx?q=Human"}], "bio": "Aldous is a meticulous, spectacles-wearing human architect-mage carrying drafting compasses, chalk, and a brass-bound grimoire packed with structural geometry and utility incantations. Never caught off guard by a locked vault, collapsed bridge, or elemental puzzle, he can literally sit down for ten minutes mid-dungeon via Spell Substitution to rewrite his prepared spells for the exact obstacle ahead.", "tactics": "In combat, reshape the room to favor your team: drop Grease or Mist to split ranged attackers, cast Laughing Fit or Fear on heavy hitters, and sustain Floating Flame or Electric Arc (3d4) while conserving slots. Between fights, exploit Spell Substitution (swap ANY prepared spell in just 10 minutes!) so you always carry the exact niche silver bullet (Dispel Magic, Knock, Water Breathing, Fly) when needed!", "strengths": "Unmatched problem-solving flexibility via Spell Substitution (zero wasted niche preparations!), strong Crafting (+9) & Society (+9), and solid 35 HP with Toughness.", "weaknesses": "Slightly fewer top-rank blast slots than a Spell Blending Wizard; unarmored AC (18) and Trained Fortitude (+7) require careful cover usage.", "exploration": "Use Investigate (Arcana +11, Crafting +9) to analyze dungeon architecture and hazards, and take 10-minute Spell Substitution breaks whenever the party hits an obstacle.", "progression": "Expand your spellbook aggressively with utility scrolls (Knock, Resist Energy, Dispel Magic, Gust of Wind) and grab a Staff of Conjuration/Abjuration.", "clsFr": "Magicien", "roleFr": "Contrôleur", "roleEn": "Controller", "traditionFr": "Arcanique", "file": "02-magicien-aldous-the-prepared.html", "optional": false, "resources": {"focus": 1, "r1": 3, "r2": 2}};
+const B = {"id": "wizard-2", "buildIdx": 2, "classId": "wizard", "className": "Wizard", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=39", "sourceBook": "Player Core 1", "tradition": "Arcane", "name": "Aldous the Prepared", "level": 3, "role": "Controller", "subclass": "School of Civic Wizardry + Spell Substitution Thesis", "ancestry": "Human (Versatile)", "bg": "Artisan / Architect", "keyAttr": "Int", "attrs": {"Str": "+0", "Dex": "+3", "Con": "+2", "Int": "+4", "Wis": "+0", "Cha": "+0"}, "attrNote": "9 boosts: Human (+Int, +Dex) + Artisan (+Int, +Con) + Class (+Int) + 4 Free (+Int, +Dex, +Dex, +Con).", "hp": "35 HP", "hpNum": 35, "hpFormula": "8 Human + 3×(6 Cl. + 2 Con) + 3 Tough.", "ac": "18", "acFormula": "Explorer's Clothing (+1 Mystic Armor = AC 19): 10 +3 Dex +5 T", "perc": "+5", "percRank": "T", "percFormula": "Wis +0 + T +5", "speed": "25 ft", "dc": "DC 19", "dcFormula": "10 + Int +4 + T +5", "saves": {"Fort": {"val": "+7", "rank": "T"}, "Ref": {"val": "+8", "rank": "T"}, "Will": {"val": "+7", "rank": "E"}}, "savesNote": "Fort (Con +2 + T +5), Ref (Dex +3 + T +5), Will (Wis +0 + E +7)", "attacks": [{"name": "Grease / Web / Mist (Rank 1–2 Battlefield Control)", "bonus": "DC 19", "traits": ["Arcane"], "dmg": "Terrain control (DC 19): immobilizes, trips, or blinds enemy lines!"}, {"name": "Electric Arc / Telekinetic Projectile (Rank 2)", "bonus": "DC 19", "traits": ["Arcane"], "dmg": "3d4 electricity (2 targets, DC 19) or 3d6 (+9)"}], "skills": [{"name": "Arcana", "mod": "+11", "rank": "E", "item": 0}, {"name": "Crafting", "mod": "+9", "rank": "T", "item": 0}, {"name": "Society", "mod": "+9", "rank": "T", "item": 0}, {"name": "Occultism", "mod": "+9", "rank": "T", "item": 0}], "feats": [{"label": "Spell Substitution (10-min Swap!)", "url": "https://2e.aonprd.com/Search.aspx?q=Spell+Substitution"}, {"label": "Counterspell", "url": "https://2e.aonprd.com/Search.aspx?q=Counterspell"}, {"label": "Toughness (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Toughness"}], "gear": "18-spell utility & control Spellbook (Dispel Magic, Invisibility, Web, Grease, Translate, See the Unseen).", "why": "The <strong>Spell Substitution Thesis</strong> removes the prepared caster's biggest headache: by spending <strong>10 minutes</strong> out of combat (while allies Treat Wounds and Refocus), Aldous swaps any prepared spell for another spell from his spellbook!", "turn": "<span class='pf-act'>[2]</span> Rank 2 <em>Web</em> (10-ft burst difficult terrain that immobilizes foes, Athletics/Reflex DC 19) → <span class='pf-act'>[1]</span> <em>Shield</em> (+1 AC).", "sources": [{"label": "Class: Wizard", "url": "https://2e.aonprd.com/Classes.aspx?ID=39"}, {"label": "Subclass: School of Civic Wizardry", "url": "https://2e.aonprd.com/Search.aspx?q=School+of+Civic+Wizardry"}, {"label": "Ancestry: Human", "url": "https://2e.aonprd.com/Search.aspx?q=Human"}], "bio": "Aldous is a meticulous, spectacles-wearing human architect-mage carrying drafting compasses, chalk, and a brass-bound grimoire packed with structural geometry and utility incantations. Never caught off guard by a locked vault, collapsed bridge, or elemental puzzle, he can literally sit down for ten minutes mid-dungeon via Spell Substitution to rewrite his prepared spells for the exact obstacle ahead.", "tactics": "In combat, reshape the room to favor your team: drop Grease or Mist to split ranged attackers, cast Laughing Fit or Fear on heavy hitters, and sustain Floating Flame or Electric Arc (3d4) while conserving slots. Between fights, exploit Spell Substitution (swap ANY prepared spell in just 10 minutes!) so you always carry the exact niche silver bullet (Dispel Magic, Knock, Water Breathing, Fly) when needed!", "strengths": "Unmatched problem-solving flexibility via Spell Substitution (zero wasted niche preparations!), strong Crafting (+9) & Society (+9), and solid 35 HP with Toughness.", "weaknesses": "Slightly fewer top-rank blast slots than a Spell Blending Wizard; unarmored AC (18) and Trained Fortitude (+7) require careful cover usage.", "exploration": "Use Investigate (Arcana +11, Crafting +9) to analyze dungeon architecture and hazards, and take 10-minute Spell Substitution breaks whenever the party hits an obstacle.", "progression": "Expand your spellbook aggressively with utility scrolls (Knock, Resist Energy, Dispel Magic, Gust of Wind) and grab a Staff of Conjuration/Abjuration.", "fr": {"acFormula": "Vêtements d'explorateur (+1 Armure mystique = CA 19) : 10 +3 Dex +5 Q", "ancestry": "Humain (Polyvalent)", "attacks": [{"dmg": "Contrôle de terrain (DD 19) : immobilise, fait tomber ou aveugle les lignes ennemies !", "name": "Graisse / Toile d'araignée / Brume (Contrôle de terrain Rangs 1–2)"}, {"dmg": "3d4 électricité (2 cibles, DD 19) ou 3d6 (+9)", "name": "Arc électrique / Projectile télékinétique (Rang 2)"}], "attrNote": "9 primes : Humain (+Int, +Dex) + Artisan (+Int, +Con) + Classe (+Int) + 4 libres (+Int, +Dex, +Dex, +Con).", "bg": "Artisan / Architecte", "bio": "Aldous est un mage-architecte humain méticuleux à lunettes, équipé de compas de dessin, de craie et d'un grimoire relié de laiton rempli de géométrie structurelle et d'incantations utilitaires. Jamais pris au dépourvu par un coffre verrouillé, un pont effondré ou une énigme élémentaire, il peut littéralement s'asseoir dix minutes au milieu d'un donjon grâce à la Substitution de sorts afin de réécrire ses sorts préparés pour l'obstacle précis qui se dresse devant lui.", "dcFormula": "10 + Int +4 + Q +5", "exploration": "Utilise Enquêter (Arcanes +11, Artisanat +9) pour analyser l'architecture des donjons et les dangers, et prend des pauses de 10 minutes de Substitution de sorts dès que le groupe rencontre un obstacle.", "gear": "Grimoire utilitaire et de contrôle de 18 sorts (Dissipation de la magie, Invisibilité, Toile d'araignée, Graisse, Traduction, Voir l'invisible).", "hpFormula": "8 Humain + 3×(6 Cl. + 2 Con) + 3 Rob.", "percFormula": "Sag +0 + Q +5", "progression": "Enrichissez agressivement votre grimoire avec des parchemins utilitaires (Déblocage, Résistance aux énergies, Dissipation de la magie, Bourrasque) et prenez un Bâton de convocation/d'abjuration.", "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)", "spells": "", "strengths": "Souplesse inégalée pour résoudre les problèmes via Substitution de sorts (zéro préparation de niche gâchée !), solides Artisanat (+9) et Société (+9), et robustes 35 PV avec Robustesse.", "subclass": "École de magie civique + Thèse de substitution de sorts", "tactics": "En combat, remodelez la salle à l'avantage de votre équipe : posez Graisse ou Brume pour isoler les attaquants à distance, lancez Fou rire ou Terreur sur les gros frappeurs et maintenez Flamme flottante ou lancez Arc électrique (3d4) tout en économisant vos emplacements. Entre les combats, exploitez la Substitution de sorts (échangez N'IMPORTE QUEL sort préparé en seulement 10 minutes !) afin de toujours avoir sous la main la solution miracle de niche exacte (Dissipation de la magie, Déblocage, Respiration aquatique, Vol) au moment voulu !", "turn": "<span class='pf-act'>[2]</span> <em>Toile d'araignée</em> de Rang 2 (explosion de 10 pi de terrain difficile qui immobilise les ennemis, Athlétisme/Réflexes DD 19) → <span class='pf-act'>[1]</span> <em>Bouclier</em> (+1 CA).", "weaknesses": "Légèrement moins d'emplacements offensifs de rang maximal qu'un Magicien à Fusion de sorts ; CA sans armure (18) et Vigueur Qualifiée (+7) exigent une utilisation prudente des abris.", "why": "La <strong>Thèse de substitution de sorts</strong> supprime le plus gros casse-tête du lanceur de sorts préparés : en passant <strong>10 minutes</strong> hors combat (pendant que les alliés Soignent les blessures et se Refocalisent), Aldous échange n'importe quel sort préparé contre un autre sort de son grimoire !"}, "clsFr": "Magicien", "roleFr": "Contrôleur", "roleEn": "Controller", "traditionFr": "Arcanique", "file": "02-magicien-aldous-the-prepared.html", "optional": false, "resources": {"focus": 1, "r1": 3, "r2": 2}};
 const PARTY = {"num": 12, "slug": "groupe-12-artificiers-preparateurs", "title": "L'Escouade d'Artificiers & Préparateurs", "titleEn": "The Artificers & Planners Squad", "difficulty": "difficile", "diffLabel": "🔴 Difficile", "diffLabelEn": "🔴 Hard", "sizeLabel": "5 joueurs", "sizeLabelEn": "5 players", "synergy": "Préparation matinale chirurgicale : mutagènes, substitution de sorts, médecine légale, Ikons divins de l'Exemplar et malédiction de l'Oracle de Vie.", "synergyEn": "Surgical daily preparation: mutagens, Spell Substitution, forensic medicine, Exemplar divine Ikons, and Life Oracle curse management.", "members": [{"id": "alchemist-3", "name": "Malcor Sweet-Venom", "shortName": "Malcor", "clsFr": "Alchimiste", "clsEn": "Alchemist", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "45 HP", "ac": "20", "file": "01-alchimiste-malcor-sweet-venom.html", "optional": false}, {"id": "wizard-2", "name": "Aldous the Prepared", "shortName": "Aldous", "clsFr": "Magicien", "clsEn": "Wizard", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "35 HP", "ac": "18", "file": "02-magicien-aldous-the-prepared.html", "optional": false}, {"id": "investigator-2", "name": "Dr. Clara Scalpel", "shortName": "Dr. Clara", "clsFr": "Enquêteur", "clsEn": "Investigator", "roleFr": "Soutien / Soins", "roleEn": "Support / Healing", "hp": "36 HP", "ac": "19", "file": "03-enqu-teur-dr-clara-scalpel.html", "optional": false}, {"id": "exemplar-2", "name": "Valeria the Invincible", "shortName": "Valeria", "clsFr": "Exemplar", "clsEn": "Exemplar", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "49 HP", "ac": "20 (22)", "file": "04-exemplar-valeria-the-invincible.html", "optional": false}, {"id": "oracle-3", "name": "Celeste Life-Blood", "shortName": "Celeste", "clsFr": "Oracle", "clsEn": "Oracle", "roleFr": "Soutien / Soins", "roleEn": "Support / Healing", "hp": "47 HP", "ac": "18 (20)", "file": "05-oracle-celeste-life-blood.html", "optional": false}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
 const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
@@ -455,7 +467,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -504,20 +516,47 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
   }
 
+  const BF = (k) => L((B.fr && B.fr[k]) || B[k] || "", B[k] || "");
+  const TRAIT_FR = {
+    "Agile":"Agile","Finesse":"Finesse","Sweep":"Balayage","Reach":"Allonge","Deadly":"Mortelle",
+    "Fatal":"Fatale","Propulsive":"Propulsive","Thrown":"Lancer","Unarmed":"Mains nues",
+    "Forceful":"Puissante","Parry":"Parade","Shove":"Bousculade","Trip":"Croc-en-jambe",
+    "Versatile":"Polyvalente","Backstabber":"Fourbe","Two-Hand":"Deux mains","Alchemical":"Alchimique",
+    "Fire":"Feu","Splash":"Éclaboussure","Reload":"Rechargement","Volley":"Salve","Disarm":"Désarmer",
+    "Grapple":"Empoignade","Nonlethal":"Non létal","Ranged":"À distance","Spell":"Sort","Cantrip":"Tour de magie",
+    "Focus":"Focalisé","Arcane":"Arcanique","Divine":"Divine","Occult":"Occulte","Primal":"Primale",
+    "Mental":"Mental","Sonic":"Son","Cold":"Froid","Electricity":"Électricité","Acid":"Acide",
+    "Vitality":"Vitalité","Void":"Vide","Spirit":"Esprit","Healing":"Guérison","Concussive":"Percutant",
+    "Twin":"Jumelée","Combination":"Combinée","Modular":"Modulaire","Tethered":"Attachée",
+    "+1 Rune":"Rune +1"
+  };
+  function trTrait(t) {
+    if (isEn()) return t;
+    if (TRAIT_FR[t]) return TRAIT_FR[t];
+    const parts = String(t).split(" ");
+    if (parts.length > 1 && TRAIT_FR[parts[0]]) return TRAIT_FR[parts[0]] + " " + parts.slice(1).join(" ").replace(/\bft\b/g, "pi");
+    return String(t).replace(/\bft\b/g, "pi");
+  }
+
   function renderCombatTab() {
     const en = isEn();
     const AB = en ? AB_EN : AB_FR;
     const RK = en ? RK_EN : RK_FR;
 
-    const atkRows = (B.attacks || []).map(a => `
+    const atkRows = (B.attacks || []).map((a, idx) => {
+      const frAtk = (B.fr && Array.isArray(B.fr.attacks) && B.fr.attacks[idx]) ? B.fr.attacks[idx] : null;
+      const aName = L((frAtk && frAtk.name) || a.name, a.name);
+      const aDmg = L((frAtk && frAtk.dmg) || a.dmg, a.dmg);
+      return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
+          <div style="font-weight:700;color:var(--ink-strong)">${esc(aName)}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(trTrait(t))}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
-        <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
-      </tr>`).join("");
+        <td style="font-size:13px;color:var(--ink-soft)">${esc(aDmg)}</td>
+      </tr>`;
+    }).join("");
 
     const saveOrder = [
       ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
@@ -547,7 +586,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
-          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
+          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("attrNote"))}</div>` : ""}
         </div>
 
         <div class="card">
@@ -563,18 +602,18 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 </div>`;
             }).join("")}
           </div>
-          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.savesNote)}</div>` : ""}
+          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("savesNote"))}</div>` : ""}
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
-          <p class="entry-desc">${esc(B.strengths || "")}</p>
+          <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
-          <p class="entry-desc">${esc(B.weaknesses || "")}</p>
+          <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
   }
@@ -620,7 +659,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(BF("exploration"))}</div>` : ""}
       </div>`;
   }
 
@@ -642,13 +681,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
       <div class="card">
         <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
-          <p class="entry-desc">${esc(B.progression || "")}</p>
+          <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
@@ -761,15 +800,15 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
           <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
-        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
+        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${BF("turn")}</div>
         <div class="grid-2">
           <div class="entry-card">
             <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
-            <p class="entry-desc">${esc(B.tactics || "")}</p>
+            <p class="entry-desc">${esc(BF("tactics"))}</p>
           </div>
           <div class="entry-card">
             <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
-            <p class="entry-desc">${B.why || ""}</p>
+            <p class="entry-desc">${BF("why")}</p>
           </div>
         </div>
       </div>`;
@@ -787,10 +826,12 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
     const res = B.resources || {};
     const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const customName = String(val("customName", "") || "");
+    const displayName = customName.trim() || B.clsFr;
 
     document.title = en
-      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
-      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+      ? `${customName.trim() || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
       { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
@@ -841,16 +882,20 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <div>
               <div class="badge-row">
                 <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
-                <span class="pill pill-gold">${esc(B.subclass)}</span>
+                <span class="pill pill-gold">${esc(BF("subclass"))}</span>
                 <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
                 <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
                 ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
-              <h1>${esc(B.name)}</h1>
+              <div class="name-row">
+                <input type="text" id="charNameInput" class="name-input" data-k="customName" value="${esc(customName)}" placeholder="${L("Nom du personnage… (ou clique sur 🎲)", "Character name… (or click 🎲)")}" aria-label="${L("Nom du personnage", "Character name")}">
+                <button type="button" class="btn btn-xs btn-gold no-print" id="genNameBtn" title="${L("Générer un nom adapté à l'ascendance", "Generate an ancestry-matched name")}">🎲 ${L("Générer un nom", "Generate Name")}</button>
+                ${customName ? `<button type="button" class="btn btn-xs no-print" id="clearNameBtn" title="${L("Effacer le nom", "Clear name")}">✕</button>` : ""}
+              </div>
               <p class="hero-sub">${en
-                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
-                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
-              <p class="hero-bio">${esc(B.bio || "")}</p>
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Preset: ${esc(B.name)}</span>`
+                : `Ascendance : <strong>${esc(BF("ancestry"))}</strong> • Historique : <strong>${esc(BF("bg"))}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Modèle : ${esc(B.name)}</span>`}</p>
+              <p class="hero-bio">${esc(BF("bio"))}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
@@ -886,13 +931,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <div class="stat-card span-2">
             <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
-            <div class="stat-sub">${esc(B.acFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("acFormula"))}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
             <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
-            <div class="stat-sub">${esc(B.percFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("percFormula"))}</div>
           </div>
 
           <div class="stat-card span-2">
@@ -1024,12 +1069,85 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
       });
     }
 
+    function pickRandomName(ancStr, isEn, prev) {
+      const a = String(ancStr || "").toLowerCase();
+      const pools = {
+        dwarf: {
+          first: ["Borin","Helga","Torvald","Brynja","Dain","Krag","Astrid","Thorek","Runa","Galdrik","Hilda","Bram"],
+          lastFr: ["Marteau-Gris","Barbe-d'Acier","Cœur-de-Fer","Brise-Roc","Forge-Foudre","Écu-de-Pierre","Hache-Forte"],
+          lastEn: ["Grayhammer","Steelbeard","Ironheart","Rockbreaker","Stormforge","Stoneshield","Strongaxe"]
+        },
+        elf: {
+          first: ["Aelindra","Thalor","Sylvaris","Elenwe","Caelum","Lyra","Faelan","Soren","Vespera","Lirien","Orym","Nyx"],
+          lastFr: ["Chant-Lune","Vent-d'Or","Feuille-d'Argent","Étoile-Pâle","Brume-Claire","Flèche-Aube","Sève-Vive"],
+          lastEn: ["Moonsong","Goldwind","Silverleaf","Palestar","Clearmist","Dawnarrow","Brightbough"]
+        },
+        goblin: {
+          first: ["Krik","Zog","Snark","Brik","Vex","Rik","Taz","Grib","Mek","Skrit","Pika","Flix"],
+          lastFr: ["Croque-Fer","Pique-Braise","Brise-Dent","Saute-Cendre","Crache-Éclair","Mord-Botte"],
+          lastEn: ["Ironbite","Emberpoke","Toothsnap","Ashhopper","Sparkspit","Bootchewer"]
+        },
+        gnome: {
+          first: ["Pippi","Balthazar","Tinker","Nissa","Orlo","Zook","Mireille","Wren","Fizz","Cora","Albin"],
+          lastFr: ["Éclat-Vif","Rouage-d'Or","Double-Verre","Brille-Mousse","Plume-Folle","Étincelle"],
+          lastEn: ["Brightspark","Goldgear","Twinglass","Mossgleam","Wildquill","Copperwink"]
+        },
+        halfling: {
+          first: ["Milo","Rosie","Pippin","Cora","Toby","Lyla","Bram","Esteban","Nora","Fenn","Dorian"],
+          lastFr: ["Pied-Léger","Bonne-Route","Doux-Foyer","Vive-Lame","Trèfle-Vert","Cœur-Gai"],
+          lastEn: ["Lightfoot","Goodroad","Warmhearth","Quickblade","Greenclover","Merryheart"]
+        },
+        orc: {
+          first: ["Rorek","Ursa","Kragor","Talia","Grom","Zara","Tarik","Valko","Bryn","Malcor","Kael"],
+          lastFr: ["Croc-d'Acier","Poing-d'Ours","Brise-Chaîne","Lame-Rouge","Sang-Vif","Garde-Cendre"],
+          lastEn: ["Steelfang","Bearfist","Chainbreaker","Redblade","Wildblood","Ashguard"]
+        },
+        human: {
+          first: ["Aldous","Clara","Seraphina","Dorian","Isolde","Silas","Solène","Valéria","Yuna","Morwenna","Théo","Alastor","Cassian","Léon","Mélusine","Gaspard"],
+          lastFr: ["Valmont","du Levant","de Rocheclaire","Cœur-de-Braise","Vance","Delacroix","Noire-Étoile","de Clairbois","Faucon-Gris","Lame-d'Aube"],
+          lastEn: ["Valmont","Dawnblade","Blackstar","Emberheart","Vance","Greystone","Ashford","Ravencrest","Sunward","Thornwood"]
+        }
+      };
+      const key = a.includes("dwarf") ? "dwarf"
+        : a.includes("elf") ? "elf"
+        : a.includes("goblin") ? "goblin"
+        : a.includes("gnome") ? "gnome"
+        : a.includes("halfling") ? "halfling"
+        : a.includes("orc") ? "orc"
+        : "human";
+      const p = pools[key];
+      const lasts = isEn ? p.lastEn : p.lastFr;
+      for (let i = 0; i < 8; i++) {
+        const candidate = p.first[Math.floor(Math.random() * p.first.length)] + " " + lasts[Math.floor(Math.random() * lasts.length)];
+        if (candidate !== prev) return candidate;
+      }
+      return p.first[0] + " " + lasts[0];
+    }
+
+    const genNameBtn = document.getElementById("genNameBtn");
+    if (genNameBtn) genNameBtn.addEventListener("click", () => {
+      S.customName = pickRandomName(B.ancestry, getLang() === "en", val("customName", ""));
+      save(); render();
+    });
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    if (clearNameBtn) clearNameBtn.addEventListener("click", () => {
+      S.customName = "";
+      save(); render();
+    });
+
     document.querySelectorAll("[data-k]").forEach(el => {
       const evt = (el.type === "checkbox") ? "change" : "input";
       el.addEventListener(evt, e => {
         const k = e.target.getAttribute("data-k");
         S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
         save();
+        if (k === "customName") {
+          const nm = String(S.customName || "").trim();
+          const isEn = getLang() === "en";
+          document.title = isEn
+            ? `${nm || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+            : `${nm || B.clsFr} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+        }
         if (k === "hp") {
           const cur = Number(val("hp", hpMax));
           const bar = document.querySelector(".hp-bar");

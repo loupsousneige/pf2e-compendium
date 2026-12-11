@@ -114,6 +114,16 @@ h1{
   margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
   font-size:clamp(1.6rem,3.3vw,2.2rem); font-weight:800; color:var(--ink-strong);
 }
+.name-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 4px}
+.name-input{
+  font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.45rem,3vw,2.05rem); font-weight:800; color:var(--ink-strong);
+  background:transparent; border:none; border-bottom:2px dashed var(--gold-border);
+  border-radius:4px 4px 0 0; padding:2px 8px 2px 0; min-width:210px; width:min(100%, 420px);
+  transition:.15s;
+}
+.name-input::placeholder{color:var(--mute); opacity:.72; font-weight:600; font-size:clamp(1rem,2vw,1.28rem)}
+.name-input:focus{outline:none; border-bottom-style:solid; border-bottom-color:var(--gold); background:var(--card-alt); padding-left:6px}
 .hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
 .hero-bio{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:780px; line-height:1.55}
 
@@ -275,6 +285,8 @@ tr:last-child td{border-bottom:none}
     box-shadow:none !important; break-inside:avoid;
   }
   h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .name-input{color:#000 !important; background:transparent !important; border-bottom:1.5px solid #555 !important; width:100% !important}
+  .name-input::placeholder{color:transparent !important}
   .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
   .hero-sub,.hero-bio,.stat-lbl,.stat-sub,.entry-desc,td,th{color:#222 !important}
   th{background:#f3f3f3 !important}
@@ -286,7 +298,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "rogue-1", "buildIdx": 1, "classId": "rogue", "className": "Rogue", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=37", "sourceBook": "Player Core 1", "tradition": "Non-Magical", "name": "Kael Shadow-Thread", "level": 3, "role": "Striker", "subclass": "Thief Racket", "ancestry": "Human (Versatile)", "bg": "Street Urchin", "keyAttr": "Dex", "attrs": {"Str": "+0", "Dex": "+4", "Con": "+2", "Int": "+0", "Wis": "+2", "Cha": "+1"}, "attrNote": "9 boosts: Human (+Dex, +Con) + Street Urchin (+Dex, +Con) + Class (+Dex) + 4 Free (+Dex, +Wis, +Wis, +Cha).", "hp": "38 HP", "hpNum": 38, "hpFormula": "8 Human + 3×(8 Cl. + 2 Con)", "ac": "20", "acFormula": "Leather Armor: 10 +1 arm. +4 Dex +5 T", "perc": "+9", "percRank": "E", "percFormula": "Wis +2 + E +7", "speed": "25 ft (30 ft Fleet)", "dc": "DC 19", "dcFormula": "10 + Dex +4 + T +5", "saves": {"Fort": {"val": "+7", "rank": "T"}, "Ref": {"val": "+11", "rank": "E"}, "Will": {"val": "+9", "rank": "E"}}, "savesNote": "Fort (Con +2 + T +5), Ref (Dex +4 + E +7), Will (Wis +2 + E +7)", "attacks": [{"name": "+1 Rapier (Adds DEX +4 to Melee Damage!)", "bonus": "+10 (+5 / +0)", "traits": ["Finesse", "Deadly d8"], "dmg": "1d6+4 piercing + 1d6 precision (Sneak Attack)!"}, {"name": "+1 Dagger (Off-Hand, Agile)", "bonus": "+10 (+6 / +2)", "traits": ["Agile", "Finesse"], "dmg": "1d4+4 piercing + 1d6 precision"}], "skills": [{"name": "Stealth", "mod": "+11", "rank": "E", "item": 0}, {"name": "Thievery", "mod": "+12", "rank": "E", "item": 1}, {"name": "Acrobatics", "mod": "+9", "rank": "T", "item": 0}, {"name": "Deception", "mod": "+6", "rank": "T", "item": 0}, {"name": "Medicine", "mod": "+7", "rank": "T", "item": 0}], "feats": [{"label": "Twin Feint", "url": "https://2e.aonprd.com/Search.aspx?q=Twin+Feint"}, {"label": "Mobility (No reactions at half Speed!)", "url": "https://2e.aonprd.com/Search.aspx?q=Mobility"}, {"label": "Deny Advantage (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Deny+Advantage"}, {"label": "Fleet (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Fleet"}], "gear": "+1 Rapier, +1 Dagger, Infiltrator Thieves' Toolkit (+1 Thievery = +12!) — already has 2 Expert skills at Level 3!", "why": "At <strong>Level 3</strong>, the <strong>Thief Racket</strong> is the ONLY build in PF2e that adds <strong>Dex (+4) directly to melee damage</strong> (+<code>1d6</code> Sneak Attack), holds <strong>2 Expert skills</strong> (Stealth +11, Thievery +12), and gains <em>Deny Advantage</em> (immune to flanking from enemies of Level 3 or lower).", "turn": "<span class='pf-act'>[1]</span> <em>Stride</em> (half Speed without provoking via <em>Mobility</em>) into flank → <span class='pf-act'>[2]</span> <em>Twin Feint</em> (Rapier +10 then Dagger +6, <code>1d6</code> Sneak Attack on each hit!).", "sources": [{"label": "Class: Rogue", "url": "https://2e.aonprd.com/Classes.aspx?ID=37"}, {"label": "Subclass: Thief Racket", "url": "https://2e.aonprd.com/Search.aspx?q=Thief+Racket"}, {"label": "Ancestry: Human", "url": "https://2e.aonprd.com/Search.aspx?q=Human"}], "bio": "Kael is a sharp-eyed, silver-tongued human street urchin grown into a master rooftop infiltrator, draped in matte-black studded leather lined with concealed lockpicks, a needle-fine rapier, and a balanced parrying dagger. Street-smart, nimble, and fiercely loyal to anyone who treats him fairly, he never fights fair—slipping straight through a guard's legs to plunge twin blades between ribs before they even realize they're flanked.", "tactics": "Ensure your target is ALWAYS Off-Guard (via Surprise Attack on Round 1, flanking with a melee ally, or Twin Feint [2]!). With the Thief Racket, Kael adds his +4 Dexterity DIRECTLY to melee damage—turning every Rapier (+10) and Agile Dagger (+6) strike into 1d6+4 + 1d6 Sneak Attack (and doubling ALL of it on crits!). Hold Nimble Dodge [R] (+2 AC vs an incoming attack!) to stay safe.", "strengths": "Pure Dex melee damage (dumps Str without losing DPR!), massive skill mastery (already 2 Expert skills at Lv 3, upgrading a skill EVERY level!), and deadly Twin Feint consistency.", "weaknesses": "Modest 38 HP and Trained Fortitude (+7) punish prolonged frontline brawling; Precision-immune foes (oozes, ghosts) drop his damage significantly without elemental runes.", "exploration": "Default to Avoid Notice (Stealth +11 for Initiative—triggers Surprise Attack so unacted enemies start Off-Guard!) and disarm every lock and trap with Thievery (+12).", "progression": "Grab Doubling Rings + Striking Rapier at Level 4 (2d6+4 + 2d6 Sneak Attack at Lv 5!), plus Mobility (Lv 2) or Dread Striker (Lv 4: Frightened foes are automatically Off-Guard!).", "clsFr": "Roublard", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "traditionFr": "Non-magique", "file": "03-roublard-kael-shadow-thread.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
+const B = {"id": "rogue-1", "buildIdx": 1, "classId": "rogue", "className": "Rogue", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=37", "sourceBook": "Player Core 1", "tradition": "Non-Magical", "name": "Kael Shadow-Thread", "level": 3, "role": "Striker", "subclass": "Thief Racket", "ancestry": "Human (Versatile)", "bg": "Street Urchin", "keyAttr": "Dex", "attrs": {"Str": "+0", "Dex": "+4", "Con": "+2", "Int": "+0", "Wis": "+2", "Cha": "+1"}, "attrNote": "9 boosts: Human (+Dex, +Con) + Street Urchin (+Dex, +Con) + Class (+Dex) + 4 Free (+Dex, +Wis, +Wis, +Cha).", "hp": "38 HP", "hpNum": 38, "hpFormula": "8 Human + 3×(8 Cl. + 2 Con)", "ac": "20", "acFormula": "Leather Armor: 10 +1 arm. +4 Dex +5 T", "perc": "+9", "percRank": "E", "percFormula": "Wis +2 + E +7", "speed": "25 ft (30 ft Fleet)", "dc": "DC 19", "dcFormula": "10 + Dex +4 + T +5", "saves": {"Fort": {"val": "+7", "rank": "T"}, "Ref": {"val": "+11", "rank": "E"}, "Will": {"val": "+9", "rank": "E"}}, "savesNote": "Fort (Con +2 + T +5), Ref (Dex +4 + E +7), Will (Wis +2 + E +7)", "attacks": [{"name": "+1 Rapier (Adds DEX +4 to Melee Damage!)", "bonus": "+10 (+5 / +0)", "traits": ["Finesse", "Deadly d8"], "dmg": "1d6+4 piercing + 1d6 precision (Sneak Attack)!"}, {"name": "+1 Dagger (Off-Hand, Agile)", "bonus": "+10 (+6 / +2)", "traits": ["Agile", "Finesse"], "dmg": "1d4+4 piercing + 1d6 precision"}], "skills": [{"name": "Stealth", "mod": "+11", "rank": "E", "item": 0}, {"name": "Thievery", "mod": "+12", "rank": "E", "item": 1}, {"name": "Acrobatics", "mod": "+9", "rank": "T", "item": 0}, {"name": "Deception", "mod": "+6", "rank": "T", "item": 0}, {"name": "Medicine", "mod": "+7", "rank": "T", "item": 0}], "feats": [{"label": "Twin Feint", "url": "https://2e.aonprd.com/Search.aspx?q=Twin+Feint"}, {"label": "Mobility (No reactions at half Speed!)", "url": "https://2e.aonprd.com/Search.aspx?q=Mobility"}, {"label": "Deny Advantage (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Deny+Advantage"}, {"label": "Fleet (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Fleet"}], "gear": "+1 Rapier, +1 Dagger, Infiltrator Thieves' Toolkit (+1 Thievery = +12!) — already has 2 Expert skills at Level 3!", "why": "At <strong>Level 3</strong>, the <strong>Thief Racket</strong> is the ONLY build in PF2e that adds <strong>Dex (+4) directly to melee damage</strong> (+<code>1d6</code> Sneak Attack), holds <strong>2 Expert skills</strong> (Stealth +11, Thievery +12), and gains <em>Deny Advantage</em> (immune to flanking from enemies of Level 3 or lower).", "turn": "<span class='pf-act'>[1]</span> <em>Stride</em> (half Speed without provoking via <em>Mobility</em>) into flank → <span class='pf-act'>[2]</span> <em>Twin Feint</em> (Rapier +10 then Dagger +6, <code>1d6</code> Sneak Attack on each hit!).", "sources": [{"label": "Class: Rogue", "url": "https://2e.aonprd.com/Classes.aspx?ID=37"}, {"label": "Subclass: Thief Racket", "url": "https://2e.aonprd.com/Search.aspx?q=Thief+Racket"}, {"label": "Ancestry: Human", "url": "https://2e.aonprd.com/Search.aspx?q=Human"}], "bio": "Kael is a sharp-eyed, silver-tongued human street urchin grown into a master rooftop infiltrator, draped in matte-black studded leather lined with concealed lockpicks, a needle-fine rapier, and a balanced parrying dagger. Street-smart, nimble, and fiercely loyal to anyone who treats him fairly, he never fights fair—slipping straight through a guard's legs to plunge twin blades between ribs before they even realize they're flanked.", "tactics": "Ensure your target is ALWAYS Off-Guard (via Surprise Attack on Round 1, flanking with a melee ally, or Twin Feint [2]!). With the Thief Racket, Kael adds his +4 Dexterity DIRECTLY to melee damage—turning every Rapier (+10) and Agile Dagger (+6) strike into 1d6+4 + 1d6 Sneak Attack (and doubling ALL of it on crits!). Hold Nimble Dodge [R] (+2 AC vs an incoming attack!) to stay safe.", "strengths": "Pure Dex melee damage (dumps Str without losing DPR!), massive skill mastery (already 2 Expert skills at Lv 3, upgrading a skill EVERY level!), and deadly Twin Feint consistency.", "weaknesses": "Modest 38 HP and Trained Fortitude (+7) punish prolonged frontline brawling; Precision-immune foes (oozes, ghosts) drop his damage significantly without elemental runes.", "exploration": "Default to Avoid Notice (Stealth +11 for Initiative—triggers Surprise Attack so unacted enemies start Off-Guard!) and disarm every lock and trap with Thievery (+12).", "progression": "Grab Doubling Rings + Striking Rapier at Level 4 (2d6+4 + 2d6 Sneak Attack at Lv 5!), plus Mobility (Lv 2) or Dread Striker (Lv 4: Frightened foes are automatically Off-Guard!).", "fr": {"acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q", "ancestry": "Humain (Polyvalent)", "attacks": [{"dmg": "1d6+4 perforant + 1d6 précision (Attaque sournoise) !", "name": "Rapière +1 (Ajoute DEX +4 aux dégâts de corps à corps !)"}, {"dmg": "1d4+4 perforant + 1d6 précision", "name": "Dague +1 (Main secondaire, Agile)"}], "attrNote": "9 primes : Humain (+Dex, +Con) + Enfant des rues (+Dex, +Con) + Classe (+Dex) + 4 libres (+Dex, +Sag, +Sag, +Cha).", "bg": "Enfant des rues", "bio": "Kael est un ancien enfant des rues humain au regard perçant et à la langue bien pendue, devenu un maître de l'infiltration sur les toits. Vêtu d'une armure de cuir clouté noir mat doublée de crochets dissimulés, il manie une rapière aussi fine qu'une aiguille et une dague de parade parfaitement équilibrée. Débrouillard, vif et d'une loyauté sans faille envers ceux qui le traitent justement, il ne se bat jamais à la loyale : il se glisse entre les jambes d'un garde pour plonger ses deux lames entre ses côtes avant même que celui-ci ne réalise qu'il est pris en tenaille.", "dcFormula": "10 + Dex +4 + Q +5", "exploration": "Choisissez par défaut Éviter de se faire remarquer (Discrétion +11 pour l'Initiative — déclenche Attaque par surprise afin que les ennemis n'ayant pas encore agi commencent Pris par surprise !) et désamorcez chaque serrure et piège avec Vol (+12).", "gear": "Rapière +1, Dague +1, Outils de voleur d'infiltrateur (+1 en Vol = +12 !) — possède déjà 2 compétences Expertes au niveau 3 !", "hpFormula": "8 Humain + 3×(8 Cl. + 2 Con)", "percFormula": "Sag +2 + E +7", "progression": "Prenez des Anneaux de dédoublement + une Rapière de frappe au niveau 4 (2d6+4 + 2d6 d'Attaque sournoise au niv. 5 !), ainsi que Mobilité (niv. 2) ou Frappeur effroyable (niv. 4 : les ennemis Effrayés sont automatiquement Pris par surprise !).", "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +4 + E +7), Vol (Sag +2 + E +7)", "spells": "", "strengths": "Dégâts de corps à corps purs à la Dex (permet de sacrifier la For sans perdre de DPS !), maîtrise massive des compétences (déjà 2 compétences Expertes au niv. 3, avec une augmentation de compétence à CHAQUE niveau !) et fiabilité mortelle de Double feinte.", "subclass": "Spécialité Voleur", "tactics": "Assurez-vous que votre cible soit TOUJOURS Prise par surprise (via Attaque par surprise au round 1, la prise en tenaille avec un allié de corps à corps, ou Double feinte [2] !). Grâce à la Spécialité Voleur, Kael ajoute son +4 de Dextérité DIRECTEMENT aux dégâts au corps à corps, transformant chaque Frappe à la Rapière (+10) et à la Dague agile (+6) en 1d6+4 + 1d6 d'Attaque sournoise (et le TOUT est doublé en cas de critique !). Gardez Esquive agile [R] (+2 à la CA contre une attaque entrante !) pour rester en sécurité.", "turn": "<span class='pf-act'>[1]</span> <em>Marcher rapidement</em> (demi-Vitesse sans provoquer via <em>Mobilité</em>) pour prendre en tenaille → <span class='pf-act'>[2]</span> <em>Double feinte</em> (Rapière +10 puis Dague +6, <code>1d6</code> d'Attaque sournoise sur chaque coup !).", "weaknesses": "Des PV modestes (38) et une Vigueur Qualifiée (+7) punissent les mêlées prolongées en première ligne ; les ennemis immunisés aux dégâts de précision (vases, fantômes) réduisent fortement ses dégâts sans runes élémentaires.", "why": "Au <strong>Niveau 3</strong>, la <strong>Spécialité Voleur</strong> est le SEUL build de PF2e qui ajoute la <strong>Dex (+4) directement aux dégâts de corps à corps</strong> (+<code>1d6</code> d'Attaque sournoise), dispose déjà de <strong>2 compétences Expertes</strong> (Discrétion +11, Vol +12) et obtient <em>Refus de l'avantage</em> (immunisé à la prise en tenaille des ennemis de niveau 3 ou moins)."}, "clsFr": "Roublard", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "traditionFr": "Non-magique", "file": "03-roublard-kael-shadow-thread.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
 const PARTY = {"num": 3, "slug": "groupe-03-frontiere", "title": "Les Aventuriers de la Frontière", "titleEn": "The Frontier Adventurers", "difficulty": "facile", "diffLabel": "🟢 Facile", "diffLabelEn": "🟢 Easy", "sizeLabel": "5 joueurs", "sizeLabelEn": "5 players", "synergy": "Double mêlée qui offre Pris par surprise (Off-Guard) au Roublard en permanence, avec double filet de sécurité en soins (Prêtre + Ensorceleur Primal).", "synergyEn": "Dual front-liners provide constant Off-Guard flanking for the Rogue, backed by a double healing safety net (Cleric + Primal Sorcerer).", "members": [{"id": "barbarian-2", "name": "Brynja Bear-Fist", "shortName": "Brynja", "clsFr": "Barbare", "clsEn": "Barbarian", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "53 HP", "ac": "20 (22)", "file": "01-barbare-brynja-bear-fist.html", "optional": false}, {"id": "ranger-1", "name": "Faelan Twin-Blade", "shortName": "Faelan", "clsFr": "Rôdeur", "clsEn": "Ranger", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "44 HP", "ac": "20", "file": "02-r-deur-faelan-twin-blade.html", "optional": false}, {"id": "rogue-1", "name": "Kael Shadow-Thread", "shortName": "Kael", "clsFr": "Roublard", "clsEn": "Rogue", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "38 HP", "ac": "20", "file": "03-roublard-kael-shadow-thread.html", "optional": false}, {"id": "cleric-2", "name": "Galdrik Thunder-Hammer", "shortName": "Galdrik", "clsFr": "Prêtre", "clsEn": "Cleric", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "40 HP", "ac": "21 (23)", "file": "04-pr-tre-galdrik-thunder-hammer.html", "optional": false}, {"id": "sorcerer-1", "name": "Pyra Live-Cinder", "shortName": "Pyra", "clsFr": "Ensorceleur", "clsEn": "Sorcerer", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "33 HP", "ac": "18", "file": "05-ensorceleur-pyra-live-cinder.html", "optional": false}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
 const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
@@ -455,7 +467,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -504,20 +516,47 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
   }
 
+  const BF = (k) => L((B.fr && B.fr[k]) || B[k] || "", B[k] || "");
+  const TRAIT_FR = {
+    "Agile":"Agile","Finesse":"Finesse","Sweep":"Balayage","Reach":"Allonge","Deadly":"Mortelle",
+    "Fatal":"Fatale","Propulsive":"Propulsive","Thrown":"Lancer","Unarmed":"Mains nues",
+    "Forceful":"Puissante","Parry":"Parade","Shove":"Bousculade","Trip":"Croc-en-jambe",
+    "Versatile":"Polyvalente","Backstabber":"Fourbe","Two-Hand":"Deux mains","Alchemical":"Alchimique",
+    "Fire":"Feu","Splash":"Éclaboussure","Reload":"Rechargement","Volley":"Salve","Disarm":"Désarmer",
+    "Grapple":"Empoignade","Nonlethal":"Non létal","Ranged":"À distance","Spell":"Sort","Cantrip":"Tour de magie",
+    "Focus":"Focalisé","Arcane":"Arcanique","Divine":"Divine","Occult":"Occulte","Primal":"Primale",
+    "Mental":"Mental","Sonic":"Son","Cold":"Froid","Electricity":"Électricité","Acid":"Acide",
+    "Vitality":"Vitalité","Void":"Vide","Spirit":"Esprit","Healing":"Guérison","Concussive":"Percutant",
+    "Twin":"Jumelée","Combination":"Combinée","Modular":"Modulaire","Tethered":"Attachée",
+    "+1 Rune":"Rune +1"
+  };
+  function trTrait(t) {
+    if (isEn()) return t;
+    if (TRAIT_FR[t]) return TRAIT_FR[t];
+    const parts = String(t).split(" ");
+    if (parts.length > 1 && TRAIT_FR[parts[0]]) return TRAIT_FR[parts[0]] + " " + parts.slice(1).join(" ").replace(/\bft\b/g, "pi");
+    return String(t).replace(/\bft\b/g, "pi");
+  }
+
   function renderCombatTab() {
     const en = isEn();
     const AB = en ? AB_EN : AB_FR;
     const RK = en ? RK_EN : RK_FR;
 
-    const atkRows = (B.attacks || []).map(a => `
+    const atkRows = (B.attacks || []).map((a, idx) => {
+      const frAtk = (B.fr && Array.isArray(B.fr.attacks) && B.fr.attacks[idx]) ? B.fr.attacks[idx] : null;
+      const aName = L((frAtk && frAtk.name) || a.name, a.name);
+      const aDmg = L((frAtk && frAtk.dmg) || a.dmg, a.dmg);
+      return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
+          <div style="font-weight:700;color:var(--ink-strong)">${esc(aName)}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(trTrait(t))}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
-        <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
-      </tr>`).join("");
+        <td style="font-size:13px;color:var(--ink-soft)">${esc(aDmg)}</td>
+      </tr>`;
+    }).join("");
 
     const saveOrder = [
       ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
@@ -547,7 +586,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
-          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
+          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("attrNote"))}</div>` : ""}
         </div>
 
         <div class="card">
@@ -563,18 +602,18 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 </div>`;
             }).join("")}
           </div>
-          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.savesNote)}</div>` : ""}
+          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("savesNote"))}</div>` : ""}
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
-          <p class="entry-desc">${esc(B.strengths || "")}</p>
+          <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
-          <p class="entry-desc">${esc(B.weaknesses || "")}</p>
+          <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
   }
@@ -620,7 +659,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(BF("exploration"))}</div>` : ""}
       </div>`;
   }
 
@@ -642,13 +681,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
       <div class="card">
         <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
-          <p class="entry-desc">${esc(B.progression || "")}</p>
+          <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
@@ -761,15 +800,15 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
           <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
-        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
+        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${BF("turn")}</div>
         <div class="grid-2">
           <div class="entry-card">
             <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
-            <p class="entry-desc">${esc(B.tactics || "")}</p>
+            <p class="entry-desc">${esc(BF("tactics"))}</p>
           </div>
           <div class="entry-card">
             <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
-            <p class="entry-desc">${B.why || ""}</p>
+            <p class="entry-desc">${BF("why")}</p>
           </div>
         </div>
       </div>`;
@@ -787,10 +826,12 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
     const res = B.resources || {};
     const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const customName = String(val("customName", "") || "");
+    const displayName = customName.trim() || B.clsFr;
 
     document.title = en
-      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
-      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+      ? `${customName.trim() || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
       { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
@@ -841,16 +882,20 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <div>
               <div class="badge-row">
                 <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
-                <span class="pill pill-gold">${esc(B.subclass)}</span>
+                <span class="pill pill-gold">${esc(BF("subclass"))}</span>
                 <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
                 <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
                 ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
-              <h1>${esc(B.name)}</h1>
+              <div class="name-row">
+                <input type="text" id="charNameInput" class="name-input" data-k="customName" value="${esc(customName)}" placeholder="${L("Nom du personnage… (ou clique sur 🎲)", "Character name… (or click 🎲)")}" aria-label="${L("Nom du personnage", "Character name")}">
+                <button type="button" class="btn btn-xs btn-gold no-print" id="genNameBtn" title="${L("Générer un nom adapté à l'ascendance", "Generate an ancestry-matched name")}">🎲 ${L("Générer un nom", "Generate Name")}</button>
+                ${customName ? `<button type="button" class="btn btn-xs no-print" id="clearNameBtn" title="${L("Effacer le nom", "Clear name")}">✕</button>` : ""}
+              </div>
               <p class="hero-sub">${en
-                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
-                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
-              <p class="hero-bio">${esc(B.bio || "")}</p>
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Preset: ${esc(B.name)}</span>`
+                : `Ascendance : <strong>${esc(BF("ancestry"))}</strong> • Historique : <strong>${esc(BF("bg"))}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Modèle : ${esc(B.name)}</span>`}</p>
+              <p class="hero-bio">${esc(BF("bio"))}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
@@ -886,13 +931,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <div class="stat-card span-2">
             <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
-            <div class="stat-sub">${esc(B.acFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("acFormula"))}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
             <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
-            <div class="stat-sub">${esc(B.percFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("percFormula"))}</div>
           </div>
 
           <div class="stat-card span-2">
@@ -1024,12 +1069,85 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
       });
     }
 
+    function pickRandomName(ancStr, isEn, prev) {
+      const a = String(ancStr || "").toLowerCase();
+      const pools = {
+        dwarf: {
+          first: ["Borin","Helga","Torvald","Brynja","Dain","Krag","Astrid","Thorek","Runa","Galdrik","Hilda","Bram"],
+          lastFr: ["Marteau-Gris","Barbe-d'Acier","Cœur-de-Fer","Brise-Roc","Forge-Foudre","Écu-de-Pierre","Hache-Forte"],
+          lastEn: ["Grayhammer","Steelbeard","Ironheart","Rockbreaker","Stormforge","Stoneshield","Strongaxe"]
+        },
+        elf: {
+          first: ["Aelindra","Thalor","Sylvaris","Elenwe","Caelum","Lyra","Faelan","Soren","Vespera","Lirien","Orym","Nyx"],
+          lastFr: ["Chant-Lune","Vent-d'Or","Feuille-d'Argent","Étoile-Pâle","Brume-Claire","Flèche-Aube","Sève-Vive"],
+          lastEn: ["Moonsong","Goldwind","Silverleaf","Palestar","Clearmist","Dawnarrow","Brightbough"]
+        },
+        goblin: {
+          first: ["Krik","Zog","Snark","Brik","Vex","Rik","Taz","Grib","Mek","Skrit","Pika","Flix"],
+          lastFr: ["Croque-Fer","Pique-Braise","Brise-Dent","Saute-Cendre","Crache-Éclair","Mord-Botte"],
+          lastEn: ["Ironbite","Emberpoke","Toothsnap","Ashhopper","Sparkspit","Bootchewer"]
+        },
+        gnome: {
+          first: ["Pippi","Balthazar","Tinker","Nissa","Orlo","Zook","Mireille","Wren","Fizz","Cora","Albin"],
+          lastFr: ["Éclat-Vif","Rouage-d'Or","Double-Verre","Brille-Mousse","Plume-Folle","Étincelle"],
+          lastEn: ["Brightspark","Goldgear","Twinglass","Mossgleam","Wildquill","Copperwink"]
+        },
+        halfling: {
+          first: ["Milo","Rosie","Pippin","Cora","Toby","Lyla","Bram","Esteban","Nora","Fenn","Dorian"],
+          lastFr: ["Pied-Léger","Bonne-Route","Doux-Foyer","Vive-Lame","Trèfle-Vert","Cœur-Gai"],
+          lastEn: ["Lightfoot","Goodroad","Warmhearth","Quickblade","Greenclover","Merryheart"]
+        },
+        orc: {
+          first: ["Rorek","Ursa","Kragor","Talia","Grom","Zara","Tarik","Valko","Bryn","Malcor","Kael"],
+          lastFr: ["Croc-d'Acier","Poing-d'Ours","Brise-Chaîne","Lame-Rouge","Sang-Vif","Garde-Cendre"],
+          lastEn: ["Steelfang","Bearfist","Chainbreaker","Redblade","Wildblood","Ashguard"]
+        },
+        human: {
+          first: ["Aldous","Clara","Seraphina","Dorian","Isolde","Silas","Solène","Valéria","Yuna","Morwenna","Théo","Alastor","Cassian","Léon","Mélusine","Gaspard"],
+          lastFr: ["Valmont","du Levant","de Rocheclaire","Cœur-de-Braise","Vance","Delacroix","Noire-Étoile","de Clairbois","Faucon-Gris","Lame-d'Aube"],
+          lastEn: ["Valmont","Dawnblade","Blackstar","Emberheart","Vance","Greystone","Ashford","Ravencrest","Sunward","Thornwood"]
+        }
+      };
+      const key = a.includes("dwarf") ? "dwarf"
+        : a.includes("elf") ? "elf"
+        : a.includes("goblin") ? "goblin"
+        : a.includes("gnome") ? "gnome"
+        : a.includes("halfling") ? "halfling"
+        : a.includes("orc") ? "orc"
+        : "human";
+      const p = pools[key];
+      const lasts = isEn ? p.lastEn : p.lastFr;
+      for (let i = 0; i < 8; i++) {
+        const candidate = p.first[Math.floor(Math.random() * p.first.length)] + " " + lasts[Math.floor(Math.random() * lasts.length)];
+        if (candidate !== prev) return candidate;
+      }
+      return p.first[0] + " " + lasts[0];
+    }
+
+    const genNameBtn = document.getElementById("genNameBtn");
+    if (genNameBtn) genNameBtn.addEventListener("click", () => {
+      S.customName = pickRandomName(B.ancestry, getLang() === "en", val("customName", ""));
+      save(); render();
+    });
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    if (clearNameBtn) clearNameBtn.addEventListener("click", () => {
+      S.customName = "";
+      save(); render();
+    });
+
     document.querySelectorAll("[data-k]").forEach(el => {
       const evt = (el.type === "checkbox") ? "change" : "input";
       el.addEventListener(evt, e => {
         const k = e.target.getAttribute("data-k");
         S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
         save();
+        if (k === "customName") {
+          const nm = String(S.customName || "").trim();
+          const isEn = getLang() === "en";
+          document.title = isEn
+            ? `${nm || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+            : `${nm || B.clsFr} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+        }
         if (k === "hp") {
           const cur = Number(val("hp", hpMax));
           const bar = document.querySelector(".hp-bar");

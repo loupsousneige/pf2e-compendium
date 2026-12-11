@@ -114,6 +114,16 @@ h1{
   margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
   font-size:clamp(1.6rem,3.3vw,2.2rem); font-weight:800; color:var(--ink-strong);
 }
+.name-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 4px}
+.name-input{
+  font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.45rem,3vw,2.05rem); font-weight:800; color:var(--ink-strong);
+  background:transparent; border:none; border-bottom:2px dashed var(--gold-border);
+  border-radius:4px 4px 0 0; padding:2px 8px 2px 0; min-width:210px; width:min(100%, 420px);
+  transition:.15s;
+}
+.name-input::placeholder{color:var(--mute); opacity:.72; font-weight:600; font-size:clamp(1rem,2vw,1.28rem)}
+.name-input:focus{outline:none; border-bottom-style:solid; border-bottom-color:var(--gold); background:var(--card-alt); padding-left:6px}
 .hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
 .hero-bio{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:780px; line-height:1.55}
 
@@ -275,6 +285,8 @@ tr:last-child td{border-bottom:none}
     box-shadow:none !important; break-inside:avoid;
   }
   h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .name-input{color:#000 !important; background:transparent !important; border-bottom:1.5px solid #555 !important; width:100% !important}
+  .name-input::placeholder{color:transparent !important}
   .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
   .hero-sub,.hero-bio,.stat-lbl,.stat-sub,.entry-desc,td,th{color:#222 !important}
   th{background:#f3f3f3 !important}
@@ -286,7 +298,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "fighter-3", "buildIdx": 3, "classId": "fighter", "className": "Fighter", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=35", "sourceBook": "Player Core 1", "tradition": "Non-Magical", "name": "Lady Isolde the Halberdier", "level": 3, "role": "Controller", "subclass": "Reach & Trip Polearm Fighter", "ancestry": "Elf (Ancient)", "bg": "Knight / Noble", "keyAttr": "Str", "attrs": {"Str": "+4", "Dex": "+2", "Con": "+1", "Int": "+1", "Wis": "+1", "Cha": "+0"}, "attrNote": "9 boosts: Elf (+Dex, +Int, +Str, -Con) + Knight (+Str, +Con) + Class (+Str) + 4 Free (+Str, +Dex, +Con, +Wis).", "hp": "39 HP", "hpNum": 39, "hpFormula": "6 Elf + 3×(10 Cl. + 1 Con)", "ac": "20", "acFormula": "Breastplate: 10 +4 arm. +1 Dex +5 T", "perc": "+8", "percRank": "E", "percFormula": "Wis +1 + E +7 (Init +10 w/ Incr. Init.)", "speed": "30 ft", "dc": "DC 19", "dcFormula": "10 + Str +4 + T +5", "saves": {"Fort": {"val": "+8", "rank": "E"}, "Ref": {"val": "+9", "rank": "E"}, "Will": {"val": "+8", "rank": "E"}}, "savesNote": "Fort (Con +1 + E +7), Ref (Dex +2 + E +7), Will (Wis +1 + E +7)", "attacks": [{"name": "+1 Guisarme (10-ft Reach + Trip!)", "bonus": "+12 (+7 / +2)", "traits": ["Reach 10 ft", "Trip"], "dmg": "1d10+4 slashing (+1 item bonus to Athletics for Trip!)"}, {"name": "Gauntlet (Free-Hand Agile)", "bonus": "+11 (+7 / +3)", "traits": ["Agile", "Free-Hand"], "dmg": "1d4+4 bludgeoning"}], "skills": [{"name": "Athletics", "mod": "+12", "rank": "E", "item": 1}, {"name": "Diplomacy", "mod": "+5", "rank": "T", "item": 0}, {"name": "Intimidation", "mod": "+5", "rank": "T", "item": 0}, {"name": "Warfare Lore", "mod": "+6", "rank": "T", "item": 0}], "feats": [{"label": "Lunge (15-ft Reach!)", "url": "https://2e.aonprd.com/Search.aspx?q=Lunge"}, {"label": "Swipe", "url": "https://2e.aonprd.com/Search.aspx?q=Swipe"}, {"label": "Reactive Strike", "url": "https://2e.aonprd.com/Search.aspx?q=Reactive+Strike"}, {"label": "Incredible Initiative (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Incredible+Initiative"}], "gear": "+1 Guisarme (adds +1 item to Trip checks!), Breastplate.", "why": "The <strong>premier Level 3 battlefield controller</strong>: she Trips enemies from 10 ft away (<strong>Athletics +12</strong> with her +1 Guisarme), steps back, and when the prone foe spends an action to <em>Stand</em>, she punishes them with a <strong>+12 Reactive Strike (<code>1d10+4</code>)</strong>!", "turn": "<span class='pf-act'>[1]</span> <em>Trip</em> at 10-ft reach (+12) → <span class='pf-act'>[1]</span> <em>Strike</em> (+7 vs Prone target = -2 AC) → <span class='pf-act'>[1]</span> <em>Step</em> back.", "sources": [{"label": "Class: Fighter", "url": "https://2e.aonprd.com/Classes.aspx?ID=35"}, {"label": "Subclass: Fighter", "url": "https://2e.aonprd.com/Search.aspx?q=Fighter"}, {"label": "Ancestry: Elf", "url": "https://2e.aonprd.com/Search.aspx?q=Elf"}], "bio": "Lady Isolde is a poised, silver-armored Ancient Elf knight who commands the battlefield with a gleaming ten-foot guisarme and aristocratic precision. Trained in elven polearm academies where elegance and spatial control matter more than brute strength, she rarely lets an enemy take a clean swing—hooking ankles from ten feet away before punishing anyone foolish enough to scramble back upright.", "tactics": "Stay 10 ft away from melee foes! Open your turn with Trip (Athletics +12 using your +1 Guisarme's Trip trait!) to knock the enemy Prone (-2 AC, -2 attacks), follow with a +7 Strike against their lowered AC, and Step 5 ft back. On their turn, standing up provokes your +12 Reactive Strike (1d10+4), AND they must spend another action just to close the gap!", "strengths": "Premier melee action-denial controller: steals 1–2 actions per enemy turn, boasts 30-ft Speed, +10 Initiative, and Expert saves across Fortitude, Reflex, and Will.", "weaknesses": "Lower HP (39) than Dwarf/Human Fighters; Huge enemies or Trip-immune oozes/fliers require switching from Trip to raw Lunge/Swipe damage.", "exploration": "Take point or second rank with Expert Perception (+8), handle noble Diplomacy (+5) and Warfare Lore (+6), and survey choke points before combat starts.", "progression": "Get a Striking rune on your Guisarme at Level 4 and pick up Slam Down / Knockdown (Lv 4) to deal full weapon damage AND Trip cleanly!", "clsFr": "Guerrier", "roleFr": "Contrôleur", "roleEn": "Controller", "traditionFr": "Non-magique", "file": "02-guerrier-lady-isolde-the-halberdier.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
+const B = {"id": "fighter-3", "buildIdx": 3, "classId": "fighter", "className": "Fighter", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=35", "sourceBook": "Player Core 1", "tradition": "Non-Magical", "name": "Lady Isolde the Halberdier", "level": 3, "role": "Controller", "subclass": "Reach & Trip Polearm Fighter", "ancestry": "Elf (Ancient)", "bg": "Knight / Noble", "keyAttr": "Str", "attrs": {"Str": "+4", "Dex": "+2", "Con": "+1", "Int": "+1", "Wis": "+1", "Cha": "+0"}, "attrNote": "9 boosts: Elf (+Dex, +Int, +Str, -Con) + Knight (+Str, +Con) + Class (+Str) + 4 Free (+Str, +Dex, +Con, +Wis).", "hp": "39 HP", "hpNum": 39, "hpFormula": "6 Elf + 3×(10 Cl. + 1 Con)", "ac": "20", "acFormula": "Breastplate: 10 +4 arm. +1 Dex +5 T", "perc": "+8", "percRank": "E", "percFormula": "Wis +1 + E +7 (Init +10 w/ Incr. Init.)", "speed": "30 ft", "dc": "DC 19", "dcFormula": "10 + Str +4 + T +5", "saves": {"Fort": {"val": "+8", "rank": "E"}, "Ref": {"val": "+9", "rank": "E"}, "Will": {"val": "+8", "rank": "E"}}, "savesNote": "Fort (Con +1 + E +7), Ref (Dex +2 + E +7), Will (Wis +1 + E +7)", "attacks": [{"name": "+1 Guisarme (10-ft Reach + Trip!)", "bonus": "+12 (+7 / +2)", "traits": ["Reach 10 ft", "Trip"], "dmg": "1d10+4 slashing (+1 item bonus to Athletics for Trip!)"}, {"name": "Gauntlet (Free-Hand Agile)", "bonus": "+11 (+7 / +3)", "traits": ["Agile", "Free-Hand"], "dmg": "1d4+4 bludgeoning"}], "skills": [{"name": "Athletics", "mod": "+12", "rank": "E", "item": 1}, {"name": "Diplomacy", "mod": "+5", "rank": "T", "item": 0}, {"name": "Intimidation", "mod": "+5", "rank": "T", "item": 0}, {"name": "Warfare Lore", "mod": "+6", "rank": "T", "item": 0}], "feats": [{"label": "Lunge (15-ft Reach!)", "url": "https://2e.aonprd.com/Search.aspx?q=Lunge"}, {"label": "Swipe", "url": "https://2e.aonprd.com/Search.aspx?q=Swipe"}, {"label": "Reactive Strike", "url": "https://2e.aonprd.com/Search.aspx?q=Reactive+Strike"}, {"label": "Incredible Initiative (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Incredible+Initiative"}], "gear": "+1 Guisarme (adds +1 item to Trip checks!), Breastplate.", "why": "The <strong>premier Level 3 battlefield controller</strong>: she Trips enemies from 10 ft away (<strong>Athletics +12</strong> with her +1 Guisarme), steps back, and when the prone foe spends an action to <em>Stand</em>, she punishes them with a <strong>+12 Reactive Strike (<code>1d10+4</code>)</strong>!", "turn": "<span class='pf-act'>[1]</span> <em>Trip</em> at 10-ft reach (+12) → <span class='pf-act'>[1]</span> <em>Strike</em> (+7 vs Prone target = -2 AC) → <span class='pf-act'>[1]</span> <em>Step</em> back.", "sources": [{"label": "Class: Fighter", "url": "https://2e.aonprd.com/Classes.aspx?ID=35"}, {"label": "Subclass: Fighter", "url": "https://2e.aonprd.com/Search.aspx?q=Fighter"}, {"label": "Ancestry: Elf", "url": "https://2e.aonprd.com/Search.aspx?q=Elf"}], "bio": "Lady Isolde is a poised, silver-armored Ancient Elf knight who commands the battlefield with a gleaming ten-foot guisarme and aristocratic precision. Trained in elven polearm academies where elegance and spatial control matter more than brute strength, she rarely lets an enemy take a clean swing—hooking ankles from ten feet away before punishing anyone foolish enough to scramble back upright.", "tactics": "Stay 10 ft away from melee foes! Open your turn with Trip (Athletics +12 using your +1 Guisarme's Trip trait!) to knock the enemy Prone (-2 AC, -2 attacks), follow with a +7 Strike against their lowered AC, and Step 5 ft back. On their turn, standing up provokes your +12 Reactive Strike (1d10+4), AND they must spend another action just to close the gap!", "strengths": "Premier melee action-denial controller: steals 1–2 actions per enemy turn, boasts 30-ft Speed, +10 Initiative, and Expert saves across Fortitude, Reflex, and Will.", "weaknesses": "Lower HP (39) than Dwarf/Human Fighters; Huge enemies or Trip-immune oozes/fliers require switching from Trip to raw Lunge/Swipe damage.", "exploration": "Take point or second rank with Expert Perception (+8), handle noble Diplomacy (+5) and Warfare Lore (+6), and survey choke points before combat starts.", "progression": "Get a Striking rune on your Guisarme at Level 4 and pick up Slam Down / Knockdown (Lv 4) to deal full weapon damage AND Trip cleanly!", "fr": {"acFormula": "Cuirasse : 10 +4 arm. +1 Dex +5 Q", "ancestry": "Elfe (Ancien)", "attacks": [{"dmg": "1d10+4 tranchants (+1 bonus d'objet en Athlétisme pour Croc-en-jambe !)", "name": "Guisarme +1 (Allonge 10 pi + Croc-en-jambe !)"}, {"dmg": "1d4+4 contondants", "name": "Gantelet (Main libre Agile)"}], "attrNote": "9 primes : Elfe (+Dex, +Int, +For, -Con) + Chevalier (+For, +Con) + Classe (+For) + 4 libres (+For, +Dex, +Con, +Sag).", "bg": "Chevalier / Noble", "bio": "Dame Isolde est une chevalière elfe ancienne pleine d'assurance, vêtue d'une armure argentée, qui domine le champ de bataille avec une guisarme étincelante de 10 pieds et une précision aristocratique. Formée dans les académies elfiques d'armes d'hast où l'élégance et le contrôle de l'espace priment sur la force brute, elle laisse rarement un ennemi porter un coup net — fauchant les chevilles à 10 pieds de distance avant de punir quiconque a l'imprudence de tenter de se relever.", "dcFormula": "10 + For +4 + Q +5", "exploration": "Prenez la tête ou le deuxième rang avec Perception Expert (+8), gérez la Diplomatie noble (+5) et la Connaissance de la guerre (+6), et repérez les goulets d'étranglement avant le début du combat.", "gear": "Guisarme +1 (ajoute un bonus d'objet de +1 aux tests de Croc-en-jambe !), Cuirasse.", "hpFormula": "6 Elfe + 3×(10 Cl. + 1 Con)", "percFormula": "Sag +1 + E +7 (Init +10 avec Init. incr.)", "progression": "Obtenez une rune de frappe sur votre Guisarme au niveau 4 et prenez Frappe au sol / Renversement (Niv. 4) pour infliger les dégâts complets de l'arme ET faire un Croc-en-jambe proprement !", "savesNote": "Vig (Con +1 + E +7), Réf (Dex +2 + E +7), Vol (Sag +1 + E +7)", "spells": "", "strengths": "Contrôleuse au corps à corps d'élite par privation d'actions : vole 1 à 2 actions par tour ennemi, affiche une Vitesse de 30 pi, une Initiative de +10 et une maîtrise Expert en Vigueur, Réflexes et Volonté.", "subclass": "Guerrier à arme d'hast Allonge & Croc-en-jambe", "tactics": "Restez à 10 pi des ennemis au corps à corps ! Ouvrez votre tour par un Croc-en-jambe (Athlétisme +12 grâce au trait Croc-en-jambe de votre Guisarme +1 !) pour mettre l'ennemi À terre (-2 CA, -2 aux attaques), enchaînez avec une Frappe à +7 contre sa CA réduite, puis Faites un pas de 5 pi en arrière. À son tour, Se relever déclenche votre Frappe réactive à +12 (1d10+4), ET il devra encore dépenser une action rien que pour revenir au contact !", "turn": "<span class='pf-act'>[1]</span> <em>Croc-en-jambe</em> à 10 pi d'allonge (+12) → <span class='pf-act'>[1]</span> <em>Frappe</em> (+7 contre cible À terre = -2 CA) → <span class='pf-act'>[1]</span> <em>Faire un pas</em> en arrière.", "weaknesses": "PV plus faibles (39) que les Guerriers nains ou humains ; les ennemis de taille Très grande ou immunisés aux Crocs-en-jambe (vases, créatures volantes) imposent de passer aux dégâts bruts de Fente/Balayage.", "why": "La <strong>meilleure contrôleuse de champ de bataille de niveau 3</strong> : elle fait un Croc-en-jambe aux ennemis à 10 pi de distance (<strong>Athlétisme +12</strong> grâce à sa Guisarme +1), fait un pas en arrière, et lorsque l'ennemi à terre dépense une action pour <em>Se relever</em>, elle le punit d'une <strong>Frappe réactive à +12 (<code>1d10+4</code>)</strong> !"}, "clsFr": "Guerrier", "roleFr": "Contrôleur", "roleEn": "Controller", "traditionFr": "Non-magique", "file": "02-guerrier-lady-isolde-the-halberdier.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
 const PARTY = {"num": 5, "slug": "groupe-05-chasseurs-monstres", "title": "Les Chasseurs de Monstres", "titleEn": "The Monster Hunters", "difficulty": "intermediaire", "diffLabel": "🟡 Intermédiaire", "diffLabelEn": "🟡 Intermediate", "sizeLabel": "4 joueurs", "sizeLabelEn": "4 players", "synergy": "Identifie immédiatement les faiblesses (Rôdeur Outwit + Barde Énigme), verrouille le terrain à la hallebarde et foudroie à distance.", "synergyEn": "Instantly identifies monster weaknesses (Outwit Ranger + Enigma Bard), locks down the battlefield with halberd reach, and blasts from range.", "members": [{"id": "ranger-2", "name": "Sylvan & Frost-Fang", "shortName": "Sylvan", "clsFr": "Rôdeur", "clsEn": "Ranger", "roleFr": "Soutien / Soins", "roleEn": "Support / Healing", "hp": "39 HP", "ac": "20", "file": "01-r-deur-sylvan-frost-fang.html", "optional": false}, {"id": "fighter-3", "name": "Lady Isolde the Halberdier", "shortName": "Lady Isolde", "clsFr": "Guerrier", "clsEn": "Fighter", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "39 HP", "ac": "20", "file": "02-guerrier-lady-isolde-the-halberdier.html", "optional": false}, {"id": "druid-3", "name": "Tempesta Sky-Bolt", "shortName": "Tempesta", "clsFr": "Druide", "clsEn": "Druid", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "33 HP", "ac": "20 (22)", "file": "03-druide-tempesta-sky-bolt.html", "optional": false}, {"id": "bard-3", "name": "Orpheus Lore-Keeper", "shortName": "Orpheus", "clsFr": "Barde", "clsEn": "Bard", "roleFr": "Expert Compétences / Utilitaire", "roleEn": "Skill Specialist / Utility", "hp": "33 HP", "ac": "18", "file": "04-barde-orpheus-lore-keeper.html", "optional": false}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
 const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
@@ -455,7 +467,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -504,20 +516,47 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
   }
 
+  const BF = (k) => L((B.fr && B.fr[k]) || B[k] || "", B[k] || "");
+  const TRAIT_FR = {
+    "Agile":"Agile","Finesse":"Finesse","Sweep":"Balayage","Reach":"Allonge","Deadly":"Mortelle",
+    "Fatal":"Fatale","Propulsive":"Propulsive","Thrown":"Lancer","Unarmed":"Mains nues",
+    "Forceful":"Puissante","Parry":"Parade","Shove":"Bousculade","Trip":"Croc-en-jambe",
+    "Versatile":"Polyvalente","Backstabber":"Fourbe","Two-Hand":"Deux mains","Alchemical":"Alchimique",
+    "Fire":"Feu","Splash":"Éclaboussure","Reload":"Rechargement","Volley":"Salve","Disarm":"Désarmer",
+    "Grapple":"Empoignade","Nonlethal":"Non létal","Ranged":"À distance","Spell":"Sort","Cantrip":"Tour de magie",
+    "Focus":"Focalisé","Arcane":"Arcanique","Divine":"Divine","Occult":"Occulte","Primal":"Primale",
+    "Mental":"Mental","Sonic":"Son","Cold":"Froid","Electricity":"Électricité","Acid":"Acide",
+    "Vitality":"Vitalité","Void":"Vide","Spirit":"Esprit","Healing":"Guérison","Concussive":"Percutant",
+    "Twin":"Jumelée","Combination":"Combinée","Modular":"Modulaire","Tethered":"Attachée",
+    "+1 Rune":"Rune +1"
+  };
+  function trTrait(t) {
+    if (isEn()) return t;
+    if (TRAIT_FR[t]) return TRAIT_FR[t];
+    const parts = String(t).split(" ");
+    if (parts.length > 1 && TRAIT_FR[parts[0]]) return TRAIT_FR[parts[0]] + " " + parts.slice(1).join(" ").replace(/\bft\b/g, "pi");
+    return String(t).replace(/\bft\b/g, "pi");
+  }
+
   function renderCombatTab() {
     const en = isEn();
     const AB = en ? AB_EN : AB_FR;
     const RK = en ? RK_EN : RK_FR;
 
-    const atkRows = (B.attacks || []).map(a => `
+    const atkRows = (B.attacks || []).map((a, idx) => {
+      const frAtk = (B.fr && Array.isArray(B.fr.attacks) && B.fr.attacks[idx]) ? B.fr.attacks[idx] : null;
+      const aName = L((frAtk && frAtk.name) || a.name, a.name);
+      const aDmg = L((frAtk && frAtk.dmg) || a.dmg, a.dmg);
+      return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
+          <div style="font-weight:700;color:var(--ink-strong)">${esc(aName)}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(trTrait(t))}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
-        <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
-      </tr>`).join("");
+        <td style="font-size:13px;color:var(--ink-soft)">${esc(aDmg)}</td>
+      </tr>`;
+    }).join("");
 
     const saveOrder = [
       ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
@@ -547,7 +586,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
-          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
+          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("attrNote"))}</div>` : ""}
         </div>
 
         <div class="card">
@@ -563,18 +602,18 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 </div>`;
             }).join("")}
           </div>
-          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.savesNote)}</div>` : ""}
+          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("savesNote"))}</div>` : ""}
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
-          <p class="entry-desc">${esc(B.strengths || "")}</p>
+          <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
-          <p class="entry-desc">${esc(B.weaknesses || "")}</p>
+          <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
   }
@@ -620,7 +659,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(BF("exploration"))}</div>` : ""}
       </div>`;
   }
 
@@ -642,13 +681,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
       <div class="card">
         <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
-          <p class="entry-desc">${esc(B.progression || "")}</p>
+          <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
@@ -761,15 +800,15 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
           <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
-        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
+        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${BF("turn")}</div>
         <div class="grid-2">
           <div class="entry-card">
             <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
-            <p class="entry-desc">${esc(B.tactics || "")}</p>
+            <p class="entry-desc">${esc(BF("tactics"))}</p>
           </div>
           <div class="entry-card">
             <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
-            <p class="entry-desc">${B.why || ""}</p>
+            <p class="entry-desc">${BF("why")}</p>
           </div>
         </div>
       </div>`;
@@ -787,10 +826,12 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
     const res = B.resources || {};
     const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const customName = String(val("customName", "") || "");
+    const displayName = customName.trim() || B.clsFr;
 
     document.title = en
-      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
-      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+      ? `${customName.trim() || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
       { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
@@ -841,16 +882,20 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <div>
               <div class="badge-row">
                 <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
-                <span class="pill pill-gold">${esc(B.subclass)}</span>
+                <span class="pill pill-gold">${esc(BF("subclass"))}</span>
                 <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
                 <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
                 ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
-              <h1>${esc(B.name)}</h1>
+              <div class="name-row">
+                <input type="text" id="charNameInput" class="name-input" data-k="customName" value="${esc(customName)}" placeholder="${L("Nom du personnage… (ou clique sur 🎲)", "Character name… (or click 🎲)")}" aria-label="${L("Nom du personnage", "Character name")}">
+                <button type="button" class="btn btn-xs btn-gold no-print" id="genNameBtn" title="${L("Générer un nom adapté à l'ascendance", "Generate an ancestry-matched name")}">🎲 ${L("Générer un nom", "Generate Name")}</button>
+                ${customName ? `<button type="button" class="btn btn-xs no-print" id="clearNameBtn" title="${L("Effacer le nom", "Clear name")}">✕</button>` : ""}
+              </div>
               <p class="hero-sub">${en
-                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
-                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
-              <p class="hero-bio">${esc(B.bio || "")}</p>
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Preset: ${esc(B.name)}</span>`
+                : `Ascendance : <strong>${esc(BF("ancestry"))}</strong> • Historique : <strong>${esc(BF("bg"))}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Modèle : ${esc(B.name)}</span>`}</p>
+              <p class="hero-bio">${esc(BF("bio"))}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
@@ -886,13 +931,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <div class="stat-card span-2">
             <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
-            <div class="stat-sub">${esc(B.acFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("acFormula"))}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
             <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
-            <div class="stat-sub">${esc(B.percFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("percFormula"))}</div>
           </div>
 
           <div class="stat-card span-2">
@@ -1024,12 +1069,85 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
       });
     }
 
+    function pickRandomName(ancStr, isEn, prev) {
+      const a = String(ancStr || "").toLowerCase();
+      const pools = {
+        dwarf: {
+          first: ["Borin","Helga","Torvald","Brynja","Dain","Krag","Astrid","Thorek","Runa","Galdrik","Hilda","Bram"],
+          lastFr: ["Marteau-Gris","Barbe-d'Acier","Cœur-de-Fer","Brise-Roc","Forge-Foudre","Écu-de-Pierre","Hache-Forte"],
+          lastEn: ["Grayhammer","Steelbeard","Ironheart","Rockbreaker","Stormforge","Stoneshield","Strongaxe"]
+        },
+        elf: {
+          first: ["Aelindra","Thalor","Sylvaris","Elenwe","Caelum","Lyra","Faelan","Soren","Vespera","Lirien","Orym","Nyx"],
+          lastFr: ["Chant-Lune","Vent-d'Or","Feuille-d'Argent","Étoile-Pâle","Brume-Claire","Flèche-Aube","Sève-Vive"],
+          lastEn: ["Moonsong","Goldwind","Silverleaf","Palestar","Clearmist","Dawnarrow","Brightbough"]
+        },
+        goblin: {
+          first: ["Krik","Zog","Snark","Brik","Vex","Rik","Taz","Grib","Mek","Skrit","Pika","Flix"],
+          lastFr: ["Croque-Fer","Pique-Braise","Brise-Dent","Saute-Cendre","Crache-Éclair","Mord-Botte"],
+          lastEn: ["Ironbite","Emberpoke","Toothsnap","Ashhopper","Sparkspit","Bootchewer"]
+        },
+        gnome: {
+          first: ["Pippi","Balthazar","Tinker","Nissa","Orlo","Zook","Mireille","Wren","Fizz","Cora","Albin"],
+          lastFr: ["Éclat-Vif","Rouage-d'Or","Double-Verre","Brille-Mousse","Plume-Folle","Étincelle"],
+          lastEn: ["Brightspark","Goldgear","Twinglass","Mossgleam","Wildquill","Copperwink"]
+        },
+        halfling: {
+          first: ["Milo","Rosie","Pippin","Cora","Toby","Lyla","Bram","Esteban","Nora","Fenn","Dorian"],
+          lastFr: ["Pied-Léger","Bonne-Route","Doux-Foyer","Vive-Lame","Trèfle-Vert","Cœur-Gai"],
+          lastEn: ["Lightfoot","Goodroad","Warmhearth","Quickblade","Greenclover","Merryheart"]
+        },
+        orc: {
+          first: ["Rorek","Ursa","Kragor","Talia","Grom","Zara","Tarik","Valko","Bryn","Malcor","Kael"],
+          lastFr: ["Croc-d'Acier","Poing-d'Ours","Brise-Chaîne","Lame-Rouge","Sang-Vif","Garde-Cendre"],
+          lastEn: ["Steelfang","Bearfist","Chainbreaker","Redblade","Wildblood","Ashguard"]
+        },
+        human: {
+          first: ["Aldous","Clara","Seraphina","Dorian","Isolde","Silas","Solène","Valéria","Yuna","Morwenna","Théo","Alastor","Cassian","Léon","Mélusine","Gaspard"],
+          lastFr: ["Valmont","du Levant","de Rocheclaire","Cœur-de-Braise","Vance","Delacroix","Noire-Étoile","de Clairbois","Faucon-Gris","Lame-d'Aube"],
+          lastEn: ["Valmont","Dawnblade","Blackstar","Emberheart","Vance","Greystone","Ashford","Ravencrest","Sunward","Thornwood"]
+        }
+      };
+      const key = a.includes("dwarf") ? "dwarf"
+        : a.includes("elf") ? "elf"
+        : a.includes("goblin") ? "goblin"
+        : a.includes("gnome") ? "gnome"
+        : a.includes("halfling") ? "halfling"
+        : a.includes("orc") ? "orc"
+        : "human";
+      const p = pools[key];
+      const lasts = isEn ? p.lastEn : p.lastFr;
+      for (let i = 0; i < 8; i++) {
+        const candidate = p.first[Math.floor(Math.random() * p.first.length)] + " " + lasts[Math.floor(Math.random() * lasts.length)];
+        if (candidate !== prev) return candidate;
+      }
+      return p.first[0] + " " + lasts[0];
+    }
+
+    const genNameBtn = document.getElementById("genNameBtn");
+    if (genNameBtn) genNameBtn.addEventListener("click", () => {
+      S.customName = pickRandomName(B.ancestry, getLang() === "en", val("customName", ""));
+      save(); render();
+    });
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    if (clearNameBtn) clearNameBtn.addEventListener("click", () => {
+      S.customName = "";
+      save(); render();
+    });
+
     document.querySelectorAll("[data-k]").forEach(el => {
       const evt = (el.type === "checkbox") ? "change" : "input";
       el.addEventListener(evt, e => {
         const k = e.target.getAttribute("data-k");
         S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
         save();
+        if (k === "customName") {
+          const nm = String(S.customName || "").trim();
+          const isEn = getLang() === "en";
+          document.title = isEn
+            ? `${nm || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+            : `${nm || B.clsFr} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+        }
         if (k === "hp") {
           const cur = Number(val("hp", hpMax));
           const bar = document.querySelector(".hp-bar");

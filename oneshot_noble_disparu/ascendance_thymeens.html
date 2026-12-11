@@ -199,7 +199,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -1063,6 +1063,9 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
           <div class="top-actions">
             <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
             <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <a class="btn btn-xs" href="./scenario_noble_disparu.html">${en ? "📜 GM Scenario ↗" : "📜 Scénario MJ ↗"}</a>
+            <a class="btn btn-xs" href="./fiches_pnj_oneshot.html">${en ? "🎭 NPC Sheets ↗" : "🎭 Fiches PNJ ↗"}</a>
+            <a class="btn btn-xs" href="./equipes_joueurs.html">${en ? "🧙 Player Parties ↗" : "🧙 Équipes PJ ↗"}</a>
             <a class="btn btn-xs" href="./boss_solar_agonisant.html">${en ? "Boss: Fallen Solar ↗" : "Boss : Solar Déchu ↗"}</a>
             <a class="btn btn-xs" href="../guide_demons_daemons_diables_pf2e.html">${en ? "Fiends Guide ↗" : "Guide Fiélons ↗"}</a>
             <a class="btn btn-xs" href="../guide_traits_pf2e.html">${en ? "561 Traits ↗" : "561 Traits ↗"}</a>
@@ -1555,7 +1558,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
   }
 
   window.addEventListener("storage", (e) => {
-    if (e.key === THEME_KEY) { applyTheme(e.newValue === "dark" ? "dark" : "light"); render(); }
+    if (e.key === THEME_KEY) { applyTheme(e.newValue === "light" ? "light" : "dark"); render(); }
     if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) { applyLang(e.newValue); render(); }
   });
 

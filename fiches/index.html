@@ -132,7 +132,7 @@ const GOBLINS = [{"name": "Berserker", "clsFr": "Barbare (Giant Instinct)", "cls
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const getLang = () => {
     try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}

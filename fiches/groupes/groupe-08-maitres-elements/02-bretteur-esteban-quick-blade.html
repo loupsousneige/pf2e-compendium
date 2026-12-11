@@ -114,6 +114,16 @@ h1{
   margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
   font-size:clamp(1.6rem,3.3vw,2.2rem); font-weight:800; color:var(--ink-strong);
 }
+.name-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 4px}
+.name-input{
+  font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.45rem,3vw,2.05rem); font-weight:800; color:var(--ink-strong);
+  background:transparent; border:none; border-bottom:2px dashed var(--gold-border);
+  border-radius:4px 4px 0 0; padding:2px 8px 2px 0; min-width:210px; width:min(100%, 420px);
+  transition:.15s;
+}
+.name-input::placeholder{color:var(--mute); opacity:.72; font-weight:600; font-size:clamp(1rem,2vw,1.28rem)}
+.name-input:focus{outline:none; border-bottom-style:solid; border-bottom-color:var(--gold); background:var(--card-alt); padding-left:6px}
 .hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
 .hero-bio{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:780px; line-height:1.55}
 
@@ -275,6 +285,8 @@ tr:last-child td{border-bottom:none}
     box-shadow:none !important; break-inside:avoid;
   }
   h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .name-input{color:#000 !important; background:transparent !important; border-bottom:1.5px solid #555 !important; width:100% !important}
+  .name-input::placeholder{color:transparent !important}
   .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
   .hero-sub,.hero-bio,.stat-lbl,.stat-sub,.entry-desc,td,th{color:#222 !important}
   th{background:#f3f3f3 !important}
@@ -286,7 +298,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "swashbuckler-1", "buildIdx": 1, "classId": "swashbuckler", "className": "Swashbuckler", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=63", "sourceBook": "Player Core 2", "tradition": "Non-Magical", "name": "Esteban Quick-Blade", "level": 3, "role": "Striker", "subclass": "Fencer Style (Deception)", "ancestry": "Human (Versatile)", "bg": "Gladiator / Duelist", "keyAttr": "Dex", "attrs": {"Str": "+1", "Dex": "+4", "Con": "+2", "Int": "+0", "Wis": "+0", "Cha": "+2"}, "attrNote": "9 boosts: Human (+Dex, +Cha) + Duelist (+Dex, +Con) + Class (+Dex) + 4 Free (+Dex, +Str, +Con, +Cha).", "hp": "47 HP", "hpNum": 47, "hpFormula": "8 Human + 3×(10 Cl. + 2 Con) + 3 Tough.", "ac": "20", "acFormula": "Leather Armor: 10 +1 arm. +4 Dex +5 T", "perc": "+7", "percRank": "E", "percFormula": "Wis +0 + E +7", "speed": "25 ft (+10 ft Panache = 35 ft!)", "dc": "DC 19", "dcFormula": "10 + Dex +4 + T +5", "saves": {"Fort": {"val": "+7", "rank": "T"}, "Ref": {"val": "+11", "rank": "E"}, "Will": {"val": "+7", "rank": "E"}}, "savesNote": "Fort (Con +2 + T +5), Ref (Dex +4 + E +7), Will (Wis +0 + E +7)", "attacks": [{"name": "+1 Rapier (With Panache)", "bonus": "+10 (+5 / +0)", "traits": ["Finesse", "Deadly d8"], "dmg": "1d6+1 piercing + 2 precision (Panache)"}, {"name": "Confident Finisher [1]", "bonus": "+10 (+5 / +0)", "traits": ["Finisher", "Bravado"], "dmg": "1d6+1 + 2d6 precision (still deals half of 2d6 even on a regular Failure!)"}], "skills": [{"name": "Deception", "mod": "+10", "rank": "E", "item": 1}, {"name": "Acrobatics", "mod": "+9", "rank": "T", "item": 0}, {"name": "Intimidation", "mod": "+7", "rank": "T", "item": 0}, {"name": "Diplomacy", "mod": "+7", "rank": "T", "item": 0}], "feats": [{"label": "Goading Feint", "url": "https://2e.aonprd.com/Search.aspx?q=Goading+Feint"}, {"label": "Opportune Riposte [R] (Lv 3!)", "url": "https://2e.aonprd.com/Search.aspx?q=Opportune+Riposte"}, {"label": "Vivacious Speed (+10 ft Lv 3!)", "url": "https://2e.aonprd.com/Search.aspx?q=Vivacious+Speed"}, {"label": "Toughness (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Toughness"}], "gear": "+1 Rapier, Main-Gauche (Parry +1 AC), Ventriloquist's Ring (+1 Deception = +10).", "why": "At <strong>Level 3</strong>, the Swashbuckler gains <strong><em>Opportune Riposte</em> <span class='pf-act'>[R]</span></strong> (free counter-Strike whenever a foe critically misses him!) and <strong><em>Vivacious Speed</em> (+10 ft with Panache)</strong>. In Remaster, <em>Feint</em> has the <strong>Bravado</strong> trait — granting Panache even on a failed roll!", "turn": "<span class='pf-act'>[1]</span> <em>Feint</em> (+10, Bravado → guaranteed Panache!) → <span class='pf-act'>[1]</span> <em>Confident Finisher</em> (+10, <code>1d6+1 + 2d6</code>) → <span class='pf-act'>[1]</span> <em>Parry</em> (+1 AC = AC 21).", "sources": [{"label": "Class: Swashbuckler", "url": "https://2e.aonprd.com/Classes.aspx?ID=63"}, {"label": "Subclass: Fencer", "url": "https://2e.aonprd.com/Search.aspx?q=Fencer"}, {"label": "Ancestry: Human", "url": "https://2e.aonprd.com/Search.aspx?q=Human"}], "bio": "Esteban is a dashing, scar-cheeked human duelist sporting an immaculate velvet cape, a gleaming basket-hilted rapier, and an irrepressible smirk that infuriates stuffy captains. Trained in famed coastal fencing salons, he treats every monster encounter like an opening-night performance—feinting effortlessly past heavy shields to spin Panache into a single, dazzling heart-seeking Finisher.", "tactics": "Open every round with a Bravado action—Feint [1] (Expert Deception +11!) or Tumble Through [1] (Acrobatics +9!)—to gain Panache (even on a Failure in Remaster!), unlocking +5 ft Speed (35 ft total!) and +2 Precise Strike damage! Then unleash Confident Finisher [1] (+10 Rapier dealing 1d6+2 + 2d6 precision—still dealing half precision damage even on a regular miss!). Hold Opportune Riposte [R] to punish enemies who critically miss you!", "strengths": "Ultra-reliable Remaster Panache loop, guaranteed damage even on misses via Confident Finisher, 44 HP, 35-ft Speed, and free counterattacks via Opportune Riposte (Lv 3!).", "weaknesses": "Using a Finisher ends your ability to make further Attack actions that turn (plan your 3rd action for Stride, Step, Parry, or Demoralize); Trained Fortitude (+7).", "exploration": "Charm guards with Deception (+11) and Diplomacy (+8), scout agilely with Acrobatics (+9), and use Expert Perception (+8) to act early.", "progression": "Add a Striking rune to your Rapier at Level 4 (jumping Confident Finisher to 2d6+2 + 2d6 precision!) and grab Goading Feint or Charmed Life [R] (+2 to any save!).", "clsFr": "Bretteur", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "traditionFr": "Non-magique", "file": "02-bretteur-esteban-quick-blade.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
+const B = {"id": "swashbuckler-1", "buildIdx": 1, "classId": "swashbuckler", "className": "Swashbuckler", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=63", "sourceBook": "Player Core 2", "tradition": "Non-Magical", "name": "Esteban Quick-Blade", "level": 3, "role": "Striker", "subclass": "Fencer Style (Deception)", "ancestry": "Human (Versatile)", "bg": "Gladiator / Duelist", "keyAttr": "Dex", "attrs": {"Str": "+1", "Dex": "+4", "Con": "+2", "Int": "+0", "Wis": "+0", "Cha": "+2"}, "attrNote": "9 boosts: Human (+Dex, +Cha) + Duelist (+Dex, +Con) + Class (+Dex) + 4 Free (+Dex, +Str, +Con, +Cha).", "hp": "47 HP", "hpNum": 47, "hpFormula": "8 Human + 3×(10 Cl. + 2 Con) + 3 Tough.", "ac": "20", "acFormula": "Leather Armor: 10 +1 arm. +4 Dex +5 T", "perc": "+7", "percRank": "E", "percFormula": "Wis +0 + E +7", "speed": "25 ft (+10 ft Panache = 35 ft!)", "dc": "DC 19", "dcFormula": "10 + Dex +4 + T +5", "saves": {"Fort": {"val": "+7", "rank": "T"}, "Ref": {"val": "+11", "rank": "E"}, "Will": {"val": "+7", "rank": "E"}}, "savesNote": "Fort (Con +2 + T +5), Ref (Dex +4 + E +7), Will (Wis +0 + E +7)", "attacks": [{"name": "+1 Rapier (With Panache)", "bonus": "+10 (+5 / +0)", "traits": ["Finesse", "Deadly d8"], "dmg": "1d6+1 piercing + 2 precision (Panache)"}, {"name": "Confident Finisher [1]", "bonus": "+10 (+5 / +0)", "traits": ["Finisher", "Bravado"], "dmg": "1d6+1 + 2d6 precision (still deals half of 2d6 even on a regular Failure!)"}], "skills": [{"name": "Deception", "mod": "+10", "rank": "E", "item": 1}, {"name": "Acrobatics", "mod": "+9", "rank": "T", "item": 0}, {"name": "Intimidation", "mod": "+7", "rank": "T", "item": 0}, {"name": "Diplomacy", "mod": "+7", "rank": "T", "item": 0}], "feats": [{"label": "Goading Feint", "url": "https://2e.aonprd.com/Search.aspx?q=Goading+Feint"}, {"label": "Opportune Riposte [R] (Lv 3!)", "url": "https://2e.aonprd.com/Search.aspx?q=Opportune+Riposte"}, {"label": "Vivacious Speed (+10 ft Lv 3!)", "url": "https://2e.aonprd.com/Search.aspx?q=Vivacious+Speed"}, {"label": "Toughness (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Toughness"}], "gear": "+1 Rapier, Main-Gauche (Parry +1 AC), Ventriloquist's Ring (+1 Deception = +10).", "why": "At <strong>Level 3</strong>, the Swashbuckler gains <strong><em>Opportune Riposte</em> <span class='pf-act'>[R]</span></strong> (free counter-Strike whenever a foe critically misses him!) and <strong><em>Vivacious Speed</em> (+10 ft with Panache)</strong>. In Remaster, <em>Feint</em> has the <strong>Bravado</strong> trait — granting Panache even on a failed roll!", "turn": "<span class='pf-act'>[1]</span> <em>Feint</em> (+10, Bravado → guaranteed Panache!) → <span class='pf-act'>[1]</span> <em>Confident Finisher</em> (+10, <code>1d6+1 + 2d6</code>) → <span class='pf-act'>[1]</span> <em>Parry</em> (+1 AC = AC 21).", "sources": [{"label": "Class: Swashbuckler", "url": "https://2e.aonprd.com/Classes.aspx?ID=63"}, {"label": "Subclass: Fencer", "url": "https://2e.aonprd.com/Search.aspx?q=Fencer"}, {"label": "Ancestry: Human", "url": "https://2e.aonprd.com/Search.aspx?q=Human"}], "bio": "Esteban is a dashing, scar-cheeked human duelist sporting an immaculate velvet cape, a gleaming basket-hilted rapier, and an irrepressible smirk that infuriates stuffy captains. Trained in famed coastal fencing salons, he treats every monster encounter like an opening-night performance—feinting effortlessly past heavy shields to spin Panache into a single, dazzling heart-seeking Finisher.", "tactics": "Open every round with a Bravado action—Feint [1] (Expert Deception +11!) or Tumble Through [1] (Acrobatics +9!)—to gain Panache (even on a Failure in Remaster!), unlocking +5 ft Speed (35 ft total!) and +2 Precise Strike damage! Then unleash Confident Finisher [1] (+10 Rapier dealing 1d6+2 + 2d6 precision—still dealing half precision damage even on a regular miss!). Hold Opportune Riposte [R] to punish enemies who critically miss you!", "strengths": "Ultra-reliable Remaster Panache loop, guaranteed damage even on misses via Confident Finisher, 44 HP, 35-ft Speed, and free counterattacks via Opportune Riposte (Lv 3!).", "weaknesses": "Using a Finisher ends your ability to make further Attack actions that turn (plan your 3rd action for Stride, Step, Parry, or Demoralize); Trained Fortitude (+7).", "exploration": "Charm guards with Deception (+11) and Diplomacy (+8), scout agilely with Acrobatics (+9), and use Expert Perception (+8) to act early.", "progression": "Add a Striking rune to your Rapier at Level 4 (jumping Confident Finisher to 2d6+2 + 2d6 precision!) and grab Goading Feint or Charmed Life [R] (+2 to any save!).", "fr": {"acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q", "ancestry": "Humain (Polyvalent)", "attacks": [{"dmg": "1d6+1 perforant + 2 précision (Panache)", "name": "Rapière +1 (Avec Panache)"}, {"dmg": "1d6+1 + 2d6 précision (inflige encore la moitié des 2d6 même sur un échec normal !)", "name": "Coup de grâce confiant [1]"}], "attrNote": "9 primes : Humain (+Dex, +Cha) + Duelliste (+Dex, +Con) + Classe (+Dex) + 4 libres (+Dex, +For, +Con, +Cha).", "bg": "Gladiateur / Duelliste", "bio": "Esteban est un fringant duelliste humain à la joue balafrée, arborant une cape de velours immaculée, une rapière étincelante à garde en panier et un sourire narquois irrépressible qui met hors d'eux les capitaines guindés. Formé dans les célèbres salles d'armes côtières, il traite chaque affrontement contre des monstres comme une soirée de première — feintant sans effort au-delà des boucliers lourds pour transformer son Panache en un unique Coup de grâce éblouissant visant droit au cœur.", "dcFormula": "10 + Dex +4 + Q +5", "exploration": "Charme les gardes avec Duperie (+11) et Diplomatie (+8), explore avec agilité grâce à Acrobaties (+9) et profite de sa Perception Experte (+8) pour agir tôt.", "gear": "Rapière +1, Main-gauche (Parer +1 CA), Anneau de ventriloque (+1 en Duperie = +10).", "hpFormula": "8 Humain + 3×(10 Cl. + 2 Con) + 3 Rob.", "percFormula": "Sag +0 + E +7", "progression": "Ajoutez une rune de frappe à votre Rapière au niveau 4 (faisant grimper Coup de grâce confiant à 2d6+2 + 2d6 précision !) et prenez Feinte provocatrice ou Vie bénie [R] (+2 à n'importe quel jet de sauvegarde !).", "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +4 + E +7), Vol (Sag +0 + E +7)", "spells": "", "strengths": "Boucle de Panache ultra-fiable du Remaster, dégâts garantis même en cas d'échec via Coup de grâce confiant, 44 PV, Vitesse de 35 pi et contre-attaques gratuites via Riposte opportune (niv. 3 !).", "subclass": "Style Escrimeur (Duperie)", "tactics": "Ouvrez chaque round avec une action à trait Bravade — Feinter [1] (Duperie Experte +11 !) ou Acrobatie [1] (Acrobaties +9 !) — pour gagner le Panache (même sur un échec dans le Remaster !), débloquant +5 pi de Vitesse (35 pi au total !) et +2 dégâts de Frappe précise ! Déchaînez ensuite Coup de grâce confiant [1] (Rapière +10 infligeant 1d6+2 + 2d6 précision — infligeant quand même la moitié des dégâts de précision sur un échec normal !). Gardez Riposte opportune [R] pour punir les ennemis qui vous ratent de façon critique !", "turn": "<span class='pf-act'>[1]</span> <em>Feinter</em> (+10, Bravade → Panache garanti !) → <span class='pf-act'>[1]</span> <em>Coup de grâce confiant</em> (+10, <code>1d6+1 + 2d6</code>) → <span class='pf-act'>[1]</span> <em>Parer</em> (+1 CA = CA 21).", "weaknesses": "Utiliser un Coup de grâce empêche d'effectuer d'autres actions d'Attaque durant ce tour (prévoyez votre 3e action pour Marcher rapidement, Faire un pas, Parer ou Démoraliser) ; Vigueur Qualifiée (+7).", "why": "Au <strong>Niveau 3</strong>, le Bretteur obtient <strong><em>Riposte opportune</em> <span class='pf-act'>[R]</span></strong> (contre-Frappe gratuite dès qu'un ennemi le rate de façon critique !) et <strong><em>Vitesse vive</em> (+10 pi avec Panache)</strong>. Dans le Remaster, <em>Feinter</em> possède le trait <strong>Bravade</strong> — accordant le Panache même sur un jet raté !"}, "clsFr": "Bretteur", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "traditionFr": "Non-magique", "file": "02-bretteur-esteban-quick-blade.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
 const PARTY = {"num": 8, "slug": "groupe-08-maitres-elements", "title": "Les Maîtres des Éléments", "titleEn": "The Masters of the Elements", "difficulty": "avance", "diffLabel": "🟠 Avancé", "diffLabelEn": "🟠 Advanced", "sizeLabel": "4 joueurs", "sizeLabelEn": "4 players", "synergy": "Le Kinétiste (Bois & Terre) assure contrôle et boucliers à volonté pendant que le Bretteur, l'Oracle Cosmos et le Magicien rythment les tours.", "synergyEn": "The Wood & Earth Kineticist delivers at-will shields and control while the Swashbuckler, Cosmos Oracle, and Wizard dictate the pace of combat.", "members": [{"id": "kineticist-2", "name": "Sylva Oak-Warden", "shortName": "Sylva", "clsFr": "Kinétiste", "clsEn": "Kineticist", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "44 HP", "ac": "19 (21)", "file": "01-kin-tiste-sylva-oak-warden.html", "optional": false}, {"id": "swashbuckler-1", "name": "Esteban Quick-Blade", "shortName": "Esteban", "clsFr": "Bretteur", "clsEn": "Swashbuckler", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "47 HP", "ac": "20", "file": "02-bretteur-esteban-quick-blade.html", "optional": false}, {"id": "oracle-2", "name": "Nyx Black-Star", "shortName": "Nyx", "clsFr": "Oracle", "clsEn": "Oracle", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "33 HP", "ac": "20", "file": "03-oracle-nyx-black-star.html", "optional": false}, {"id": "wizard-1", "name": "Lyra Leaf-Song", "shortName": "Lyra", "clsFr": "Magicien", "clsEn": "Wizard", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "27 HP", "ac": "17", "file": "04-magicien-lyra-leaf-song.html", "optional": false}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
 const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
@@ -455,7 +467,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -504,20 +516,47 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
   }
 
+  const BF = (k) => L((B.fr && B.fr[k]) || B[k] || "", B[k] || "");
+  const TRAIT_FR = {
+    "Agile":"Agile","Finesse":"Finesse","Sweep":"Balayage","Reach":"Allonge","Deadly":"Mortelle",
+    "Fatal":"Fatale","Propulsive":"Propulsive","Thrown":"Lancer","Unarmed":"Mains nues",
+    "Forceful":"Puissante","Parry":"Parade","Shove":"Bousculade","Trip":"Croc-en-jambe",
+    "Versatile":"Polyvalente","Backstabber":"Fourbe","Two-Hand":"Deux mains","Alchemical":"Alchimique",
+    "Fire":"Feu","Splash":"Éclaboussure","Reload":"Rechargement","Volley":"Salve","Disarm":"Désarmer",
+    "Grapple":"Empoignade","Nonlethal":"Non létal","Ranged":"À distance","Spell":"Sort","Cantrip":"Tour de magie",
+    "Focus":"Focalisé","Arcane":"Arcanique","Divine":"Divine","Occult":"Occulte","Primal":"Primale",
+    "Mental":"Mental","Sonic":"Son","Cold":"Froid","Electricity":"Électricité","Acid":"Acide",
+    "Vitality":"Vitalité","Void":"Vide","Spirit":"Esprit","Healing":"Guérison","Concussive":"Percutant",
+    "Twin":"Jumelée","Combination":"Combinée","Modular":"Modulaire","Tethered":"Attachée",
+    "+1 Rune":"Rune +1"
+  };
+  function trTrait(t) {
+    if (isEn()) return t;
+    if (TRAIT_FR[t]) return TRAIT_FR[t];
+    const parts = String(t).split(" ");
+    if (parts.length > 1 && TRAIT_FR[parts[0]]) return TRAIT_FR[parts[0]] + " " + parts.slice(1).join(" ").replace(/\bft\b/g, "pi");
+    return String(t).replace(/\bft\b/g, "pi");
+  }
+
   function renderCombatTab() {
     const en = isEn();
     const AB = en ? AB_EN : AB_FR;
     const RK = en ? RK_EN : RK_FR;
 
-    const atkRows = (B.attacks || []).map(a => `
+    const atkRows = (B.attacks || []).map((a, idx) => {
+      const frAtk = (B.fr && Array.isArray(B.fr.attacks) && B.fr.attacks[idx]) ? B.fr.attacks[idx] : null;
+      const aName = L((frAtk && frAtk.name) || a.name, a.name);
+      const aDmg = L((frAtk && frAtk.dmg) || a.dmg, a.dmg);
+      return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
+          <div style="font-weight:700;color:var(--ink-strong)">${esc(aName)}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(trTrait(t))}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
-        <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
-      </tr>`).join("");
+        <td style="font-size:13px;color:var(--ink-soft)">${esc(aDmg)}</td>
+      </tr>`;
+    }).join("");
 
     const saveOrder = [
       ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
@@ -547,7 +586,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
-          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
+          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("attrNote"))}</div>` : ""}
         </div>
 
         <div class="card">
@@ -563,18 +602,18 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 </div>`;
             }).join("")}
           </div>
-          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.savesNote)}</div>` : ""}
+          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("savesNote"))}</div>` : ""}
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
-          <p class="entry-desc">${esc(B.strengths || "")}</p>
+          <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
-          <p class="entry-desc">${esc(B.weaknesses || "")}</p>
+          <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
   }
@@ -620,7 +659,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(BF("exploration"))}</div>` : ""}
       </div>`;
   }
 
@@ -642,13 +681,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
       <div class="card">
         <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
-          <p class="entry-desc">${esc(B.progression || "")}</p>
+          <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
@@ -761,15 +800,15 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
           <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
-        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
+        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${BF("turn")}</div>
         <div class="grid-2">
           <div class="entry-card">
             <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
-            <p class="entry-desc">${esc(B.tactics || "")}</p>
+            <p class="entry-desc">${esc(BF("tactics"))}</p>
           </div>
           <div class="entry-card">
             <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
-            <p class="entry-desc">${B.why || ""}</p>
+            <p class="entry-desc">${BF("why")}</p>
           </div>
         </div>
       </div>`;
@@ -787,10 +826,12 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
     const res = B.resources || {};
     const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const customName = String(val("customName", "") || "");
+    const displayName = customName.trim() || B.clsFr;
 
     document.title = en
-      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
-      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+      ? `${customName.trim() || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
       { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
@@ -841,16 +882,20 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <div>
               <div class="badge-row">
                 <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
-                <span class="pill pill-gold">${esc(B.subclass)}</span>
+                <span class="pill pill-gold">${esc(BF("subclass"))}</span>
                 <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
                 <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
                 ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
-              <h1>${esc(B.name)}</h1>
+              <div class="name-row">
+                <input type="text" id="charNameInput" class="name-input" data-k="customName" value="${esc(customName)}" placeholder="${L("Nom du personnage… (ou clique sur 🎲)", "Character name… (or click 🎲)")}" aria-label="${L("Nom du personnage", "Character name")}">
+                <button type="button" class="btn btn-xs btn-gold no-print" id="genNameBtn" title="${L("Générer un nom adapté à l'ascendance", "Generate an ancestry-matched name")}">🎲 ${L("Générer un nom", "Generate Name")}</button>
+                ${customName ? `<button type="button" class="btn btn-xs no-print" id="clearNameBtn" title="${L("Effacer le nom", "Clear name")}">✕</button>` : ""}
+              </div>
               <p class="hero-sub">${en
-                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
-                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
-              <p class="hero-bio">${esc(B.bio || "")}</p>
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Preset: ${esc(B.name)}</span>`
+                : `Ascendance : <strong>${esc(BF("ancestry"))}</strong> • Historique : <strong>${esc(BF("bg"))}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Modèle : ${esc(B.name)}</span>`}</p>
+              <p class="hero-bio">${esc(BF("bio"))}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
@@ -886,13 +931,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <div class="stat-card span-2">
             <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
-            <div class="stat-sub">${esc(B.acFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("acFormula"))}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
             <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
-            <div class="stat-sub">${esc(B.percFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("percFormula"))}</div>
           </div>
 
           <div class="stat-card span-2">
@@ -1024,12 +1069,85 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
       });
     }
 
+    function pickRandomName(ancStr, isEn, prev) {
+      const a = String(ancStr || "").toLowerCase();
+      const pools = {
+        dwarf: {
+          first: ["Borin","Helga","Torvald","Brynja","Dain","Krag","Astrid","Thorek","Runa","Galdrik","Hilda","Bram"],
+          lastFr: ["Marteau-Gris","Barbe-d'Acier","Cœur-de-Fer","Brise-Roc","Forge-Foudre","Écu-de-Pierre","Hache-Forte"],
+          lastEn: ["Grayhammer","Steelbeard","Ironheart","Rockbreaker","Stormforge","Stoneshield","Strongaxe"]
+        },
+        elf: {
+          first: ["Aelindra","Thalor","Sylvaris","Elenwe","Caelum","Lyra","Faelan","Soren","Vespera","Lirien","Orym","Nyx"],
+          lastFr: ["Chant-Lune","Vent-d'Or","Feuille-d'Argent","Étoile-Pâle","Brume-Claire","Flèche-Aube","Sève-Vive"],
+          lastEn: ["Moonsong","Goldwind","Silverleaf","Palestar","Clearmist","Dawnarrow","Brightbough"]
+        },
+        goblin: {
+          first: ["Krik","Zog","Snark","Brik","Vex","Rik","Taz","Grib","Mek","Skrit","Pika","Flix"],
+          lastFr: ["Croque-Fer","Pique-Braise","Brise-Dent","Saute-Cendre","Crache-Éclair","Mord-Botte"],
+          lastEn: ["Ironbite","Emberpoke","Toothsnap","Ashhopper","Sparkspit","Bootchewer"]
+        },
+        gnome: {
+          first: ["Pippi","Balthazar","Tinker","Nissa","Orlo","Zook","Mireille","Wren","Fizz","Cora","Albin"],
+          lastFr: ["Éclat-Vif","Rouage-d'Or","Double-Verre","Brille-Mousse","Plume-Folle","Étincelle"],
+          lastEn: ["Brightspark","Goldgear","Twinglass","Mossgleam","Wildquill","Copperwink"]
+        },
+        halfling: {
+          first: ["Milo","Rosie","Pippin","Cora","Toby","Lyla","Bram","Esteban","Nora","Fenn","Dorian"],
+          lastFr: ["Pied-Léger","Bonne-Route","Doux-Foyer","Vive-Lame","Trèfle-Vert","Cœur-Gai"],
+          lastEn: ["Lightfoot","Goodroad","Warmhearth","Quickblade","Greenclover","Merryheart"]
+        },
+        orc: {
+          first: ["Rorek","Ursa","Kragor","Talia","Grom","Zara","Tarik","Valko","Bryn","Malcor","Kael"],
+          lastFr: ["Croc-d'Acier","Poing-d'Ours","Brise-Chaîne","Lame-Rouge","Sang-Vif","Garde-Cendre"],
+          lastEn: ["Steelfang","Bearfist","Chainbreaker","Redblade","Wildblood","Ashguard"]
+        },
+        human: {
+          first: ["Aldous","Clara","Seraphina","Dorian","Isolde","Silas","Solène","Valéria","Yuna","Morwenna","Théo","Alastor","Cassian","Léon","Mélusine","Gaspard"],
+          lastFr: ["Valmont","du Levant","de Rocheclaire","Cœur-de-Braise","Vance","Delacroix","Noire-Étoile","de Clairbois","Faucon-Gris","Lame-d'Aube"],
+          lastEn: ["Valmont","Dawnblade","Blackstar","Emberheart","Vance","Greystone","Ashford","Ravencrest","Sunward","Thornwood"]
+        }
+      };
+      const key = a.includes("dwarf") ? "dwarf"
+        : a.includes("elf") ? "elf"
+        : a.includes("goblin") ? "goblin"
+        : a.includes("gnome") ? "gnome"
+        : a.includes("halfling") ? "halfling"
+        : a.includes("orc") ? "orc"
+        : "human";
+      const p = pools[key];
+      const lasts = isEn ? p.lastEn : p.lastFr;
+      for (let i = 0; i < 8; i++) {
+        const candidate = p.first[Math.floor(Math.random() * p.first.length)] + " " + lasts[Math.floor(Math.random() * lasts.length)];
+        if (candidate !== prev) return candidate;
+      }
+      return p.first[0] + " " + lasts[0];
+    }
+
+    const genNameBtn = document.getElementById("genNameBtn");
+    if (genNameBtn) genNameBtn.addEventListener("click", () => {
+      S.customName = pickRandomName(B.ancestry, getLang() === "en", val("customName", ""));
+      save(); render();
+    });
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    if (clearNameBtn) clearNameBtn.addEventListener("click", () => {
+      S.customName = "";
+      save(); render();
+    });
+
     document.querySelectorAll("[data-k]").forEach(el => {
       const evt = (el.type === "checkbox") ? "change" : "input";
       el.addEventListener(evt, e => {
         const k = e.target.getAttribute("data-k");
         S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
         save();
+        if (k === "customName") {
+          const nm = String(S.customName || "").trim();
+          const isEn = getLang() === "en";
+          document.title = isEn
+            ? `${nm || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+            : `${nm || B.clsFr} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+        }
         if (k === "hp") {
           const cur = Number(val("hp", hpMax));
           const bar = document.querySelector(".hp-bar");

@@ -472,7 +472,7 @@
       const saved = global.localStorage ? global.localStorage.getItem(THEME_KEY) : null;
       if (saved === "dark" || saved === "light") return saved;
     } catch (_) { /* ignore */ }
-    return "light";
+    return "dark";
   }
 
   function updateThemeButtons(mode) {
@@ -546,7 +546,7 @@
   }
   global.addEventListener("storage", (e) => {
     if (e.key === THEME_KEY) {
-      const mode = e.newValue === "dark" ? "dark" : "light";
+      const mode = e.newValue === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", mode);
       updateThemeButtons(mode);
     }

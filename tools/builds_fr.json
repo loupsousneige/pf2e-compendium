@@ -1,0 +1,1645 @@
+{
+  "alchemist-2": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Gobelin (Peau-calcinée)",
+    "attacks": [
+      {
+        "dmg": "2d6 élémentaires + 2 éclaboussure (peut restreindre l'éclaboussure à la cible principale via Bombardier !)",
+        "name": "Fiole d'acide / Foudre / Givre modérée (+1 objet)"
+      },
+      {
+        "dmg": "1d6 acide + 1 éclaboussure (illimitée sans dépenser d'emplacements quotidiens !)",
+        "name": "Fiole de terrain (Bombe d'acide gratuite)"
+      }
+    ],
+    "attrNote": "9 primes : Gobelin (+Dex, +Cha, +Int, -Sag) + Bricoleur (+Int, +Dex) + Classe (+Int) + 4 Libres (+Int, +Dex, +Con, +Con ; Sag compensée via les primes alternatives).",
+    "bg": "Bricoleur",
+    "bio": "Zara est une gobeline Peau-calcinée au sourire radieux et marquée par la suie, portant des lunettes en laiton surdimensionnées et une bandoulière bourrée de sphères de verre tintinnabulantes remplies de givre, d'éclairs et d'acide fumant. Après avoir accidentellement rasé deux ateliers avant de découvrir que la vie d'aventurière paie mieux que la démolition municipale, elle traite chaque monstre comme un sujet de test en conditions réelles pour ses derniers mélanges élémentaires. Bruyante et intrépide au milieu des flammes, elle adore hurler des avertissements tactiques quelques secondes avant de transformer un groupe d'ennemis en cratères fumants.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Utilisez Chercher ou Enquêter pour repérer les pièges et mécanismes d'horlogerie (Vol +8, Discrétion +8), et profitez de chaque pause de 10 minutes pour régénérer des Fioles polyvalentes et fabriquer des bombes spéciales supplémentaires.",
+    "gear": "Lunettes d'alchimiste (+1 Artisanat, Niv. 3), 6 Fioles polyvalentes, 4 préparations quotidiennes (Fiole de givre modérée, Foudre en bouteille modérée, Sacoche immobilisante modérée).",
+    "hpFormula": "6 Gobelin + 3×(8 Cl. + 2 Con)",
+    "percFormula": "Sag +0 + Q +5 (Init +7 avec Init. inc.)",
+    "progression": "Prenez Éclaboussure calculée (Niv. 4) pour ajouter directement votre modificateur d'Int (+4) aux dégâts d'éclaboussure de chaque bombe, puis une rune de puissance d'armure +1 au Niveau 5.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +3 + E +7), Vol (Sag +0 + Q +5)",
+    "spells": "",
+    "strengths": "Déclenche quasiment toutes les faiblesses élémentaires (feu, froid, acide, électricité) à la demande, garantit des dégâts d'éclaboussure même sur un échec normal, et affaiblit la CA et la Vitesse des ennemis à bonne distance.",
+    "subclass": "Bombardier",
+    "tactics": "Commencez par Se souvenir (Arcanes/Artisanat) pour identifier la faiblesse élémentaire d'un ennemi, puis utilisez Bombardier rapide pour créer et lancer les bombes adaptées jusqu'à 30 pi (Lancer lointain). Utilisez la Foudre en bouteille pour infliger Pris par surprise au profit de vos combattants au corps à corps, les Fioles de givre pour ralentir les brutes qui chargent de 10 pi, et votre capacité de domaine Bombardier pour restreindre l'éclaboussure uniquement à la cible principale dès que des alliés sont adjacents.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Se souvenir</em> (Arcanes/Artisanat) pour repérer une faiblesse → <span class='pf-act'>[1]</span> <em>Bombardier rapide</em> (Fiole de givre modérée : <code>2d6</code> froid et -10 pi de Vitesse) → <span class='pf-act'>[1]</span> <em>Bombardier rapide</em> (Foudre en bouteille modérée : rend la cible Prise par surprise !).",
+    "weaknesses": "Repose sur la Dextérité (+3) plutôt que sur un attribut d'attaque à +4, ce qui rend la précision des bombes légèrement inférieure à celle des archers spécialisés ; un faible jet de Volonté et des PV modestes imposent de rester derrière le tank.",
+    "why": "Le <strong>Bombardier de niveau 3</strong> exploite toutes les faiblesses élémentaires du Bestiaire (Feu, Froid, Acide, Électricité) et peut limiter les dégâts d'éclaboussure à la cible principale afin de protéger ses alliés en mêlée. <em>Lancer lointain</em> porte le facteur de portée de ses bombes à 30 pi sans malus."
+  },
+  "alchemist-3": {
+    "acFormula": "Cuirasse : 10 +4 arm. +1 Dex +5 Q",
+    "ancestry": "Orque (Balafré des forteresses)",
+    "attacks": [
+      {
+        "dmg": "1d10+3 perforant (énorme bonus d'objet de +2 dès le Niveau 3 !)",
+        "name": "Mâchoires bestiales (Mutagène bestial modéré, +2 objet !)"
+      },
+      {
+        "dmg": "1d8+3 tranchant",
+        "name": "Griffes bestiales (Mutagène bestial modéré, Agile)"
+      }
+    ],
+    "attrNote": "9 primes : Orque (+For, +Con) + Historique (+Int, +Con) + Classe (+Int) + 4 Libres (+For, +For, +Int, +Dex). Build hybride For +3 / Int +3.",
+    "bg": "Médecin de campagne / Savant fou",
+    "bio": "Malcor est un savant orque massif aux veines saillantes dont le lourd manteau dissimule des seringues, des mutagènes ambrés luminescents et des croquis anatomiques griffonnés d'une écriture anguleuse. Fasciné par les limites de la chair mortelle, il est son propre cobaye principal : il avale un Mutagène bestial instable en pleine course tandis que sa mâchoire s'allonge, que ses ongles durcissent en griffes d'acier et que ses muscles gonflent sous sa cuirasse. Bourru et farouchement pragmatique, il se soucie peu de l'orthodoxie magique quand l'alchimie pure lui permet de lutter à mains nues contre des géants.",
+    "dcFormula": "10 + Int +3 + Q +5",
+    "exploration": "Jouez le rôle de porteur de charges lourdes, d'enfonceur de portes et de spécialiste en Artisanat, tout en gardant des mutagènes du colosse et cognitifs en réserve à distribuer aux alliés avant les salles difficiles.",
+    "gear": "Cuirasse, 5 Fioles polyvalentes, 4 préparations quotidiennes (Mutagène bestial modéré : +2 aux attaques à mains nues et en Athlétisme, Mutagène du colosse modéré : +10 PV temporaires).",
+    "hpFormula": "12 Orque + 3×(8 Cl. + 2 Con) + 3 Rob.",
+    "percFormula": "Sag +0 + Q +5",
+    "progression": "Acquérez des Bandes de coups puissants +1 (pour la rune de Frappe au Niv. 4 afin de doubler les dés à mains nues !), puis prenez Mutagène sauvage (Niv. 8) pour améliorer griffes/mâchoires et gagner Mortel d10.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +1 + E +7), Vol (Sag +0 + Q +5)",
+    "spells": "",
+    "strengths": "Atteint +12 en Athlétisme et +10 à mains nues dès le Niveau 3 grâce aux mutagènes modérés de Niveau 3 (bonus d'objet de +2 !), réserve de PV élevée avec Férocité orque et soin d'urgence via Mutagène revigorant.",
+    "subclass": "Mutagéniste",
+    "tactics": "Buvez un Mutagène bestial modéré avant le combat (ou au Tour 1) pour obtenir un énorme bonus d'objet de +2 aux attaques à mains nues et en Athlétisme (+12 au Niv. 3 !). Ouvrez par Empoigner ou Croc-en-jambe pour neutraliser les ennemis dangereux, enchaînez avec vos Griffes bestiales Agiles à PAM réduite, et dépensez une Fiole de terrain de Mutagéniste pour annuler temporairement le malus de -1 à la CA du mutagène dès que vous anticipez une riposte violente.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Empoigner</em> ou <em>Croc-en-jambe</em> (Athlétisme +12 !) → <span class='pf-act'>[1]</span> <em>Griffes bestiales</em> (+6 Agile contre cible Prise par surprise) → <span class='pf-act'>[1]</span> <em>Fiole de terrain</em> (ignore le malus à la CA du mutagène pendant 1 round).",
+    "weaknesses": "Le Mutagène bestial impose -1 à la CA et -2 en Réflexes sauf s'il est supprimé ; un jet de Volonté modeste (+5) et la dépendance au corps à corps nécessitent un soutien face aux lanceurs de sorts.",
+    "why": "Au <strong>Niveau 3</strong>, le <em>Mutagène bestial modéré</em> (objet de Niveau 3) confère un énorme <strong>bonus d'objet de +2</strong> aux Frappes à mains nues (+10 pour toucher !) et en <strong>Athlétisme (+12 Expert)</strong> ! Sa <em>Fiole de terrain</em> de Mutagéniste lui permet de supprimer temporairement le malus de -1 à la CA du mutagène lors des tours dangereux."
+  },
+  "animist-1": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Elfe (Ancien)",
+    "attacks": [
+      {
+        "dmg": "2d4 feu dans une émanation de 10 pi (Réflexes basique DD 19) à chaque tour où vous Maintenez !",
+        "name": "Bile de la terre (Sort de réceptacle Rang 2)"
+      },
+      {
+        "dmg": "3d4 électricité sur 2 cibles à moins de 30 pi (Réflexes basique DD 19)",
+        "name": "Arc électrique (Tour de magie d'Apparition, Rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Sag, -Con) + Voyant (+Sag, +Con) + Classe (+Sag) + 4 Libres (+Sag, +Dex, +Dex, +Con).",
+    "bg": "Voyant",
+    "bio": "Yuna est une Elfe ancienne sereine aux cheveux d'argent, drapée de soies indigo superposées bordées de minuscules clochettes de laiton qui tintent doucement tandis qu'elle glisse sur la pierre comme sur l'herbe. Élevée au milieu de sanctuaires spirituels noyés dans la brume, elle converse sans effort avec les feux follets élémentaires et les échos ancestraux, les invitant chaque aube à danser à travers sa voix et ses pas. Calme, poétique et discrètement observatrice, elle apporte une grâce surnaturelle au groupe tout en invoquant des flammes spirituelles brûlantes dès que le danger s'approche.",
+    "dcFormula": "10 + Sag +4 + Q +5",
+    "exploration": "Déclarez Détection de la magie ou Enquêter (Religion +11, Occultisme +6) pour percevoir les hantises et les esprits errants, et prenez toujours 10 minutes pour Se recentrer après les combats tout en ajustant vos Apparitions harmonisées si les menaces du donjon évoluent.",
+    "gear": "2 Apparitions harmonisées (Intendant de la pierre et du feu + Gardien des bosquets et des jardins), sorts divins préparés Rangs 1–2 + sorts d'Apparition spontanés Rangs 1–2 (Souffle de feu, Flamme flottante).",
+    "hpFormula": "6 Elfe + 3×(8 Cl. + 1 Con)",
+    "percFormula": "Sag +4 + Q +5",
+    "progression": "Prenez Amélioration d'apparition et un Bâton de feu ou de guérison aux Niv. 4–5, plus une Armure de cuir clouté +1 pour la progression de CA.",
+    "savesNote": "Vig (Con +1 + E +7), Réf (Dex +3 + Q +5), Vol (Sag +4 + E +7)",
+    "spells": "",
+    "strengths": "Polyvalence quotidienne extraordinaire combinant soutien divin préparé et dégâts spontanés d'Apparition, dégâts de zone répétables de Focalisation via Bile de la terre et excellents jets de Vigueur et de Volonté.",
+    "subclass": "Liturgiste",
+    "tactics": "Gardez votre Sort de réceptacle principal (Bile de la terre) actif à chaque round en dépensant [1] pour le Maintenir (infligeant des dégâts de feu de zone dans une émanation de 10 pi), puis superposez un Arc électrique ou une Flamme flottante à 2 actions. Exploitez votre Vitesse elfique de 30–35 pi pour longer la lisière de la mêlée afin que votre aura touche plusieurs ennemis sans vous exposer à la prise en tenaille, et basculez sur vos sorts divins préparés de Guérison dès qu'un allié passe sous la moitié de ses PV.",
+    "turn": "<span class='pf-act'>[1]</span> Lancer/Maintenir <em>Bile de la terre</em> (zone de feu <code>2d4</code>, DD 19) → <span class='pf-act'>[2]</span> <em>Arc électrique</em> (<code>3d4</code> sur 2 ennemis) ou <em>Flamme flottante</em> (<code>3d6</code> feu).",
+    "weaknesses": "PV modestes (33 au Niv. 3) et Réflexes Qualifié la rendent vulnérable aux effets de zone explosifs ; économie d'actions serrée lorsqu'il faut à la fois se déplacer et Maintenir les Sorts de réceptacle avant l'amélioration de Maintien gratuit du Liturgiste au Niveau 9.",
+    "why": "Au <strong>Niveau 3</strong>, la <strong>Liturgiste</strong> débloque les <strong>sorts de Rang 2</strong> à la fois dans ses emplacements divins préparés (<em>Guérison</em>, <em>Purifier une affliction</em>) et dans ses emplacements spontanés d'Apparition (<em>Flamme flottante</em>), tout en brûlant les ennemis proches à chaque tour grâce à <em>Bile de la terre</em>."
+  },
+  "barbarian-1": {
+    "acFormula": "Cuirasse : 10 +4 arm. +1 Dex +5 Q",
+    "ancestry": "Orque (Terres désolées)",
+    "attacks": [
+      {
+        "dmg": "1d12+4 tranchant + 4 feu (la Rage Remaster n'inflige AUCUN malus à la CA !)",
+        "name": "Épée à deux mains +1 (En Rage)"
+      },
+      {
+        "dmg": "1d6+4 perforant",
+        "name": "Javeline (Lancer 30 pi)"
+      }
+    ],
+    "attrNote": "9 primes : Orque (+For, +Con) + Chasseur (+For, +Dex) + Classe (+For) + 4 Libres (+For, +Dex, +Con, +Con).",
+    "bg": "Chasseur",
+    "bio": "Rorek est un imposant orque des Terres désolées aux cheveux charbon tressés, aux pommettes barrées de peintures de guerre rouges, portant une immense épée à deux mains dont la gouttière luit d'une chaleur draconique dès que le combat éclate. Élevé à pister des drakes du désert et à chasser la mégafaune dans des canyons brûlés par le soleil, il porte dans son sang le tempérament explosif d'un dragon rouge, basculant dans la fureur à l'instant même où les lames sortent des fourreaux. Direct, bruyant et farouchement protecteur envers sa meute, il résout les problèmes complexes en les tranchant net.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Repérez les pistes et les dangers grâce à Perception Expert (+7) et Survie (+5), ou défoncez les portes barricadées avec Athlétisme Expert (+11).",
+    "gear": "Épée à deux mains +1, Cuirasse, 4 Javelines, 55 PV + 6 PV temporaires en Rage.",
+    "hpFormula": "10 Orque + 3×(12 Cl. + 3 Con)",
+    "percFormula": "Sag +0 + E +7",
+    "progression": "Prenez une rune de Frappe au Niveau 4 (passant à 2d12+8 tranchant/feu !) et Athlète enragé pour sauter et escalader sans effort en terrain difficile.",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +2 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Énorme réserve de PV (55 PV + 6 PV temporaires au Niv. 3), dégâts élémentaires fixes massifs qui percent les résistances physiques, et mobilité d'ouverture fulgurante via Charge soudaine.",
+    "subclass": "Instinct draconique (Dragon rouge)",
+    "tactics": "Déclenchez la Rage Sang chaud du Remaster en action libre [F] sur l'Initiative (+6 PV temporaires, +4 dégâts de feu, zéro malus à la CA !). Utilisez Charge soudaine [2] pour couvrir jusqu'à 60 pi (avec Véloce) et asséner un coup d'épée à deux mains à 1d12+8 à plein bonus dès le Round 1, puis dépensez votre 3e action en Intimidation enragée (Démoraliser) plutôt que dans une troisième Frappe peu probable à -10.",
+    "turn": "Initiative : <span class='pf-act'>[F]</span> <em>Rage</em>. Tour : <span class='pf-act'>[2]</span> <em>Charge soudaine</em> (60 pi + Frappe +10, <code>1d12+8</code>) → <span class='pf-act'>[1]</span> <em>Démoraliser</em> (gagne le trait Rage via <em>Intimidation enragée</em>).",
+    "weaknesses": "Ne peut pas utiliser d'actions à trait Concentration (sauf si elles possèdent le trait Rage), Réflexes Qualifié (+7) et absence de bouclier signifient qu'un feu nourri ennemi finit par entamer ses PV.",
+    "why": "En <strong>Remaster</strong>, Rorek entre en <strong>Rage par une action libre <span class='pf-act'>[F]</span></strong> lorsqu'il lance l'Initiative (+6 PV temporaires, <strong>zéro malus à la CA</strong> !) et ajoute <strong>+4 dégâts de feu</strong> à son épée à deux mains +1 à d12. Avec <em>Véloce</em> (30 pi) et <em>Charge soudaine</em>, il parcourt 60 pi et Frappe dès le tour 1."
+  },
+  "barbarian-2": {
+    "acFormula": "Cotte de mailles : 10 +4 arm. +1 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d10+4 perforant + 2 rage",
+        "name": "Mâchoires d'ours (Bandes +1, En Rage)"
+      },
+      {
+        "dmg": "1d6+4 tranchant + 1 rage",
+        "name": "Griffes d'ours (Bandes +1, Agile)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+For, +Con) + Gladiateur (+For, +Con) + Classe (+For) + 4 Libres (+For, +Dex, +Con, +Sag).",
+    "bg": "Gladiateur / Lutteur",
+    "bio": "Brynja est une combattante de fosse humaine aux larges épaules, vêtue de peaux d'ours tannées, de gantelets cloutés de fer et d'un bouclier d'acier cabossé solidement sanglé à son avant-bras. Ancienne lutteuse d'arène adulée du public qui a appris à canaliser la férocité primordiale d'un ours des cavernes plutôt que de compter sur des lames raffinées, elle rit au nez des monstres deux fois plus grands qu'elle. Au corps à corps, ses mains se tordent en griffes épaisses et sa mâchoire claque avec une force briseuse d'os tandis qu'elle plaque dragons et ogres au sol.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Marchez en tête avec Défendre (bouclier levé) et utilisez Athlétisme (+12) et Médecine (+6) pour porter le matériel, forcer les portes et soigner les égratignures.",
+    "gear": "Bandes de coups puissants +1, Cotte de mailles, Bouclier d'acier, Ceinture de soulèvement (+1 Athlétisme).",
+    "hpFormula": "8 Humain + 3×(12 Cl. + 3 Con)",
+    "percFormula": "Sag +1 + E +7",
+    "progression": "Obtenez des Bandes de coups puissants +1 de frappe au Niveau 4 et Peau animale au Niveau 6 (rendant votre CA sans armure équivalente à une armure lourde en Rage !).",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +1 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Combinaison rare entre les PV du Barbare (53 + 6 temporaires) et le contrôle de Défenseur : CA 22 avec Blocage au bouclier, Athlétisme +12 pour empoigner les boss et attaques à mains nues impossibles à désarmer.",
+    "subclass": "Instinct animal (Ours)",
+    "tactics": "Déclenchez la Rage en action libre sur l'Initiative pour manifester vos Mâchoires d'ours à d10 et vos Griffes d'ours Agiles tout en gardant une main sur votre Bouclier d'acier et l'autre totalement libre ! Commencez vos tours par Empoigner ou Croc-en-jambe (Athlétisme +12 avec Ceinture de soulèvement et Lutteur de titans, efficace même contre les ennemis de Grande taille !), enchaînez avec une Griffe d'ours Agile à PAM réduite (-4) contre la cible Prise par surprise, puis Levez votre bouclier (CA 22) pour Blocage au bouclier.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Empoigner</em> (Athlétisme +12) → <span class='pf-act'>[1]</span> <em>Griffes d'ours</em> (+6 Agile contre cible Prise par surprise) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 22).",
+    "weaknesses": "Dégâts par coup inférieurs aux Instincts du Géant ou Draconique, et dépendance à une allonge de mêlée de 5 pi : les ennemis volants à distance la forcent à lancer des javelines ou à compter sur Lanceur enragé.",
+    "why": "L'<strong>Instinct animal de niveau 3</strong> mord avec des mâchoires à <code>d10</code> tout en tenant un <strong>Bouclier d'acier</strong> d'une main et en gardant l'autre main libre pour <strong>Empoigner</strong> ou faire un <strong>Croc-en-jambe</strong> avec <strong>Athlétisme +12</strong> (même contre des ennemis de Grande taille via <em>Lutteur de titans</em>) !"
+  },
+  "bard-1": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Gnome (Touché par les fées)",
+    "attacks": [
+      {
+        "dmg": "1d4-1 tranchant",
+        "name": "Fouet (Croc-en-jambe à allonge 10 pi)"
+      },
+      {
+        "dmg": "3d4 mental ou prive un boss de toutes ses Réactions (Vol DD 19)",
+        "name": "Hébètement / Crise de rire (Rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Gnome (+Con, +Cha, +Dex, -For) + Artiste (+Dex, +Cha) + Classe (+Cha) + 4 Libres (+Cha, +Dex, +Con, +Sag).",
+    "bg": "Artiste",
+    "bio": "Vespera est une gnome Touchée par les fées pleine d'énergie, aux mèches violettes, vêtue d'atours de voyage en velours et armée d'un luth laqué incrusté d'argent qui vibre de douces harmoniques occultes. Élevée au sein de troupes théâtrales itinérantes et de cours féeriques baignées de clair de lune, elle parle vite, réplique plus vite encore et croit sincèrement qu'un refrain bien placé peut transformer la plus sombre exploration de donjon en légende. Derrière son esprit espiègle se cache un sens tactique acéré : elle sait qu'un seul accord inspirant change les coups justes de ses alliés en critiques héroïques.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Servez de porte-parole charismatique du groupe (Diplomatie/Intimidation +9) et éclairez grâce à Perception Expert (+8) tout en prenant 10 minutes pour Se recentrer après les combats afin de recharger Composition persistante.",
+    "gear": "Instrument de maestro (+1 Représentation, Niv. 3), sorts occultes spontanés Rangs 1–2 (Apaisement, Crise de rire, Terreur, Invisibilité).",
+    "hpFormula": "8 Gnome + 3×(8 Cl. + 2 Con)",
+    "percFormula": "Sag +1 + E +7 (Init +10 avec Init. inc.)",
+    "progression": "Prenez Chant funèbre du destin au Niveau 6 (aura automatique d'Effrayé 1 SANS jet de sauvegarde !) et un Bâton d'enchantement ou de guérison.",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +3 + E +7), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Plus grand multiplicateur de force de groupe dans PF2e (+1 attaque/dégâts déplace les chances de critique +/- 10 pour chaque allié), énorme puissance sociale et contrôle occulte de premier plan ciblant la Volonté.",
+    "subclass": "Muse Maestro",
+    "tactics": "Ouvrez le Round 1 par Composition persistante [F] (Représentation +12) + Hymne courageux [1] pour verrouiller +1 de statut aux attaques et aux dégâts de tout le groupe pendant 3–4 rounds sans dépenser d'actions aux Tours 2–3 ! Placez ensuite Bon mot [1] (-2/-3 en Volonté) avant de frapper les boss avec Crise de rire (supprime les Réactions même sur un Succès !) ou Terreur. Gardez un Apaisement de Rang 2 prêt pour un soin d'urgence.",
+    "turn": "<span class='pf-act'>[F]</span> <em>Composition persistante</em> (+12) + <span class='pf-act'>[1]</span> <em>Hymne courageux</em> → <span class='pf-act'>[2]</span> <em>Crise de rire</em> (Vol DD 19).",
+    "weaknesses": "PV modérés (38) et Vigueur Qualifié (+7) rendent les poisons et les attaques concentrées en mêlée dangereux ; dégâts directs limités par rapport aux lanceurs arcaniques ou primordiaux.",
+    "why": "Au <strong>Niveau 3</strong>, la <strong>Muse Maestro</strong> atteint <strong>Représentation +12</strong> (Expert + instrument virtuose) pour prolonger <em>Hymne courageux</em> (+1 de statut à l'attaque et aux dégâts pour tout le groupe) sur 3 à 4 rounds grâce à <em>Composition persistante</em>, libérant ainsi ses 3 actions pour <em>Crise de rire</em> ou <em>Apaisement</em> de Rang 2."
+  },
+  "bard-2": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d6+2 perforant (+1 attaque et +1 dégâts de statut via Hymne courageux !)",
+        "name": "Rapière +1 (Sous Hymne courageux)"
+      },
+      {
+        "dmg": "1d6 perforant",
+        "name": "Arc court +1"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Cha, +Dex) + Soldat (+For, +Con) + Classe (+Cha) + 4 Libres (+Cha, +Dex, +Dex, +For). Hybride martial Dex +3 / Cha +3.",
+    "bg": "Soldat",
+    "bio": "Caelum est un ancien tambour militaire et duelliste à l'allure nette et autoritaire qui troque les rubans de soie contre une armure de cuir clouté sombre, une rapière équilibrée et un arc court en bandoulière. Ayant rallié des lignes d'infanterie brisées sur des champs de bataille boueux de la frontière, il traite les compositions de combat comme des roulements de tambour tactiques : il avance directement à portée d'escarmouche où chaque estoc précis de sa lame maintient le moral de ses alliés au plus haut sans jamais perdre le rythme.",
+    "dcFormula": "10 + Cha +3 + Q +5",
+    "exploration": "Coordonnez l'ordre de marche grâce à Perception Expert (+7), gérez les tests d'Intimidation (+8) et partagez vos conseils tactiques avant d'entrer dans les salles.",
+    "gear": "Rapière +1, Arc court, Cuir clouté, Sorts Rangs 1–2 (Frappe assurée, Apaisement, Flou, Terreur).",
+    "hpFormula": "8 Humain + 3×(8 Cl. + 1 Con) + 3 Rob.",
+    "percFormula": "Sag +0 + E +7",
+    "progression": "Prenez une rune de Frappe pour votre rapière au Niveau 4 ainsi qu'Avance courageuse (Niv. 4) pour permettre à vos alliés de Marcher rapidement grâce à leur Réaction !",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +3 + E +7), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Prolongation de composition sans action de Maintien grâce aux coups portés, CA 20 solide et 38 PV avec Robustesse, polyvalence mêlée/distance et emplacements occultes complets de soutien et de soin.",
+    "subclass": "Muse Guerrier",
+    "tactics": "Lancez Hymne courageux [1] au Tour 1, puis Frappez avec votre Rapière +1 (+10 avec votre propre hymne !) pour déclencher Représentation martiale et prolonger automatiquement l'hymne jusqu'au round suivant ! Intégrez Démoraliser (+8) ou Frappe assurée à vos tours, et dépensez vos emplacements occultes sur des soutiens sans DD comme Flou (Masqué) et Apaisement plutôt que de compter uniquement sur un DD de sort à Cha +3.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Hymne courageux</em> → <span class='pf-act'>[1]</span> <em>Frappe</em> (+10, prolonge l'hymne jusqu'au tour suivant !) → <span class='pf-act'>[1]</span> <em>Démoraliser</em> (+8).",
+    "weaknesses": "La répartition hybride Dex +3 / Cha +3 réduit de 1 le DD de ses sorts offensifs par rapport aux Bardes pur Cha, et il ne dispose pas de Frappe réactive sans multiclassage.",
+    "why": "La <strong>Muse Guerrier de niveau 3</strong> prolonge automatiquement <em>Hymne courageux</em> de 1 round dès que Caelum touche avec sa rapière +1 (+10 avec son propre hymne !) via <em>Représentation martiale</em>, s'associant parfaitement aux soutiens sans jet de sauvegarde comme <em>Flou</em> (Masqué) et <em>Apaisement</em>."
+  },
+  "bard-3": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +2 Dex +5 Q",
+    "ancestry": "Elfe (Ancien)",
+    "attacks": [
+      {
+        "dmg": "3d6 contondant/tranchant (attaque de sort +9)",
+        "name": "Projectile télékinésique (Rang 2)"
+      },
+      {
+        "dmg": "1d6 perforant",
+        "name": "Arc court"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Cha, -Con) + Érudit (+Int, +Cha) + Classe (+Cha) + 4 Libres (+Cha, +Dex, +Con, +Con).",
+    "bg": "Érudit",
+    "bio": "Orpheus est un grand archiviste Elfe ancien à la voix douce dont la sacoche de voyage déborde de carnets annotés, de frottages de glyphes oubliés et d'une fine harpe résonante. Animé par une soif insatiable de cataloguer chaque monstre, malédiction et empire disparu de Golarion, il aborde le combat comme une conférence en direct : il identifie les vulnérabilités cachées d'une créature en quelques secondes avant de démanteler ses défenses par une magie occulte troublante.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Choisissez par défaut Enquêter ou Détection de la magie dans les donjons, déchiffrez les écritures anciennes et utilisez Recueillir des informations / Société (+7) en ville pour découvrir les secrets de la campagne.",
+    "gear": "Sorts occultes Rangs 1–2 (Dissipation de la magie, Lecture des pensées, Crise de rire, Terreur, Apaisement).",
+    "hpFormula": "6 Elfe + 3×(8 Cl. + 1 Con)",
+    "percFormula": "Sag +0 + E +7",
+    "progression": "Prenez la synergie Cible véritable / Frappe assurée ainsi que Croisement cognitif ou Connaissance infaillible pour maximiser vos révélations critiques sur Se souvenir.",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +2 + E +7), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Précision inégalée sur Se souvenir pour tous les types de créatures grâce à Connaissance bardique + Fortune, solide Occultisme (+9 Expert) et Vitesse élevée de 35 pi pour rester loin de la mêlée.",
+    "subclass": "Muse Énigme",
+    "tactics": "Ouvrez chaque rencontre par un test de Connaissance bardique (applicable à littéralement TOUTE créature !) renforcé par Étude du maître du savoir (1 Point de focalisation pour Fortune : lancez deux fois, gardez le meilleur !) afin d'exposer immédiatement le jet de sauvegarde le plus faible et les vulnérabilités élémentaires de l'ennemi. Enchaînez avec Hymne courageux [1] et ciblez ce jet faible avec Terreur, Crise de rire ou Projectile télékinésique (+9).",
+    "turn": "<span class='pf-act'>[1]</span> <em>Se souvenir</em> avec <em>Fortune</em> (révèle le jet de sauvegarde le plus faible) → <span class='pf-act'>[2]</span> <em>Terreur</em> ou <em>Crise de rire</em> (DD 19).",
+    "weaknesses": "CA (18) et PV (33) les plus bas des trois builds de Barde : doit impérativement rester en arrière-garde derrière un abri ou les défenseurs de première ligne.",
+    "why": "La <strong>Muse Énigme de niveau 3</strong> utilise <em>Connaissance bardique</em> (+7) pour <strong>Se souvenir sur littéralement n'importe quel sujet du jeu</strong>, et dépense 1 Point de focalisation (<em>Étude du maître du savoir</em>) pour lancer deux dés et garder le meilleur résultat (<em>Fortune</em>) afin de révéler le jet de sauvegarde le plus faible et les faiblesses de chaque ennemi !"
+  },
+  "champion-1": {
+    "acFormula": "Harnois (Rempart +3 Réf) : 10 +6 arm. +5 Q (+2 bouclier/posture)",
+    "ancestry": "Humain (Néphilim)",
+    "attacks": [
+      {
+        "dmg": "1d8+4 tranchant (déclenche la faiblesse Sacré des fiélons !)",
+        "name": "Épée longue +1 (Sanctifiée Sacrée)"
+      },
+      {
+        "dmg": "1d6+4 contondant",
+        "name": "Umbo de bouclier"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+For, +Con) + Écuyer (+For, +Con) + Classe (+For) + 4 Libres (+For, +Con, +Sag, +Cha). Dex 0 fonctionne sans souci grâce au trait Rempart du Harnois (+3 en Réflexes contre les effets infligeant des dégâts !).",
+    "bg": "Écuyer",
+    "bio": "Seraphina est une écuyère Néphilim rayonnante aux yeux d'or, vêtue d'un harnois étincelant gravé de motifs solaires et portant un bouclier d'acier consacré qui vibre d'une douce chaleur lorsqu'elle le lève. Élevée dans les salles disciplinées d'un ordre solaire, elle conçoit la protection non comme une endurance passive, mais comme une promesse active : aucun fiélon, tyran ou monstre ne blesse un compagnon à moins de quinze pieds de sa bannière sans sentir le poids de l'acier sacré.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Déclarez toujours Défendre pour que votre Bouclier d'acier soit déjà levé à CA 23 dès le début du combat ! Entre deux affrontements, utilisez Se recentrer toutes les 10 minutes pour lancer Imposition des mains jusqu'à ce que tout le groupe soit à 100 % de ses PV.",
+    "gear": "Harnois (+6 CA), Bouclier d'acier béni (Solidité 7, 30 PV !), Épée longue +1.",
+    "hpFormula": "8 Humain + 3×(10 Cl. + 3 Con)",
+    "percFormula": "Sag +1 + Q +5",
+    "progression": "Ajoutez une rune de Frappe au Niveau 4, prenez Véloce ou un Allié monture/destrier pour la vitesse, et passez à un Bouclier robuste mineur (Solidité 8) aux Niv. 4–5.",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +0 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Meilleure défense à bas niveau (CA 21 / 23 bouclier levé, Rempart +3 contre les jets de Réflexes à dégâts, bouclier Solidité 7), soin de Focalisation fiable à 1 action et contre-attaques hors tour punitives.",
+    "subclass": "Cause de la Justice (Sanctifié Sacré)",
+    "tactics": "Positionnez-vous à moins de 15 pi (votre Aura du champion) d'un maximum d'alliés. Dépensez [1] en Imposition des mains (12 PV +2 CA de statut !) lorsqu'un allié est pris pour cible, Frappez avec votre Épée longue +1 Sacrée (+10, déclenchant la faiblesse Sacré des fiélons et morts-vivants !), et terminez TOUJOURS par Lever son bouclier (CA 23). Gardez votre Réaction pour Frappe vengeresse (réduit les dégâts d'un allié de 5 + contre-Frappe gratuite !) ou Blocage au bouclier (Solidité 7 via Bouclier béni !).",
+    "turn": "<span class='pf-act'>[1]</span> <em>Imposition des mains</em> (12 PV +2 CA de statut à un allié) → <span class='pf-act'>[1]</span> <em>Frappe</em> (+10, Sacré) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 23).",
+    "weaknesses": "Sa Vitesse de 20 pi en Harnois rend difficile la poursuite des tirailleurs rapides à distance ; les effets de Réflexes sans dégâts (comme Croc-en-jambe) ciblent toujours son faible jet de Réflexes (+5).",
+    "why": "Au <strong>Niveau 3</strong>, la <strong>Championne de la Justice</strong> débloque sa <strong>Bénédiction du dévot</strong> (portant son Bouclier d'acier à <strong>Solidité 7 et 30 PV</strong> !), porte un <strong>Harnois (CA 21 / 23 bouclier levé)</strong> et utilise <em>Frappe vengeresse</em> <span class='pf-act'>[R]</span> pour réduire de <strong>5</strong> les dégâts subis par un allié à 15 pi tout en contre-attaquant à +10."
+  },
+  "champion-2": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Halfelin (Téméraire)",
+    "attacks": [
+      {
+        "dmg": "1d6+1 perforant (Crit : (1d6+1)×2 + 1d8)",
+        "name": "Rapière +1 (Sanctifiée Sacrée)"
+      },
+      {
+        "dmg": "1d6 perforant",
+        "name": "Arc court"
+      }
+    ],
+    "attrNote": "9 primes : Halfelin (+Dex, +Sag, +Con, -For) + Prisonnier (+Dex, +Con) + Classe (+Dex) + 4 Libres (+Dex, +For, +For, +Cha).",
+    "bg": "Prisonnier",
+    "bio": "Tarik est un halfelin Téméraire sec et au sourire vif qui porte encore une manille de fer brisée autour d'un poignet en souvenir de la prison pour dettes injuste dont il s'est évadé des années plus tôt. Troquant le lourd harnois contre un cuir souple, une fine rapière et un bouclier d'acier poli façon targe, il file entre les jambes gigantesques sur le champ de bataille : il tranche les cordes, brise les prises paralysantes et tire ses alliés acculés hors d'atteinte avant que les monstres ne referment le piège.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Combinez Défendre ou Éclairer avec Médecine de bataille (+6) et les soins illimités d'Imposition des mains toutes les 10 minutes entre les rencontres.",
+    "gear": "Rapière +1 (rune gratuite <em>Retour</em> ou <em>Transformation</em> via Armement béni), Bouclier d'acier, Armure de cuir.",
+    "hpFormula": "6 Halfelin + 3×(10 Cl. + 2 Con)",
+    "percFormula": "Sag +1 + Q +5",
+    "progression": "Prenez une rune de Frappe sur votre Rapière au Niveau 4 (et placez-y Retour ou Transformation via Armement béni !), puis une Armure de cuir +1 au Niv. 5.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +4 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Contre directement les monstres spécialisés dans l'empoignade, l'engloutissement et l'immobilisation ; Réflexes élevés (+9) et grande mobilité en Discrétion/Acrobaties ; combattant polyvalent mêlée/distance avec sanctification Sacrée.",
+    "subclass": "Cause de la Libération (Sanctifié Sacré)",
+    "tactics": "Restez mobile à moins de 15 pi de vos alliés de première ligne grâce à Passer au travers (Acrobaties +11) afin de sécuriser la prise en tenaille sans vous faire coincer. Gardez votre Réaction pour Pas libérateur dès qu'un allié est touché ou empoigné : cela réduit les dégâts de 5, lui offre un test gratuit pour échapper à Empoigné/Entravé/Paralysé et lui permet de Faire un pas de 5 pi hors d'allonge ! Utilisez votre Arc court dès que les ennemis volent hors de portée de votre rapière.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Passer au travers</em> (Acrobaties +11) pour rester à 15 pi des alliés → <span class='pf-act'>[1]</span> <em>Frappe</em> (+10) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 22).",
+    "weaknesses": "Dégâts de base plus modestes par coup en mêlée (For +1), dépendant des critiques Mortel d8 et de la prise en tenaille ; CA légèrement inférieure (20 / 22) à celle des Champions en armure lourde.",
+    "why": "Le <strong>Champion de la Libération de niveau 3</strong> neutralise les monstres qui empoignent et immobilisent : sa réaction <em>Pas libérateur</em> réduit de <strong>5</strong> les dégâts infligés à un allié à 15 pi, lui offre un test gratuit pour se libérer d'une empoignade ou d'une entrave ET lui permet de <em>Faire un pas</em> hors d'allonge !"
+  },
+  "cleric-1": {
+    "acFormula": "Vêtements d'explorateur (+1 via Armure mystique) : 10 +2 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Gnome (Touché par les fées)",
+    "attacks": [
+      {
+        "dmg": "3d4 esprit (Sacré, portée 60 pi, attaque de sort +9)",
+        "name": "Lance divine (Tour de magie Rang 2, Sacré)"
+      },
+      {
+        "dmg": "Cône de 15 pi : Ébloui/Aveuglé (Vigueur DD 19) sans dépenser d'emplacements de sort !",
+        "name": "Éclair éblouissant / Rayon de soleil (Focalisation Domaine du Soleil)"
+      }
+    ],
+    "attrNote": "9 primes : Gnome (+Con, +Cha, +Sag, -For) + Acolyte (+Sag, +Cha) + Classe (+Sag) + 4 Libres (+Sag, +Dex, +Dex, +Con).",
+    "bg": "Acolyte",
+    "bio": "Sœur Thalia est une gnome Touchée par les fées au cœur chaleureux, drapée d'habits liturgiques couleur d'aube dorée et portant un bouclier de bois poli orné de l'ânkh radieux de Sarenrae. Connue dans tous les villages voisins pour son optimisme contagieux et sa douceur au chevet des blessés, elle porte une trousse de soins étendue à côté de ses textes sacrés, convaincue que la miséricorde et la rédemption passent avant tout — même si les fiélons et les morts-vivants impénitents goûteront vite au feu solaire purificateur.",
+    "dcFormula": "10 + Sag +4 + Q +5",
+    "exploration": "Dirigez la récupération après combat avec Soigner les blessures (+12) tout en utilisant Se recentrer pour recharger Éclair éblouissant, et recourez à Détection de la magie ou Religion (+9) pour examiner les autels maudits et les morts-vivants.",
+    "gear": "4 emplacements GRATUITS de Guérison Rang 2 (<code>2d10+16 PV</code> en [2] !), Trousse de soins étendue (+1 Médecine), Bouclier de bois.",
+    "hpFormula": "8 Gnome + 3×(8 Cl. + 2 Con) + 3 Rob.",
+    "percFormula": "Sag +4 + Q +5",
+    "progression": "Prenez Guérison communautaire ou Allonge magique (Niv. 4), Récupération continue (Médecine) et un Bâton de guérison aux Niv. 4–5.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +2 + Q +5), Vol (Sag +4 + E +7)",
+    "spells": "",
+    "strengths": "Soin d'urgence inégalé (4 Guérisons Rang 2 gratuites à 2d10+16 dès le Niv. 3 !), solides jets de Vigueur (+9) et de Volonté (+11), et Médecine Expert (+12) pour une récupération hors combat sans effort.",
+    "subclass": "Prêtre cloîtré (Sarenrae — Sacré)",
+    "tactics": "Tenez la ligne intermédiaire avec votre Bouclier de bois levé (CA 19) et Armure mystique active. Utilisez vos 4 Guérisons gratuites de Source divine de Rang 2 (2d10+16 PV à 30 pi via Mains guérisseuses !) pour annuler les coups critiques de boss en une seule incantation de 2 actions, tout en réservant vos emplacements préparés normaux à Bénédiction, Terreur ou Purifier une affliction. Contre les groupes ou les ennemis au corps à corps, lancez Éclair éblouissant (sort focalisé du domaine du Soleil) ou Lance divine Rang 2 (3d4 esprit Sacré).",
+    "turn": "<span class='pf-act'>[2]</span> <em>Guérison</em> Rang 2 (<code>2d10+16 PV</code> à 30 pi) ou <em>Lance divine</em> (<code>3d4</code> Sacré) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 19).",
+    "weaknesses": "Sa CA sans armure (17 / 19) et ses faibles Réflexes (+7) la rendent fragile si des ennemis contournent la première ligne ; dépend de ses coéquipiers pour les dégâts d'armes réguliers sur cible unique.",
+    "why": "Au <strong>Niveau 3</strong>, la <strong>Source divine du Remaster</strong> confère <strong>4 emplacements gratuits de <em>Guérison</em> Rang 2</strong> sans dépendre du Charisme, chacun restaurant <strong><code>2d10+16 PV</code></strong> (27 PV en moyenne !) à 30 pi grâce à <em>Mains guérisseuses</em> — de quoi remettre sur pied presque n'importe quel héros de Niveau 3 en un seul sort !"
+  },
+  "cleric-2": {
+    "acFormula": "Demi-plate (Maîtrise arm. Niv. 3) : 10 +5 arm. +1 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Nain (Des forges)",
+    "attacks": [
+      {
+        "dmg": "1d8+3 contondant",
+        "name": "Marteau de guerre +1 (Arme de prédilection de Torag)"
+      },
+      {
+        "dmg": "Bénédiction (+1 de statut aux attaques dans une aura de 15 pi) et 4 emplacements gratuits de Guérison Rang 2",
+        "name": "Bénédiction / Guérison Rang 2 (Source + Soutiens de première ligne)"
+      }
+    ],
+    "attrNote": "9 primes : Nain (+Con, +Sag, +For, -Cha) + Forgeron (+For, +Con) + Classe (+Sag) + 4 Libres (+Sag, +Sag, +For, +Dex).",
+    "bg": "Forgeron",
+    "bio": "Galdrik est un nain des Forges trapu à la barbe noircie de suie qui ressemble davantage à un vétéran des sièges qu'à un prêtre, marchant au combat en lourde demi-plate avec le marteau de guerre sacré de Torag reposant sur son épaule. Formé autant à l'enclume qu'à l'autel, il prêche que la vraie foi se prouve en restant inébranlable lorsque le mur se fissure, protégeant ses camarades par de l'acier massif et des prières retentissantes de résilience.",
+    "dcFormula": "10 + Sag +4 + Q +5",
+    "exploration": "Avancez en tête en utilisant Défendre (bouclier déjà levé), réparez les boucliers cabossés grâce à Artisanat (+5) et soignez les blessures avec Médecine (+9).",
+    "gear": "Marteau de guerre +1, Demi-plate (+5 CA), Bouclier d'acier (Solidité 5), 4 emplacements gratuits de Guérison Rang 2.",
+    "hpFormula": "10 Nain + 3×(8 Cl. + 2 Con)",
+    "percFormula": "Sag +4 + Q +5",
+    "progression": "Prenez une rune de Frappe sur votre Marteau de guerre au Niveau 4 ainsi que Canalisation destructrice (Niv. 4) pour injecter les dés de sorts de Source divine directement dans vos Frappes de mêlée !",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +1 + Q +5), Vol (Sag +4 + E +7)",
+    "spells": "",
+    "strengths": "CA de première ligne digne du harnois (21 / 23 bouclier levé), Blocage au bouclier, 40 PV solides, 4 Guérisons Rang 2 gratuites et excellente utilité en Athlétisme (+10) et Artisanat (+5).",
+    "subclass": "Prêtre guerrier (Torag — Sacré)",
+    "tactics": "Placez-vous directement en première ligne aux côtés du Guerrier ou du Champion. Lancez Bénédiction [2] au Tour 1 (+1 de statut aux attaques de tous les alliés proches) et Levez votre Bouclier d'acier (CA 23 grâce à Maîtrise des armures lourdes au Niv. 3 !). Aux tours suivants, alternez Frappes au Marteau de guerre (+9), Pousser/Croc-en-jambe en Athlétisme (+10) et Guérisons Rang 2 à 2 actions (4 emplacements gratuits de Source divine !) tout en utilisant Blocage au bouclier [R] pour amortir les coups ennemis.",
+    "turn": "<span class='pf-act'>[2]</span> <em>Bénédiction</em> (aura +1 attaque) ou <em>Guérison</em> Rang 2 → <span class='pf-act'>[1]</span> <em>Frappe</em> (+9) ou <em>Lever son bouclier</em> (CA 23).",
+    "weaknesses": "Vitesse naine de 20 pi et progression du DD de sort légèrement plus lente à haut niveau qu'un Prêtre cloîtré ; Réflexes Qualifié (+6) demande de la prudence face aux boules de feu.",
+    "why": "Le <strong>Prêtre guerrier de niveau 3</strong> investit son Don général de Niveau 3 dans la <strong>Maîtrise des armures lourdes</strong> (CA 21 / <strong>23 bouclier levé</strong> !), ancre la première ligne grâce à <em>Blocage au bouclier</em> et soutient le groupe avec <em>Bénédiction</em> et 4 emplacements gratuits de <em>Guérison</em> Rang 2."
+  },
+  "druid-1": {
+    "acFormula": "Armure de peaux : 10 +3 arm. +2 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Léchi (Feuille)",
+    "attacks": [
+      {
+        "dmg": "3d4 électricité sur 2 cibles (Réflexes basique DD 19)",
+        "name": "Arc électrique (Tour de magie Rang 2)"
+      },
+      {
+        "dmg": "3d6 feu maintenable (DD 19) ou Guérison 2d8+16 PV",
+        "name": "Flamme flottante / Guérison Rang 2"
+      }
+    ],
+    "attrNote": "9 primes : Léchi (+Con, +Sag, +Dex, -Int) + Herboriste (+Con, +Sag) + Classe (+Sag) + 4 Libres (+Sag, +Dex, +Con, +Cha).",
+    "bg": "Herboriste",
+    "bio": "Pippi est un léchi Feuille aux yeux pétillants haut de trois pieds, tissé de feuilles d'érable dorées d'automne, de ficelle tressée et de mousse fleurie, suivi de près par un minuscule familier bourgeon flottant. Intarissable de curiosité envers les coutumes mortelles mais farouchement dévoué à la protection des sols vivants et des eaux pures, Pippi s'exprime en joyeuses métaphores botaniques, lançant des baies curatives luisantes à ses amis blessés avant de foudroyer les bandits sous des arcs crépitants d'éclairs primordiaux.",
+    "dcFormula": "10 + Sag +4 + Q +5",
+    "exploration": "Déclarez Éclairer ou Chercher en profitant de Perception Expert (+11 !), nourrissez le groupe avec les fruits curatifs de Corne d'abondance tout en utilisant Se recentrer toutes les 10 minutes, et servez-vous de Nature (+11) pour identifier bêtes et plantes.",
+    "gear": "Armure de peaux, Bouclier de bois, 2 Points de focalisation, Sorts primordiaux Rangs 1–2.",
+    "hpFormula": "8 Léchi + 3×(8 Cl. + 3 Con) + 3 Rob.",
+    "percFormula": "Sag +4 + E +7",
+    "progression": "Prenez Explorateur d'ordre (Tempête ou Animal) aux Niv. 2–4, Récupération continue et un Bâton de guérison ou de feu.",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +2 + Q +5), Vol (Sag +4 + E +7)",
+    "spells": "",
+    "strengths": "Lanceur de sorts complet remarquablement résistant (44 PV avec Robustesse, CA 22, Blocage au bouclier, Expert en Vigueur, Volonté et Perception !), soin focalisé sans emplacement via Corne d'abondance et puissants sorts primordiaux polyvalents.",
+    "subclass": "Ordre de la Feuille",
+    "tactics": "Placez-vous juste derrière la première ligne en Armure de peaux et Bouclier de bois levé (CA 22 !). Lancez sans relâche Arc électrique Rang 2 (3d4 électricité sur 2 cibles, Réflexes DD 19) sans dépenser d'emplacement, posez Flore enchevêtrante ou Flamme flottante pour contrôler les goulots d'étranglement, et utilisez Corne d'abondance (sort focalisé : 2d6+8 PV !) ou Guérison Rang 2 dès que les alliés encaissent de lourds dégâts.",
+    "turn": "<span class='pf-act'>[2]</span> <em>Arc électrique</em> (<code>3d4</code> sur 2 cibles, DD 19) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 22).",
+    "weaknesses": "Réflexes Qualifié (+7) et Int négative (-1) limitent les compétences arcaniques et sociales ; la Vitesse de 25 pi demande un placement soigné autour des terrains difficiles.",
+    "why": "Au <strong>Niveau 3</strong>, les Druides passent <strong>Expert en Perception (+11) et en Vigueur (+10)</strong> ! L'<strong>Ordre de la Feuille</strong> conjure des fruits guérisseurs grâce à <em>Corne d'abondance</em> (<strong>2d6+8 PV</strong> au Rang 2 !) tout en affichant une robuste CA 22 avec un bouclier."
+  },
+  "druid-2": {
+    "acFormula": "Armure de peaux : 10 +3 arm. +2 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "Attaque fixe +9 (ou +10/+11 avec +2 de statut via votre propre mod. !), mâchoires 2d8+1 + 5 PV temporaires !",
+        "name": "Forme animale (Ours/Loup, Focalisation Rang 2 !)"
+      },
+      {
+        "dmg": "1d8+3 contondant",
+        "name": "Bâton / Transformation sauvage (Humanoïde)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Sag, +For) + Nomade (+For, +Con) + Classe (+Sag) + 4 Libres (+Sag, +For, +Dex, +Dex).",
+    "bg": "Nomade",
+    "bio": "Kaelen est un nomade humain buriné et tanné par le vent, vêtu d'une armure superposée en peau de loup, de perles d'os et de cicatrices gagnées en courant aux côtés des meutes de montagne. Agité entre quatre murs et profondément accordé au rythme prédateur de la nature sauvage, il passe peu de temps à psalmodier de loin : il préfère fondre dans un tourbillon de fourrure et de crocs grâce à Forme sauvage et charger droit sur les archers ennemis aux côtés des guerriers du groupe.",
+    "dcFormula": "10 + Sag +3 + Q +5",
+    "exploration": "Guidez la navigation en milieu sauvage avec Survie (+8) et Perception Expert (+10), et utilisez Se recentrer pendant 10 minutes après chaque combat pour que Forme sauvage soit toujours prête.",
+    "gear": "Bandes de coups puissants +1, Armure de peaux, Sorts primordiaux Rang 2 (Brume, Résilience du chêne, Guérison).",
+    "hpFormula": "8 Humain + 3×(8 Cl. + 1 Con)",
+    "percFormula": "Sag +3 + E +7",
+    "progression": "Prenez Contrôle de forme (Niv. 4) pour des métamorphoses d'exploration d'1 heure ainsi que des Bandes de coups puissants +1 (permettant d'utiliser votre propre bonus d'attaque avec +2 de statut lorsqu'il est supérieur !).",
+    "savesNote": "Vig (Con +1 + E +7), Réf (Dex +2 + Q +5), Vol (Sag +3 + E +7)",
+    "spells": "",
+    "strengths": "Énorme pic de puissance au Niveau 3 via Forme animale Rang 2 (deux dés de dégâts un niveau complet avant que les martiaux n'obtiennent des runes de Frappe !), vitesse animale de 40 pi, Perception Expert (+10) et Athlétisme (+10).",
+    "subclass": "Ordre Sauvage",
+    "tactics": "Ouvrez le Round 1 avec Forme sauvage [2] (intensifié automatiquement en Forme animale Rang 2 au Niveau 3 !) pour vous transformer en Ours (mâchoires 2d8+1, 5 PV temporaires) ou en Loup (Vitesse 40 pi, potentiel de renversement) et Frapper immédiatement ! Utilisez vos emplacements primordiaux normaux pour des soutiens avant combat (Résilience du chêne), de la Brume obscurcissante sur le champ de bataille ou des Guérisons d'urgence en reprenant forme humaine.",
+    "turn": "<span class='pf-act'>[2]</span> <em>Forme sauvage</em> (se change en Loup 40 pi ou Ours, +5 PV temporaires) → <span class='pf-act'>[1]</span> <em>Mâchoires</em> (<code>2d8+1</code>).",
+    "weaknesses": "Impossible de lancer de sorts sous métamorphose en Forme animale, et la CA de forme animale progresse selon le rang du sort plutôt que par les runes d'armure : restez vigilant face aux attaquants de niveau boss.",
+    "why": "Le <strong>Niveau 3</strong> est le palier décisif de l'<strong>Ordre Sauvage</strong> : <em>Forme sauvage</em> s'intensifie automatiquement au <strong>Rang 2</strong> et débloque <strong><em>Forme animale</em></strong> (Ours, Loup, Félin, Grand singe) avec 2 dés de dégâts (<code>2d8</code>), +5 PV temporaires et 40 pi de Vitesse !"
+  },
+  "druid-3": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Elfe (Des cavernes)",
+    "attacks": [
+      {
+        "dmg": "2d12 électricité à 60 pi (Réflexes basique DD 19) + Maladroit 2 en cas d'échec !",
+        "name": "Déferlement de tempête (Sort focalisé Rang 2 !)"
+      },
+      {
+        "dmg": "4d6 froid/zone (Réflexes DD 19) ou met les ennemis À terre",
+        "name": "Bourrasque / Bile de dragon de saumure (Rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Sag, -Con) + Marin (+Dex, +Sag) + Classe (+Sag) + 4 Libres (+Sag, +Dex, +Con, +Con).",
+    "bg": "Marin",
+    "bio": "Tempesta est une elfe des Cavernes invocatrice d'orages aux traits acérés, à la chevelure argentée balayée par le vent qui crépite d'électricité statique et aux cuirs sombres tannés par les embruns sentant l'ozone et le sel marin. Ayant survécu à un ouragan qui brisa son navire sur des récifs déchiquetés, elle respecte la fureur du ciel au-dessus de tous les rois mortels, avançant calmement dans des brumes aveuglantes qui laissent ses ennemis démunis tandis qu'elle abat des éclairs dévastateurs.",
+    "dcFormula": "10 + Sag +4 + Q +5",
+    "exploration": "Éclairez devant le groupe avec Perception Expert (+11) et Nature (+11), surveillez les changements météo et utilisez Se recentrer après les combats pour conserver vos deux Points de focalisation pleins.",
+    "gear": "2 Points de focalisation, Cuir clouté, Bouclier de bois, Sorts primordiaux Rangs 1–2 (Brume, Bourrasque, Guérison).",
+    "hpFormula": "6 Elfe + 3×(8 Cl. + 1 Con)",
+    "percFormula": "Sag +4 + E +7 (Init +13 avec Init. inc.)",
+    "progression": "Prenez Invocateur des vents / Explorateur d'ordre (Feuille pour Corne d'abondance) et une Baguette de Vent arrière (Rang 2 : +10 pi de Vitesse pendant 8 heures !).",
+    "savesNote": "Vig (Con +1 + E +7), Réf (Dex +3 + Q +5), Vol (Sag +4 + E +7)",
+    "spells": "",
+    "strengths": "Meilleur sort focalisé de dégâts sur cible unique (2d12 + affaiblissement Maladroit 2 à chaque combat !), Initiative foudroyante (+13 avec Initiative incroyable !) et Vitesse elfique de 30 pi.",
+    "subclass": "Ordre de la Tempête",
+    "tactics": "Lancez Déferlement de tempête [2] (2d12 électricité + Maladroit 2 en cas d'échec !) tôt dans le combat pour attendrir les boss à haute CA au profit de vos alliés martiaux — et n'oubliez pas vos 2 Points de focalisation pour le lancer deux fois par rencontre ! Combinez Brume avec Né de la tempête (vous ignorez l'état Masqué lié au brouillard et aux intempéries !) afin de créer des zones de tir à sens unique, puis terminez vos tours par Lever son bouclier (CA 22) ou Allonge magique.",
+    "turn": "<span class='pf-act'>[2]</span> <em>Déferlement de tempête</em> (<code>2d12</code> électricité + Maladroit 2, DD 19) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 22).",
+    "weaknesses": "PV faibles (33) et Réflexes Qualifié (+8) lui interdisent de rester durablement en mêlée ; les monstres immunisés à l'électricité imposent de basculer vers des sorts primordiaux de froid ou de feu.",
+    "why": "L'<strong>Ordre de la Tempête de niveau 3</strong> foudroie pour <strong><code>2d12</code> électricité</strong> + <em>Maladroit 2</em> via <em>Déferlement de tempête</em> (rechargeable toutes les 10 minutes !) tout en voyant parfaitement à travers ses propres nuages de <em>Brume</em> grâce à <em>Né de la tempête</em>."
+  },
+  "exemplar-2": {
+    "acFormula": "Cotte de mailles : 10 +4 arm. +1 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Nain (Des roches)",
+    "attacks": [
+      {
+        "dmg": "1d8+4 contondant (+2 esprit en Immanence)",
+        "name": "Marteau de guerre +1 (Icône Brise-titan)"
+      },
+      {
+        "dmg": "Protège les alliés proches (+1 de statut à la CA dans une aura de 15 pi !)",
+        "name": "Élever l'île / Égide miroir [1]"
+      }
+    ],
+    "attrNote": "9 primes : Nain (+Con, +Sag, +For, -Cha) + Garde (+For, +Con) + Classe (+For) + 4 Libres (+For, +Dex, +Con, +Sag).",
+    "bg": "Garde",
+    "bio": "Valeria est une sentinelle naine des Roches indomptable, munie d'un bouclier d'acier poli comme un miroir, d'un lourd marteau de guerre gravé de runes et d'une couronne de laurier en or battu tressée autour de son heaume. Forgée par des décennies à défendre les cols montagneux contre les horreurs souterraines, elle incarne une solidarité calme et inébranlable, renvoyant le danger loin de ses compagnons tout en leur insufflant la force de secouer terreur et sortilèges.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Menez le groupe avec Défendre (bouclier déjà levé) et Perception Expert (+9), en maintenant le moral au beau fixe et en dégageant les obstacles grâce à Athlétisme (+11).",
+    "gear": "Marteau de guerre +1, Bouclier d'acier (Égide miroir), Cotte de mailles.",
+    "hpFormula": "10 Nain + 3×(10 Cl. + 3 Con)",
+    "percFormula": "Sag +2 + E +7",
+    "progression": "Prenez une rune de Frappe (Niv. 4), un Bouclier robuste mineur (Niv. 4–5) et Véloce afin de suivre le rythme de vos alliés.",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +1 + Q +5), Vol (Sag +2 + E +7)",
+    "spells": "",
+    "strengths": "Offre des auras de CA et d'attaque dignes d'un paladin sans magie, 49 PV solides, jets élevés de Vigueur (+10) et Volonté (+9), et fort contrôle en mêlée.",
+    "subclass": "Icônes : Égide miroir, Brise-titan, Couronne du vainqueur",
+    "tactics": "Faites circuler votre Étincelle divine entre Égide miroir (octroyant +1 CA de statut à tous les alliés dans un rayon de 15 pi tout en levant votre bouclier à CA 22 !) et Couronne du vainqueur (octroyant +1 de statut aux attaques alliées et permettant à un allié de relancer un jet de sauvegarde raté !). Alternez coups de marteau de guerre Brise-titan à +10 et Crocs-en-jambe en Athlétisme (+11) tout en gardant votre Réaction pour Blocage au bouclier.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Frappe</em> (+10, <code>1d8+6</code>) → <span class='pf-act'>[1]</span> Transcendance d'<em>Égide miroir</em> (lève le bouclier à CA 22 + protège les alliés) → <span class='pf-act'>[1]</span> <em>Croc-en-jambe</em>.",
+    "weaknesses": "Vitesse naine de 20 pi et Réflexes Qualifié (+6) rendent difficile le déploiement sur de grandes cartes ; préfère des alliés combattant en formation serrée autour d'elle.",
+    "why": "Son <strong>Égide miroir</strong> partage un bonus de statut de +1 à la CA avec chaque allié dans une aura de 15 pi, tandis que sa <strong>Couronne du vainqueur</strong> confère +1 de statut aux attaques et permet à un allié de relancer un jet de sauvegarde raté !"
+  },
+  "fighter-1": {
+    "acFormula": "Harnois (Rempart +3 Réf) : 10 +6 arm. +5 Q (+2 bouclier/posture)",
+    "ancestry": "Nain (Des forges)",
+    "attacks": [
+      {
+        "dmg": "1d8+4 tranchant (Crit : (1d8+4)×2)",
+        "name": "Hache d'armes +1 (Expert +7 dès le Niveau 1 !)"
+      },
+      {
+        "dmg": "1d6+4 contondant",
+        "name": "Marteau léger (Agile)"
+      }
+    ],
+    "attrNote": "9 primes : Nain (+Con, +Sag, +For, -Cha) + Garde (+For, +Con) + Classe (+For) + 4 Libres (+For, +Dex, +Con, +Sag).",
+    "bg": "Garde",
+    "bio": "Thrain est un capitaine de la garde nain des Forges à la mâchoire de granit, enfermé dans un harnois balafré, serrant une hache d'armes ébréchée dans un poing calleux et un lourd bouclier cerclé de fer dans l'autre. Vétéran de cent rondes souterraines qui se fie bien plus à l'acier trempé qu'aux sorcelleries tape-à-l'œil, il accueille chaque charge avec un humour noir typiquement nain, verrouillant les couloirs étroits telle une herse vivante tandis que sa hache trouve chaque faille dans les armures ennemies.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Menez l'ordre de marche avec Défendre (bouclier déjà levé à CA 23 dès le début du combat !), repérez les embuscades avec Perception Expert (+9) et réparez l'équipement grâce à Artisanat (+5).",
+    "gear": "Harnois (+6 CA), Bouclier d'acier (Solidité 5), Hache d'armes +1.",
+    "hpFormula": "10 Nain + 3×(10 Cl. + 3 Con) + 3 Rob.",
+    "percFormula": "Sag +2 + E +7",
+    "progression": "Prenez une rune de Frappe (Niv. 4) et un Bouclier robuste mineur (Niv. 4), plus Blocage agressif (Niv. 2/4) pour pousser ou rendre Pris par surprise les attaquants à chaque Blocage au bouclier !",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +1 + E +7), Vol (Sag +2 + E +7)",
+    "spells": "",
+    "strengths": "Précision inégalée au corps à corps (+12 au Niv. 3 = critiques fréquents !), Harnois à CA 21/23 avec Rempart, 52 PV, Bravoure (Volonté Expert + réduit Effrayé de 1 !) et Expert dans LES 3 jets de sauvegarde dès le Niv. 3.",
+    "subclass": "Épée et Bouclier (Harnois)",
+    "tactics": "Utilisez Charge soudaine [2] pour percuter directement la première ligne ennemie au Round 1 avec une attaque Expert fulgurante à +12 (+2 devant tous les autres martiaux !), puis Levez votre bouclier [1] (CA 23). À chaque round hors de votre tour, forcez les ennemis devant un dilemme brutal : déclencher votre Frappe réactive à +12 en bougeant, lançant un sort ou se relevant, ou rebondir sur votre bouclier à CA 23 et subir Blocage au bouclier !",
+    "turn": "<span class='pf-act'>[2]</span> <em>Charge soudaine</em> (40 pi + Frappe +12) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 23). Hors tour : <span class='pf-act'>[R]</span> <em>Frappe réactive</em> (+12) ou <em>Blocage au bouclier</em>.",
+    "weaknesses": "La Vitesse de 20 pi limite sa mobilité contre les ennemis qui harcèlent à distance ; options à distance limitées au lancer de marteaux légers (20 pi).",
+    "why": "Au <strong>Niveau 3</strong>, le Guerrier obtient <strong>Bravoure</strong> (Volonté passe Expert +9 et réduit automatiquement toute valeur d'<em>Effrayé</em> de 1 !), attaque avec un fulgurant <strong>+12 pour toucher</strong> (+2 devant les autres martiaux) et verrouille la première ligne à <strong>CA 23</strong> bouclier levé."
+  },
+  "fighter-2": {
+    "acFormula": "Cuirasse : 10 +4 arm. +1 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d6+4 perforant (Critique Fatal : (1d10+4)×2 + 1d10 !)",
+        "name": "Pic de guerre +1 (Main principale, Expert)"
+      },
+      {
+        "dmg": "1d4+4 perforant (Critique Fatal : (1d8+4)×2 + 1d8 !)",
+        "name": "Pic léger +1 (Main secondaire, Agile, Expert)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+For, +Dex) + Duelliste (+For, +Dex) + Classe (+For) + 4 Libres (+For, +Con, +Con, +Sag).",
+    "bg": "Gladiateur / Duelliste",
+    "bio": "Valko est un duelliste de fosse humain svelte et arrogant couvert de tatouages d'arène, maniant un pic de guerre sinistrement courbé dans sa main droite et un pic léger parfaitement équilibré dans la gauche. Entraîné à conclure ses combats avant que la foule n'ait le temps de reprendre son souffle, il se bat avec une économie féroce, se faufilant entre les lames adverses pour enfoncer ses pointes d'acier jumelles droit à travers les lourdes cuirasses dans une gerbe d'étincelles.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Repérez les axes de prise en tenaille grâce à Perception Expert (+8) et Acrobaties (+7), et gardez Médecine (+6) prête pour soigner les écorchures entre les affrontements.",
+    "gear": "Pic de guerre +1, Pic léger +1, Cuirasse.",
+    "hpFormula": "8 Humain + 3×(10 Cl. + 2 Con)",
+    "percFormula": "Sag +1 + E +7",
+    "progression": "Équipez des runes de Frappe sur LES DEUX pics (ou utilisez des Anneaux de duplication aux Niv. 3–4 afin que les runes de votre pic principal se copient automatiquement sur votre pic secondaire pour seulement 50 po !).",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +2 + E +7), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Meilleurs dégâts par round fiables sur cible unique en mêlée à bas niveau dans PF2e (deux attaques à +12 par tour !), dégâts critiques Fatals explosifs, Vitesse de 30 pi et Expert dans les trois jets de sauvegarde dès le Niveau 3.",
+    "subclass": "Combat à deux armes (Double taille)",
+    "tactics": "Utilisez Marcher rapidement (30 pi avec Véloce) pour vous placer en tenaille avec un allié afin que la cible soit Prise par surprise (-2 CA), puis déclenchez Double taille [2] : LES DEUX Frappes se lancent à votre plein bonus Expert de +12 avec ZÉRO Pénalité d'attaques multiples ! Comme vos deux pics possèdent le trait Fatal (d10 et d8), chaque coup critique +/- 10 provoque un pic de dégâts dévastateur.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Marcher rapidement</em> (30 pi) pour prendre en tenaille → <span class='pf-act'>[2]</span> <em>Double taille</em> (+12 puis +12 sans PAM !).",
+    "weaknesses": "Les deux mains sont occupées par des armes (rendant boucliers, potions et manœuvres main libre délicats sans lâcher un objet), et sa CA 20 le laisse légèrement plus vulnérable que les Guerriers au bouclier.",
+    "why": "<em>Double taille</em> <span class='pf-act'>[2]</span> délivre <strong>deux Frappes à pleine précision (+12 et +12 avec ZÉRO PAM !)</strong> grâce à son pic léger <em>Agile</em> en main secondaire. Face à un ennemi de Niveau 3 (CA 19), il réalise un coup critique dès 17+ et fait exploser des dés <strong>Fatals</strong> dévastateurs !"
+  },
+  "fighter-3": {
+    "acFormula": "Cuirasse : 10 +4 arm. +1 Dex +5 Q",
+    "ancestry": "Elfe (Ancien)",
+    "attacks": [
+      {
+        "dmg": "1d10+4 tranchants (+1 bonus d'objet en Athlétisme pour Croc-en-jambe !)",
+        "name": "Guisarme +1 (Allonge 10 pi + Croc-en-jambe !)"
+      },
+      {
+        "dmg": "1d4+4 contondants",
+        "name": "Gantelet (Main libre Agile)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +For, -Con) + Chevalier (+For, +Con) + Classe (+For) + 4 libres (+For, +Dex, +Con, +Sag).",
+    "bg": "Chevalier / Noble",
+    "bio": "Dame Isolde est une chevalière elfe ancienne pleine d'assurance, vêtue d'une armure argentée, qui domine le champ de bataille avec une guisarme étincelante de 10 pieds et une précision aristocratique. Formée dans les académies elfiques d'armes d'hast où l'élégance et le contrôle de l'espace priment sur la force brute, elle laisse rarement un ennemi porter un coup net — fauchant les chevilles à 10 pieds de distance avant de punir quiconque a l'imprudence de tenter de se relever.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Prenez la tête ou le deuxième rang avec Perception Expert (+8), gérez la Diplomatie noble (+5) et la Connaissance de la guerre (+6), et repérez les goulets d'étranglement avant le début du combat.",
+    "gear": "Guisarme +1 (ajoute un bonus d'objet de +1 aux tests de Croc-en-jambe !), Cuirasse.",
+    "hpFormula": "6 Elfe + 3×(10 Cl. + 1 Con)",
+    "percFormula": "Sag +1 + E +7 (Init +10 avec Init. incr.)",
+    "progression": "Obtenez une rune de frappe sur votre Guisarme au niveau 4 et prenez Frappe au sol / Renversement (Niv. 4) pour infliger les dégâts complets de l'arme ET faire un Croc-en-jambe proprement !",
+    "savesNote": "Vig (Con +1 + E +7), Réf (Dex +2 + E +7), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Contrôleuse au corps à corps d'élite par privation d'actions : vole 1 à 2 actions par tour ennemi, affiche une Vitesse de 30 pi, une Initiative de +10 et une maîtrise Expert en Vigueur, Réflexes et Volonté.",
+    "subclass": "Guerrier à arme d'hast Allonge & Croc-en-jambe",
+    "tactics": "Restez à 10 pi des ennemis au corps à corps ! Ouvrez votre tour par un Croc-en-jambe (Athlétisme +12 grâce au trait Croc-en-jambe de votre Guisarme +1 !) pour mettre l'ennemi À terre (-2 CA, -2 aux attaques), enchaînez avec une Frappe à +7 contre sa CA réduite, puis Faites un pas de 5 pi en arrière. À son tour, Se relever déclenche votre Frappe réactive à +12 (1d10+4), ET il devra encore dépenser une action rien que pour revenir au contact !",
+    "turn": "<span class='pf-act'>[1]</span> <em>Croc-en-jambe</em> à 10 pi d'allonge (+12) → <span class='pf-act'>[1]</span> <em>Frappe</em> (+7 contre cible À terre = -2 CA) → <span class='pf-act'>[1]</span> <em>Faire un pas</em> en arrière.",
+    "weaknesses": "PV plus faibles (39) que les Guerriers nains ou humains ; les ennemis de taille Très grande ou immunisés aux Crocs-en-jambe (vases, créatures volantes) imposent de passer aux dégâts bruts de Fente/Balayage.",
+    "why": "La <strong>meilleure contrôleuse de champ de bataille de niveau 3</strong> : elle fait un Croc-en-jambe aux ennemis à 10 pi de distance (<strong>Athlétisme +12</strong> grâce à sa Guisarme +1), fait un pas en arrière, et lorsque l'ennemi à terre dépense une action pour <em>Se relever</em>, elle le punit d'une <strong>Frappe réactive à +12 (<code>1d10+4</code>)</strong> !"
+  },
+  "gunslinger-1": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q",
+    "ancestry": "Halfelin (Bois sauvages / Ombre)",
+    "attacks": [
+      {
+        "dmg": "1d8+2 perforants/contondants (Critique Mortel : (1d12+2)×2 + 1d12 !)",
+        "name": "Arquebuse +1 (Expert +7 dès le niveau 1 !)"
+      },
+      {
+        "dmg": "1d4 perforants",
+        "name": "Dague de secours"
+      }
+    ],
+    "attrNote": "9 primes : Halfelin (+Dex, +Sag, +Con, -For) + Chasseur de primes (+Dex, +Con) + Classe (+Dex) + 4 libres (+Dex, +For compensé, +Sag, +Cha).",
+    "bg": "Chasseur de primes",
+    "bio": "Silas est un chasseur de primes halfelin des bois sauvages, discret et à l'œil vif, enveloppé dans un poncho couleur poussière et trimballant une arquebuse sur mesure presque aussi grande que lui ainsi qu'un trépied en fer pliable. Assez patient pour attendre immobile des heures dans des broussailles humides, il ne parle que pour négocier le prix d'un contrat — préférant abattre ses proies dangereuses d'une seule détonation tonitruante à cent pas avant même qu'elles ne repèrent la fumée.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Déclarez toujours Éviter de se faire remarquer (en lançant Discrétion +11 pour l'Initiative) ou Faire l'éclaireur depuis des positions surélevées, et pistez vos proies via Survie (+7).",
+    "gear": "Arquebuse +1 avec Trépied (annule la pénalité de Force de Recul), 30 munitions de poudre noire, Armure de cuir.",
+    "hpFormula": "6 Halfelin + 3×(8 Cl. + 2 Con)",
+    "percFormula": "Sag +2 + E +7 (Init +11 avec Init. incr.)",
+    "progression": "Prenez une rune de frappe sur votre Arquebuse au niveau 4 (propulsant les critiques à (2d12+2)×2 + 1d12 !) ainsi que Rechargement risqué / Rechargement en course aux Niv. 2–4.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +4 + E +7), Vol (Sag +2 + Q +5)",
+    "spells": "",
+    "strengths": "Précision à distance fulgurante de +12 au Niv. 3, pics de dégâts critiques Mortel d12 terrifiants (29 dégâts en moyenne par balle !), portée de 150 pi et duo Discrétion (+11) + Perception (+9) de premier plan.",
+    "subclass": "Voie du tireur d'élite",
+    "tactics": "Installez-vous derrière un abri au tour 1 (en utilisant Éviter de se faire remarquer pour une Initiative en Discrétion +11 !) et ouvrez par un tir d'Arquebuse Expert à +12 contre une cible Prise par surprise afin de déclencher Un tir, un mort et chasser d'énormes coups critiques Mortel d12 ! Faites suivre chaque tir de Rechargement à couvert [1] (recharge tout en Se cachant ou en Se mettant à couvert) et gardez votre Réaction prête pour Feinte de tir afin d'offrir +1/+2 au toucher à vos alliés !",
+    "turn": "<span class='pf-act'>[1]</span> <em>Frappe</em> depuis Discrétion (+12 contre cible Prise par surprise) → <span class='pf-act'>[1]</span> <em>Rechargement à couvert</em> (rechargement + <em>Se cacher</em> +11) → <span class='pf-act'>[1]</span> <em>Se mettre à couvert</em>.",
+    "weaknesses": "Recharger après chaque tir ralentit la cadence soutenue s'il est forcé de se déplacer ; les tirs non critiques infligent des dégâts de base modestes (1d8+2), et la Volonté (+7) reste sa défense la plus fragile.",
+    "why": "Au <strong>niveau 3</strong>, Silas tire à <strong>+12 au toucher</strong> (+2 devant les autres classes à distance) pour chasser d'énormes critiques <strong>Mortel d12</strong> (29 dégâts en moyenne sur un seul tir !). <em>Rechargement à couvert</em> <span class='pf-act'>[1]</span> recharge son arquebuse tout en lançant <strong>Discrétion Expert (+11)</strong> pour prendre ses cibles <em>Prises par surprise</em>."
+  },
+  "gunslinger-3": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q",
+    "ancestry": "Humain (Aiuvarin / Demi-elfe)",
+    "attacks": [
+      {
+        "dmg": "1d6+1 perforants/contondants",
+        "name": "Pistolet de duel +1 (Main directrice, Expert)"
+      },
+      {
+        "dmg": "1d6+2 perforants/tranchants",
+        "name": "Épée courte (Main non directrice, Qualifié +9)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Dex, +For) + Marin (+For, +Dex) + Classe (+Dex) + 4 libres (+Dex, +Con, +Con, +Sag).",
+    "bg": "Marin",
+    "bio": "Vane est un ancien corsaire demi-elfe hâlé par les embruns et au sourire effronté, armé d'une épée courte à garde de laiton dans la main gauche, d'un lourd pistolet de duel dans la droite et d'un manteau râpé fleurant le goudron et la poudre noire. Aussi à l'aise suspendu aux haubans qu'en pleine bagarre dans des couloirs de taverne étroits, il méprise les tireurs embusqués dans les arbres — préférant fendre la garde d'un adversaire à bout portant pour tirer droit dans l'ouverture.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Éclairez ponts, ruelles et couloirs étroits avec Acrobaties (+11), Discrétion (+9) et Perception Expert (+8).",
+    "gear": "Pistolet de duel +1, Épée courte, Armure de cuir.",
+    "hpFormula": "8 Humain + 3×(8 Cl. + 2 Con) + 3 Robust.",
+    "percFormula": "Sag +1 + E +7",
+    "progression": "Achetez des Anneaux de dédoublement ou des runes de frappe sur les deux armes au niveau 4, plus Rechargement en course / Tirs jumelés pour des tours explosifs.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +4 + E +7), Vol (Sag +1 + Q +5)",
+    "spells": "",
+    "strengths": "Combattant polyvalent dynamique à courte portée avec 41 PV (Robustesse), Vigueur (+9) et Réflexes (+11) Expert, et synergie fluide entre mêlée et arme à feu.",
+    "subclass": "Voie du vagabond",
+    "tactics": "Restez mobile juste à la lisière du corps à corps ! Ouvrez par Frappe de rechargement [1] (tranche avec votre Épée courte Agile tout en rechargeant votre pistolet d'une main !), tirez aussitôt avec votre Pistolet de duel +12 (Épée et pistolet rend la cible Prise par surprise ET l'empêche de déclencher une Frappe réactive contre votre tir à distance !), puis Passez au travers (Acrobaties +11) pour éviter d'être pris en tenaille.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Frappe de rechargement</em> (épée + rechargement du pistolet) → <span class='pf-act'>[1]</span> <em>Frappe</em> au pistolet (cible Prise par surprise !) → <span class='pf-act'>[1]</span> <em>Passer au travers</em> (Acrobaties +11).",
+    "weaknesses": "L'épée courte progresse un cran derrière les armes à feu (+11 contre +12) et utilise des dégâts hybrides Dex/For ; la Volonté Qualifié (+6) le laisse exposé à la peur et aux charmes.",
+    "why": "Le <strong>Vagabond de niveau 3</strong> excelle dans les escarmouches de cape et d'épée : <em>Frappe de rechargement</em> <span class='pf-act'>[1]</span> tranche à l'épée tout en rechargeant son pistolet d'une seule main, et <em>Épée et pistolet</em> rend l'ennemi <em>Pris par surprise</em> contre son tir suivant sans provoquer de Frappe réactive !"
+  },
+  "inventor-3": {
+    "acFormula": "Armure énergétique (+4 CA, +1 Athlétisme) : 10 +4 arm. +1 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Nain (Forge)",
+    "attacks": [
+      {
+        "dmg": "1d8+3 contondants + 1 à 3 dégâts de Surcharge",
+        "name": "Marteau de guerre +1 (avec Surcharge)"
+      },
+      {
+        "dmg": "4d6 feu jaillissant autour de son armure (Réflexes basique DD 18) !",
+        "name": "Explosion [2] (Instable, Niv. 3)"
+      }
+    ],
+    "attrNote": "9 primes : Nain (+Con, +Sag, +Int, -Cha) + Artisan (+Int, +For) + Classe (+Int) + 4 libres (+For, +For, +Con, +Dex).",
+    "bg": "Artisan / Ingénieur",
+    "bio": "Balthazar est un fier nain de la Forge à la barbe épaisse, engoncé dans une Armure énergétique de fer sifflante et assistée par pistons, rivetée de ressorts mécaniques et de plaques d'acier nain. Parlant fort par-dessus le léger ronronnement de son exosquelette, il considère chaque armure et chaque arme ennemie comme un travail bâclé qui ne demande qu'à être saboté — serrant fermement son bouclier d'acier tout en dévissant la cuirasse d'un bandit en plein duel.",
+    "dcFormula": "10 + Int +3 + Q +5",
+    "exploration": "Marchez en tête avec Se défendre, réparez les boucliers de tout le groupe en quelques secondes via Artisanat (+11) et forcez les mécanismes lourds avec Athlétisme (+9).",
+    "gear": "Armure énergétique (+1 circonstance en Athlétisme), Bouclier d'acier, Marteau de guerre +1.",
+    "hpFormula": "10 Nain + 3×(8 Cl. + 2 Con)",
+    "percFormula": "Sag +1 + Q +5",
+    "progression": "Obtenez un Marteau de guerre de frappe et un Bouclier solide mineur au niveau 4, plus Rapide ou des Propulseurs de vitesse pour améliorer la mobilité.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +1 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Haute résistance (40 PV, CA 22 + Blocage au bouclier, Vigueur/Volonté Expert), affaiblissement unique sans PAM via Saboter, et bonus intégré en Athlétisme grâce à l'Exosquelette musculaire.",
+    "subclass": "Innovation d'armure (Armure énergétique)",
+    "tactics": "Tenez la ligne de front avec votre Armure énergétique et votre Bouclier d'acier (CA 22 levé !). Utilisez Saboter [1] (Artisanat Expert +11 contre DD de Réflexes !) pour saboter l'arme d'un ennemi (-2 aux attaques !) ou son armure (-10 pi de Vitesse !) SANS PAM, enchaînez avec une Frappe de Marteau de guerre +9 boostée par Surcharge, et terminez par Lever son bouclier pour Blocage au bouclier [R]. Déclenchez Explosion [2] (4d6 feu) dès que vous êtes encerclé.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Saboter</em> (Artisanat +11 → sabote l'arme ou l'armure de l'ennemi !) → <span class='pf-act'>[1]</span> <em>Frappe</em> (+9) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 22).",
+    "weaknesses": "La Vitesse de 20 pi et les Réflexes Qualifié (+6) rendent difficile d'échapper aux zones d'effet ; les attributs hybrides For +3 / Int +3 offrent un bonus au toucher brut légèrement inférieur aux martiaux purement axés Force.",
+    "why": "L'<strong>Innovation d'armure de niveau 3</strong> intègre un exosquelette musculaire (+1 circonstance en Athlétisme), se combine avec <em>Saboter</em> (<span class='pf-act'>[1]</span> Artisanat +11 contre DD de Réflexes pour infliger -2 aux attaques ennemies ou -10 pi de Vitesse !) et verrouille la ligne de front avec <em>Blocage au bouclier</em>."
+  },
+  "investigator-1": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d6 perforants + 1d6 précision (Frappe stratégique) avec INT (+10) au toucher !",
+        "name": "Canne-épée +1 (avec Stratagème INT !)"
+      },
+      {
+        "dmg": "1d6 perforants + 1d6 précision",
+        "name": "Arc court +1 (avec Stratagème INT !)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Int, +Dex) + Détective (+Int, +Sag) + Classe (+Int) + 4 libres (+Int, +Dex, +Dex, +Con).",
+    "bg": "Détective",
+    "bio": "L'inspecteur Dorian Valmont est un détective humain impeccablement mis, vêtu d'un long manteau, aux yeux gris perçants, armé d'une canne-épée à pommeau d'argent et d'un carnet en cuir bourré de chronologies et de croquis de suspects. Calme, méthodique et incroyablement observateur, il dégaine rarement l'acier avant d'avoir déjà déduit les appuis, les points faibles et la voie de fuite d'un adversaire — délivrant une estocade chirurgicale qui laisse sa cible trébucher droit sur les lames de ses alliés.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Gardez toujours Suivre une piste actif sur le donjon ou le méchant en cours ! Utilisez Enquêter ou Fouiller (Perception Expert +8) et C'est étrange pour repérer automatiquement les indices cachés dans chaque pièce.",
+    "gear": "Canne-épée +1, Arc court, Loupe — possède déjà 2 compétences Expert au niveau 3 !",
+    "hpFormula": "8 Humain + 3×(8 Cl. + 1 Con)",
+    "percFormula": "Sag +1 + E +7",
+    "progression": "Prenez une rune de frappe sur votre Canne-épée / Arc court au niveau 4 (passant à 2d6 + 1d6 précision !) ainsi que Stratège athlétique ou Pointe du scalpel.",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +3 + E +7), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Zéro attaque gaspillée grâce à la prévision du jet, déjà 2 compétences Expert (+11 Société/Arcanes) au niveau 3, Se souvenir gratuit via Faiblesses connues, et soutien de groupe d'élite via Stratagème partagé.",
+    "subclass": "Méthodologie Empirisme",
+    "tactics": "Désignez toujours un mystère actif ou une faction ennemie avec Suivre une piste afin qu'Élaborer un stratagème devienne une ACTION GRATUITE [F] ! Consultez votre résultat du d20 : s'il est élevé, attaquez avec l'Intelligence (+10) pour 1d6 + 1d6 de Frappe stratégique ET déclenchez Stratagème partagé (rendant l'ennemi Pris par surprise contre la prochaine attaque d'un allié !). Si le d20 est bas, NE gaspillez PAS d'attaque — pivotez vers Se souvenir, Aider, Démoraliser ou un repositionnement !",
+    "turn": "<span class='pf-act'>[F]</span> <em>Élaborer un stratagème</em> (+<em>Se souvenir</em> gratuit) → <span class='pf-act'>[1]</span> <em>Frappe</em> (+10, <code>2d6</code> + cible Prise par surprise pour le Guerrier) → <span class='pf-act'>[1]</span> <em>Aider</em> → <span class='pf-act'>[1]</span> <em>Faire un pas</em>.",
+    "weaknesses": "PV faibles (35) et Vigueur Qualifié (+6) le rendent vulnérable aux poisons et aux critiques en mêlée ; les rencontres contre des embuscades totalement inattendues coûtent [1] pour le Stratagème.",
+    "why": "Au <strong>niveau 3</strong>, l'Investigateur possède déjà <strong>2 compétences Expert (+11)</strong> et <em>Stratagème partagé</em> : quand <em>Élaborer un stratagème</em> (<span class='pf-act'>[F]</span> contre sa Piste) révèle un jet élevé, sa Frappe à +10 rend aussi la cible <strong>Prise par surprise</strong> contre la prochaine attaque d'un allié !"
+  },
+  "investigator-2": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +2 Dex +5 Q",
+    "ancestry": "Elfe (Ancien)",
+    "attacks": [
+      {
+        "dmg": "1d6 perforants + 1d6 précision (Frappe stratégique)",
+        "name": "Rapière +1 (Stratagème INT)"
+      },
+      {
+        "dmg": "1d4 + 1d6 précision",
+        "name": "Dague chirurgicale"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Sag, -Con) + Médecin de terrain (+Int, +Sag) + Classe (+Int) + 4 libres (+Int, +Dex, +Con, +Con).",
+    "bg": "Médecin de terrain",
+    "bio": "La Dre Clara Scalpel est une chirurgienne de terrain elfe ancienne au sang-froid exemplaire et aux yeux argentés, portant un manteau ivoire immaculé par-dessus un cuir clouté sombre, avec des instruments chirurgicaux parfaitement rangés à côté de sa rapière de duel. Analysant les blessures de combat avec une précision clinique expéditive, elle repère artères et faiblesses anatomiques en un battement de cœur — perforant un tendon vital d'un monstre ou recousant la lacération d'un camarade en deux secondes chrono.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Remettez tout le groupe à 100 % de PV et retirez l'état Blessé en 10 minutes avec Médecin de salle + Récupération continue, et examinez corps/indices via Médecine (+10) et Société (+11).",
+    "gear": "Rapière +1, Matériel de guérisseur étendu (+1 Médecine = +10 !), Cuir clouté.",
+    "hpFormula": "6 Elfe + 3×(8 Cl. + 1 Con) + 3 Robust.",
+    "percFormula": "Sag +2 + E +7",
+    "progression": "Prenez une Rapière de frappe au niveau 4 ainsi que le dévouement d'archétype Médecin (véritable pépite optionnelle !) ou Pointe du scalpel (inflige un saignement persistant sur critique !).",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +2 + E +7), Vol (Sag +2 + E +7)",
+    "spells": "",
+    "strengths": "Sans doute la meilleure soigneuse non magique de Pathfinder 2e (recharge d'1 heure sur Médecine de combat + bonus de soin égal au niveau + Médecin de salle + Récupération continue !), Vitesse de 30 pi et 2 compétences Expert au Niv. 3.",
+    "subclass": "Méthodologie Médecine légale",
+    "tactics": "Lancez Élaborer un stratagème en premier à chaque tour ! Quand le dé est élevé, fendez l'air avec votre Rapière basée sur l'Intelligence à +10 (1d6 + 1d6 Frappe stratégique, en visant des critiques Fatal d8 !). Dès que le dé tombe bas, basculez naturellement dans le rôle de meilleure soigneuse non magique de PF2e : Marchez rapidement de 30 pi et utilisez Médecine de combat légale (+10, immunité d'1 heure au lieu d'1 jour, restaurant 2d8+3 ou 2d8+13 PV !) pour ne jamais gaspiller un tour.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Élaborer un stratagème</em> (d20 bas → pas d'attaque !) → <span class='pf-act'>[1]</span> <em>Marcher rapidement</em> (30 pi) → <span class='pf-act'>[1]</span> <em>Médecine de combat</em> (+10, restaure <code>2d8+3</code> ou <code>2d8+13 PV</code> !).",
+    "weaknesses": "CA (19) et PV (36) modestes ainsi qu'une Vigueur Qualifié (+6) l'obligent à entrer et sortir de la mêlée plutôt que d'encaisser les coups.",
+    "why": "La <strong>Médecine légale de niveau 3</strong> fait d'elle la meilleure soigneuse non magique de PF2e : elle réduit l'immunité de <em>Médecine de combat</em> de <strong>1 jour à 1 heure</strong> et ajoute son niveau (+3 PV) à chaque soin (un test à +10 restaure <code>2d8+3 PV</code> sur DD 15 ou <code>2d8+13 PV</code> sur DD 20 Expert !). Sur un mauvais jet de Stratagème, elle bascule sans friction vers le soin."
+  },
+  "kineticist-2": {
+    "acFormula": "Armure de bois dur (+3 CA + Bouclier de bois gratuit !) : 10 +3 arm. +1 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Léshi (Cactus)",
+    "attacks": [
+      {
+        "dmg": "1d8+4 contondants (2 actions ; ajoute For +2 en mêlée = 1d8+6 !)",
+        "name": "Explosion élémentaire Bois/Terre (Atténuateur de portail +1)"
+      },
+      {
+        "dmg": "2d4 perforants + 2d4 SAIGNEMENT PERSISTANT dans un cône de 30 pi (Réflexes DD 19) !",
+        "name": "Grêle d'éclats [2] (Impulsion Bois Débordement)"
+      }
+    ],
+    "attrNote": "9 primes : Léshi (+Con, +Sag, +For, -Int) + Gardien (+For, +Con) + Classe (+Con) + 4 libres (+Con, +Sag, +Sag, +Dex).",
+    "bg": "Forestier / Gardien",
+    "bio": "Sylva est une robuste gardienne forestière léshi cactus couronnée d'épines, dont l'armure d'écorce s'épaissit en plaques de bois dur vivant et fait pousser un bouclier végétal dès que le danger approche. Calme et patiente comme un séquoia millénaire, elle s'enracine droit au cœur du combat — projetant des cônes d'éclats tranchants comme des rasoirs sur les maraudeurs tout en distribuant des fruits lumineux et sucrés qui referment les blessures de ses compagnons.",
+    "dcFormula": "10 + Con +4 + Q +5",
+    "exploration": "Nourrissez tout le groupe avec Produits frais toutes les 10 minutes jusqu'à ce que tout le monde soit à 100 % de PV, et menez la navigation sauvage avec Nature Expert (+10) et Survie (+8).",
+    "gear": "Atténuateur de portail +1, Armure de bois dur & Bouclier de bois pouvant repousser à l'infini pour [1] dès qu'il se brise !",
+    "hpFormula": "8 Léshi + 3×(8 Cl. + 4 Con)",
+    "percFormula": "Sag +3 + Q +5",
+    "progression": "Prenez Sentinelle de bois au niveau 4 (lance Arbre protecteur à volonté — absorbant d'énormes coups destinés aux alliés !) et Armure de terre (progression d'armure lourde !).",
+    "savesNote": "Vig (Con +4 + E +7), Réf (Dex +1 + E +7), Vol (Sag +3 + Q +5)",
+    "spells": "",
+    "strengths": "Blocages au bouclier quasi infinis (fait repousser un nouveau Bouclier de bois en 1 action !), énorme réserve de 44 PV, zone de saignement persistant brutale et soins gratuits toutes les 10 min via Produits frais.",
+    "subclass": "Double Portail : Bois et Terre",
+    "tactics": "Ouvrez les combats en vous assurant qu'Armure de bois dur est active (CA 19 / 21 avec votre Bouclier de bois gratuit !). Dès que des ennemis se regroupent devant vous, déchaînez Grêle d'éclats [2] (cône de 30 pi infligeant 2d4 perforants + 2d4 SAIGNEMENT PERSISTANT !), puis consacrez votre 3e action à Canaliser les éléments [1] pour rouvrir aussitôt votre Portail et faire repousser votre bouclier s'il s'est brisé sur un Blocage au bouclier ! Utilisez Produits frais [1] (2d4+6 PV) pour soigner vos alliés en plein combat.",
+    "turn": "<span class='pf-act'>[2]</span> <em>Grêle d'éclats</em> (cône de 30 pi : <code>2d4</code> + <code>2d4</code> saignement persistant, DD 19) → <span class='pf-act'>[1]</span> <em>Canaliser les éléments</em> (rouvre le Portail + fait repousser le bouclier !).",
+    "weaknesses": "Vitesse de 25 pi et CA de base inférieure à une armure lourde complète (jusqu'à prendre Armure de terre) ; les impulsions Débordement imposent de rouvrir le Portail à chaque fois.",
+    "why": "Le duo <strong>Bois & Terre de niveau 3</strong> crée un tank indestructible : si son Bouclier de bois se brise sur un <em>Blocage au bouclier</em>, elle en fait repousser un neuf en <span class='pf-act'>[1]</span> via <em>Armure de bois dur</em> ! <em>Produits frais</em> soigne <code>2d4+6 PV</code> par allié toutes les 10 minutes sans dépenser la moindre ressource."
+  },
+  "magus-2": {
+    "acFormula": "Cotte de mailles : 10 +4 arm. +1 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Nain (Forge)",
+    "attacks": [
+      {
+        "dmg": "1d8+4 tranchants",
+        "name": "Épée longue +1"
+      },
+      {
+        "dmg": "1d8+4 tranchants + 3d12 électricité (emplacement de rang 2) !",
+        "name": "Frappe magique [2] (Épée longue +1 + Poigne électrique rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Nain (+Con, +Sag, +For, -Cha) + Garde (+For, +Con) + Classe (+For) + 4 libres (+For, +Dex, +Con, +Int ; primes alternatives pour Int +2).",
+    "bg": "Garde",
+    "bio": "Sélène est une robuste garde runique naine de la Forge, portant un bouclier d'acier étincelant gravé de sceaux d'abjuration lumineux et une épée longue arcanique parfaitement équilibrée. Forgée dans des salles souterraines assiégées par des aberrations lanceuses de sorts, elle a maîtrisé l'art de la Targe étincelante — transformant l'acier ordinaire en un rempart arcanique miroitant capable d'encaisser aussi bien des griffes de dragon que des boules de feu sur son rebord.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Menez le groupe avec Se défendre (bouclier déjà levé !), réparez votre bouclier avec Artisanat (+7) tout en vous Refocalisant pour Frappe au bouclier, et inspectez la magie via Arcanes (+9).",
+    "gear": "Épée longue +1, Bouclier d'acier (bloque MÊME les sorts en Cascade arcanique !), Cotte de mailles.",
+    "hpFormula": "10 Nain + 3×(8 Cl. + 3 Con)",
+    "percFormula": "Sag +0 + Q +5",
+    "progression": "Prenez une Épée longue de frappe et un Bouclier solide mineur au niveau 4, plus Targe d'urgence [R] (lever le bouclier + bloquer en réaction !).",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +1 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Build de Magus le plus robuste : CA 22 + Blocage au bouclier anti-magie, 43 PV, Vigueur (+10) et Volonté (+7) Expert, et efficacité d'actions inégalée grâce à Frappe au bouclier.",
+    "subclass": "Étude hybride : Targe étincelante",
+    "tactics": "Portez une Frappe ou une Frappe magique tôt, entrez en Cascade arcanique [1] et gardez votre Bouclier d'acier levé (CA 22 !). En Cascade arcanique, votre bouclier levé ajoute son bonus aux JETS DE SAUVEGARDE contre les sorts ET vous permet d'effectuer un Blocage au bouclier contre les dégâts magiques ! Utilisez Frappe au bouclier [1] (sort focalisé de conflux) pour Frapper, Lever votre bouclier ET recharger Frappe magique en une seule action.",
+    "turn": "<span class='pf-act'>[2]</span> <em>Frappe magique</em> (+10, <code>1d8+4 + 3d6</code>) → <span class='pf-act'>[1]</span> <em>Frappe au bouclier</em> (recharge Frappe magique + lève le bouclier à CA 22 !).",
+    "weaknesses": "Vitesse de 25 pi (avec Rapide) et Réflexes Qualifié (+6) ; reste limité à 4 emplacements quotidiens, appuyez-vous donc sur les tours de magie de rang 2 Griffe déchirante / Embrasement pour les Frappes magiques courantes.",
+    "why": "La <strong>Targe étincelante de niveau 3</strong> permet à Sélène d'utiliser <em>Blocage au bouclier</em> contre les dégâts de sorts en <em>Cascade arcanique</em> et d'ajouter son bonus de bouclier (+2) aux jets de sauvegarde contre la magie. Son sort de conflux <em>Frappe au bouclier</em> <span class='pf-act'>[1]</span> Frappe, Lève son bouclier ET recharge <em>Frappe magique</em> en une seule action !"
+  },
+  "monk-1": {
+    "acFormula": "Sans armure (Expert +7 dès le niveau 1 !) : 10 +4 Dex +7 E",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d8+3 tranchants (Critique : +1d4 saignement persistant !)",
+        "name": "Griffe du tigre (Bandes de poings +1)"
+      },
+      {
+        "dmg": "2 Frappes (+10 puis +6) pour 1 action (dégâts combinés avant résistances ; Frappes mystiques magiques au Niv. 3 !)",
+        "name": "Déluge de coups [1] (Faste)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Dex, +For) + Acrobate (+Dex, +For) + Classe (+Dex) + 4 libres (+Dex, +For, +Con, +Con).",
+    "bg": "Acrobate",
+    "bio": "Kaoru est une acrobate humaine svelte et farouchement concentrée, vêtue de soieries martiales minimalistes bordées de cramoisi et de bandes de lin marquées par des années d'entraînement dans le désert. Formée dans un monastère d'école prédatrice agile où la vitesse est la lame la plus mortelle, elle file sur le champ de bataille en sprints de quarante pieds — lacérant ses ennemis de Griffes du tigre tranchantes qui laissent de profondes plaies sanglantes avant de disparaître à dix pieds d'un seul pas fluide.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Jouez l'éclaireuse de pointe avec Acrobaties (+11) et Discrétion (+9), en bondissant sans effort par-dessus les gouffres grâce à votre immense Vitesse.",
+    "gear": "Bandes de poings de frappe puissante +1, Vitesse fulgurante de 40 pi avec Mouvement incroyable + Rapide !",
+    "hpFormula": "8 Humain + 3×(10 Cl. + 2 Con)",
+    "percFormula": "Sag +0 + Q +5",
+    "progression": "Ajoutez une rune de frappe sur vos Bandes de poings au niveau 4 (propulsant le Déluge à 2d8+3 × 2 !) et Immobilisation [R] (la Frappe réactive du Moine qui interrompt les déplacements sur critique !).",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +4 + E +7), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Mobilité d'escarmouche imbattable (Vitesse 40 pi + Pas de 10 pi !), CA 21 sans armure, Expert aux 3 jets de sauvegarde, menace d'Étourdi 1 à chaque tour et 1d4 saignement persistant sur critique.",
+    "subclass": "Posture du tigre",
+    "tactics": "Entrez en Posture du tigre [1] au tour 1, puis exploitez votre Vitesse fulgurante de 40 pi (Mouvement incroyable + Rapide !) : Marchez rapidement [1] → Déluge de coups [1] (deux Frappes Agiles à +10 et +6 combinant leurs dégâts avant les résistances ET imposant un jet de Vigueur DD 19 contre Étourdi 1 via Coups étourdissants !) → Pas du tigre de 10 pi [1] hors d'allonge ennemie ! Notez que Frappes mystiques du Niv. 3 contournent déjà les résistances non magiques.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Marcher rapidement</em> (40 pi !) → <span class='pf-act'>[1]</span> <em>Déluge de coups</em> (+10 / +6 + jet Étourdi DD 19) → <span class='pf-act'>[1]</span> <em>Faire un pas</em> de 10 pi.",
+    "weaknesses": "Aucun bouclier ni spécialisation à distance ; mise sur le harcèlement mobile plutôt que sur le duel statique face aux brutes lourdes.",
+    "why": "Au <strong>niveau 3</strong>, le Moine obtient <strong>Mouvement incroyable (+10 pi)</strong> et <strong>Frappes mystiques</strong> (les attaques à mains nues comptent comme magiques contre les fantômes !). Avec <em>Coups étourdissants</em>, chaque <em>Déluge de coups</em> impose un jet de Vigueur DD 19 contre <em>Étourdi 1</em>, suivi d'un <strong>Pas de 10 pi</strong> hors d'allonge !"
+  },
+  "monk-2": {
+    "acFormula": "Posture de la montagne (+4 CA d'objet, cap Dex 0) : 10 +4 arm. +7 E (+2 bouclier/posture)",
+    "ancestry": "Nain (Roc)",
+    "attacks": [
+      {
+        "dmg": "1d8+4 contondants (+1 dégât sur le 2e coup grâce à Implacable)",
+        "name": "Chute de pierre (Bandes de poings +1, Posture de la montagne)"
+      },
+      {
+        "dmg": "Croc-en-jambe ou Saisir à +11 avec les mains libres",
+        "name": "Manœuvre Saisir / Croc-en-jambe (Athlétisme Expert)"
+      }
+    ],
+    "attrNote": "9 primes : Nain (+Con, +Sag, +For, -Cha) + Garde (+For, +Sag) + Classe (+For) + 4 libres (+For, +Con, +Con, +Sag). Zéro Dextérité requise !",
+    "bg": "Garde de temple",
+    "bio": "Tetsuo est un large gardien de temple nain du Roc au crâne rasé, vêtu d'un simple pantalon de chanvre et de bandes de poings lestées de fer, portant un lourd bouclier d'acier solidement sanglé à l'avant-bras. Enraciné comme un rocher de montagne face à une charge de cavalerie, il troque les bonds spectaculaires contre une posture inébranlable — encaissant les coups sur son acier et ses poings durs comme la pierre avant de plaquer des géants au sol sur les dalles.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Tenez la ligne de front avec Se défendre (bouclier levé), assurez Médecine (+8) et Religion (+8), et Refocalisez-vous 10 minutes après les combats pour recharger Bouleversement intérieur.",
+    "gear": "Bandes de poings +1, Bouclier d'acier (CA 23 levé !), 1 Point de focalisation (Qi).",
+    "hpFormula": "10 Nain + 3×(10 Cl. + 3 Con)",
+    "percFormula": "Sag +3 + Q +5",
+    "progression": "Obtenez des Bandes de poings de frappe et un Bouclier solide mineur au niveau 4, plus Immobilisation [R] ou Déluge de manœuvres (Niv. 4 : Croc-en-jambe/Saisir intégré au Déluge !).",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +0 + E +7), Vol (Sag +3 + E +7)",
+    "spells": "",
+    "strengths": "Défense de forteresse au niveau 3 : CA 21/23, 49 PV, Expert aux 3 sauvegardes (Vig +10, Réf +7, Vol +10), Vitesse de 30 pi même en tant que Nain, et contrôle par Athlétisme +11.",
+    "subclass": "Posture de la montagne",
+    "tactics": "Entrez en Posture de la montagne [1] au tour 1 (verrouillant CA 21 avec zéro Dextérité !), puis avancez au milieu du plus gros paquet d'ennemis. Ouvrez par Saisir ou Croc-en-jambe en Athlétisme (+11 Expert !), déclenchez Déluge de coups [1] boosté par Bouleversement intérieur (+1 statut au toucher + 1d6 dégâts de force sur LES DEUX coups !), et terminez par Lever son bouclier [1] (CA 23 avec Blocage au bouclier !).",
+    "turn": "<span class='pf-act'>[1]</span> <em>Saisir</em> (Athlétisme +11) → <span class='pf-act'>[1]</span> <em>Déluge de coups</em> + <em>Bouleversement intérieur</em> (+11/+6 avec +<code>1d6</code> force) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 23).",
+    "weaknesses": "Posture de la montagne exige de rester sur un sol ferme (impossible d'escalader/voler/nager sans quitter la posture) et limite la CA de Dex jusqu'à Forteresse de la montagne au niveau 6.",
+    "why": "La <strong>Posture de la montagne de niveau 3</strong> atteint <strong>CA 21</strong> (<strong>CA 23</strong> bouclier levé !) avec 0 en Dextérité, 49 PV, <strong>Expert aux 3 jets de sauvegarde</strong> et le sort de qi <em>Bouleversement intérieur</em> (+1 statut au toucher et +<code>1d6</code> dégâts de force sur <em>Déluge de coups</em> !)."
+  },
+  "oracle-1": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Humain (Ifrit)",
+    "attacks": [
+      {
+        "dmg": "Tout ennemi subissant des dégâts de feu dans l'aura subit aussi 2d4 feu persistant !",
+        "name": "Aura incendiaire (Sort focalisé de rang 2 !)"
+      },
+      {
+        "dmg": "3d6 feu maintenable (Réflexes DD 19) ou 4d6 feu dans un cône de 15 pi !",
+        "name": "Flamme flottante / Souffle de feu (Rang 2, 4 emplacements/rang !)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Cha, +Dex) + Diseur de bonne aventure (+Cha, +Con) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Dex, +Con).",
+    "bg": "Diseur de bonne aventure",
+    "bio": "Solène est une saisissante oracle ifrit dont la chevelure cuivrée rougeoie de minuscules braises flottantes dès qu'elle élève la voix, vêtue de châles cramoisis roussis par-dessus un cuir clouté pratique. Hantée depuis l'enfance par des visions prophétiques de feu purificateur, elle éclate d'un rire ardent lorsque sa malédiction s'emballe — transformant des salles entières en vagues de chaleur miroitantes où la moindre étincelle prend feu et brûle sans relâche.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Jouez la porte-parole enflammée du groupe (Intimidation +12, Diplomatie +9) et passez 10 minutes à vous Refocaliser après les combats pour abaisser la malédiction et recharger Aura incendiaire.",
+    "gear": "4 emplacements Divins spontanés rang 1 + 4 rang 2 (amélioration Remaster !), Masque de démon (+1 Intimidation).",
+    "hpFormula": "8 Humain + 3×(8 Cl. + 2 Con) + 3 Robust.",
+    "percFormula": "Sag +0 + Q +5",
+    "progression": "Prenez un Bâton de feu au niveau 4 (synergie énorme avec Aura incendiaire !) ainsi que Dichotomie débilitante ou Frappes ensorcelées.",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Énorme endurance quotidienne (8 emplacements divins spontanés au Niv. 3 !), combos de feu persistant brutaux via Aura incendiaire, 41 PV (Robustesse), CA 20 et Intimidation Expert (+12).",
+    "subclass": "Mystère des flammes",
+    "tactics": "Activez Aura incendiaire [2] (sort focalisé de rang 2 — zéro coût de malédiction en Remaster !) pour vous envelopper d'une aura de chaleur de 10 pi, puis lancez Flamme flottante ou Souffle de feu de rang 2 (vous avez QUATRE emplacements de rang 2 !) afin que chaque ennemi brûlé subisse EN PLUS 2d4 dégâts de feu persistants ! Utilisez Pressentir la faiblesse (Malédiction) contre les boss coriaces, et Démoraliser (+12 avec Masque de démon) en 3e action.",
+    "turn": "<span class='pf-act'>[2]</span> <em>Flamme flottante</em> rang 2 (<code>3d6</code> feu + <code>2d4</code> feu persistant via l'Aura !) → <span class='pf-act'>[1]</span> <em>Démoraliser</em> (+12).",
+    "weaknesses": "L'Aura incendiaire de 10 pi l'attire près de la mêlée malgré une Vigueur (+7) et des Réflexes (+8) Qualifié ; faire monter la malédiction lui inflige une faiblesse au feu si elle n'est pas gérée avec soin.",
+    "why": "Dans <strong>Player Core 2 (Remaster)</strong>, l'Oracle de niveau 3 dispose de <strong>8 emplacements de sorts spontanés</strong> (4 de rang 1, 4 de rang 2) ! Son sort focalisé <em>Aura incendiaire</em> ne fait plus progresser sa malédiction (état <em>Lié à la malédiction</em>), préservant sa réserve de malédiction pour ses dons explosifs."
+  },
+  "oracle-2": {
+    "acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Elfe (Ancien)",
+    "attacks": [
+      {
+        "dmg": "2d4 feu dans un cône de 15 pi + Ébloui (DD 19) et révèle les ennemis invisibles !",
+        "name": "Pluie d'étoiles (Sort focalisé de rang 2)"
+      },
+      {
+        "dmg": "AUCUN JET : expose la plus faible sauvegarde & plus grande faiblesse de la cible + confère +2 statut à votre prochaine attaque !",
+        "name": "Murmures de faiblesse [1] (Malédiction)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Cha, -Con) + Astronome (+Cha, +Dex) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Con, +Con).",
+    "bg": "Astronome / Érudit",
+    "bio": "Nyx est une gracieuse astronome elfe ancienne aux yeux sombres, drapée dans des robes de voyage violet profond constellées d'étoiles d'argent qui semblent dériver lentement lorsqu'elle marche. Touchée par l'étendue glacée entre les astres lors d'une éclipse, elle se déplace avec une aisance surnaturelle presque en apesanteur — murmurant d'étranges révélations cosmiques qui mettent à nu les pires faiblesses d'un monstre avant de l'aveugler sous une pluie d'étoiles filantes.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Menez les pourparlers diplomatiques (Diplomatie +11), repérez les dangers invisibles avec Détection de la magie et Refocalisez-vous 10 minutes après le combat pour purger la malédiction.",
+    "gear": "4 emplacements rang 1 + 4 emplacements rang 2 (Bénédiction, Terreur, Guérison, Silence, Lumière révélatrice).",
+    "hpFormula": "6 Elfe + 3×(8 Cl. + 1 Con)",
+    "percFormula": "Sag +0 + Q +5",
+    "progression": "Prenez Vision de faiblesse / Vide interstellaire (Niv. 6 : puissant sort focalisé froid + Fatigué !) et un Bâton d'illumination ou de guérison.",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Identification garantie sans jet des faiblesses/sauvegardes via Murmures de faiblesse, 8 emplacements quotidiens (4 rang 1 + 4 rang 2), Vitesse de 35 pi (Rapide) et solide Diplomatie (+11).",
+    "subclass": "Mystère du cosmos",
+    "tactics": "Ouvrez chaque combat de boss avec Murmures de faiblesse [1] (Malédiction) : AUCUN JET REQUIS — le MJ vous indique immédiatement le jet de sauvegarde le plus faible ET la plus grande faiblesse du boss, plus vous gagnez +2 statut à votre prochaine attaque ! Enchaînez avec Pluie d'étoiles [2] (cône de 15 pi : 2d4 feu + Ébloui + révèle les ennemis invisibles !) ou ciblez cette sauvegarde exposée avec Terreur, Silence ou Injonction.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Murmures de faiblesse</em> (passe à Malédiction 1, expose la faible sauvegarde du boss !) → <span class='pf-act'>[2]</span> <em>Terreur</em> ou <em>Pluie d'étoiles</em> (DD 19).",
+    "weaknesses": "PV faibles (33) et Vigueur Qualifié (+6) imposent de garder ses distances ; les pénalités de malédiction la rendent plus légère et plus facile à pousser/saisir si elle est rattrapée.",
+    "why": "Le <strong>Mystère du cosmos de niveau 3</strong> possède l'une des capacités tactiques de malédiction les plus puissantes du jeu (<em>Murmures de faiblesse</em> <span class='pf-act'>[1]</span>) : révèle instantanément la plus faible sauvegarde et la faiblesse d'un boss <strong>sans même lancer de dé</strong> pour que tout le groupe puisse l'exploiter !"
+  },
+  "oracle-3": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +2 Dex +5 Q (+2 bouclier/posture)",
+    "ancestry": "Gnome (Touché par les fées)",
+    "attacks": [
+      {
+        "dmg": "Lie un allié : redirige automatiquement 3 dégâts/round de l'allié vers Céleste (47 PV !)",
+        "name": "Lien de vie (Sort focalisé de rang 2)"
+      },
+      {
+        "dmg": "2d12+16 PV (moyenne 29 PV !) en [2] grâce au Mystère de la vie !",
+        "name": "Guérison rang 2 (Dés d12 !)"
+      }
+    ],
+    "attrNote": "9 primes : Gnome (+Con, +Cha, +Sag, -For) + Médecin de terrain (+Con, +Cha) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Dex, +Con).",
+    "bg": "Médecin de terrain",
+    "bio": "Céleste est une médecin de terrain gnome touchée par les fées à la bonne humeur rayonnante, dont les joues s'empourprent dès qu'elle canalise la force vitale brute, portant un léger bouclier de bois et des bandages de guérisseuse. Bénie — et accablée — par une source débordante de vitalité qui lui donne la robustesse d'un chevalier de première ligne, elle absorbe littéralement la douleur de ses compagnons avant de refermer leurs plaies par une magie radieuse à d12.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Utilisez Soigner les blessures (+9) tout en vous Refocalisant toutes les 10 minutes pour réinitialiser la malédiction et Lien de vie, et soutenez les scènes sociales via Diplomatie (+9).",
+    "gear": "47 PV (10 PV/niveau grâce au Mystère de la vie !), 4 emplacements rang 2 (Guérison signature en d12 !), Bouclier de bois.",
+    "hpFormula": "8 Gnome + 3×(10 Cl. + 3 Con)",
+    "percFormula": "Sag +1 + Q +5",
+    "progression": "Prenez Médecine de combat, Récupération continue et un Bâton de guérison au niveau 4 pour maximiser la récupération magique et non magique.",
+    "savesNote": "Vig (Con +3 + Q +5), Réf (Dex +2 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "47 PV dignes d'un Guerrier (10 PV/niveau grâce au Mystère de la vie !), plus gros dés de Guérison de PF2e (des d12 sur 4 emplacements de rang 2 !), Blocage au bouclier et Médecine Expert (+9).",
+    "subclass": "Mystère de la vie (10 PV/niveau !)",
+    "tactics": "Liez votre allié le plus fragile (Magicien, Psychiste ou Roublard) avec Lien de vie [1] afin que 3 dégâts par round soient transférés sans danger sur votre immense réserve de 47 PV ! Gardez Faire pencher la balance [1] (Malédiction) prêt comme réanimation d'urgence en 1 action à 30 pi pour les alliés à terre, et lâchez des Guérisons de rang 2 à 2d12+16 (4 emplacements/jour !) dès qu'un gros coup tombe — en finissant vos tours par Lever son bouclier (CA 20).",
+    "turn": "<span class='pf-act'>[1]</span> <em>Lien de vie</em> sur le Magicien → <span class='pf-act'>[1]</span> <em>Faire pencher la balance</em> (+6 PV d'urgence) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 20).",
+    "weaknesses": "Faire progresser sa Malédiction de la vie réduit les soins magiques reçus par Céleste elle-même — appuyez-vous sur Médecine de combat/Soigner les blessures non magiques ou des potions pour remonter vos propres PV !",
+    "why": "L'<strong>Oracle de la vie de niveau 3</strong> affiche <strong>47 PV</strong> (autant qu'un Guerrier !), lance <em>Guérison</em> avec des <strong>dés d12</strong> (4× au rang 2 !) et utilise <em>Faire pencher la balance</em> <span class='pf-act'>[1]</span> (soin d'urgence de Malédiction pour <code>6 PV</code> à 30 pi afin de relever un allié tombé)."
+  },
+  "psychic-1": {
+    "acFormula": "Tenue d'explorateur : 10 +3 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "4d6 contondants (+4 Psyché libérée = 4d6+4 !) + pousse la cible de 5 pi !",
+        "name": "Projectile télékinétique amplifié (Psi rang 2 !)"
+      },
+      {
+        "dmg": "4d6 tranchants/contondants dans deux explosions de 5 pi (Réflexes DD 19) !",
+        "name": "Déchirure télékinétique amplifiée (Psi rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Cha, +Dex) + Diseur de bonne aventure (+Cha, +Con) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Dex, +Con).",
+    "bg": "Diseur de bonne aventure",
+    "bio": "Milo est un voyant de rue humain intense aux cheveux sombres, vêtu d'un manteau à col haut et paré d'anneaux d'argent qui lévitent à un centimètre de ses doigts dès que sa concentration s'intensifie. Hanté par des poussées cinétiques depuis l'adolescence, il canalise une force télékinétique pure à travers l'émotion brute — projetant pavés, meubles brisés et vagues de force invisibles avec un impact dévastateur avant d'avoir besoin d'un bref instant pour calmer ses tempes battantes.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Refocalisez-vous toujours 10 minutes après chaque combat pour restaurer vos deux Points de focalisation, utilisez Détection de la magie et tirez parti d'Intimidation (+12) / Diplomatie (+9) en société.",
+    "gear": "2 Points de focalisation, 2 emplacements Occultes rang 1 + 2 rang 2 (Fou rire, Apaisement, Barrage de force).",
+    "hpFormula": "8 Humain + 3×(6 Cl. + 2 Con)",
+    "percFormula": "Sag +0 + Q +5 (Init +7 avec Init. incr.)",
+    "progression": "Prenez des dons adaptés à la Psyché (Forcer l'esprit ou Libération violente), un Bâton de télékinésie/illusion et une Baguette d'Armure mystique aux Niv. 3–4.",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Meilleur pic de dégâts répétable pour un lanceur de sorts de niveau 3 (4d6+4 + 2d4 en un round, rechargeable toutes les 10 minutes !), excellente Intimidation (+12 avec Masque de démon) et bonne Initiative à +7.",
+    "subclass": "Esprit conscient : L'Étreinte lointaine / Subconscient : Acceptation émotionnelle",
+    "tactics": "Au tour 1, lancez un tour de magie psi standard ou un bonus/malus (Terreur, Fou rire, Barrage de force) pour amorcer votre esprit. Au tour 2, déclenchez Libérer la psyché [F] (+4 dégâts de sort bonus sur TOUS les sorts offensifs pendant 2 rounds !) → Projectile télékinétique amplifié [2] (4d6+4 + poussée de 5 pi !) → Explosion psi [1] (2d4 force, Réflexes DD 19) ! Après 2 rounds explosifs, reculez prudemment durant vos 2 rounds de Stupéfié 1.",
+    "turn": "Tour 2 : <span class='pf-act'>[F]</span> <em>Libérer la psyché</em> (+4 dégâts) → <span class='pf-act'>[2]</span> <em>Projectile télékinétique amplifié</em> (+9, <code>4d6+4</code>) → <span class='pf-act'>[1]</span> <em>Explosion psi</em> (<code>2d4</code> force, DD 19).",
+    "weaknesses": "Fragile (32 PV, CA 18 sans armure), seulement 2 emplacements standards par rang, et 2 rounds de Stupéfié 1 après Libérer la psyché imposant un test nu DD 6 pour lancer des sorts.",
+    "why": "Au <strong>niveau 3</strong>, les tours de magie psi s'intensifient au <strong>rang 2</strong> : <em>Projectile télékinétique amplifié</em> frappe pour <strong><code>4d6+4</code></strong> sous Psyché libérée (18 dégâts en moyenne, rechargeable en 10 min !), combiné à <em>Explosion psi</em> <span class='pf-act'>[1]</span> (<code>2d4</code> dégâts de force bonus)."
+  },
+  "psychic-2": {
+    "acFormula": "Tenue d'explorateur : 10 +3 Dex +5 Q",
+    "ancestry": "Elfe (Murmure)",
+    "attacks": [
+      {
+        "dmg": "4d4 (ou 4d6 en mêlée) + 4 Psyché libérée, en alternant Feu et Froid !",
+        "name": "Embrasement / Engelure amplifié (Psi rang 2)"
+      },
+      {
+        "dmg": "4d6+4 feu ou froid (Réflexes DD 19) via Conservation de l'énergie !",
+        "name": "Souffle de feu / Cône de froid (Sort octroyé rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Sag, -Con) + Érudit (+Int, +Dex) + Classe (+Int) + 4 libres (+Int, +Dex, +Con, +Con).",
+    "bg": "Érudit",
+    "bio": "Sora est une érudite elfe des murmures froide et analytique, vêtue d'impeccables robes anthracite et blanches, dont le souffle se condense en givre un instant avant de miroiter d'une chaleur désertique l'instant suivant. Traitant l'énergie élémentaire comme une stricte équation de conservation thermique, elle alterne sans effort entre le drainage de chaleur en rayons glaçants et la restitution de cette énergie accumulée en cônes de feu brûlants.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Menez les enquêtes arcaniques/occultes (Enquêter avec Occultisme +11 / Arcanes +9 / Société +9) et Refocalisez-vous 10 minutes entre les rencontres.",
+    "gear": "2 Points de focalisation, 4 emplacements rangs 1–2 (Souffle de feu/froid, Dissipation de la magie, Apaisement).",
+    "hpFormula": "6 Elfe + 3×(6 Cl. + 1 Con)",
+    "percFormula": "Sag +1 + Q +5",
+    "progression": "Prenez une Baguette d'Armure mystique (+1 CA toute la journée !), un Bâton de feu/froid et Développement psi ou Baume mental.",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Couvre sans effort les faiblesses Feu et Froid à volonté, Vitesse elfique fulgurante de 30 pi, énorme couverture Occultisme (+11) & Se souvenir, et dégâts de zone focalisés répétables.",
+    "subclass": "Esprit conscient : L'Onde oscillante / Subconscient : Discipline précise (Int)",
+    "tactics": "Gérez votre cycle de Conservation de l'énergie : alternez incantations de Feu et de Froid à chaque tour ! Au tour 1, lancez une Engelure non amplifiée ou Roue entropique pour prendre de l'élan ; au tour 2, déclenchez Libérer la psyché [F] (+4 dégâts !) et lâchez Souffle de feu amplifié ou Embrasement amplifié (4d6+4 !) + Explosion psi [1] (2d4). Ciblez les sauvegardes faibles grâce à Occultisme Expert (+11) et Arcanes (+9).",
+    "turn": "<span class='pf-act'>[F]</span> <em>Libérer la psyché</em> → <span class='pf-act'>[2]</span> <em>Engelure amplifiée</em> (<code>4d4+4</code> froid + PV temp !) → <span class='pf-act'>[1]</span> <em>Bouclier</em>.",
+    "weaknesses": "Très fragile (30 PV, CA 18), seulement 2 emplacements par rang, et Stupéfié 1 après Libérer la psyché exige d'anticiper les rounds 4–5.",
+    "why": "L'<strong>Onde oscillante de niveau 3</strong> alterne librement entre <strong>Feu</strong> et <strong>Froid</strong> à chaque incantation (les monstres immunisés ne peuvent jamais la bloquer !), et sous Psyché libérée ses sorts de zone de rang 2 gagnent <strong>+4 dégâts fixes</strong> sur chaque cible."
+  },
+  "ranger-1": {
+    "acFormula": "Cuirasse : 10 +4 arm. +1 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d8+4 tranchants",
+        "name": "Épée longue +1 (vs Proie chassée — PAM -3/-6)"
+      },
+      {
+        "dmg": "1d6+4 perforants (3 ou 4 Frappes précises en un seul tour !)",
+        "name": "Épée courte +1 (Main non directrice, Agile — PAM -2/-4 !)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+For, +Con) + Éclaireur (+For, +Dex) + Classe (+For) + 4 libres (+For, +Dex, +Con, +Sag).",
+    "bg": "Éclaireur",
+    "bio": "Faelan est un éclaireur frontalier humain au pied léger et au visage tanné par le vent, vêtu d'un cuir clouté vert tacheté, avec deux épées courtes équilibrées croisées proprement dans le bas du dos. Habitué à pister bandits et bêtes forestières dans d'épais sous-bois, il ne gaspille jamais un geste — verrouillant une cible prioritaire avant de déchaîner un tourbillon de quatre entailles d'acier fulgurantes le temps d'un seul souffle.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Menez la navigation en extérieur avec Survie Expert (+8), repérez les pièges avec Perception Expert (+8) et Discrétion (+9), et préparez des embuscades.",
+    "gear": "Épée longue +1, Épée courte +1 (ou dague), Cuirasse.",
+    "hpFormula": "8 Humain + 3×(10 Cl. + 2 Con)",
+    "percFormula": "Sag +1 + E +7",
+    "progression": "Achetez des Anneaux de dédoublement (50 po !) et une rune de frappe au niveau 4 pour que LES DEUX épées courtes frappent aussitôt à 2d6+3, plus Double parade (Niv. 4) pour +1/+2 CA.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +2 + E +7), Vol (Sag +1 + Q +5)",
+    "spells": "",
+    "strengths": "Précision multi-attaques fulgurante (+10 / +8 / +6 avec armes Agiles contre Proie chassée !), solides 44 PV, Perception (+8), Vigueur (+9) et Réflexes (+11) Expert, et Vitesse de 30 pi.",
+    "subclass": "Avantage de chasseur : Rafale",
+    "tactics": "Ouvrez par Chasser une proie [1] sur la plus grosse menace, Marchez rapidement (30 pi avec Rapide) en position de prise en tenaille, et déchaînez Double attaque [1] (DEUX Frappes Agiles pour UNE action à +10 et +8 grâce à la PAM réduite à -2 de l'Avantage Rafale !) — gardant votre dernière action pour une 3e Frappe (+6 !), une 4e Frappe ou un pas de recul ! N'oubliez pas que Double attaque combine les dégâts des deux lames avant d'appliquer les résistances ennemies.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Chasser une proie</em> → <span class='pf-act'>[1]</span> <em>Double attaque</em> (+10 puis +8) → <span class='pf-act'>[1]</span> <em>Frappe</em> à l'épée courte (+6, seulement -4 de PAM !).",
+    "weaknesses": "Doit réassigner Chasser une proie [1] dès qu'un sbire faible tombe ; n'a ni armure lourde ni bouclier (sans Double parade) et reste Qualifié en Volonté (+6).",
+    "why": "Au <strong>niveau 3</strong>, l'<strong>Avantage Rafale</strong> réduit la PAM contre sa Proie chassée à <strong>-3/-6</strong> (et <strong>-2/-4</strong> avec son épée courte <em>Agile</em> !). Combiné à <em>Double attaque</em> <span class='pf-act'>[1]</span> (2 Frappes pour 1 action), il peut déchaîner jusqu'à <strong>4 attaques précises en un seul tour</strong> (+10, +8, +6, +6) !"
+  },
+  "ranger-2": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q",
+    "ancestry": "Elfe (Sylvain)",
+    "attacks": [
+      {
+        "dmg": "1d6 perforants",
+        "name": "Arc court +1 (Ignore le malus du 2e facteur de portée vs Proie)"
+      },
+      {
+        "dmg": "Mâchoires +8 (1d8+2) + offre la prise en tenaille aux alliés en mêlée (+1 CA vs Proie chassée) !",
+        "name": "Jeune Compagnon loup (Commander [1])"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Cha, -Con) + Murmureur d'animaux (+Dex, +Cha) + Classe (+Dex) + 4 libres (+Dex, +Con, +Con, +Sag).",
+    "bg": "Murmureur d'animaux",
+    "bio": "Sylvan est un serein dresseur elfe sylvain drapé de laine tissée vert pin, suivi partout par Croc-de-Givre — un loup hivernal argenté à la fourrure épaisse dont les yeux ambrés suivent chaque ombre. Préférant la patience, la ruse et la coordination de meute aux rixes irréfléchies, Sylvan signale les vulnérabilités des monstres depuis la lisière tout en dirigeant Croc-de-Givre pour fondre, prendre en tenaille avec le guerrier du groupe et traîner les fuyards dans la neige.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Éclairez en silence avec Discrétion (+11 + Ruse !), pistez les proies avec Survie (+8) et partagez gratuitement des indices via Se souvenir de Chasseur de monstres avant chaque combat.",
+    "gear": "Arc court +1, Masque de démon (+1 Intimidation), Compagnon animal loup.",
+    "hpFormula": "6 Elfe + 3×(10 Cl. + 1 Con)",
+    "percFormula": "Sag +1 + E +7 (Init +10 avec Init. incr.)",
+    "progression": "Prenez Compagnon animal mature au niveau 6 (Croc-de-Givre gagne 1 Marche rapide ou Frappe gratuite même sans être Commandé !) et un Arc court de frappe au niveau 4.",
+    "savesNote": "Vig (Con +1 + E +7), Réf (Dex +4 + E +7), Vol (Sag +1 + Q +5)",
+    "spells": "",
+    "strengths": "Deux corps sur la carte (Croc-de-Givre offre une prise en tenaille instantanée et absorbe des dégâts !), Se souvenir/Discrétion/Intimidation d'élite (+2 bonus Ruse !), et Vitesse elfique de 30 pi.",
+    "subclass": "Avantage de chasseur : Ruse + Compagnon loup",
+    "tactics": "Marquez le boss avec Chasser une proie [1] pour déclencher Avantage Ruse (+2 circonstance en Duperie, Intimidation, Discrétion, Se souvenir et +1 CA contre votre Proie !) ET Chasseur de monstres (Se souvenir gratuit sur Chasser une proie !). Dépensez [1] pour Commander Croc-de-Givre (2 actions pour Marcher rapidement de 40 pi en tenaille + Frappe de Mâchoires / Renversement du loup !) pendant que Sylvan tire à l'Arc court +1 ou utilise ses bonus de soutien.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Chasser une proie</em> (+<em>Se souvenir</em> gratuit) → <span class='pf-act'>[1]</span> <em>Commander le loup</em> (Marche en tenaille + Mâchoires +8) → <span class='pf-act'>[1]</span> <em>Démoraliser</em> (+12 avec Ruse !).",
+    "weaknesses": "Dégâts personnels par coup inférieurs aux Rôdeurs Précision ou Rafale ; commander Croc-de-Givre à chaque round laisse 2 actions à Sylvan pour se placer et tirer.",
+    "why": "L'<strong>Avantage Ruse de niveau 3</strong> octroie un <strong>bonus de circonstance de +2</strong> en <em>Intimidation</em> (+12 contre la Proie !), <em>Discrétion</em>, <em>Duperie</em>, <em>Se souvenir</em> et +1 CA — partagé avec son <strong>Compagnon loup</strong> ! <em>Chasseur de monstres</em> effectue un test gratuit de <em>Se souvenir</em> à chaque <em>Chasser une proie</em>."
+  },
+  "ranger-3": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q",
+    "ancestry": "Elfe (Ancien)",
+    "attacks": [
+      {
+        "dmg": "1d8+1 perforants + 1d8 précision (1er coup/tour vs Proie chassée !)",
+        "name": "Arc long composite +1 (Portée 100 pi)"
+      },
+      {
+        "dmg": "1d6+2 perforants (+1d8 précision vs Proie)",
+        "name": "Épée courte (Secours)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +For, -Con) + Chasseur (+Dex, +Con) + Classe (+Dex) + 4 libres (+Dex, +For, +Con, +Sag).",
+    "bg": "Chasseur",
+    "bio": "Thorne est un tireur d'élite elfe ancien à la concentration acérée, vêtu d'un cuir teint couleur d'écorce et de brassards de laiton, armé d'un grand arc long composite tendu assez fort pour percer des plaques de fer à deux cents mètres. Fier, silencieux et méthodique, il lit les courants aériens et la foulée des monstres sans effort — décochant deux flèches en un battement de cœur qui transpercent droit les organes vitaux avant de se fondre à nouveau à couvert.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Éclairez en tête avec Éviter de se faire remarquer (Discrétion +11) ou Fouiller (Perception +8) et pistez les ennemis en fuite en terrain sauvage via Survie (+8).",
+    "gear": "Arc long composite +1, 1 Point de focalisation (<em>Arme gravitationnelle</em> : +2 dégâts de statut sur votre 1er coup à chaque round !).",
+    "hpFormula": "6 Elfe + 3×(10 Cl. + 1 Con) + 3 Robust.",
+    "percFormula": "Sag +1 + E +7",
+    "progression": "Prenez un Arc long composite de frappe au niveau 4 (propulsant Tir de chasse à 4d8 + 1d8 précision !) et Arme gravitationnelle (sort focalisé : +2 statut par dé de dégâts d'arme !).",
+    "savesNote": "Vig (Con +1 + E +7), Réf (Dex +4 + E +7), Vol (Sag +1 + Q +5)",
+    "spells": "",
+    "strengths": "Énorme pic de dégâts à distance fiable (2 flèches + 1d8 Précision en 1 action !), portée gigantesque de 200 pi sans malus, Perception Expert (+8) et Vitesse elfique de 30 pi.",
+    "subclass": "Avantage de chasseur : Précision",
+    "tactics": "Déclarez Chasser une proie [1] (ignorant aussitôt la pénalité du 2e facteur de portée — tirant à 200 pi avec ZÉRO malus !), puis décochez Tir de chasse [1] (DEUX flèches à +10 et +5 pour une seule action, combinant les dégâts avant les résistances ET ajoutant +1d8 dégâts bonus d'Avantage Précision sur votre premier coup !). Consacrez votre 3e action à Se cacher (Discrétion +11) ou à Faire un pas loin de la mêlée.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Chasser une proie</em> → <span class='pf-act'>[1]</span> <em>Arme gravitationnelle</em> (+2 dégâts/dé) → <span class='pf-act'>[1]</span> <em>Tir de chasse</em> (2 flèches +10 / +5, <code>2d8+3</code> sur le premier coup !).",
+    "weaknesses": "Le trait Volée 30 pi de l'arc long impose -2 dans les 30 pi (gardez une Épée courte Agile ou prenez Posture à bout portant) ; la Volonté Qualifié (+6) demande prudence face aux sorts mentaux.",
+    "why": "Au <strong>niveau 3</strong>, cumuler <strong>Précision (+1d8)</strong> + <strong><em>Arme gravitationnelle</em> (+2)</strong> + <strong><em>Tir de chasse</em> (2 flèches pour 1 action)</strong> transforme sa première flèche en un trait de sniper à <code>2d8+3</code> (jusqu'à <code>4d8+6+1d10</code> sur un critique !), laissant 2 actions libres pour <em>Se cacher</em> ou changer de cible."
+  },
+  "rogue-1": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d6+4 perforant + 1d6 précision (Attaque sournoise) !",
+        "name": "Rapière +1 (Ajoute DEX +4 aux dégâts de corps à corps !)"
+      },
+      {
+        "dmg": "1d4+4 perforant + 1d6 précision",
+        "name": "Dague +1 (Main secondaire, Agile)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Dex, +Con) + Enfant des rues (+Dex, +Con) + Classe (+Dex) + 4 libres (+Dex, +Sag, +Sag, +Cha).",
+    "bg": "Enfant des rues",
+    "bio": "Kael est un ancien enfant des rues humain au regard perçant et à la langue bien pendue, devenu un maître de l'infiltration sur les toits. Vêtu d'une armure de cuir clouté noir mat doublée de crochets dissimulés, il manie une rapière aussi fine qu'une aiguille et une dague de parade parfaitement équilibrée. Débrouillard, vif et d'une loyauté sans faille envers ceux qui le traitent justement, il ne se bat jamais à la loyale : il se glisse entre les jambes d'un garde pour plonger ses deux lames entre ses côtes avant même que celui-ci ne réalise qu'il est pris en tenaille.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Choisissez par défaut Éviter de se faire remarquer (Discrétion +11 pour l'Initiative — déclenche Attaque par surprise afin que les ennemis n'ayant pas encore agi commencent Pris par surprise !) et désamorcez chaque serrure et piège avec Vol (+12).",
+    "gear": "Rapière +1, Dague +1, Outils de voleur d'infiltrateur (+1 en Vol = +12 !) — possède déjà 2 compétences Expertes au niveau 3 !",
+    "hpFormula": "8 Humain + 3×(8 Cl. + 2 Con)",
+    "percFormula": "Sag +2 + E +7",
+    "progression": "Prenez des Anneaux de dédoublement + une Rapière de frappe au niveau 4 (2d6+4 + 2d6 d'Attaque sournoise au niv. 5 !), ainsi que Mobilité (niv. 2) ou Frappeur effroyable (niv. 4 : les ennemis Effrayés sont automatiquement Pris par surprise !).",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +4 + E +7), Vol (Sag +2 + E +7)",
+    "spells": "",
+    "strengths": "Dégâts de corps à corps purs à la Dex (permet de sacrifier la For sans perdre de DPS !), maîtrise massive des compétences (déjà 2 compétences Expertes au niv. 3, avec une augmentation de compétence à CHAQUE niveau !) et fiabilité mortelle de Double feinte.",
+    "subclass": "Spécialité Voleur",
+    "tactics": "Assurez-vous que votre cible soit TOUJOURS Prise par surprise (via Attaque par surprise au round 1, la prise en tenaille avec un allié de corps à corps, ou Double feinte [2] !). Grâce à la Spécialité Voleur, Kael ajoute son +4 de Dextérité DIRECTEMENT aux dégâts au corps à corps, transformant chaque Frappe à la Rapière (+10) et à la Dague agile (+6) en 1d6+4 + 1d6 d'Attaque sournoise (et le TOUT est doublé en cas de critique !). Gardez Esquive agile [R] (+2 à la CA contre une attaque entrante !) pour rester en sécurité.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Marcher rapidement</em> (demi-Vitesse sans provoquer via <em>Mobilité</em>) pour prendre en tenaille → <span class='pf-act'>[2]</span> <em>Double feinte</em> (Rapière +10 puis Dague +6, <code>1d6</code> d'Attaque sournoise sur chaque coup !).",
+    "weaknesses": "Des PV modestes (38) et une Vigueur Qualifiée (+7) punissent les mêlées prolongées en première ligne ; les ennemis immunisés aux dégâts de précision (vases, fantômes) réduisent fortement ses dégâts sans runes élémentaires.",
+    "why": "Au <strong>Niveau 3</strong>, la <strong>Spécialité Voleur</strong> est le SEUL build de PF2e qui ajoute la <strong>Dex (+4) directement aux dégâts de corps à corps</strong> (+<code>1d6</code> d'Attaque sournoise), dispose déjà de <strong>2 compétences Expertes</strong> (Discrétion +11, Vol +12) et obtient <em>Refus de l'avantage</em> (immunisé à la prise en tenaille des ennemis de niveau 3 ou moins)."
+  },
+  "rogue-2": {
+    "acFormula": "Cuirasse (Armure intermédiaire via Voyou !) : 10 +4 arm. +1 Dex +5 Q",
+    "ancestry": "Orque (Marqué par la forteresse)",
+    "attacks": [
+      {
+        "dmg": "1d8+4 perforant + 1d6 précision (Attaque sournoise) !",
+        "name": "Lance longue +1 (Allonge 10 pi + Attaque sournoise !)"
+      },
+      {
+        "dmg": "1d6+4 contondant + 1d6 précision",
+        "name": "Matraque (Agile, Non létal)"
+      }
+    ],
+    "attrNote": "9 primes : Orque (+For, +Con) + Bandit (+For, +Cha) + Classe (+For) + 4 libres (+For, +Dex, +Con, +Cha).",
+    "bg": "Bandit",
+    "bio": "Brutus est un homme de main orque marqué par la forteresse, balafré et au sourire carnassier, portant une cuirasse renforcée et brandissant un lourd morgenstern à tête de fer ainsi qu'une targe en acier clouté. Bien loin du discret pickpocket, il a appris son métier de « roublard » en rackettant des capitaines de port corrompus et en brisant des rotules dans des bagarres de ruelle — envoyant ses cibles au tapis par la force brute avant de leur infliger une Attaque sournoise dévastatrice à travers leur garde.",
+    "dcFormula": "10 + For +4 + Q +5",
+    "exploration": "Sert de gros bras, de briseur de serrures et d'interrogateur menaçant (Intimidation +8, Athlétisme +11), tout en désamorçant les pièges grâce à Vol (+6).",
+    "gear": "Lance longue +1, Cuirasse (CA 20 !), Masque de démon (+1 en Intimidation = +10).",
+    "hpFormula": "12 Orque + 3×(8 Cl. + 2 Con) + 3 Rob.",
+    "percFormula": "Sag +0 + E +7",
+    "progression": "Prenez Frappeur effroyable au niveau 4 (chaque ennemi Effrayé est instantanément Pris par surprise contre vous — une synergie énorme avec Démoraliser !) et un Morgenstern de frappe.",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +1 + E +7), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "L'archétype de Roublard le plus robuste (45 PV, Cuirasse CA 20, Athlétisme +11 Expert !), applique l'Attaque sournoise avec de lourdes armes contondantes/perforantes basées sur la For, et gagne une augmentation de compétence à chaque niveau.",
+    "subclass": "Spécialité Voyou",
+    "tactics": "Ouvrez avec Faire un croc-en-jambe ou Pousser via Athlétisme (+11 Expert !) ou Démoraliser via Intimidation (+8) pour rendre vos ennemis À terre/Effrayés, puis écrasez-les avec votre Morgenstern +1 (+10, 1d6+4 + 1d6 d'Attaque sournoise grâce à la Spécialité Voyou !) tout en gardant votre main libre ou équipée d'un bouclier léger ! Comptez sur Férocité orque [R] pour rester debout à 1 PV face aux critiques mortels des boss.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Faire un croc-en-jambe</em> (Athlétisme +11 → cible À terre = Prise par surprise !) → <span class='pf-act'>[1]</span> <em>Frappe</em> à la lance longue (+5 contre -2 à la CA, <code>1d8+4+1d6</code>) → <span class='pf-act'>[1]</span> <em>Démoraliser</em> (+10).",
+    "weaknesses": "Vigueur seulement Qualifiée (+7) malgré Con +2 ; Discrétion et Réflexes légèrement inférieurs aux Roublards axés Dex, ce qui le rend très dépendant de Faire un croc-en-jambe, de la prise en tenaille ou de Frappeur effroyable pour rendre ses cibles Prises par surprise.",
+    "why": "Le <strong>Voyou de niveau 3</strong> porte une <strong>Cuirasse (CA 20)</strong>, inflige des <em>Attaques sournoises</em> basées sur la Force avec une allonge de 10 pi grâce à une Lance longue +1 (une arme simple à d8 !) et inflige automatiquement <em>Effrayé 1</em> sur chaque coup critique via <em>Passage à tabac brutal</em> !"
+  },
+  "rogue-3": {
+    "acFormula": "Armure de cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Elfe (Ancien)",
+    "attacks": [
+      {
+        "dmg": "1d6 perforant + 1d6 précision (cible Prise par surprise après Se souvenir !)",
+        "name": "Arc court +1 (Attaque sournoise à distance à 60 pi !)"
+      },
+      {
+        "dmg": "1d6 perforant + 1d6 précision",
+        "name": "Rapière (Secours)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Sag, -Con) + Espion (+Int, +Dex) + Classe (+Int) + 4 libres (+Int, +Dex, +Con, +Con).",
+    "bg": "Émissaire / Espion",
+    "bio": "Dame Mirabelle est une espionne de cour elfe ancienne à la mise irréprochable, drapée dans des soieries bordeaux taillées sur mesure qui dissimulent un arc court recourbé, des épingles à cheveux empoisonnées et des sceaux diplomatiques falsifiés. Aussi imperturbable dans les grandes salles de bal que mortelle depuis un balcon plongé dans l'ombre, elle terrasse les monstres par la seule force de son intellect — analysant la posture d'un adversaire en un demi-regard pour repérer l'angle mort exact d'une Attaque sournoise à distance d'une précision chirurgicale.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Domine toutes les enquêtes, intrigues sociales et couloirs piégés (Société +11, Arcanes +11, Diplomatie/Duperie +7, Vol +9).",
+    "gear": "Arc court +1, Armure de cuir clouté, 2 compétences de savoir Expertes (+11) au niveau 3 !",
+    "hpFormula": "6 Elfe + 3×(8 Cl. + 1 Con)",
+    "percFormula": "Sag +1 + E +7 (Init +10 avec Init. incr.)",
+    "progression": "Prenez un Arc court de frappe au niveau 4, Analyser la faiblesse (niv. 6 : ajoute +2d6 dégâts d'Attaque sournoise supplémentaires contre les cibles analysées !) et Connaissances infaillibles.",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +3 + E +7), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Attaque sournoise à distance sans effort et sans dépendre de la prise en tenaille ou d'un abri, couverture encyclopédique des 4 compétences d'identification de monstres (+9 à +11 !), Vitesse de 30 pi et 2 compétences Expertes au niv. 3.",
+    "subclass": "Spécialité Cerveau",
+    "tactics": "Restez en sécurité à 30–60 pi ! Ouvrez chaque tour avec Se souvenir [1] (en utilisant Société/Arcanes Expert +11, ou Occultisme/Nature !) : grâce à la Spécialité Cerveau, réussir Se souvenir rend AUTOMATIQUEMENT cet ennemi Pris par surprise contre vos attaques (pendant 1 round, ou 1 minute sur un critique !) sans AUCUN besoin de vous cacher ! Enchaînez immédiatement avec des Attaques sournoises à l'Arc court +9 (1d6 + 1d6 précision + critiques Mortel d10 !).",
+    "turn": "<span class='pf-act'>[1]</span> <em>Se souvenir</em> (Arcanes/Société +11 → cible Prise par surprise à distance !) → <span class='pf-act'>[1]</span> <em>Frappe</em> à l'arc (+9, <code>2d6</code>) → <span class='pf-act'>[1]</span> <em>Se cacher</em> (+8).",
+    "weaknesses": "PV faibles (33) et Vigueur Qualifiée (+6) ; rater Se souvenir contre des monstres rares à DD élevé oblige à se rabattre sur Discrétion (+9) ou Créer une diversion pour déclencher Pris par surprise.",
+    "why": "Le <strong>Cerveau de niveau 3</strong> rend ses cibles <strong>Prises par surprise contre ses attaques à distance</strong> dès qu'elle réussit un test de <em>Se souvenir</em> contre elles (1 round sur un succès, 1 minute entière sur un succès critique !), permettant des <em>Attaques sournoises</em> à 60 pi tout en livrant les secrets des monstres à son équipe."
+  },
+  "sorcerer-1": {
+    "acFormula": "Vêtements d'explorateur (+1 via Armure mystique) : 10 +3 Dex +5 Q",
+    "ancestry": "Gobelin (Peau-calcinée)",
+    "attacks": [
+      {
+        "dmg": "2d8 feu à 30 pi pour UNE seule action (attaque de sort +9) !",
+        "name": "Jet élémentaire (Sort focalisé Rang 2, 1 action !)"
+      },
+      {
+        "dmg": "4d6+2 feu dans un cône de 15 pi (Réflexes DD 19) ou Flamme flottante 3d6+2 !",
+        "name": "Flamme flottante / Souffle de feu Rang 2 (+2 Puissance !)"
+      }
+    ],
+    "attrNote": "9 primes : Gobelin (+Dex, +Cha, +Con, -Sag) + Nomade (+Con, +Cha) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Dex, +Sag pour compenser).",
+    "bg": "Nomade",
+    "bio": "Pyra est une nomade gobeline peau-calcinée aux cheveux en bataille, enveloppée de couvertures de voyage roussies par les flammes, dont les doigts crépitent d'étincelles orange vif dès qu'elle s'enthousiasme — c'est-à-dire constamment. Née sous le passage d'une comète au-dessus des Terres de Cendre, elle canalise le feu primordial sauvage directement issu de son lignage, gloussant de joie en lançant des déflagrations brûlantes tout en soignant tranquillement ses alliés roussis d'une chaleureuse magie de Guérison primordiale.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Gère l'Intimidation sociale (+12 avec Masque de démon !) et la Nature (+6), et se Refocalise 10 minutes après le combat pour recharger Jet élémentaire.",
+    "gear": "4 emplacements de Rang 1 + 4 emplacements de Rang 2 primordiaux (Sort signature Guérison, Souffle de feu, Flamme flottante, Armure mystique).",
+    "hpFormula": "6 Gobelin + 3×(6 Cl. + 2 Con) + 3 Rob.",
+    "percFormula": "Sag +0 + Q +5",
+    "progression": "Prenez Boule de feu comme Sort signature au niveau 5 (6d6+3 feu !), plus un Bâton de feu et une Baguette d'Armure mystique (+1 à la CA toute la journée !).",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Immense polyvalence dégâts + soins (liste primordiale avec 4 emplacements/rang + Puissance ensorcelante !), sort focalisé Jet élémentaire à 1 action et résistance au feu des Peau-calcinée.",
+    "subclass": "Lignage élémentaire (Feu — Primordial)",
+    "tactics": "Exploitez votre énorme endurance spontanée (4 emplacements de Rang 1 + 4 emplacements de Rang 2 !) et la Puissance ensorcelante du Remaster (+2 de bonus de statut aux dégâts/soins sur les sorts d'emplacement de Rang 2 !). Lancez Flamme flottante de Rang 2 (3d6+2 feu) ou Souffle de feu (cône de feu 4d6+2 !), puis dépensez [1] sur Jet élémentaire (sort focalisé : attaque de feu 2d8 pour 1 action !) — ce qui vous permet de lancer DEUX sorts de feu en un seul round ! Gardez Guérison de Rang 2 en Sort signature (+2 PV supplémentaires !).",
+    "turn": "<span class='pf-act'>[2]</span> <em>Souffle de feu</em> de Rang 2 (cône de feu <code>4d6+2</code>, DD 19) → <span class='pf-act'>[1]</span> <em>Jet élémentaire</em> (+9, <code>2d8</code> feu).",
+    "weaknesses": "Très fragile (30 PV, CA 18 sans armure, Vigueur Qualifiée +7) ; les ennemis immunisés au feu imposent de garder des options primordiales de froid/acide (Engelure, Poigne acide) dans votre répertoire.",
+    "why": "Au <strong>Niveau 3</strong>, l'<strong>Ensorceleur élémentaire</strong> commande <strong>8 emplacements spontanés</strong> (4 de Rang 1, 4 de Rang 2), ajoute <strong>+2 de bonus de statut aux dégâts/soins</strong> de chaque sort de Rang 2 grâce à la <em>Puissance ensorcelante</em> intégrée, et enchaîne ses sorts avec <em>Jet élémentaire</em> à 1 action (<code>2d8</code> feu) !"
+  },
+  "sorcerer-2": {
+    "acFormula": "Vêtements d'explorateur : 10 +2 Dex +5 Q",
+    "ancestry": "Humain (Néphilim)",
+    "attacks": [
+      {
+        "dmg": "Aura de 15 pi : ajoute +4 PV bonus à CHAQUE Guérison lancée dans l'aura !",
+        "name": "Halo angélique (Sort focalisé Rang 2 [1])"
+      },
+      {
+        "dmg": "2d8 + 16 + 2 (Puissance) + 4 (Halo) = 2d8+22 PV (31 PV en moyenne !)",
+        "name": "Guérison de Rang 2 (Avec Halo + Puissance +2 !)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Cha, +Con) + Émissaire (+Cha, +Dex) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Con, +Sag).",
+    "bg": "Émissaire",
+    "bio": "Seraphin est un émissaire néphilim lumineux aux cheveux dorés dont la simple présence apaise les foules paniquées et fait briller d'un éclat plus vif les lanternes tamisées des tavernes. Portant dans son sang l'écho de la grâce d'ancêtres célestes, il tisse avec aisance des bénédictions divines spontanées et des vagues curatives — enveloppant ses compagnons blessés d'un Halo angélique chatoyant qui transforme le moindre sort de soin en résurrection miraculeuse.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Mène les pourparlers diplomatiques (Diplomatie +11), détecte les malédictions magiques et Refocalise Halo angélique pendant 10 minutes entre les rencontres.",
+    "gear": "4 emplacements de Rang 1 + 4 emplacements de Rang 2 (Sort signature Guérison, Bénédiction, Terreur, Purification d'affliction, Lien spirituel).",
+    "hpFormula": "8 Humain + 3×(6 Cl. + 2 Con)",
+    "percFormula": "Sag +1 + Q +5",
+    "progression": "Prenez Sort à portée ou Sang béni, un Bâton de guérison au niveau 4 et une Baguette d'Armure mystique.",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +2 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Meilleur soigneur divin spontané avec 8 emplacements par jour, bonus de Guérison cumulés (+6 PV fixes supplémentaires par Guérison de Rang 2 !) et compétences sociales d'élite (Diplomatie +11, Intimidation +9).",
+    "subclass": "Lignage angélique (Divin — Sacré)",
+    "tactics": "Activez Halo angélique [1] (aura de 15 pi accordant +4 PV bonus à CHAQUE sort de Guérison lancé à l'intérieur !) et cumulez-le avec la Puissance ensorcelante du Remaster (+2 PV !) afin que vos 4 emplacements de Guérison de Rang 2 restaurent un ahurissant 2d8+22 PV ! Profitez des tours calmes pour lancer Bénédiction, Terreur, Injonction ou Lance divine sacrée de Rang 2 tout en gardant Diplomatie (+11 Expert) prête pour Bon mot.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Halo angélique</em> (aura de 15 pi) → <span class='pf-act'>[2]</span> <em>Guérison</em> de Rang 2 (<code>2d8+22 PV</code> + bonus de statut de +1 aux sauvegardes via Magie du sang !).",
+    "weaknesses": "PV bas (32) et CA sans armure (18) imposent de rester bien derrière les défenseurs ; la liste divine possède moins d'options élémentaires de zone que les listes arcanique ou primordiale.",
+    "why": "Le <strong>Niveau 3</strong> débloque les <strong>Sorts signature</strong> de l'Ensorceleur : choisir <em>Guérison</em> permet à Seraphin de le lancer librement depuis n'importe quel emplacement de Rang 1 ou 2 (<strong><code>2d8+22 PV</code></strong> avec <em>Halo angélique</em> + <em>Puissance ensorcelante</em> !), plus un bonus de statut de +1 aux jets de sauvegarde via Magie du sang."
+  },
+  "sorcerer-3": {
+    "acFormula": "Vêtements d'explorateur (+1 Armure mystique = CA 19) : 10 +3 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "Sort focalisé draconique + Magie du sang (+1 bonus de statut à la CA pendant 1 round !)",
+        "name": "Déluge de griffes / Écailles draconiques (Focalisé de lignage)"
+      },
+      {
+        "dmg": "Arc électrique 3d4 (2 cibles) ou Coup de tonnerre Rang 2 2d12+2d4+2 (Réflexes DD 19)",
+        "name": "Arc électrique / Coup de tonnerre / Fou rire (Rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Cha, +Dex) + Noble (+Cha, +Con) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Dex, +Con).",
+    "bg": "Noble",
+    "bio": "Malakor est un noble humain à l'allure royale et aux traits affûtés, vêtu de velours anthracite brodé d'écailles métalliques et portant un discret masque cornu qui amplifie sa voix de baryton impérieuse. Descendant d'anciens dragons arcaniques, il évolue avec une assurance aristocratique glaciale — brisant le moral ennemi d'un regard hautain avant de balayer tout le champ de bataille sous des arcs crépitants d'éclairs draconiques bleus.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Domine les négociations nobles (Diplomatie +9, Intimidation +12, Duperie +9), utilise Détection de la magie et Refocalise Souffle de dragon entre les batailles.",
+    "gear": "4 emplacements de Rang 1 + 4 emplacements de Rang 2 arcaniques (Sort signature Barrage de force, Armure mystique, Graisse, Fou rire, Invisibilité).",
+    "hpFormula": "8 Humain + 3×(6 Cl. + 2 Con)",
+    "percFormula": "Sag +0 + Q +5 (Init +7 avec Init. incr.)",
+    "progression": "Prenez Boule de feu, Hâte et Lenteur comme incontournables de Rang 3 au niveau 5, ainsi qu'un Bâton d'évocation et une Baguette d'Armure mystique.",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Répertoire arcanique spontané complet (4 emplacements/rang !), bonus de dégâts intégré via Puissance ensorcelante, zone d'effet focalisée Souffle de dragon et domination sociale en Intimidation/Diplomatie.",
+    "subclass": "Lignage draconique (Arcanique)",
+    "tactics": "Ouvrez avec Démoraliser [1] (Intimidation +12 Expert avec Masque de démon !) pour infliger Effrayé 1/2 (ce qui baisse les jets de Réflexes et de Volonté ennemis !), puis foudroyez vos cibles avec des sorts arcaniques de Rang 2 boostés par Puissance ensorcelante (+2 dégâts !) ou votre sort focalisé Souffle de dragon (cône de 30 pi / ligne de 60 pi de dégâts élémentaires !). Lancer un sort de lignage accorde aussi +1 de bonus de statut à la CA via la Magie du sang draconique.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Démoraliser</em> (Intimidation +12) → <span class='pf-act'>[2]</span> <em>Fou rire</em> ou <em>Coup de tonnerre</em> de Rang 2 (<code>2d12+2d4+2</code>, DD 19).",
+    "weaknesses": "Canon de verre classique (32 PV au niv. 3, CA 18 sans armure, Vigueur Qualifiée) ; compte sur Armure mystique, le tour de magie Bouclier et un bon placement pour rester indemne.",
+    "why": "L'<strong>Ensorceleur draconique de niveau 3</strong> manie la plus vaste liste de sorts de PF2e (<em>Arcanique</em>) de façon spontanée (8 emplacements/jour !), augmente tous ses sorts de dégâts de Rang 2 de +2 et gagne +1 de bonus de statut à la CA chaque fois que sa Magie du sang se déclenche."
+  },
+  "summoner-1": {
+    "acFormula": "Vêtements d'explorateur (CA de l'eidolon 20 !) : 10 +2 Dex +5 Q",
+    "ancestry": "Halfelin (Téméraire)",
+    "attacks": [
+      {
+        "dmg": "Frappe d'eidolon +10 : 1d8+4 perforant (+2 avec Renforcer l'eidolon = 1d8+6 !)",
+        "name": "Mâchoires de Fang (Bandes de coups puissants +1 partagées !)"
+      },
+      {
+        "dmg": "3d4 électricité (Réflexes DD 19) dans le même tour où Fang Frappe !",
+        "name": "Arc électrique de Rang 2 (Talia)"
+      }
+    ],
+    "attrNote": "9 primes : Halfelin (+Dex, +Sag, +Con, -For) + Nomade (+Con, +Cha) + Classe (+Cha) + 4 libres (+Cha, +Cha, +Dex, +Con). Partagent 48 PV !",
+    "bg": "Nomade",
+    "bio": "Talia est une nomade halfeline téméraire aux taches de rousseur, vêtue de lainages de voyage superposés et reliée par une rune de cœur émeraude lumineuse à Fang — un massif loup-lynx primordial à la fourrure hirsute pesant presque quatre fois son poids. Enjouée et farouchement protectrice envers son compagnon à fourrure, elle dirige le flux du combat vingt pieds en retrait pendant que Fang s'abat sur les rangs ennemis en charges tonitruantes, déchirant les armures comme si tous deux ne partageaient qu'un seul esprit.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Envoie Fang devant pour flairer le danger pendant que Talia déclare Détection de la magie ou Éclaireur, et soigne entre les combats avec Guérison primordiale ou Médecine.",
+    "gear": "Bandes de coups puissants +1 (runes transférées à Fang !), 2 emplacements de Rang 1 + 2 emplacements de Rang 2 (Guérison Rang 2, Flore enchevêtrante, Flamme flottante).",
+    "hpFormula": "6 Halfelin + 3×(10 Cl. + 3 Con) + 3 Rob.",
+    "percFormula": "Sag +1 + Q +5",
+    "progression": "Ajoutez une rune de frappe à vos Bandes de coups puissants au niveau 4 (doublant aussitôt les dégâts de Fang à 2d8+4 !) et prenez Mouvement en tandem (niv. 4 : les DEUX se déplacent pour 1 action !).",
+    "savesNote": "Vig (Con +3 + E +7), Réf (Dex +2 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "4 actions effectives par round via Agir de concert, énorme réserve partagée de 42 PV (10 PV/niveau !), présence instantanée pour prendre en tenaille, frappes martiales complètes au corps à corps + sorts primordiaux de rang maximal.",
+    "subclass": "Eidolon bête (Primordial)",
+    "tactics": "Utilisez Agir de concert [2] à CHAQUE tour pour débloquer votre économie de 4 actions : Talia lance un sort primordial à 2 actions (Arc électrique, Guérison, ou Renforcer l'eidolon [1] + Arc électrique !) pendant que Fang Marche rapidement ou Frappe simultanément (+10, mâchoires/griffes 1d8+4 avec les runes de vos Bandes de coups puissants +1 automatiquement dupliquées sur Fang !). Utilisez la Charge de la bête [2] de Fang (Marcher rapidement deux fois + Frappe avec +1 de bonus de circonstances !) pour ouvrir le combat.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Renforcer l'eidolon</em> (+2 dégâts) → <em>Agir de concert</em> : <span class='pf-act'>[2]</span> Talia lance <em>Arc électrique</em> (<code>3d4</code>) tandis que <span class='pf-act'>[1]</span> Fang fait une <em>Frappe</em> (+10, <code>1d8+6</code>) !",
+    "weaknesses": "Talia et Fang partagent UNE seule réserve de PV — un ennemi qui frappe la fragile Talia blesse les deux, et les zones d'effet touchant les deux imposent de subir le pire des deux jets de sauvegarde (même si les dégâts ne s'appliquent qu'une seule fois !).",
+    "why": "Au <strong>Niveau 3</strong>, Talia et Fang partagent <strong>48 PV</strong> (avec <em>Robustesse</em>), transfèrent directement les Bandes de coups puissants +1 sur les mâchoires de Fang (+10 pour toucher, <code>1d8+6</code>) et effectuent <strong>4 actions effectives par tour</strong> grâce à <em>Agir de concert</em> !"
+  },
+  "summoner-2": {
+    "acFormula": "Vêtements d'explorateur (CA de l'eidolon 20 !) : 10 +2 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "Frappe d'eidolon +10 : 1d8+4 tranchant (+2 avec Renforcer l'eidolon, Sacré !)",
+        "name": "Lame consacrée d'Aurelia (Bandes de coups puissants +1, Sacré)"
+      },
+      {
+        "dmg": "Guérison de Rang 2 (2d8+16 PV) ou Bénédiction (aura de +1 de statut aux attaques)",
+        "name": "Guérison de Rang 2 / Bénédiction (Cyrus)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Cha, +Con) + Acolyte (+Cha, +Sag) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Dex, +Con).",
+    "bg": "Acolyte",
+    "bio": "Cyrus est un humble acolyte humain à la voix douce, portant un bâton-lanterne et priant en silence aux côtés d'Aurelia — une guerrière céleste ailée et rayonnante manifestée directement par la dévotion de son âme. Ensemble, ils évoquent un vitrail vivant descendu sur le champ de bataille : Cyrus rassure ses camarades effrayés par des bénédictions divines et des soins tandis qu'Aurelia fend net les rangs fiélons de son acier sacré éclatant.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Négocie pacifiquement avec Diplomatie Experte (+11), lance Détection de la magie et Refocalise Renforcer l'eidolon / Prolonger le renforcement toutes les 10 minutes.",
+    "gear": "Bandes de coups puissants +1 (partagées avec Aurelia), 4 emplacements divins Rangs 1–2 (Guérison, Bénédiction, Terreur).",
+    "hpFormula": "8 Humain + 3×(10 Cl. + 2 Con)",
+    "percFormula": "Sag +1 + Q +5",
+    "progression": "Mettez une rune de frappe sur les Bandes de coups puissants au niveau 4, prenez Mouvement en tandem (niv. 4) et achetez un Bâton de guérison pour des lancers de Guérison de bas rang supplémentaires.",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +2 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Frappeuse martiale sanctifiée Sacrée associée à des emplacements divins de Guérison/Bénédiction de rang maximal, 44 PV (10 PV/niveau !), Vigueur (+9) et Volonté (+7) Expertes, et excellente Diplomatie (+11).",
+    "subclass": "Eidolon ange (Divin — Sacré)",
+    "tactics": "Enchaînez Agir de concert [2] pour combiner le soutien divin de Cyrus (Guérison Rang 2, Bénédiction, Renforcer l'eidolon [1] ou Assistance divine) avec les Frappes au corps à corps sanctifiées Sacrées d'Aurelia (+10, 1d8+4 déclenchant la faiblesse au Sacré des démons, diables et morts-vivants !). Gardez Cyrus bien à l'abri derrière un couvert pendant qu'Aurelia tient la ligne de front et utilise ses Frappes consacrées pour abattre les fiélons.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Protéger le compagnon</em> (+1 à la CA pour Aurelia) → <em>Agir de concert</em> : <span class='pf-act'>[2]</span> Cyrus lance <em>Guérison</em> de Rang 2 tandis qu'Aurelia <span class='pf-act'>[1]</span> <em>Frappe</em> (+10, Sacré).",
+    "weaknesses": "Limité à 4 emplacements de sort par jour (comptez sur Renforcer l'eidolon, les tours de magie et les parchemins/bâtons pour tenir la distance), et la réserve de PV partagée impose absolument de garder Cyrus hors de mêlée.",
+    "why": "L'<strong>Eidolon ange de niveau 3</strong> apporte des frappes <strong>Sacrées</strong> pour faire fondre les démons, tandis que Cyrus soigne le groupe (ou leur réserve de PV partagée) avec <em>Guérison</em> de Rang 2 et protège Aurelia via <em>Protéger le compagnon</em> (+1 à la CA + réduction de dégâts en réaction !)."
+  },
+  "swashbuckler-1": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d6+1 perforant + 2 précision (Panache)",
+        "name": "Rapière +1 (Avec Panache)"
+      },
+      {
+        "dmg": "1d6+1 + 2d6 précision (inflige encore la moitié des 2d6 même sur un échec normal !)",
+        "name": "Coup de grâce confiant [1]"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Dex, +Cha) + Duelliste (+Dex, +Con) + Classe (+Dex) + 4 libres (+Dex, +For, +Con, +Cha).",
+    "bg": "Gladiateur / Duelliste",
+    "bio": "Esteban est un fringant duelliste humain à la joue balafrée, arborant une cape de velours immaculée, une rapière étincelante à garde en panier et un sourire narquois irrépressible qui met hors d'eux les capitaines guindés. Formé dans les célèbres salles d'armes côtières, il traite chaque affrontement contre des monstres comme une soirée de première — feintant sans effort au-delà des boucliers lourds pour transformer son Panache en un unique Coup de grâce éblouissant visant droit au cœur.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Charme les gardes avec Duperie (+11) et Diplomatie (+8), explore avec agilité grâce à Acrobaties (+9) et profite de sa Perception Experte (+8) pour agir tôt.",
+    "gear": "Rapière +1, Main-gauche (Parer +1 CA), Anneau de ventriloque (+1 en Duperie = +10).",
+    "hpFormula": "8 Humain + 3×(10 Cl. + 2 Con) + 3 Rob.",
+    "percFormula": "Sag +0 + E +7",
+    "progression": "Ajoutez une rune de frappe à votre Rapière au niveau 4 (faisant grimper Coup de grâce confiant à 2d6+2 + 2d6 précision !) et prenez Feinte provocatrice ou Vie bénie [R] (+2 à n'importe quel jet de sauvegarde !).",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +4 + E +7), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Boucle de Panache ultra-fiable du Remaster, dégâts garantis même en cas d'échec via Coup de grâce confiant, 44 PV, Vitesse de 35 pi et contre-attaques gratuites via Riposte opportune (niv. 3 !).",
+    "subclass": "Style Escrimeur (Duperie)",
+    "tactics": "Ouvrez chaque round avec une action à trait Bravade — Feinter [1] (Duperie Experte +11 !) ou Acrobatie [1] (Acrobaties +9 !) — pour gagner le Panache (même sur un échec dans le Remaster !), débloquant +5 pi de Vitesse (35 pi au total !) et +2 dégâts de Frappe précise ! Déchaînez ensuite Coup de grâce confiant [1] (Rapière +10 infligeant 1d6+2 + 2d6 précision — infligeant quand même la moitié des dégâts de précision sur un échec normal !). Gardez Riposte opportune [R] pour punir les ennemis qui vous ratent de façon critique !",
+    "turn": "<span class='pf-act'>[1]</span> <em>Feinter</em> (+10, Bravade → Panache garanti !) → <span class='pf-act'>[1]</span> <em>Coup de grâce confiant</em> (+10, <code>1d6+1 + 2d6</code>) → <span class='pf-act'>[1]</span> <em>Parer</em> (+1 CA = CA 21).",
+    "weaknesses": "Utiliser un Coup de grâce empêche d'effectuer d'autres actions d'Attaque durant ce tour (prévoyez votre 3e action pour Marcher rapidement, Faire un pas, Parer ou Démoraliser) ; Vigueur Qualifiée (+7).",
+    "why": "Au <strong>Niveau 3</strong>, le Bretteur obtient <strong><em>Riposte opportune</em> <span class='pf-act'>[R]</span></strong> (contre-Frappe gratuite dès qu'un ennemi le rate de façon critique !) et <strong><em>Vitesse vive</em> (+10 pi avec Panache)</strong>. Dans le Remaster, <em>Feinter</em> possède le trait <strong>Bravade</strong> — accordant le Panache même sur un jet raté !"
+  },
+  "swashbuckler-3": {
+    "acFormula": "Armure de cuir : 10 +1 arm. +4 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d6+3 perforant + 2 précision (Panache)",
+        "name": "Épée courte +1 (Main libre pour Saisir/Croc-en-jambe !)"
+      },
+      {
+        "dmg": "1d6+3 + 2d6 précision (seulement -4 de PAM agile après un Croc-en-jambe !)",
+        "name": "Coup de grâce confiant [1]"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Dex, +For) + Lutteur (+For, +Con) + Classe (+Dex) + 4 libres (+Dex, +Dex, +For, +Con).",
+    "bg": "Acrobate / Lutteur",
+    "bio": "Don Rodrigo est un lutteur-acrobate humain moustachu et théâtral, paré d'écharpes cramoisies vives et de cuir renforcé, portant une épée courte équilibrée mais bien plus fier de ses prises fracassantes et de ses balayages spectaculaires. Traitant chaque salle de donjon comme un ring de championnat, il fait des saltos par-dessus d'immenses ogres, les plaque de tout leur long sur la pierre pour déclencher son Panache et les achève d'une fioriture dramatique.",
+    "dcFormula": "10 + Dex +4 + Q +5",
+    "exploration": "Franchit les gouffres et défonce les obstacles grâce à Athlétisme (+11) et Acrobaties (+9), et part en éclaireur avec Perception Experte (+8).",
+    "gear": "Épée courte +1, Ceinture de levage (+1 en Athlétisme = +11 !), Armure de cuir.",
+    "hpFormula": "8 Humain + 3×(10 Cl. + 2 Con)",
+    "percFormula": "Sag +0 + E +7",
+    "progression": "Ajoutez une rune de frappe à votre Épée courte au niveau 4 et prenez Audace au niveau 10 (lancez TOUS vos tests d'Athlétisme/Acrobaties DEUX FOIS tant que vous avez le Panache — démentiel !).",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +4 + E +7), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Combine un lourd contrôle d'Athlétisme par Croc-en-jambe/Saisie (+11 Expert !) avec la mobilité du Bretteur (30 pi) et des Coups de grâce à 2d6 précision ; 47 PV avec Robustesse.",
+    "subclass": "Style Gymnaste (Athlétisme)",
+    "tactics": "Ouvrez avec Faire un croc-en-jambe ou Saisir en Athlétisme (+11 Expert avec Lutteur titan, fonctionnant même sur des ennemis de Grande taille !) pour simultanément neutraliser l'ennemi ET déclencher le Panache du Gymnaste (Bravade) ! Enfoncez ensuite votre Épée courte agile avec Coup de grâce confiant (+10, 1d6+3 + 2d6 précision contre un ennemi À terre/Empoigné Pris par surprise !) — en gardant une main totalement libre pour vos manœuvres et Riposte opportune [R] prête.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Faire un croc-en-jambe</em> (+11, Bravade → cible À terre + Panache !) → <span class='pf-act'>[1]</span> <em>Coup de grâce confiant</em> (+6 Agile contre -2 à la CA, <code>1d6+3+2d6</code>) → <span class='pf-act'>[1]</span> <em>Marcher rapidement</em> (40 pi).",
+    "weaknesses": "Faire un croc-en-jambe et Saisir possèdent le trait Attaque — si vous faites un Croc-en-jambe avant votre Coup de grâce, celui-ci subit la PAM (-4 avec l'Épée courte agile), alors arbitrez soigneusement entre Acrobatie (sans PAM !) et Croc-en-jambe !",
+    "why": "Le <strong>Gymnaste de niveau 3</strong> garde une main libre pour placer des <em>Crocs-en-jambe</em> et des <em>Saisies</em> (+11 Athlétisme, montant à <strong>+12</strong> avec Panache !) dotés du trait <em>Bravade</em>, générant son Panache juste avant son <em>Coup de grâce confiant</em> Agile !"
+  },
+  "thaumaturge-1": {
+    "acFormula": "Cuirasse : 10 +4 arm. +1 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "1d8+3 + 2 (Renforcement) + Faiblesse exploitée (min. 3 = 1d8+8 par coup !)",
+        "name": "Épée longue +1 (1 main + Renforcement d'instrument)"
+      },
+      {
+        "dmg": "Test +11 : déclenche la plus haute faiblesse ennemie OU crée une Antithèse personnelle (Faiblesse 3) !",
+        "name": "Exploiter une vulnérabilité [1] (Connaissances ésotériques Expertes +11)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Cha, +For) + Chasseur (+For, +Con) + Classe (+Cha) + 4 libres (+Cha, +Cha, +For, +Dex).",
+    "bg": "Chasseur",
+    "bio": "Van Helsing est un chasseur de monstres buriné en long manteau, hérissé d'épingles d'argent, de clous de fer froid, d'aconit séché et d'une amulette protectrice en bronze cabossée pendue sur sa poitrine. Cynique, encyclopédique et sinistrement préparé à tous les cauchemars qui rampent hors des ténèbres, il marmonne des contre-charmes folkloriques en plein coup d'épée — forçant même les fiélons et fantômes invulnérables à reculer face à des fléaux sur mesure tout en déviant les coups fatals loin de ses alliés.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Sert d'encyclopédie suprême des monstres du groupe via Connaissances diverses (Connaissances ésotériques +11 fonctionne pour TOUS les tests de Se souvenir !) et repère les embuscades avec Perception Experte (+8).",
+    "gear": "Épée longue +1 (main directrice), Amulette sacrée (main secondaire), Masque de démon (+1), Parchemins de Guérison.",
+    "hpFormula": "8 Humain + 3×(8 Cl. + 1 Con) + 3 Rob.",
+    "percFormula": "Sag +0 + E +7",
+    "progression": "Mettez une rune de frappe sur votre Marteau de guerre au niveau 4, prenez Thaumaturgie des parchemins (lancez N'IMPORTE QUEL parchemin de N'IMPORTE QUELLE tradition !) et choisissez un 2e Instrument (Arme ou Regalia) au niveau 5 !",
+    "savesNote": "Vig (Con +1 + E +7), Réf (Dex +1 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Ignore sans effort les résistances des monstres, inflige d'énormes dégâts fixes (+5 à +6 supplémentaires par coup au niv. 3 !), protège ses alliés avec Suspension de l'amulette [R] et identifie N'IMPORTE QUELLE créature avec Connaissances ésotériques (+11).",
+    "subclass": "Instrument Amulette",
+    "tactics": "Ouvrez le round 1 avec Exploiter une vulnérabilité [1] (Connaissances ésotériques Expertes +11 !) : déclenchez la vraie faiblesse du monstre (fer froid, argent, sacré, feu...) OU forgez une Antithèse personnelle (Faiblesse 3 !) pour que CHAQUE coup de Marteau de guerre +1 (+10) ajoute +5/+6 dégâts fixes bonus via Renforcement d'instrument ! Gardez votre Réaction pour Suspension de l'amulette [R] (réduit de 5 les dégâts subis par vous ou un allié à 15 pi — exactement comme un Champion !).",
+    "turn": "<span class='pf-act'>[1]</span> <em>Exploiter une vulnérabilité</em> (+11 → Connaissance gratuite + Faiblesse 3+) → <span class='pf-act'>[1]</span> <em>Frappe</em> (+9, <code>1d8+8+</code>) → <span class='pf-act'>[1]</span> <em>Démoraliser</em> (+12).",
+    "weaknesses": "Doit garder une main occupée à tenir son Instrument (limitant les armes à une main) et ses Réflexes Qualifiés (+6) rendent l'esquive des boules de feu plus délicate ; changer de cible coûte [1] pour Exploiter une vulnérabilité.",
+    "why": "Au <strong>Niveau 3</strong>, les <strong>Connaissances ésotériques</strong> passent automatiquement <strong>Expertes (+11)</strong> ! Avec <em>Connaissances diverses</em>, il identifie n'importe quel monstre existant, inflige <code>1d8+8+</code> par coup à une main et réduit de <strong>5</strong> les dégâts subis par lui-même ou un allié à 15 pi grâce à <em>Suspension de l'amulette</em> <span class='pf-act'>[R]</span>."
+  },
+  "thaumaturge-2": {
+    "acFormula": "Armure de cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Elfe (Ancien)",
+    "attacks": [
+      {
+        "dmg": "1d6 + 2 (Renforcement) + Faiblesse 3+ = 1d6+5 minimum !",
+        "name": "Rapière +1 (Main directrice + Renforcement)"
+      },
+      {
+        "dmg": "Crée un vrai double dans un rayon de 15 pi : Mireille prend les ennemis en tenaille toute seule !",
+        "name": "Reflet du miroir [1] (Téléportation & Prise en tenaille solo !)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Cha, -Con) + Charlatan (+Cha, +Dex) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Con, +Con).",
+    "bg": "Charlatan / Artiste",
+    "bio": "Mireille est une énigmatique charlatane elfe ancienne au masque d'argent, vêtue de soie miroitante chatoyante, tenant un miroir à main en filigrane d'une main et un fouet à lame affûtée de l'autre. Espiègle et insaisissable, elle fracture l'espace en deux reflets jumeaux d'elle-même — se tenant simultanément des deux côtés d'un ennemi pour le prendre en tenaille en solo avant de glisser proprement dans le reflet le plus sûr.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Utilise Reflet du miroir pour jeter un œil en sécurité à travers les grilles barrées, franchir des fossés et partir en reconnaissance tout en gérant Duperie (+9) et Connaissances ésotériques (+11).",
+    "gear": "Rapière +1, Miroir d'argent, 2 Talismans quotidiens gratuits (<em>Ésotérisme des talismans</em>), Armure de cuir clouté.",
+    "hpFormula": "6 Elfe + 3×(8 Cl. + 1 Con)",
+    "percFormula": "Sag +0 + E +7",
+    "progression": "Ajoutez une rune de frappe au niveau 4 (et envisagez une arme à 1 main Allonge/Finesse ou un Serpentin d'aspic !) et prenez l'Instrument Arme au niveau 5 pour Interruption d'instrument [R] à 10 pi !",
+    "savesNote": "Vig (Con +1 + E +7), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Prise en tenaille en solo instantanée n'importe où à 15 pi, téléportation/esquive sans effort de 15 pi via Reflet du miroir, allonge de 10 pi au Fouet + Croc-en-jambe, Vitesse de 30 pi et énormes Duperie/Connaissances ésotériques (+11).",
+    "subclass": "Instrument Miroir",
+    "tactics": "Marquez votre cible avec Exploiter une vulnérabilité [1] (Connaissances ésotériques +11 !), puis dépensez [1] dans Reflet du miroir pour projeter un véritable double spatial de vous-même dans un rayon de 15 pi — vous permettant de PRENDRE UN ENNEMI EN TENAILLE AVEC VOUS-MÊME (le rendant Pris par surprise, -2 à la CA !) à 10 pi d'allonge avec votre Fouet +1 ! Frappez avec tous les dégâts fixes bonus de Renforcement d'instrument, et quand votre reflet encaisse un coup, restez simplement dans l'autre corps !",
+    "turn": "<span class='pf-act'>[1]</span> <em>Exploiter une vulnérabilité</em> (+11) → <span class='pf-act'>[1]</span> <em>Reflet du miroir</em> (apparaît derrière l'ennemi → prise en tenaille solo !) → <span class='pf-act'>[1]</span> <em>Frappe</em> (+9 contre -2 à la CA, <code>1d6+5+</code>).",
+    "weaknesses": "PV bas (33) et Réflexes Qualifiés (+8) l'obligent à exploiter prudemment son clone miroir pour rester hors des salves de mêlée ; le dé de base d4 du Fouet repose fortement sur les dégâts fixes bonus.",
+    "why": "L'<strong>Instrument Miroir de niveau 3</strong> plie le placement tactique à sa volonté : pour <span class='pf-act'>[1]</span>, Mireille existe simultanément devant et derrière sa cible (<strong>prise en tenaille en solo</strong> = -2 à la CA !) et choisit simplement de rester à l'emplacement indemne si l'ennemi frappe une copie."
+  },
+  "thaumaturge-3": {
+    "acFormula": "Armure de cuir clouté : 10 +2 arm. +3 Dex +5 Q",
+    "ancestry": "Gnome (Touché par les fées)",
+    "attacks": [
+      {
+        "dmg": "1d4-1 + 2 (Renforcement) + Faiblesse 3+ = 1d4+4 à 10 pi d'allonge !",
+        "name": "Fouet +1 (Allonge 10 pi + Renforcement)"
+      },
+      {
+        "dmg": "Gorgée : 3 PV temp. (à chaque tour !) OU Vider : soigne 9 PV (1 fois par 10 min par allié) !",
+        "name": "Boire au calice [1] (Soins infinis !)"
+      }
+    ],
+    "attrNote": "9 primes : Gnome (+Con, +Cha, +Dex, -For) + Noble (+Cha, +Dex) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Con, +Sag).",
+    "bg": "Noble",
+    "bio": "Alastor est un aristocrate gnome touché par les fées, flamboyant et paré de bagues ornées de gemmes, qui arpente des cryptes sordides en tenant un calice d'or ciselé débordant spontanément d'un nectar cramoisi lumineux. Courtois, théâtral et rompu à l'étiquette ésotérique, il porte un toast à la santé de ses compagnons en plein combat — restaurant leur vitalité d'une rapide gorgée avant d'empaler des bêtes maudites de sa rapière incrustée d'argent.",
+    "dcFormula": "10 + Cha +4 + Q +5",
+    "exploration": "Maintient tout le groupe à pleins PV en vidant le Calice toutes les 10 minutes, mène les pourparlers nobles (Diplomatie +9) et résout les mystères de monstres avec Connaissances diverses (+11).",
+    "gear": "Fouet +1, Calice sacré, Insigne de diplomate (+1 en Diplomatie = +12), Parchemins de <em>Guérison</em> et de <em>Purification d'affliction</em>.",
+    "hpFormula": "8 Gnome + 3×(8 Cl. + 2 Con)",
+    "percFormula": "Sag +1 + E +7 (Init +10 avec Init. incr.)",
+    "progression": "Ajoutez une Rapière de frappe au niveau 4, Thaumaturgie des parchemins (lancez n'importe quel parchemin de soin ou de buff !) et prenez l'Instrument Regalia au niveau 5 (aura de +1/+2 de statut aux dégâts pour tout le groupe !).",
+    "savesNote": "Vig (Con +2 + E +7), Réf (Dex +3 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Moteur infini de soins en combat et de PV temporaires toutes les 10 minutes sans magie, gros dégâts fixes via Exploiter une vulnérabilité, 38 PV et compétences sociales d'élite (Diplomatie/Intimidation +9).",
+    "subclass": "Instrument Calice",
+    "tactics": "Déclenchez Exploiter une vulnérabilité [1] (Connaissances ésotériques +11 !) pour cumuler Faiblesse 3 + Renforcement d'instrument sur votre Rapière +1 (+9, Mortel d8 !). Chaque round, offrez une Gorgée de votre Calice [1] (octroie des PV temporaires à vous-même ou un allié adjacent !) — et une fois toutes les 10 minutes, Videz le Calice [1] pour soigner un massif 9+ PV en plein combat sans toucher à un seul emplacement de sort ! Combinez avec Bon mot ou Diplomatie (+9).",
+    "turn": "<span class='pf-act'>[1]</span> <em>Exploiter une vulnérabilité</em> (+11) → <span class='pf-act'>[1]</span> <em>Frappe</em> au fouet à 10 pi (+9) → <span class='pf-act'>[1]</span> <em>Boire au calice</em> (soigne un allié adjacent de 9 PV).",
+    "weaknesses": "Les soins du Calice imposent d'être adjacent à l'allié blessé (surveillez votre placement avec une Vitesse de 25 pi) ; Dex +3 donne +9 pour toucher au lieu de +10.",
+    "why": "Le <strong>Calice de niveau 3</strong> fait office de fontaine inépuisable hors combat (9 PV toutes les 10 minutes par allié, sans test !) et de bouclier répétable de 3 PV temporaires en combat, tandis que <em>Thaumaturgie des parchemins</em> lui permet de lancer des parchemins des quatre traditions magiques."
+  },
+  "witch-1": {
+    "acFormula": "Vêtements d'explorateur (+1 Armure mystique) : 10 +3 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "Volonté DD 19 : Nauséeux 1 + le Familier PROLONGE un malus existant d'1 round SANS SAUVEGARDE !",
+        "name": "Mauvais œil [1] (Tour de magie de Maléfice)"
+      },
+      {
+        "dmg": "Retire les Réactions d'un boss (Volonté DD 19) ou soigne 2d10+8 PV",
+        "name": "Fou rire / Apaisement (Rang 2, Occulte)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Int, +Dex) + Ermite (+Int, +Con) + Classe (+Int) + 4 libres (+Int, +Dex, +Dex, +Con).",
+    "bg": "Ermite",
+    "bio": "Morwenna est une ermite humaine à la langue acérée, drapée d'un manteau couleur corbeau, dont le familier corneille amer aux yeux luisants perche sur son épaule en murmurant de sinistres présages. Liée à un mystérieux Patron de rancœur et de dépit, elle ne laisse jamais un ennemi reprendre son souffle — enfermant les boss dans des spirales sans fin de terreur, de nausée et de maladresse pendant que son familier prolonge chaque malédiction round après round.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Utilise Détection de la magie et Enquêter (Occultisme +11, Arcanes +9, Société +9), part en reconnaissance sans risque avec son Familier qui réapparaît et se Refocalise après les combats.",
+    "gear": "Familier corbeau (revient gratuitement le lendemain matin s'il est tué !), Sorts occultes préparés Rangs 1–2 (Fou rire, Terreur, Apaisement, Brume).",
+    "hpFormula": "8 Humain + 3×(6 Cl. + 2 Con)",
+    "percFormula": "Sag +0 + Q +5",
+    "progression": "Prenez Caquètement (niv. 1/2 : Maintenir un Maléfice en action libre !), Familier mascotte / Indépendant et une Baguette d'Armure mystique aux niv. 3–4.",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Le moteur de prolongation de malus le plus redoutable de PF2e (Le Ressentiment !), contrôle occulte préparé complet (Fou rire, Apaisement, Terreur), et Occultisme (+11) Expert + Arcanes (+9).",
+    "subclass": "Patron : Le Ressentiment (Occulte)",
+    "tactics": "Posez d'abord un malus occulte paralysant — Terreur, Lenteur (plus tard), Fou rire ou Affaiblissement — puis lancez ou Maintenez votre tour de magie de Maléfice à 1 action (Mauvais œil : Effrayé 1 / Nauséeux 1 !) à CHAQUE round ! Sous le Patron Le Ressentiment (Remaster), chaque fois que vous lancez ou maintenez un Maléfice, votre Familier PROLONGE automatiquement un état négatif existant sur un ennemi à 15 pi de +1 round complet — verrouillant de fait les boss en Ralenti, Étourdi ou Effrayé permanent !",
+    "turn": "<span class='pf-act'>[2]</span> <em>Terreur</em> ou <em>Fou rire</em> (DD 19) → <span class='pf-act'>[1]</span> <em>Mauvais œil</em> (le Familier prolonge le malus du boss d'1 round supplémentaire sans sauvegarde !).",
+    "weaknesses": "Fragile (32 PV, CA 18 sans armure, Vigueur Qualifiée +7), et votre Familier doit rester à 15 pi du boss pour déclencher Misère persistante (protégez-le via des abris ou des pouvoirs de familier défensifs !).",
+    "why": "Au <strong>Niveau 3</strong>, la <strong>Sorcière du Ressentiment</strong> est le pire cauchemar de tout boss : elle place <em>Terreur</em> ou <em>Fou rire</em> (Rang 2), puis lance ou Maintient son Maléfice à 1 action (gratuitement via <em>Caquètement</em> <span class='pf-act'>[F]</span>) afin que son Familier déclenche <em>Misère persistante</em> pour prolonger le malus <strong>sans jet de sauvegarde</strong> !"
+  },
+  "witch-3": {
+    "acFormula": "Vêtements d'explorateur : 10 +3 Dex +5 Q",
+    "ancestry": "Elfe (Arctique)",
+    "attacks": [
+      {
+        "dmg": "2d4 froid (Réflexes DD 19) + -5 pi Vitesse + le Familier crée une case glacée (terrain difficile) !",
+        "name": "Glace tenace [1] (Maléfice Rang 2)"
+      },
+      {
+        "dmg": "3d4 électricité (2 cibles) ou 4d6 froid (Boule de neige Rang 2 / zone de givre)",
+        "name": "Arc électrique / Flamme flottante / Brume (Rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Sag, -Con) + Ermite (+Int, +Con) + Classe (+Int) + 4 libres (+Int, +Dex, +Dex, +Con).",
+    "bg": "Ermite",
+    "bio": "Yaga est une recluse elfe arctique au teint pâle et aux sourcils givrés, enveloppée de fourrures blanc neige et de talismans d'os sculptés, suivie par un familier harfang des neiges silencieux dont les battements d'ailes font chuter la température de la pièce de dix degrés. Patiente et impitoyable comme l'hiver lui-même, elle transforme la pierre sous les pas des brutes en charge en plaques de glace traîtresses tout en les mitraillant de blizzards primordiaux hurlants.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Éclaire silencieusement depuis les airs grâce à son familier chouette volant, gère Nature (+11) et Survie (+7), et lance Détection de la magie en marchant.",
+    "gear": "Familier harfang des neiges, Sorts primordiaux préparés Rangs 1–2 (Guérison, Flore enchevêtrante, Brume, Flamme flottante).",
+    "hpFormula": "6 Elfe + 3×(6 Cl. + 1 Con)",
+    "percFormula": "Sag +1 + Q +5 (Init +8 avec Init. incr.)",
+    "progression": "Prenez Caquètement (niv. 1/2), Sort à portée et une Baguette d'Armure mystique + un Bâton d'eau/de feu aux niv. 3–4.",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +1 + E +7)",
+    "spells": "",
+    "strengths": "Blocage implacable des déplacements (pénalité de Vitesse + terrain difficile glacé gratuit à chaque tour !), polyvalence primordiale dégâts + soins, Vitesse elfique de 30 pi et Nature Experte (+11).",
+    "subclass": "Patron : Silence sous la neige (Primordial)",
+    "tactics": "Tissez Glace tenace [1] (tour de magie de Maléfice : dégâts de froid + pénalité de Vitesse de -5/-10 pi !) à CHAQUE round pour que le pouvoir de votre Patron Silence sous la neige gèle une explosion de 5 pi autour de votre Familier chouette en terrain difficile glacé — forçant les monstres de corps à corps à brûler des actions supplémentaires rien que pour tenter d'atteindre votre groupe ! Superposez des sorts primordiaux de Rang 2 (Arc électrique 3d4, Flamme flottante, Brume ou Guérison) avec vos 2 actions restantes.",
+    "turn": "<span class='pf-act'>[1]</span> <em>Glace tenace</em> (<code>2d4</code> froid + terrain difficile glacé) → <span class='pf-act'>[2]</span> <em>Arc électrique</em> (<code>3d4</code>) ou <em>Flore enchevêtrante</em>.",
+    "weaknesses": "PV très bas (30) et CA sans armure (18) ; les ennemis immunisés au froid résistent aux dégâts de Glace tenace (même si le terrain glacé du Patron continue de se déclencher normalement !).",
+    "why": "<strong>Silence sous la neige au niveau 3</strong> verrouille les déplacements ennemis : son Maléfice à 1 action glace et ralentit un adversaire pendant que son Familier gèle le sol en <strong>terrain difficile</strong> directement sous ses pieds (empêchant les ennemis de <em>Faire un pas</em> !)."
+  },
+  "wizard-1": {
+    "acFormula": "Vêtements d'explorateur (+1 Armure mystique = CA 18) : 10 +2 Dex +5 Q",
+    "ancestry": "Elfe (Murmure)",
+    "attacks": [
+      {
+        "dmg": "2d4+2 dégâts de force garantis SANS jet d'attaque et SANS jet de sauvegarde !",
+        "name": "Trait de force [1] (Sort focalisé d'école Rang 2)"
+      },
+      {
+        "dmg": "3d6 feu maintenable (Réflexes DD 19) ou retire les Réactions d'un boss (Volonté DD 19)",
+        "name": "Flamme flottante / Fou rire (Rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Elfe (+Dex, +Int, +Sag, -Con) + Érudit (+Int, +Sag) + Classe (+Int) + 4 libres (+Int, +Dex, +Con, +Con).",
+    "bg": "Érudit",
+    "bio": "Lyra est une érudite de bataille elfe murmure à l'esprit acéré, vêtue de robes bleu nuit taillées sur mesure brodées de schémas arcaniques métalliques et serrant une baguette liée à pointe d'argent. Pragmatique et intensément analytique, elle traite chaque escarmouche comme l'échiquier d'un grand maître — identifiant la sauvegarde faible d'un ennemi d'un seul regard avant de neutraliser des boss mortels avec Fou rire et de balayer les sbires sous un feu arcanique fusionné.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Déclare constamment Détection de la magie ou Enquêter (Arcanes +11), transcrit les grimoires ennemis avec Apprendre un sort durant les temps morts et Refocalise Trait de force toutes les 10 minutes.",
+    "gear": "Grimoire complet, Baguette d'Armure mystique (niv. 3), 4 emplacements de Rang 1 + 3 emplacements de Rang 2 (peut fusionner 2 Rangs 1 en un 4e emplacement de Rang 2 !).",
+    "hpFormula": "6 Elfe + 3×(6 Cl. + 1 Con)",
+    "percFormula": "Sag +2 + Q +5",
+    "progression": "Prenez un Bâton de feu ou un Bâton de nexus au niveau 4, des Baguettes d'Armure mystique et de Vent arrière, et préparez Boule de feu / Lenteur / Hâte au niveau 5 !",
+    "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +2 + Q +5), Vol (Sag +2 + E +7)",
+    "spells": "",
+    "strengths": "Répertoire de sorts le plus large de PF2e (cible CA, Vig, Réf et Vol sans problème !), emplacements supplémentaires de rang maximal via Fusion de sorts, Vitesse de 35 pi (Véloce) et énormes Arcanes +11 / Occultisme & Société +9.",
+    "subclass": "École de magie de bataille + Thèse de fusion de sorts",
+    "tactics": "Ouvrez avec Se souvenir [1] (Arcanes Expert +11 !) pour découvrir le jet de sauvegarde le plus faible de l'ennemi, puis punissez-le avec Fou rire de Rang 2 (retire les Réactions des boss même sur un Succès !), Flamme flottante (3d6 feu) ou Barrage de force garanti ! Avec la Thèse de fusion de sorts, échangez des emplacements superflus de bas rang contre des emplacements SUPPLÉMENTAIRES de rang maximal, et gardez Drain de l'objet lié [F] pour relancer votre meilleur sort en plein combat !",
+    "turn": "<span class='pf-act'>[2]</span> <em>Fou rire</em> (DD 19 sur le boss) → <span class='pf-act'>[1]</span> <em>Trait de force</em> (<code>2d4+2</code> dégâts de force automatiques !).",
+    "weaknesses": "Canon de verre classique (27–30 PV, CA 17–18 avec Armure mystique, Vigueur Qualifiée +6) ; dépend fortement d'un placement intelligent, du tour de magie Bouclier et des alliés pour tenir les ennemis de mêlée à distance.",
+    "why": "L'<strong>École de magie de bataille</strong> du Remaster accorde <em>Trait de force</em> (<code>2d4+2</code> dégâts de force garantis pour 1 action !), tandis que la <strong>Thèse de fusion de sorts</strong> combine deux emplacements de Rang 1 en un <strong>4e emplacement de Rang 2</strong> supplémentaire dès le Niveau 3 !"
+  },
+  "wizard-2": {
+    "acFormula": "Vêtements d'explorateur (+1 Armure mystique = CA 19) : 10 +3 Dex +5 Q",
+    "ancestry": "Humain (Polyvalent)",
+    "attacks": [
+      {
+        "dmg": "Contrôle de terrain (DD 19) : immobilise, fait tomber ou aveugle les lignes ennemies !",
+        "name": "Graisse / Toile d'araignée / Brume (Contrôle de terrain Rangs 1–2)"
+      },
+      {
+        "dmg": "3d4 électricité (2 cibles, DD 19) ou 3d6 (+9)",
+        "name": "Arc électrique / Projectile télékinétique (Rang 2)"
+      }
+    ],
+    "attrNote": "9 primes : Humain (+Int, +Dex) + Artisan (+Int, +Con) + Classe (+Int) + 4 libres (+Int, +Dex, +Dex, +Con).",
+    "bg": "Artisan / Architecte",
+    "bio": "Aldous est un mage-architecte humain méticuleux à lunettes, équipé de compas de dessin, de craie et d'un grimoire relié de laiton rempli de géométrie structurelle et d'incantations utilitaires. Jamais pris au dépourvu par un coffre verrouillé, un pont effondré ou une énigme élémentaire, il peut littéralement s'asseoir dix minutes au milieu d'un donjon grâce à la Substitution de sorts afin de réécrire ses sorts préparés pour l'obstacle précis qui se dresse devant lui.",
+    "dcFormula": "10 + Int +4 + Q +5",
+    "exploration": "Utilise Enquêter (Arcanes +11, Artisanat +9) pour analyser l'architecture des donjons et les dangers, et prend des pauses de 10 minutes de Substitution de sorts dès que le groupe rencontre un obstacle.",
+    "gear": "Grimoire utilitaire et de contrôle de 18 sorts (Dissipation de la magie, Invisibilité, Toile d'araignée, Graisse, Traduction, Voir l'invisible).",
+    "hpFormula": "8 Humain + 3×(6 Cl. + 2 Con) + 3 Rob.",
+    "percFormula": "Sag +0 + Q +5",
+    "progression": "Enrichissez agressivement votre grimoire avec des parchemins utilitaires (Déblocage, Résistance aux énergies, Dissipation de la magie, Bourrasque) et prenez un Bâton de convocation/d'abjuration.",
+    "savesNote": "Vig (Con +2 + Q +5), Réf (Dex +3 + Q +5), Vol (Sag +0 + E +7)",
+    "spells": "",
+    "strengths": "Souplesse inégalée pour résoudre les problèmes via Substitution de sorts (zéro préparation de niche gâchée !), solides Artisanat (+9) et Société (+9), et robustes 35 PV avec Robustesse.",
+    "subclass": "École de magie civique + Thèse de substitution de sorts",
+    "tactics": "En combat, remodelez la salle à l'avantage de votre équipe : posez Graisse ou Brume pour isoler les attaquants à distance, lancez Fou rire ou Terreur sur les gros frappeurs et maintenez Flamme flottante ou lancez Arc électrique (3d4) tout en économisant vos emplacements. Entre les combats, exploitez la Substitution de sorts (échangez N'IMPORTE QUEL sort préparé en seulement 10 minutes !) afin de toujours avoir sous la main la solution miracle de niche exacte (Dissipation de la magie, Déblocage, Respiration aquatique, Vol) au moment voulu !",
+    "turn": "<span class='pf-act'>[2]</span> <em>Toile d'araignée</em> de Rang 2 (explosion de 10 pi de terrain difficile qui immobilise les ennemis, Athlétisme/Réflexes DD 19) → <span class='pf-act'>[1]</span> <em>Bouclier</em> (+1 CA).",
+    "weaknesses": "Légèrement moins d'emplacements offensifs de rang maximal qu'un Magicien à Fusion de sorts ; CA sans armure (18) et Vigueur Qualifiée (+7) exigent une utilisation prudente des abris.",
+    "why": "La <strong>Thèse de substitution de sorts</strong> supprime le plus gros casse-tête du lanceur de sorts préparés : en passant <strong>10 minutes</strong> hors combat (pendant que les alliés Soignent les blessures et se Refocalisent), Aldous échange n'importe quel sort préparé contre un autre sort de son grimoire !"
+  }
+}

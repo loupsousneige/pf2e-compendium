@@ -114,6 +114,16 @@ h1{
   margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
   font-size:clamp(1.6rem,3.3vw,2.2rem); font-weight:800; color:var(--ink-strong);
 }
+.name-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 4px}
+.name-input{
+  font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.45rem,3vw,2.05rem); font-weight:800; color:var(--ink-strong);
+  background:transparent; border:none; border-bottom:2px dashed var(--gold-border);
+  border-radius:4px 4px 0 0; padding:2px 8px 2px 0; min-width:210px; width:min(100%, 420px);
+  transition:.15s;
+}
+.name-input::placeholder{color:var(--mute); opacity:.72; font-weight:600; font-size:clamp(1rem,2vw,1.28rem)}
+.name-input:focus{outline:none; border-bottom-style:solid; border-bottom-color:var(--gold); background:var(--card-alt); padding-left:6px}
 .hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
 .hero-bio{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:780px; line-height:1.55}
 
@@ -275,6 +285,8 @@ tr:last-child td{border-bottom:none}
     box-shadow:none !important; break-inside:avoid;
   }
   h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .name-input{color:#000 !important; background:transparent !important; border-bottom:1.5px solid #555 !important; width:100% !important}
+  .name-input::placeholder{color:transparent !important}
   .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
   .hero-sub,.hero-bio,.stat-lbl,.stat-sub,.entry-desc,td,th{color:#222 !important}
   th{background:#f3f3f3 !important}
@@ -286,7 +298,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "cleric-2", "buildIdx": 2, "classId": "cleric", "className": "Cleric", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=33", "sourceBook": "Player Core 1", "tradition": "Divine", "name": "Galdrik Thunder-Hammer", "level": 3, "role": "Defender", "subclass": "Warpriest (Torag — Holy)", "ancestry": "Dwarf (Forge)", "bg": "Blacksmith", "keyAttr": "Wis", "attrs": {"Str": "+3", "Dex": "+1", "Con": "+2", "Int": "+0", "Wis": "+4", "Cha": "-1"}, "attrNote": "9 boosts: Dwarf (+Con, +Wis, +Str, -Cha) + Blacksmith (+Str, +Con) + Class (+Wis) + 4 Free (+Wis, +Wis, +Str, +Dex).", "hp": "40 HP", "hpNum": 40, "hpFormula": "10 Dwarf + 3×(8 Cl. + 2 Con)", "ac": "21 (23)", "acFormula": "Half Plate (Lv 3 Armor Proficiency): 10 +5 arm. +1 Dex +5 T (+2 shield/stance)", "perc": "+9", "percRank": "T", "percFormula": "Wis +4 + T +5", "speed": "20 ft", "dc": "DC 19", "dcFormula": "10 + Wis +4 + T +5", "saves": {"Fort": {"val": "+9", "rank": "E"}, "Ref": {"val": "+6", "rank": "T"}, "Will": {"val": "+11", "rank": "E"}}, "savesNote": "Fort (Con +2 + E +7), Ref (Dex +1 + T +5), Will (Wis +4 + E +7)", "attacks": [{"name": "+1 Warhammer (Torag's Favored Weapon)", "bonus": "+9 (+4 / -1)", "traits": ["Shove", "Holy"], "dmg": "1d8+3 bludgeoning"}, {"name": "Bless / Rank 2 Heal (Font + Front-line Buffs)", "bonus": "Guaranteed / Support", "traits": ["Divine"], "dmg": "Bless (+1 status to attacks in 15-ft aura) & 4 free Rank 2 Heal slots"}], "skills": [{"name": "Athletics", "mod": "+10", "rank": "E", "item": 0}, {"name": "Crafting", "mod": "+5", "rank": "T", "item": 0}, {"name": "Religion", "mod": "+9", "rank": "T", "item": 0}, {"name": "Medicine", "mod": "+9", "rank": "T", "item": 0}], "feats": [{"label": "Shield Block", "url": "https://2e.aonprd.com/Search.aspx?q=Shield+Block"}, {"label": "Communal Healing", "url": "https://2e.aonprd.com/Search.aspx?q=Communal+Healing"}, {"label": "Armor Proficiency — Heavy (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Armor+Proficiency"}], "gear": "+1 Warhammer, Half Plate (+5 AC), Steel Shield (Hardness 5), 4 free Rank 2 Heal slots.", "why": "The <strong>Level 3 Warpriest</strong> spends his Level 3 General Feat on <strong>Heavy Armor Proficiency</strong> (AC 21 / <strong>23 shield raised</strong>!), anchors the front line with <em>Shield Block</em>, and fuels the party with <em>Bless</em> and 4 free Rank 2 <em>Heal</em> slots.", "turn": "<span class='pf-act'>[2]</span> <em>Bless</em> (+1 attack aura) or Rank 2 <em>Heal</em> → <span class='pf-act'>[1]</span> <em>Strike</em> (+9) or <em>Raise a Shield</em> (AC 23).", "sources": [{"label": "Class: Cleric", "url": "https://2e.aonprd.com/Classes.aspx?ID=33"}, {"label": "Subclass: Warpriest", "url": "https://2e.aonprd.com/Search.aspx?q=Warpriest"}, {"label": "Ancestry: Dwarf", "url": "https://2e.aonprd.com/Search.aspx?q=Dwarf"}], "bio": "Galdrik is a stout, soot-bearded Forge dwarf who looks more like a veteran siege-breaker than a priest, marching to war in heavy half plate with Torag's sacred warhammer resting over his shoulder. Trained equally at the anvil and the altar, he preaches that true faith is proven by standing immovable when the wall cracks—shielding comrades with solid steel and booming prayers of resilience.", "tactics": "Step straight onto the front line alongside the Fighter or Champion. Cast Bless [2] on Turn 1 (+1 status to all nearby allies' attacks) and Raise your Steel Shield (AC 23 via Lv 3 Heavy Armor Proficiency!). On subsequent turns, weave +9 Warhammer Strikes, Athletics Shoves/Trips (+10), and 2-action Rank 2 Heals (4 free Font slots!) while using Shield Block [R] to blunt enemy blows.", "strengths": "Plate-tier frontline AC (21 / 23 shield raised), Shield Block, solid 40 HP, 4 free Rank 2 Heals, and strong Athletics (+10) + Crafting (+5) utility.", "weaknesses": "20-ft Dwarven Speed and slightly slower late-game Spell DC progression than a Cloistered Cleric; Trained Reflex (+6) needs caution around fireballs.", "exploration": "Walk up front using Defend (shield pre-raised), repair dented shields with Crafting (+5), and patch wounds with Medicine (+9).", "progression": "Grab a Striking rune on your Warhammer at Level 4 and Channel Smite (Lv 4) to slam Font spell dice straight through melee Strikes!", "clsFr": "Prêtre", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "traditionFr": "Divine", "file": "04-pr-tre-galdrik-thunder-hammer.html", "optional": false, "resources": {"focus": 1, "r1": 3, "r2": 2, "extraLabel": "Font Divine (Heal/Harm Rang 2 gratuits)", "extraLabelEn": "Divine Font (Free Rank 2 Heal/Harm)", "extraCount": 4}};
+const B = {"id": "cleric-2", "buildIdx": 2, "classId": "cleric", "className": "Cleric", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=33", "sourceBook": "Player Core 1", "tradition": "Divine", "name": "Galdrik Thunder-Hammer", "level": 3, "role": "Defender", "subclass": "Warpriest (Torag — Holy)", "ancestry": "Dwarf (Forge)", "bg": "Blacksmith", "keyAttr": "Wis", "attrs": {"Str": "+3", "Dex": "+1", "Con": "+2", "Int": "+0", "Wis": "+4", "Cha": "-1"}, "attrNote": "9 boosts: Dwarf (+Con, +Wis, +Str, -Cha) + Blacksmith (+Str, +Con) + Class (+Wis) + 4 Free (+Wis, +Wis, +Str, +Dex).", "hp": "40 HP", "hpNum": 40, "hpFormula": "10 Dwarf + 3×(8 Cl. + 2 Con)", "ac": "21 (23)", "acFormula": "Half Plate (Lv 3 Armor Proficiency): 10 +5 arm. +1 Dex +5 T (+2 shield/stance)", "perc": "+9", "percRank": "T", "percFormula": "Wis +4 + T +5", "speed": "20 ft", "dc": "DC 19", "dcFormula": "10 + Wis +4 + T +5", "saves": {"Fort": {"val": "+9", "rank": "E"}, "Ref": {"val": "+6", "rank": "T"}, "Will": {"val": "+11", "rank": "E"}}, "savesNote": "Fort (Con +2 + E +7), Ref (Dex +1 + T +5), Will (Wis +4 + E +7)", "attacks": [{"name": "+1 Warhammer (Torag's Favored Weapon)", "bonus": "+9 (+4 / -1)", "traits": ["Shove", "Holy"], "dmg": "1d8+3 bludgeoning"}, {"name": "Bless / Rank 2 Heal (Font + Front-line Buffs)", "bonus": "Guaranteed / Support", "traits": ["Divine"], "dmg": "Bless (+1 status to attacks in 15-ft aura) & 4 free Rank 2 Heal slots"}], "skills": [{"name": "Athletics", "mod": "+10", "rank": "E", "item": 0}, {"name": "Crafting", "mod": "+5", "rank": "T", "item": 0}, {"name": "Religion", "mod": "+9", "rank": "T", "item": 0}, {"name": "Medicine", "mod": "+9", "rank": "T", "item": 0}], "feats": [{"label": "Shield Block", "url": "https://2e.aonprd.com/Search.aspx?q=Shield+Block"}, {"label": "Communal Healing", "url": "https://2e.aonprd.com/Search.aspx?q=Communal+Healing"}, {"label": "Armor Proficiency — Heavy (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Armor+Proficiency"}], "gear": "+1 Warhammer, Half Plate (+5 AC), Steel Shield (Hardness 5), 4 free Rank 2 Heal slots.", "why": "The <strong>Level 3 Warpriest</strong> spends his Level 3 General Feat on <strong>Heavy Armor Proficiency</strong> (AC 21 / <strong>23 shield raised</strong>!), anchors the front line with <em>Shield Block</em>, and fuels the party with <em>Bless</em> and 4 free Rank 2 <em>Heal</em> slots.", "turn": "<span class='pf-act'>[2]</span> <em>Bless</em> (+1 attack aura) or Rank 2 <em>Heal</em> → <span class='pf-act'>[1]</span> <em>Strike</em> (+9) or <em>Raise a Shield</em> (AC 23).", "sources": [{"label": "Class: Cleric", "url": "https://2e.aonprd.com/Classes.aspx?ID=33"}, {"label": "Subclass: Warpriest", "url": "https://2e.aonprd.com/Search.aspx?q=Warpriest"}, {"label": "Ancestry: Dwarf", "url": "https://2e.aonprd.com/Search.aspx?q=Dwarf"}], "bio": "Galdrik is a stout, soot-bearded Forge dwarf who looks more like a veteran siege-breaker than a priest, marching to war in heavy half plate with Torag's sacred warhammer resting over his shoulder. Trained equally at the anvil and the altar, he preaches that true faith is proven by standing immovable when the wall cracks—shielding comrades with solid steel and booming prayers of resilience.", "tactics": "Step straight onto the front line alongside the Fighter or Champion. Cast Bless [2] on Turn 1 (+1 status to all nearby allies' attacks) and Raise your Steel Shield (AC 23 via Lv 3 Heavy Armor Proficiency!). On subsequent turns, weave +9 Warhammer Strikes, Athletics Shoves/Trips (+10), and 2-action Rank 2 Heals (4 free Font slots!) while using Shield Block [R] to blunt enemy blows.", "strengths": "Plate-tier frontline AC (21 / 23 shield raised), Shield Block, solid 40 HP, 4 free Rank 2 Heals, and strong Athletics (+10) + Crafting (+5) utility.", "weaknesses": "20-ft Dwarven Speed and slightly slower late-game Spell DC progression than a Cloistered Cleric; Trained Reflex (+6) needs caution around fireballs.", "exploration": "Walk up front using Defend (shield pre-raised), repair dented shields with Crafting (+5), and patch wounds with Medicine (+9).", "progression": "Grab a Striking rune on your Warhammer at Level 4 and Channel Smite (Lv 4) to slam Font spell dice straight through melee Strikes!", "fr": {"acFormula": "Demi-plate (Maîtrise arm. Niv. 3) : 10 +5 arm. +1 Dex +5 Q (+2 bouclier/posture)", "ancestry": "Nain (Des forges)", "attacks": [{"dmg": "1d8+3 contondant", "name": "Marteau de guerre +1 (Arme de prédilection de Torag)"}, {"dmg": "Bénédiction (+1 de statut aux attaques dans une aura de 15 pi) et 4 emplacements gratuits de Guérison Rang 2", "name": "Bénédiction / Guérison Rang 2 (Source + Soutiens de première ligne)"}], "attrNote": "9 primes : Nain (+Con, +Sag, +For, -Cha) + Forgeron (+For, +Con) + Classe (+Sag) + 4 Libres (+Sag, +Sag, +For, +Dex).", "bg": "Forgeron", "bio": "Galdrik est un nain des Forges trapu à la barbe noircie de suie qui ressemble davantage à un vétéran des sièges qu'à un prêtre, marchant au combat en lourde demi-plate avec le marteau de guerre sacré de Torag reposant sur son épaule. Formé autant à l'enclume qu'à l'autel, il prêche que la vraie foi se prouve en restant inébranlable lorsque le mur se fissure, protégeant ses camarades par de l'acier massif et des prières retentissantes de résilience.", "dcFormula": "10 + Sag +4 + Q +5", "exploration": "Avancez en tête en utilisant Défendre (bouclier déjà levé), réparez les boucliers cabossés grâce à Artisanat (+5) et soignez les blessures avec Médecine (+9).", "gear": "Marteau de guerre +1, Demi-plate (+5 CA), Bouclier d'acier (Solidité 5), 4 emplacements gratuits de Guérison Rang 2.", "hpFormula": "10 Nain + 3×(8 Cl. + 2 Con)", "percFormula": "Sag +4 + Q +5", "progression": "Prenez une rune de Frappe sur votre Marteau de guerre au Niveau 4 ainsi que Canalisation destructrice (Niv. 4) pour injecter les dés de sorts de Source divine directement dans vos Frappes de mêlée !", "savesNote": "Vig (Con +2 + E +7), Réf (Dex +1 + Q +5), Vol (Sag +4 + E +7)", "spells": "", "strengths": "CA de première ligne digne du harnois (21 / 23 bouclier levé), Blocage au bouclier, 40 PV solides, 4 Guérisons Rang 2 gratuites et excellente utilité en Athlétisme (+10) et Artisanat (+5).", "subclass": "Prêtre guerrier (Torag — Sacré)", "tactics": "Placez-vous directement en première ligne aux côtés du Guerrier ou du Champion. Lancez Bénédiction [2] au Tour 1 (+1 de statut aux attaques de tous les alliés proches) et Levez votre Bouclier d'acier (CA 23 grâce à Maîtrise des armures lourdes au Niv. 3 !). Aux tours suivants, alternez Frappes au Marteau de guerre (+9), Pousser/Croc-en-jambe en Athlétisme (+10) et Guérisons Rang 2 à 2 actions (4 emplacements gratuits de Source divine !) tout en utilisant Blocage au bouclier [R] pour amortir les coups ennemis.", "turn": "<span class='pf-act'>[2]</span> <em>Bénédiction</em> (aura +1 attaque) ou <em>Guérison</em> Rang 2 → <span class='pf-act'>[1]</span> <em>Frappe</em> (+9) ou <em>Lever son bouclier</em> (CA 23).", "weaknesses": "Vitesse naine de 20 pi et progression du DD de sort légèrement plus lente à haut niveau qu'un Prêtre cloîtré ; Réflexes Qualifié (+6) demande de la prudence face aux boules de feu.", "why": "Le <strong>Prêtre guerrier de niveau 3</strong> investit son Don général de Niveau 3 dans la <strong>Maîtrise des armures lourdes</strong> (CA 21 / <strong>23 bouclier levé</strong> !), ancre la première ligne grâce à <em>Blocage au bouclier</em> et soutient le groupe avec <em>Bénédiction</em> et 4 emplacements gratuits de <em>Guérison</em> Rang 2."}, "clsFr": "Prêtre", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "traditionFr": "Divine", "file": "04-pr-tre-galdrik-thunder-hammer.html", "optional": false, "resources": {"focus": 1, "r1": 3, "r2": 2, "extraLabel": "Font Divine (Heal/Harm Rang 2 gratuits)", "extraLabelEn": "Divine Font (Free Rank 2 Heal/Harm)", "extraCount": 4}};
 const PARTY = {"num": 3, "slug": "groupe-03-frontiere", "title": "Les Aventuriers de la Frontière", "titleEn": "The Frontier Adventurers", "difficulty": "facile", "diffLabel": "🟢 Facile", "diffLabelEn": "🟢 Easy", "sizeLabel": "5 joueurs", "sizeLabelEn": "5 players", "synergy": "Double mêlée qui offre Pris par surprise (Off-Guard) au Roublard en permanence, avec double filet de sécurité en soins (Prêtre + Ensorceleur Primal).", "synergyEn": "Dual front-liners provide constant Off-Guard flanking for the Rogue, backed by a double healing safety net (Cleric + Primal Sorcerer).", "members": [{"id": "barbarian-2", "name": "Brynja Bear-Fist", "shortName": "Brynja", "clsFr": "Barbare", "clsEn": "Barbarian", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "53 HP", "ac": "20 (22)", "file": "01-barbare-brynja-bear-fist.html", "optional": false}, {"id": "ranger-1", "name": "Faelan Twin-Blade", "shortName": "Faelan", "clsFr": "Rôdeur", "clsEn": "Ranger", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "44 HP", "ac": "20", "file": "02-r-deur-faelan-twin-blade.html", "optional": false}, {"id": "rogue-1", "name": "Kael Shadow-Thread", "shortName": "Kael", "clsFr": "Roublard", "clsEn": "Rogue", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "38 HP", "ac": "20", "file": "03-roublard-kael-shadow-thread.html", "optional": false}, {"id": "cleric-2", "name": "Galdrik Thunder-Hammer", "shortName": "Galdrik", "clsFr": "Prêtre", "clsEn": "Cleric", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "40 HP", "ac": "21 (23)", "file": "04-pr-tre-galdrik-thunder-hammer.html", "optional": false}, {"id": "sorcerer-1", "name": "Pyra Live-Cinder", "shortName": "Pyra", "clsFr": "Ensorceleur", "clsEn": "Sorcerer", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "33 HP", "ac": "18", "file": "05-ensorceleur-pyra-live-cinder.html", "optional": false}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
 const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
@@ -455,7 +467,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -504,20 +516,47 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
   }
 
+  const BF = (k) => L((B.fr && B.fr[k]) || B[k] || "", B[k] || "");
+  const TRAIT_FR = {
+    "Agile":"Agile","Finesse":"Finesse","Sweep":"Balayage","Reach":"Allonge","Deadly":"Mortelle",
+    "Fatal":"Fatale","Propulsive":"Propulsive","Thrown":"Lancer","Unarmed":"Mains nues",
+    "Forceful":"Puissante","Parry":"Parade","Shove":"Bousculade","Trip":"Croc-en-jambe",
+    "Versatile":"Polyvalente","Backstabber":"Fourbe","Two-Hand":"Deux mains","Alchemical":"Alchimique",
+    "Fire":"Feu","Splash":"Éclaboussure","Reload":"Rechargement","Volley":"Salve","Disarm":"Désarmer",
+    "Grapple":"Empoignade","Nonlethal":"Non létal","Ranged":"À distance","Spell":"Sort","Cantrip":"Tour de magie",
+    "Focus":"Focalisé","Arcane":"Arcanique","Divine":"Divine","Occult":"Occulte","Primal":"Primale",
+    "Mental":"Mental","Sonic":"Son","Cold":"Froid","Electricity":"Électricité","Acid":"Acide",
+    "Vitality":"Vitalité","Void":"Vide","Spirit":"Esprit","Healing":"Guérison","Concussive":"Percutant",
+    "Twin":"Jumelée","Combination":"Combinée","Modular":"Modulaire","Tethered":"Attachée",
+    "+1 Rune":"Rune +1"
+  };
+  function trTrait(t) {
+    if (isEn()) return t;
+    if (TRAIT_FR[t]) return TRAIT_FR[t];
+    const parts = String(t).split(" ");
+    if (parts.length > 1 && TRAIT_FR[parts[0]]) return TRAIT_FR[parts[0]] + " " + parts.slice(1).join(" ").replace(/\bft\b/g, "pi");
+    return String(t).replace(/\bft\b/g, "pi");
+  }
+
   function renderCombatTab() {
     const en = isEn();
     const AB = en ? AB_EN : AB_FR;
     const RK = en ? RK_EN : RK_FR;
 
-    const atkRows = (B.attacks || []).map(a => `
+    const atkRows = (B.attacks || []).map((a, idx) => {
+      const frAtk = (B.fr && Array.isArray(B.fr.attacks) && B.fr.attacks[idx]) ? B.fr.attacks[idx] : null;
+      const aName = L((frAtk && frAtk.name) || a.name, a.name);
+      const aDmg = L((frAtk && frAtk.dmg) || a.dmg, a.dmg);
+      return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
+          <div style="font-weight:700;color:var(--ink-strong)">${esc(aName)}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(trTrait(t))}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
-        <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
-      </tr>`).join("");
+        <td style="font-size:13px;color:var(--ink-soft)">${esc(aDmg)}</td>
+      </tr>`;
+    }).join("");
 
     const saveOrder = [
       ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
@@ -547,7 +586,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
-          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
+          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("attrNote"))}</div>` : ""}
         </div>
 
         <div class="card">
@@ -563,18 +602,18 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 </div>`;
             }).join("")}
           </div>
-          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.savesNote)}</div>` : ""}
+          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("savesNote"))}</div>` : ""}
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
-          <p class="entry-desc">${esc(B.strengths || "")}</p>
+          <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
-          <p class="entry-desc">${esc(B.weaknesses || "")}</p>
+          <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
   }
@@ -620,7 +659,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(BF("exploration"))}</div>` : ""}
       </div>`;
   }
 
@@ -642,13 +681,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
       <div class="card">
         <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
-          <p class="entry-desc">${esc(B.progression || "")}</p>
+          <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
@@ -761,15 +800,15 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
           <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
-        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
+        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${BF("turn")}</div>
         <div class="grid-2">
           <div class="entry-card">
             <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
-            <p class="entry-desc">${esc(B.tactics || "")}</p>
+            <p class="entry-desc">${esc(BF("tactics"))}</p>
           </div>
           <div class="entry-card">
             <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
-            <p class="entry-desc">${B.why || ""}</p>
+            <p class="entry-desc">${BF("why")}</p>
           </div>
         </div>
       </div>`;
@@ -787,10 +826,12 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
     const res = B.resources || {};
     const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const customName = String(val("customName", "") || "");
+    const displayName = customName.trim() || B.clsFr;
 
     document.title = en
-      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
-      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+      ? `${customName.trim() || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
       { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
@@ -841,16 +882,20 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <div>
               <div class="badge-row">
                 <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
-                <span class="pill pill-gold">${esc(B.subclass)}</span>
+                <span class="pill pill-gold">${esc(BF("subclass"))}</span>
                 <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
                 <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
                 ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
-              <h1>${esc(B.name)}</h1>
+              <div class="name-row">
+                <input type="text" id="charNameInput" class="name-input" data-k="customName" value="${esc(customName)}" placeholder="${L("Nom du personnage… (ou clique sur 🎲)", "Character name… (or click 🎲)")}" aria-label="${L("Nom du personnage", "Character name")}">
+                <button type="button" class="btn btn-xs btn-gold no-print" id="genNameBtn" title="${L("Générer un nom adapté à l'ascendance", "Generate an ancestry-matched name")}">🎲 ${L("Générer un nom", "Generate Name")}</button>
+                ${customName ? `<button type="button" class="btn btn-xs no-print" id="clearNameBtn" title="${L("Effacer le nom", "Clear name")}">✕</button>` : ""}
+              </div>
               <p class="hero-sub">${en
-                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
-                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
-              <p class="hero-bio">${esc(B.bio || "")}</p>
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Preset: ${esc(B.name)}</span>`
+                : `Ascendance : <strong>${esc(BF("ancestry"))}</strong> • Historique : <strong>${esc(BF("bg"))}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Modèle : ${esc(B.name)}</span>`}</p>
+              <p class="hero-bio">${esc(BF("bio"))}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
@@ -886,13 +931,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <div class="stat-card span-2">
             <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
-            <div class="stat-sub">${esc(B.acFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("acFormula"))}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
             <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
-            <div class="stat-sub">${esc(B.percFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("percFormula"))}</div>
           </div>
 
           <div class="stat-card span-2">
@@ -1024,12 +1069,85 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
       });
     }
 
+    function pickRandomName(ancStr, isEn, prev) {
+      const a = String(ancStr || "").toLowerCase();
+      const pools = {
+        dwarf: {
+          first: ["Borin","Helga","Torvald","Brynja","Dain","Krag","Astrid","Thorek","Runa","Galdrik","Hilda","Bram"],
+          lastFr: ["Marteau-Gris","Barbe-d'Acier","Cœur-de-Fer","Brise-Roc","Forge-Foudre","Écu-de-Pierre","Hache-Forte"],
+          lastEn: ["Grayhammer","Steelbeard","Ironheart","Rockbreaker","Stormforge","Stoneshield","Strongaxe"]
+        },
+        elf: {
+          first: ["Aelindra","Thalor","Sylvaris","Elenwe","Caelum","Lyra","Faelan","Soren","Vespera","Lirien","Orym","Nyx"],
+          lastFr: ["Chant-Lune","Vent-d'Or","Feuille-d'Argent","Étoile-Pâle","Brume-Claire","Flèche-Aube","Sève-Vive"],
+          lastEn: ["Moonsong","Goldwind","Silverleaf","Palestar","Clearmist","Dawnarrow","Brightbough"]
+        },
+        goblin: {
+          first: ["Krik","Zog","Snark","Brik","Vex","Rik","Taz","Grib","Mek","Skrit","Pika","Flix"],
+          lastFr: ["Croque-Fer","Pique-Braise","Brise-Dent","Saute-Cendre","Crache-Éclair","Mord-Botte"],
+          lastEn: ["Ironbite","Emberpoke","Toothsnap","Ashhopper","Sparkspit","Bootchewer"]
+        },
+        gnome: {
+          first: ["Pippi","Balthazar","Tinker","Nissa","Orlo","Zook","Mireille","Wren","Fizz","Cora","Albin"],
+          lastFr: ["Éclat-Vif","Rouage-d'Or","Double-Verre","Brille-Mousse","Plume-Folle","Étincelle"],
+          lastEn: ["Brightspark","Goldgear","Twinglass","Mossgleam","Wildquill","Copperwink"]
+        },
+        halfling: {
+          first: ["Milo","Rosie","Pippin","Cora","Toby","Lyla","Bram","Esteban","Nora","Fenn","Dorian"],
+          lastFr: ["Pied-Léger","Bonne-Route","Doux-Foyer","Vive-Lame","Trèfle-Vert","Cœur-Gai"],
+          lastEn: ["Lightfoot","Goodroad","Warmhearth","Quickblade","Greenclover","Merryheart"]
+        },
+        orc: {
+          first: ["Rorek","Ursa","Kragor","Talia","Grom","Zara","Tarik","Valko","Bryn","Malcor","Kael"],
+          lastFr: ["Croc-d'Acier","Poing-d'Ours","Brise-Chaîne","Lame-Rouge","Sang-Vif","Garde-Cendre"],
+          lastEn: ["Steelfang","Bearfist","Chainbreaker","Redblade","Wildblood","Ashguard"]
+        },
+        human: {
+          first: ["Aldous","Clara","Seraphina","Dorian","Isolde","Silas","Solène","Valéria","Yuna","Morwenna","Théo","Alastor","Cassian","Léon","Mélusine","Gaspard"],
+          lastFr: ["Valmont","du Levant","de Rocheclaire","Cœur-de-Braise","Vance","Delacroix","Noire-Étoile","de Clairbois","Faucon-Gris","Lame-d'Aube"],
+          lastEn: ["Valmont","Dawnblade","Blackstar","Emberheart","Vance","Greystone","Ashford","Ravencrest","Sunward","Thornwood"]
+        }
+      };
+      const key = a.includes("dwarf") ? "dwarf"
+        : a.includes("elf") ? "elf"
+        : a.includes("goblin") ? "goblin"
+        : a.includes("gnome") ? "gnome"
+        : a.includes("halfling") ? "halfling"
+        : a.includes("orc") ? "orc"
+        : "human";
+      const p = pools[key];
+      const lasts = isEn ? p.lastEn : p.lastFr;
+      for (let i = 0; i < 8; i++) {
+        const candidate = p.first[Math.floor(Math.random() * p.first.length)] + " " + lasts[Math.floor(Math.random() * lasts.length)];
+        if (candidate !== prev) return candidate;
+      }
+      return p.first[0] + " " + lasts[0];
+    }
+
+    const genNameBtn = document.getElementById("genNameBtn");
+    if (genNameBtn) genNameBtn.addEventListener("click", () => {
+      S.customName = pickRandomName(B.ancestry, getLang() === "en", val("customName", ""));
+      save(); render();
+    });
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    if (clearNameBtn) clearNameBtn.addEventListener("click", () => {
+      S.customName = "";
+      save(); render();
+    });
+
     document.querySelectorAll("[data-k]").forEach(el => {
       const evt = (el.type === "checkbox") ? "change" : "input";
       el.addEventListener(evt, e => {
         const k = e.target.getAttribute("data-k");
         S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
         save();
+        if (k === "customName") {
+          const nm = String(S.customName || "").trim();
+          const isEn = getLang() === "en";
+          document.title = isEn
+            ? `${nm || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+            : `${nm || B.clsFr} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+        }
         if (k === "hp") {
           const cur = Number(val("hp", hpMax));
           const bar = document.querySelector(".hp-bar");

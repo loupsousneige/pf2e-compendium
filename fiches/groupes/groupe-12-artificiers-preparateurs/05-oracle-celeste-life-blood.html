@@ -114,6 +114,16 @@ h1{
   margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
   font-size:clamp(1.6rem,3.3vw,2.2rem); font-weight:800; color:var(--ink-strong);
 }
+.name-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 4px}
+.name-input{
+  font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.45rem,3vw,2.05rem); font-weight:800; color:var(--ink-strong);
+  background:transparent; border:none; border-bottom:2px dashed var(--gold-border);
+  border-radius:4px 4px 0 0; padding:2px 8px 2px 0; min-width:210px; width:min(100%, 420px);
+  transition:.15s;
+}
+.name-input::placeholder{color:var(--mute); opacity:.72; font-weight:600; font-size:clamp(1rem,2vw,1.28rem)}
+.name-input:focus{outline:none; border-bottom-style:solid; border-bottom-color:var(--gold); background:var(--card-alt); padding-left:6px}
 .hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
 .hero-bio{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:780px; line-height:1.55}
 
@@ -275,6 +285,8 @@ tr:last-child td{border-bottom:none}
     box-shadow:none !important; break-inside:avoid;
   }
   h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .name-input{color:#000 !important; background:transparent !important; border-bottom:1.5px solid #555 !important; width:100% !important}
+  .name-input::placeholder{color:transparent !important}
   .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
   .hero-sub,.hero-bio,.stat-lbl,.stat-sub,.entry-desc,td,th{color:#222 !important}
   th{background:#f3f3f3 !important}
@@ -286,7 +298,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "oracle-3", "buildIdx": 3, "classId": "oracle", "className": "Oracle", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=61", "sourceBook": "Player Core 2", "tradition": "Divine", "name": "Celeste Life-Blood", "level": 3, "role": "Support", "subclass": "Life Mystery (10 HP/level!)", "ancestry": "Gnome (Fey-Touched)", "bg": "Field Medic", "keyAttr": "Cha", "attrs": {"Str": "-1", "Dex": "+2", "Con": "+3", "Int": "+0", "Wis": "+1", "Cha": "+4"}, "attrNote": "9 boosts: Gnome (+Con, +Cha, +Wis, -Str) + Field Medic (+Con, +Cha) + Class (+Cha) + 4 Free (+Cha, +Dex, +Dex, +Con).", "hp": "47 HP", "hpNum": 47, "hpFormula": "8 Gnome + 3×(10 Cl. + 3 Con)", "ac": "18 (20)", "acFormula": "Leather Armor: 10 +1 arm. +2 Dex +5 T (+2 shield/stance)", "perc": "+6", "percRank": "T", "percFormula": "Wis +1 + T +5", "speed": "25 ft", "dc": "DC 19", "dcFormula": "10 + Cha +4 + T +5", "saves": {"Fort": {"val": "+8", "rank": "T"}, "Ref": {"val": "+7", "rank": "T"}, "Will": {"val": "+8", "rank": "E"}}, "savesNote": "Fort (Con +3 + T +5), Ref (Dex +2 + T +5), Will (Wis +1 + E +7)", "attacks": [{"name": "Life Link (Rank 2 Focus Spell)", "bonus": "Guaranteed / Support", "traits": ["Focus", "Healing"], "dmg": "Links an ally: automatically redirects 3 damage/round from ally to Celeste (47 HP!)"}, {"name": "Rank 2 Heal (d12 Dice!)", "bonus": "DC 19", "traits": ["Divine", "Healing"], "dmg": "2d12+16 HP (average 29 HP!) in [2] thanks to Life Mystery!"}], "skills": [{"name": "Medicine", "mod": "+9", "rank": "E", "item": 1}, {"name": "Diplomacy", "mod": "+9", "rank": "T", "item": 0}, {"name": "Religion", "mod": "+6", "rank": "T", "item": 0}, {"name": "Intimidation", "mod": "+9", "rank": "T", "item": 0}], "feats": [{"label": "Life Link", "url": "https://2e.aonprd.com/Search.aspx?q=Life+Link"}, {"label": "Nudge the Scales (Cursebound)", "url": "https://2e.aonprd.com/Search.aspx?q=Nudge+the+Scales"}, {"label": "Shield Block (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Shield+Block"}], "gear": "47 HP (10 HP/level from Life Mystery!), 4 Rank 2 slots (Signature d12 Heal!), Wooden Shield.", "why": "The <strong>Level 3 Life Oracle</strong> boasts <strong>47 HP</strong> (matching a Fighter!), casts <em>Heal</em> with <strong>d12 dice</strong> (4× at Rank 2!), and uses <em>Nudge the Scales</em> <span class='pf-act'>[1]</span> (Cursebound emergency heal for <code>6 HP</code> at 30 ft to rescue a downed ally).", "turn": "<span class='pf-act'>[1]</span> <em>Life Link</em> on the Wizard → <span class='pf-act'>[1]</span> <em>Nudge the Scales</em> (+6 emergency HP) → <span class='pf-act'>[1]</span> <em>Raise a Shield</em> (AC 20).", "sources": [{"label": "Class: Oracle", "url": "https://2e.aonprd.com/Classes.aspx?ID=61"}, {"label": "Subclass: Life Mystery", "url": "https://2e.aonprd.com/Search.aspx?q=Life+Mystery"}, {"label": "Ancestry: Gnome", "url": "https://2e.aonprd.com/Search.aspx?q=Gnome"}], "bio": "Celeste is an incandescently cheerful Fey-Touched gnome field medic whose cheeks flush bright rose whenever she channels raw life force, bearing a lightweight wooden shield and healer's bandages. Blessed—and burdened—by an overflowing wellspring of vitality that gives her the toughness of a frontline knight, she literally absorbs her companions' pain onto herself before sealing their wounds with radiant d12 magic.", "tactics": "Link your most fragile ally (Wizard, Psychic, or Rogue) with Life Link [1] so 3 damage per round transfers safely onto your massive 47 HP pool! Keep Nudge the Scales [1] (Cursebound) ready as a 1-action 30-ft emergency revive for downed allies, and drop 2d12+16 Rank 2 Heals (4 slots/day!) whenever major damage lands—finishing turns with Raise a Shield (AC 20).", "strengths": "Fighter-tier 47 HP (10 HP/level from Life Mystery!), biggest Heal dice in PF2e (d12s across 4 Rank 2 slots!), Shield Block, and Expert Medicine (+9).", "weaknesses": "Advancing your Life Curse reduces magical healing received by Celeste herself—rely on non-magical Battle Medicine/Treat Wounds or potions to top off your own HP!", "exploration": "Perform Treat Wounds (+9) while Refocusing every 10 minutes to reset Cursebound and Life Link, and support social scenes via Diplomacy (+9).", "progression": "Grab Battle Medicine, Continual Recovery, and a Staff of Healing at Level 4 to maximize both magical and non-magical recovery.", "clsFr": "Oracle", "roleFr": "Soutien / Soins", "roleEn": "Support / Healing", "traditionFr": "Divine", "file": "05-oracle-celeste-life-blood.html", "optional": false, "resources": {"focus": 1, "r1": 4, "r2": 3}};
+const B = {"id": "oracle-3", "buildIdx": 3, "classId": "oracle", "className": "Oracle", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=61", "sourceBook": "Player Core 2", "tradition": "Divine", "name": "Celeste Life-Blood", "level": 3, "role": "Support", "subclass": "Life Mystery (10 HP/level!)", "ancestry": "Gnome (Fey-Touched)", "bg": "Field Medic", "keyAttr": "Cha", "attrs": {"Str": "-1", "Dex": "+2", "Con": "+3", "Int": "+0", "Wis": "+1", "Cha": "+4"}, "attrNote": "9 boosts: Gnome (+Con, +Cha, +Wis, -Str) + Field Medic (+Con, +Cha) + Class (+Cha) + 4 Free (+Cha, +Dex, +Dex, +Con).", "hp": "47 HP", "hpNum": 47, "hpFormula": "8 Gnome + 3×(10 Cl. + 3 Con)", "ac": "18 (20)", "acFormula": "Leather Armor: 10 +1 arm. +2 Dex +5 T (+2 shield/stance)", "perc": "+6", "percRank": "T", "percFormula": "Wis +1 + T +5", "speed": "25 ft", "dc": "DC 19", "dcFormula": "10 + Cha +4 + T +5", "saves": {"Fort": {"val": "+8", "rank": "T"}, "Ref": {"val": "+7", "rank": "T"}, "Will": {"val": "+8", "rank": "E"}}, "savesNote": "Fort (Con +3 + T +5), Ref (Dex +2 + T +5), Will (Wis +1 + E +7)", "attacks": [{"name": "Life Link (Rank 2 Focus Spell)", "bonus": "Guaranteed / Support", "traits": ["Focus", "Healing"], "dmg": "Links an ally: automatically redirects 3 damage/round from ally to Celeste (47 HP!)"}, {"name": "Rank 2 Heal (d12 Dice!)", "bonus": "DC 19", "traits": ["Divine", "Healing"], "dmg": "2d12+16 HP (average 29 HP!) in [2] thanks to Life Mystery!"}], "skills": [{"name": "Medicine", "mod": "+9", "rank": "E", "item": 1}, {"name": "Diplomacy", "mod": "+9", "rank": "T", "item": 0}, {"name": "Religion", "mod": "+6", "rank": "T", "item": 0}, {"name": "Intimidation", "mod": "+9", "rank": "T", "item": 0}], "feats": [{"label": "Life Link", "url": "https://2e.aonprd.com/Search.aspx?q=Life+Link"}, {"label": "Nudge the Scales (Cursebound)", "url": "https://2e.aonprd.com/Search.aspx?q=Nudge+the+Scales"}, {"label": "Shield Block (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Shield+Block"}], "gear": "47 HP (10 HP/level from Life Mystery!), 4 Rank 2 slots (Signature d12 Heal!), Wooden Shield.", "why": "The <strong>Level 3 Life Oracle</strong> boasts <strong>47 HP</strong> (matching a Fighter!), casts <em>Heal</em> with <strong>d12 dice</strong> (4× at Rank 2!), and uses <em>Nudge the Scales</em> <span class='pf-act'>[1]</span> (Cursebound emergency heal for <code>6 HP</code> at 30 ft to rescue a downed ally).", "turn": "<span class='pf-act'>[1]</span> <em>Life Link</em> on the Wizard → <span class='pf-act'>[1]</span> <em>Nudge the Scales</em> (+6 emergency HP) → <span class='pf-act'>[1]</span> <em>Raise a Shield</em> (AC 20).", "sources": [{"label": "Class: Oracle", "url": "https://2e.aonprd.com/Classes.aspx?ID=61"}, {"label": "Subclass: Life Mystery", "url": "https://2e.aonprd.com/Search.aspx?q=Life+Mystery"}, {"label": "Ancestry: Gnome", "url": "https://2e.aonprd.com/Search.aspx?q=Gnome"}], "bio": "Celeste is an incandescently cheerful Fey-Touched gnome field medic whose cheeks flush bright rose whenever she channels raw life force, bearing a lightweight wooden shield and healer's bandages. Blessed—and burdened—by an overflowing wellspring of vitality that gives her the toughness of a frontline knight, she literally absorbs her companions' pain onto herself before sealing their wounds with radiant d12 magic.", "tactics": "Link your most fragile ally (Wizard, Psychic, or Rogue) with Life Link [1] so 3 damage per round transfers safely onto your massive 47 HP pool! Keep Nudge the Scales [1] (Cursebound) ready as a 1-action 30-ft emergency revive for downed allies, and drop 2d12+16 Rank 2 Heals (4 slots/day!) whenever major damage lands—finishing turns with Raise a Shield (AC 20).", "strengths": "Fighter-tier 47 HP (10 HP/level from Life Mystery!), biggest Heal dice in PF2e (d12s across 4 Rank 2 slots!), Shield Block, and Expert Medicine (+9).", "weaknesses": "Advancing your Life Curse reduces magical healing received by Celeste herself—rely on non-magical Battle Medicine/Treat Wounds or potions to top off your own HP!", "exploration": "Perform Treat Wounds (+9) while Refocusing every 10 minutes to reset Cursebound and Life Link, and support social scenes via Diplomacy (+9).", "progression": "Grab Battle Medicine, Continual Recovery, and a Staff of Healing at Level 4 to maximize both magical and non-magical recovery.", "fr": {"acFormula": "Armure de cuir : 10 +1 arm. +2 Dex +5 Q (+2 bouclier/posture)", "ancestry": "Gnome (Touché par les fées)", "attacks": [{"dmg": "Lie un allié : redirige automatiquement 3 dégâts/round de l'allié vers Céleste (47 PV !)", "name": "Lien de vie (Sort focalisé de rang 2)"}, {"dmg": "2d12+16 PV (moyenne 29 PV !) en [2] grâce au Mystère de la vie !", "name": "Guérison rang 2 (Dés d12 !)"}], "attrNote": "9 primes : Gnome (+Con, +Cha, +Sag, -For) + Médecin de terrain (+Con, +Cha) + Classe (+Cha) + 4 libres (+Cha, +Dex, +Dex, +Con).", "bg": "Médecin de terrain", "bio": "Céleste est une médecin de terrain gnome touchée par les fées à la bonne humeur rayonnante, dont les joues s'empourprent dès qu'elle canalise la force vitale brute, portant un léger bouclier de bois et des bandages de guérisseuse. Bénie — et accablée — par une source débordante de vitalité qui lui donne la robustesse d'un chevalier de première ligne, elle absorbe littéralement la douleur de ses compagnons avant de refermer leurs plaies par une magie radieuse à d12.", "dcFormula": "10 + Cha +4 + Q +5", "exploration": "Utilisez Soigner les blessures (+9) tout en vous Refocalisant toutes les 10 minutes pour réinitialiser la malédiction et Lien de vie, et soutenez les scènes sociales via Diplomatie (+9).", "gear": "47 PV (10 PV/niveau grâce au Mystère de la vie !), 4 emplacements rang 2 (Guérison signature en d12 !), Bouclier de bois.", "hpFormula": "8 Gnome + 3×(10 Cl. + 3 Con)", "percFormula": "Sag +1 + Q +5", "progression": "Prenez Médecine de combat, Récupération continue et un Bâton de guérison au niveau 4 pour maximiser la récupération magique et non magique.", "savesNote": "Vig (Con +3 + Q +5), Réf (Dex +2 + Q +5), Vol (Sag +1 + E +7)", "spells": "", "strengths": "47 PV dignes d'un Guerrier (10 PV/niveau grâce au Mystère de la vie !), plus gros dés de Guérison de PF2e (des d12 sur 4 emplacements de rang 2 !), Blocage au bouclier et Médecine Expert (+9).", "subclass": "Mystère de la vie (10 PV/niveau !)", "tactics": "Liez votre allié le plus fragile (Magicien, Psychiste ou Roublard) avec Lien de vie [1] afin que 3 dégâts par round soient transférés sans danger sur votre immense réserve de 47 PV ! Gardez Faire pencher la balance [1] (Malédiction) prêt comme réanimation d'urgence en 1 action à 30 pi pour les alliés à terre, et lâchez des Guérisons de rang 2 à 2d12+16 (4 emplacements/jour !) dès qu'un gros coup tombe — en finissant vos tours par Lever son bouclier (CA 20).", "turn": "<span class='pf-act'>[1]</span> <em>Lien de vie</em> sur le Magicien → <span class='pf-act'>[1]</span> <em>Faire pencher la balance</em> (+6 PV d'urgence) → <span class='pf-act'>[1]</span> <em>Lever son bouclier</em> (CA 20).", "weaknesses": "Faire progresser sa Malédiction de la vie réduit les soins magiques reçus par Céleste elle-même — appuyez-vous sur Médecine de combat/Soigner les blessures non magiques ou des potions pour remonter vos propres PV !", "why": "L'<strong>Oracle de la vie de niveau 3</strong> affiche <strong>47 PV</strong> (autant qu'un Guerrier !), lance <em>Guérison</em> avec des <strong>dés d12</strong> (4× au rang 2 !) et utilise <em>Faire pencher la balance</em> <span class='pf-act'>[1]</span> (soin d'urgence de Malédiction pour <code>6 PV</code> à 30 pi afin de relever un allié tombé)."}, "clsFr": "Oracle", "roleFr": "Soutien / Soins", "roleEn": "Support / Healing", "traditionFr": "Divine", "file": "05-oracle-celeste-life-blood.html", "optional": false, "resources": {"focus": 1, "r1": 4, "r2": 3}};
 const PARTY = {"num": 12, "slug": "groupe-12-artificiers-preparateurs", "title": "L'Escouade d'Artificiers & Préparateurs", "titleEn": "The Artificers & Planners Squad", "difficulty": "difficile", "diffLabel": "🔴 Difficile", "diffLabelEn": "🔴 Hard", "sizeLabel": "5 joueurs", "sizeLabelEn": "5 players", "synergy": "Préparation matinale chirurgicale : mutagènes, substitution de sorts, médecine légale, Ikons divins de l'Exemplar et malédiction de l'Oracle de Vie.", "synergyEn": "Surgical daily preparation: mutagens, Spell Substitution, forensic medicine, Exemplar divine Ikons, and Life Oracle curse management.", "members": [{"id": "alchemist-3", "name": "Malcor Sweet-Venom", "shortName": "Malcor", "clsFr": "Alchimiste", "clsEn": "Alchemist", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "45 HP", "ac": "20", "file": "01-alchimiste-malcor-sweet-venom.html", "optional": false}, {"id": "wizard-2", "name": "Aldous the Prepared", "shortName": "Aldous", "clsFr": "Magicien", "clsEn": "Wizard", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "35 HP", "ac": "18", "file": "02-magicien-aldous-the-prepared.html", "optional": false}, {"id": "investigator-2", "name": "Dr. Clara Scalpel", "shortName": "Dr. Clara", "clsFr": "Enquêteur", "clsEn": "Investigator", "roleFr": "Soutien / Soins", "roleEn": "Support / Healing", "hp": "36 HP", "ac": "19", "file": "03-enqu-teur-dr-clara-scalpel.html", "optional": false}, {"id": "exemplar-2", "name": "Valeria the Invincible", "shortName": "Valeria", "clsFr": "Exemplar", "clsEn": "Exemplar", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "49 HP", "ac": "20 (22)", "file": "04-exemplar-valeria-the-invincible.html", "optional": false}, {"id": "oracle-3", "name": "Celeste Life-Blood", "shortName": "Celeste", "clsFr": "Oracle", "clsEn": "Oracle", "roleFr": "Soutien / Soins", "roleEn": "Support / Healing", "hp": "47 HP", "ac": "18 (20)", "file": "05-oracle-celeste-life-blood.html", "optional": false}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
 const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
@@ -455,7 +467,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -504,20 +516,47 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
   }
 
+  const BF = (k) => L((B.fr && B.fr[k]) || B[k] || "", B[k] || "");
+  const TRAIT_FR = {
+    "Agile":"Agile","Finesse":"Finesse","Sweep":"Balayage","Reach":"Allonge","Deadly":"Mortelle",
+    "Fatal":"Fatale","Propulsive":"Propulsive","Thrown":"Lancer","Unarmed":"Mains nues",
+    "Forceful":"Puissante","Parry":"Parade","Shove":"Bousculade","Trip":"Croc-en-jambe",
+    "Versatile":"Polyvalente","Backstabber":"Fourbe","Two-Hand":"Deux mains","Alchemical":"Alchimique",
+    "Fire":"Feu","Splash":"Éclaboussure","Reload":"Rechargement","Volley":"Salve","Disarm":"Désarmer",
+    "Grapple":"Empoignade","Nonlethal":"Non létal","Ranged":"À distance","Spell":"Sort","Cantrip":"Tour de magie",
+    "Focus":"Focalisé","Arcane":"Arcanique","Divine":"Divine","Occult":"Occulte","Primal":"Primale",
+    "Mental":"Mental","Sonic":"Son","Cold":"Froid","Electricity":"Électricité","Acid":"Acide",
+    "Vitality":"Vitalité","Void":"Vide","Spirit":"Esprit","Healing":"Guérison","Concussive":"Percutant",
+    "Twin":"Jumelée","Combination":"Combinée","Modular":"Modulaire","Tethered":"Attachée",
+    "+1 Rune":"Rune +1"
+  };
+  function trTrait(t) {
+    if (isEn()) return t;
+    if (TRAIT_FR[t]) return TRAIT_FR[t];
+    const parts = String(t).split(" ");
+    if (parts.length > 1 && TRAIT_FR[parts[0]]) return TRAIT_FR[parts[0]] + " " + parts.slice(1).join(" ").replace(/\bft\b/g, "pi");
+    return String(t).replace(/\bft\b/g, "pi");
+  }
+
   function renderCombatTab() {
     const en = isEn();
     const AB = en ? AB_EN : AB_FR;
     const RK = en ? RK_EN : RK_FR;
 
-    const atkRows = (B.attacks || []).map(a => `
+    const atkRows = (B.attacks || []).map((a, idx) => {
+      const frAtk = (B.fr && Array.isArray(B.fr.attacks) && B.fr.attacks[idx]) ? B.fr.attacks[idx] : null;
+      const aName = L((frAtk && frAtk.name) || a.name, a.name);
+      const aDmg = L((frAtk && frAtk.dmg) || a.dmg, a.dmg);
+      return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
+          <div style="font-weight:700;color:var(--ink-strong)">${esc(aName)}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(trTrait(t))}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
-        <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
-      </tr>`).join("");
+        <td style="font-size:13px;color:var(--ink-soft)">${esc(aDmg)}</td>
+      </tr>`;
+    }).join("");
 
     const saveOrder = [
       ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
@@ -547,7 +586,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
-          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
+          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("attrNote"))}</div>` : ""}
         </div>
 
         <div class="card">
@@ -563,18 +602,18 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 </div>`;
             }).join("")}
           </div>
-          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.savesNote)}</div>` : ""}
+          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("savesNote"))}</div>` : ""}
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
-          <p class="entry-desc">${esc(B.strengths || "")}</p>
+          <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
-          <p class="entry-desc">${esc(B.weaknesses || "")}</p>
+          <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
   }
@@ -620,7 +659,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(BF("exploration"))}</div>` : ""}
       </div>`;
   }
 
@@ -642,13 +681,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
       <div class="card">
         <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
-          <p class="entry-desc">${esc(B.progression || "")}</p>
+          <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
@@ -761,15 +800,15 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
           <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
-        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
+        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${BF("turn")}</div>
         <div class="grid-2">
           <div class="entry-card">
             <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
-            <p class="entry-desc">${esc(B.tactics || "")}</p>
+            <p class="entry-desc">${esc(BF("tactics"))}</p>
           </div>
           <div class="entry-card">
             <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
-            <p class="entry-desc">${B.why || ""}</p>
+            <p class="entry-desc">${BF("why")}</p>
           </div>
         </div>
       </div>`;
@@ -787,10 +826,12 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
     const res = B.resources || {};
     const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const customName = String(val("customName", "") || "");
+    const displayName = customName.trim() || B.clsFr;
 
     document.title = en
-      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
-      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+      ? `${customName.trim() || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
       { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
@@ -841,16 +882,20 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <div>
               <div class="badge-row">
                 <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
-                <span class="pill pill-gold">${esc(B.subclass)}</span>
+                <span class="pill pill-gold">${esc(BF("subclass"))}</span>
                 <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
                 <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
                 ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
-              <h1>${esc(B.name)}</h1>
+              <div class="name-row">
+                <input type="text" id="charNameInput" class="name-input" data-k="customName" value="${esc(customName)}" placeholder="${L("Nom du personnage… (ou clique sur 🎲)", "Character name… (or click 🎲)")}" aria-label="${L("Nom du personnage", "Character name")}">
+                <button type="button" class="btn btn-xs btn-gold no-print" id="genNameBtn" title="${L("Générer un nom adapté à l'ascendance", "Generate an ancestry-matched name")}">🎲 ${L("Générer un nom", "Generate Name")}</button>
+                ${customName ? `<button type="button" class="btn btn-xs no-print" id="clearNameBtn" title="${L("Effacer le nom", "Clear name")}">✕</button>` : ""}
+              </div>
               <p class="hero-sub">${en
-                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
-                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
-              <p class="hero-bio">${esc(B.bio || "")}</p>
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Preset: ${esc(B.name)}</span>`
+                : `Ascendance : <strong>${esc(BF("ancestry"))}</strong> • Historique : <strong>${esc(BF("bg"))}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Modèle : ${esc(B.name)}</span>`}</p>
+              <p class="hero-bio">${esc(BF("bio"))}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
@@ -886,13 +931,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <div class="stat-card span-2">
             <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
-            <div class="stat-sub">${esc(B.acFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("acFormula"))}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
             <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
-            <div class="stat-sub">${esc(B.percFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("percFormula"))}</div>
           </div>
 
           <div class="stat-card span-2">
@@ -1024,12 +1069,85 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
       });
     }
 
+    function pickRandomName(ancStr, isEn, prev) {
+      const a = String(ancStr || "").toLowerCase();
+      const pools = {
+        dwarf: {
+          first: ["Borin","Helga","Torvald","Brynja","Dain","Krag","Astrid","Thorek","Runa","Galdrik","Hilda","Bram"],
+          lastFr: ["Marteau-Gris","Barbe-d'Acier","Cœur-de-Fer","Brise-Roc","Forge-Foudre","Écu-de-Pierre","Hache-Forte"],
+          lastEn: ["Grayhammer","Steelbeard","Ironheart","Rockbreaker","Stormforge","Stoneshield","Strongaxe"]
+        },
+        elf: {
+          first: ["Aelindra","Thalor","Sylvaris","Elenwe","Caelum","Lyra","Faelan","Soren","Vespera","Lirien","Orym","Nyx"],
+          lastFr: ["Chant-Lune","Vent-d'Or","Feuille-d'Argent","Étoile-Pâle","Brume-Claire","Flèche-Aube","Sève-Vive"],
+          lastEn: ["Moonsong","Goldwind","Silverleaf","Palestar","Clearmist","Dawnarrow","Brightbough"]
+        },
+        goblin: {
+          first: ["Krik","Zog","Snark","Brik","Vex","Rik","Taz","Grib","Mek","Skrit","Pika","Flix"],
+          lastFr: ["Croque-Fer","Pique-Braise","Brise-Dent","Saute-Cendre","Crache-Éclair","Mord-Botte"],
+          lastEn: ["Ironbite","Emberpoke","Toothsnap","Ashhopper","Sparkspit","Bootchewer"]
+        },
+        gnome: {
+          first: ["Pippi","Balthazar","Tinker","Nissa","Orlo","Zook","Mireille","Wren","Fizz","Cora","Albin"],
+          lastFr: ["Éclat-Vif","Rouage-d'Or","Double-Verre","Brille-Mousse","Plume-Folle","Étincelle"],
+          lastEn: ["Brightspark","Goldgear","Twinglass","Mossgleam","Wildquill","Copperwink"]
+        },
+        halfling: {
+          first: ["Milo","Rosie","Pippin","Cora","Toby","Lyla","Bram","Esteban","Nora","Fenn","Dorian"],
+          lastFr: ["Pied-Léger","Bonne-Route","Doux-Foyer","Vive-Lame","Trèfle-Vert","Cœur-Gai"],
+          lastEn: ["Lightfoot","Goodroad","Warmhearth","Quickblade","Greenclover","Merryheart"]
+        },
+        orc: {
+          first: ["Rorek","Ursa","Kragor","Talia","Grom","Zara","Tarik","Valko","Bryn","Malcor","Kael"],
+          lastFr: ["Croc-d'Acier","Poing-d'Ours","Brise-Chaîne","Lame-Rouge","Sang-Vif","Garde-Cendre"],
+          lastEn: ["Steelfang","Bearfist","Chainbreaker","Redblade","Wildblood","Ashguard"]
+        },
+        human: {
+          first: ["Aldous","Clara","Seraphina","Dorian","Isolde","Silas","Solène","Valéria","Yuna","Morwenna","Théo","Alastor","Cassian","Léon","Mélusine","Gaspard"],
+          lastFr: ["Valmont","du Levant","de Rocheclaire","Cœur-de-Braise","Vance","Delacroix","Noire-Étoile","de Clairbois","Faucon-Gris","Lame-d'Aube"],
+          lastEn: ["Valmont","Dawnblade","Blackstar","Emberheart","Vance","Greystone","Ashford","Ravencrest","Sunward","Thornwood"]
+        }
+      };
+      const key = a.includes("dwarf") ? "dwarf"
+        : a.includes("elf") ? "elf"
+        : a.includes("goblin") ? "goblin"
+        : a.includes("gnome") ? "gnome"
+        : a.includes("halfling") ? "halfling"
+        : a.includes("orc") ? "orc"
+        : "human";
+      const p = pools[key];
+      const lasts = isEn ? p.lastEn : p.lastFr;
+      for (let i = 0; i < 8; i++) {
+        const candidate = p.first[Math.floor(Math.random() * p.first.length)] + " " + lasts[Math.floor(Math.random() * lasts.length)];
+        if (candidate !== prev) return candidate;
+      }
+      return p.first[0] + " " + lasts[0];
+    }
+
+    const genNameBtn = document.getElementById("genNameBtn");
+    if (genNameBtn) genNameBtn.addEventListener("click", () => {
+      S.customName = pickRandomName(B.ancestry, getLang() === "en", val("customName", ""));
+      save(); render();
+    });
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    if (clearNameBtn) clearNameBtn.addEventListener("click", () => {
+      S.customName = "";
+      save(); render();
+    });
+
     document.querySelectorAll("[data-k]").forEach(el => {
       const evt = (el.type === "checkbox") ? "change" : "input";
       el.addEventListener(evt, e => {
         const k = e.target.getAttribute("data-k");
         S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
         save();
+        if (k === "customName") {
+          const nm = String(S.customName || "").trim();
+          const isEn = getLang() === "en";
+          document.title = isEn
+            ? `${nm || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+            : `${nm || B.clsFr} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+        }
         if (k === "hp") {
           const cur = Number(val("hp", hpMax));
           const bar = document.querySelector(".hp-bar");

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équipes Prêtes à Jouer (Humains) — One-Shot (Pathfinder 2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1120px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15.5px; text-decoration:none; transition:opacity .15s}
+.brand:hover{opacity:.88; color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 12px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; text-decoration:none; display:inline-flex; align-items:center; gap:5px;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-gold,.btn.active{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+
+main{max-width:1120px; margin:0 auto; padding:22px 16px 64px}
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 62%, var(--gold-soft) 100%);
+  border:1px solid var(--gold-border); border-radius:16px; padding:22px 24px;
+  box-shadow:var(--shadow); margin-bottom:18px;
+}
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.6rem,3.4vw,2.25rem); color:var(--ink-strong)}
+.hero p{margin:8px 0 0; color:var(--ink-soft); font-size:14px; max-width:860px}
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center}
+
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+
+.party-card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:11px;
+}
+.party-head{display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px}
+.party-title{margin:0; font-family:Cinzel,Georgia,serif; font-size:1.12rem; color:var(--ink-strong)}
+.pill{
+  display:inline-flex; align-items:center; font-size:11px; font-weight:700;
+  padding:3px 9px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
+}
+.pill-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+.member-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px}
+.member-link{
+  display:flex; flex-direction:column; gap:4px; padding:10px 12px; border-radius:10px;
+  background:var(--card-alt); border:1px solid var(--border); color:var(--ink);
+  text-decoration:none; transition:.15s;
+}
+.member-link:hover{border-color:var(--gold); transform:translateY(-1px)}
+.member-name{font-weight:700; font-size:14px; color:var(--ink-strong)}
+.member-desc{font-size:11.8px; color:var(--mute); line-height:1.4}
+.member-opt{color:var(--gold-bright); font-weight:700}
+
+footer{
+  margin-top:28px; padding-top:16px; border-top:1px solid var(--border);
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;
+  font-size:12.5px; color:var(--mute);
+}
+footer a{color:var(--gold-bright); text-decoration:none; font-weight:600}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const PARTIES = [{"num": 1, "slug": "equipe-01-classique", "diff": "facile", "diffLabel": "🟢 Facile", "diffLabelEn": "🟢 Easy", "title": "Équipe #1 — Classique", "titleEn": "Party #1 — Classic", "sizeLabel": "4–5 joueurs", "sizeLabelEn": "4–5 players", "synergy": "Guerrier, Barbare, Prêtre, Rôdeur (+ Barde en 5e).", "synergyEn": "Fighter, Barbarian, Cleric, Ranger (+ Bard as 5th).", "members": [{"file": "01-guerrier.html", "shortName": "Guerrier", "shortNameEn": "Fighter", "clsFr": "Guerrier", "clsEn": "Fighter", "optional": false, "descFr": "Maître des armes et de la précision martiale (+2 au toucher par rapport aux autres classes), capable de frapper fort et de contrôler la ligne de front.", "descEn": "Master of weapons and martial accuracy (+2 to hit over other classes), excelling at consistent strikes, crits, and frontline control."}, {"file": "02-barbare.html", "shortName": "Barbare", "shortNameEn": "Barbarian", "clsFr": "Barbare", "clsEn": "Barbarian", "optional": false, "descFr": "Combattant de mêlée animé par la Rage, infligeant de très lourds dégâts bruts tout en encaissant grâce à une réserve de PV élevée.", "descEn": "Ferocious melee warrior fueled by Rage, trading a sliver of defense for massive raw damage and the highest Hit Point pool."}, {"file": "03-pretre.html", "shortName": "Prêtre", "shortNameEn": "Cleric", "clsFr": "Prêtre", "clsEn": "Cleric", "optional": false, "descFr": "Lanceur de sorts divin préparé et pilier de survie du groupe grâce à sa Fontaine de soins, ses bénédictions et sa magie protectrice.", "descEn": "Prepared divine spellcaster and survival anchor of the party, powered by Healing Font, protective wards, and divine blessings."}, {"file": "04-rodeur.html", "shortName": "Rôdeur", "shortNameEn": "Ranger", "clsFr": "Rôdeur", "clsEn": "Ranger", "optional": false, "descFr": "Pisteur et chasseur tactique capable de désigner une Proie pour exceller à distance, à deux armes ou en survie/exploration.", "descEn": "Tactical hunter and wilderness tracker who marks Prey to dominate at range, with twin weapons, or in exploration."}, {"file": "05-barde.html", "shortName": "Barde", "shortNameEn": "Bard", "clsFr": "Barde", "clsEn": "Bard", "optional": true, "descFr": "Lanceur de sorts occulte spontané qui renforce tout le groupe grâce à ses chants de composition (+1 attaque/dégâts) et contrôle l'esprit ennemi.", "descEn": "Spontaneous occult caster who empowers the entire squad through composition cantrips (+1 attack/damage) and mind-bending spells."}]}, {"num": 2, "slug": "equipe-02-frontiere", "diff": "facile", "diffLabel": "🟢 Facile", "diffLabelEn": "🟢 Easy", "title": "Équipe #2 — Éclaireurs", "titleEn": "Party #2 — Scouts", "sizeLabel": "4–5 joueurs", "sizeLabelEn": "4–5 players", "synergy": "Barbare, Rôdeur, Roublard, Prêtre (+ Ensorceleur en 5e).", "synergyEn": "Barbarian, Ranger, Rogue, Cleric (+ Sorcerer as 5th).", "members": [{"file": "01-barbare.html", "shortName": "Barbare", "shortNameEn": "Barbarian", "clsFr": "Barbare", "clsEn": "Barbarian", "optional": false, "descFr": "Combattant de mêlée animé par la Rage, infligeant de très lourds dégâts bruts tout en encaissant grâce à une réserve de PV élevée.", "descEn": "Ferocious melee warrior fueled by Rage, trading a sliver of defense for massive raw damage and the highest Hit Point pool."}, {"file": "02-rodeur.html", "shortName": "Rôdeur", "shortNameEn": "Ranger", "clsFr": "Rôdeur", "clsEn": "Ranger", "optional": false, "descFr": "Pisteur et chasseur tactique capable de désigner une Proie pour exceller à distance, à deux armes ou en survie/exploration.", "descEn": "Tactical hunter and wilderness tracker who marks Prey to dominate at range, with twin weapons, or in exploration."}, {"file": "03-roublard.html", "shortName": "Roublard", "shortNameEn": "Rogue", "clsFr": "Roublard", "clsEn": "Rogue", "optional": false, "descFr": "Spécialiste des compétences, de la discrétion et de l'Attaque sournoise contre les ennemis pris par surprise ou encerclés.", "descEn": "Unmatched skill expert specializing in stealth, precision Sneak Attack against Off-Guard targets, and disarming hazards."}, {"file": "04-pretre.html", "shortName": "Prêtre", "shortNameEn": "Cleric", "clsFr": "Prêtre", "clsEn": "Cleric", "optional": false, "descFr": "Lanceur de sorts divin préparé et pilier de survie du groupe grâce à sa Fontaine de soins, ses bénédictions et sa magie protectrice.", "descEn": "Prepared divine spellcaster and survival anchor of the party, powered by Healing Font, protective wards, and divine blessings."}, {"file": "05-ensorceleur.html", "shortName": "Ensorceleur", "shortNameEn": "Sorcerer", "clsFr": "Ensorceleur", "clsEn": "Sorcerer", "optional": true, "descFr": "Lanceur de sorts spontané à la magie innée flexible, capable de lancer de nombreux sorts par jour selon son lignage magique.", "descEn": "Spontaneous caster wielding innate bloodline magic with generous daily spell slots and on-the-fly flexibility."}]}, {"num": 3, "slug": "equipe-03-chasseurs", "diff": "intermediaire", "diffLabel": "🟡 Intermédiaire", "diffLabelEn": "🟡 Intermediate", "title": "Équipe #3 — Chasseurs", "titleEn": "Party #3 — Hunters", "sizeLabel": "4 joueurs", "sizeLabelEn": "4 players", "synergy": "Rôdeur, Guerrier, Druide, Barde.", "synergyEn": "Ranger, Fighter, Druid, Bard.", "members": [{"file": "01-rodeur.html", "shortName": "Rôdeur", "shortNameEn": "Ranger", "clsFr": "Rôdeur", "clsEn": "Ranger", "optional": false, "descFr": "Pisteur et chasseur tactique capable de désigner une Proie pour exceller à distance, à deux armes ou en survie/exploration.", "descEn": "Tactical hunter and wilderness tracker who marks Prey to dominate at range, with twin weapons, or in exploration."}, {"file": "02-guerrier.html", "shortName": "Guerrier", "shortNameEn": "Fighter", "clsFr": "Guerrier", "clsEn": "Fighter", "optional": false, "descFr": "Maître des armes et de la précision martiale (+2 au toucher par rapport aux autres classes), capable de frapper fort et de contrôler la ligne de front.", "descEn": "Master of weapons and martial accuracy (+2 to hit over other classes), excelling at consistent strikes, crits, and frontline control."}, {"file": "03-druide.html", "shortName": "Druide", "shortNameEn": "Druid", "clsFr": "Druide", "clsEn": "Druid", "optional": false, "descFr": "Lanceur de sorts primal préparé mêlant magie élémentaire, soins naturels et grande polyvalence tactique.", "descEn": "Prepared primal caster blending elemental blasts, natural healing, and strong outdoor versatility."}, {"file": "04-barde.html", "shortName": "Barde", "shortNameEn": "Bard", "clsFr": "Barde", "clsEn": "Bard", "optional": false, "descFr": "Lanceur de sorts occulte spontané qui renforce tout le groupe grâce à ses chants de composition (+1 attaque/dégâts) et contrôle l'esprit ennemi.", "descEn": "Spontaneous occult caster who empowers the entire squad through composition cantrips (+1 attack/damage) and mind-bending spells."}]}, {"num": 4, "slug": "equipe-04-urbaine", "diff": "intermediaire", "diffLabel": "🟡 Intermédiaire", "diffLabelEn": "🟡 Intermediate", "title": "Équipe #4 — Urbaine", "titleEn": "Party #4 — Urban", "sizeLabel": "4–5 joueurs", "sizeLabelEn": "4–5 players", "synergy": "Bretteur, Roublard, Pistolero, Barde (+ Prêtre en 5e).", "synergyEn": "Swashbuckler, Rogue, Gunslinger, Bard (+ Cleric as 5th).", "members": [{"file": "01-bretteur.html", "shortName": "Bretteur", "shortNameEn": "Swashbuckler", "clsFr": "Bretteur", "clsEn": "Swashbuckler", "optional": false, "descFr": "Duelliste agile et flamboyant qui accumule du Panache par ses acrobaties ou provocations pour déclencher des coups de grâce dévastateurs.", "descEn": "Dashing, agile duelist who builds Panache through acrobatics and bravado to unleash flashy Finisher strikes."}, {"file": "02-roublard.html", "shortName": "Roublard", "shortNameEn": "Rogue", "clsFr": "Roublard", "clsEn": "Rogue", "optional": false, "descFr": "Spécialiste des compétences, de la discrétion et de l'Attaque sournoise contre les ennemis pris par surprise ou encerclés.", "descEn": "Unmatched skill expert specializing in stealth, precision Sneak Attack against Off-Guard targets, and disarming hazards."}, {"file": "03-pistolero.html", "shortName": "Pistolero", "shortNameEn": "Gunslinger", "clsFr": "Pistolero", "clsEn": "Gunslinger", "optional": false, "descFr": "Tireur d'élite à la précision exceptionnelle (+2 au toucher avec armes à feu/arbalètes), spécialisé dans les coups critiques à distance.", "descEn": "Sharpshooter with elite firearm/crossbow accuracy (+2 to hit), built to land devastating ranged critical hits."}, {"file": "04-barde.html", "shortName": "Barde", "shortNameEn": "Bard", "clsFr": "Barde", "clsEn": "Bard", "optional": false, "descFr": "Lanceur de sorts occulte spontané qui renforce tout le groupe grâce à ses chants de composition (+1 attaque/dégâts) et contrôle l'esprit ennemi.", "descEn": "Spontaneous occult caster who empowers the entire squad through composition cantrips (+1 attack/damage) and mind-bending spells."}, {"file": "05-pretre.html", "shortName": "Prêtre", "shortNameEn": "Cleric", "clsFr": "Prêtre", "clsEn": "Cleric", "optional": true, "descFr": "Lanceur de sorts divin préparé et pilier de survie du groupe grâce à sa Fontaine de soins, ses bénédictions et sa magie protectrice.", "descEn": "Prepared divine spellcaster and survival anchor of the party, powered by Healing Font, protective wards, and divine blessings."}]}, {"num": 5, "slug": "equipe-05-occultistes", "diff": "difficile", "diffLabel": "🔴 Difficile", "diffLabelEn": "🔴 Hard", "title": "Équipe #5 — Occultistes", "titleEn": "Party #5 — Occultists", "sizeLabel": "4 joueurs", "sizeLabelEn": "4 players", "synergy": "Animiste, Psychique, Invocateur, Thaumaturge.", "synergyEn": "Animist, Psychic, Summoner, Thaumaturge.", "members": [{"file": "01-animiste.html", "shortName": "Animiste", "shortNameEn": "Animist", "clsFr": "Animiste", "clsEn": "Animist", "optional": false, "descFr": "Lanceur de sorts divin lié à des esprits d'apparitions qu'il harmonise chaque matin pour alterner soins, magie élémentaire et soutien.", "descEn": "Divine spellcaster attuning to spirit apparitions each day to shift smoothly between healing, blasting, and support."}, {"file": "02-psychique.html", "shortName": "Psychique", "shortNameEn": "Psychic", "clsFr": "Psychique", "clsEn": "Psychic", "optional": false, "descFr": "Lanceur de sorts occulte spécialisé dans les tours de magie amplifiés et la Libération psychique pour des pics de dégâts mentaux.", "descEn": "Occult caster focused on Amped cantrips and Unleash Psyche for high-impact bursts of mental and telekinetic power."}, {"file": "03-invocateur.html", "shortName": "Invocateur", "shortNameEn": "Summoner", "clsFr": "Invocateur", "clsEn": "Summoner", "optional": false, "descFr": "Duo tactique composé d'un lanceur de sorts et de son Eidolon partageant les mêmes PV et des actions coordonnées sur le terrain.", "descEn": "Tactical duo pairing a spellcaster with a bonded Eidolon sharing Hit Points and coordinated actions across the battlefield."}, {"file": "04-thaumaturge.html", "shortName": "Thaumaturge", "shortNameEn": "Thaumaturge", "clsFr": "Thaumaturge", "clsEn": "Thaumaturge", "optional": false, "descFr": "Chasseur ésotérique qui identifie et exploite les faiblesses cachées de ses ennemis grâce à ses instruments mystiques et sa connaissance occulte.", "descEn": "Esoteric monster hunter who exposes and exploits hidden creature weaknesses with mystical implements and lore."}]}];
+
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "dark";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(getTheme());
+
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const applyLang = mode => {
+    const clean = mode === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(getLang());
+
+  let activeFilter = "all";
+  function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function render() {
+    const lang = getLang();
+    const en = lang === "en";
+    document.title = en
+      ? "Human Player Parties — One-Shot (Pathfinder 2e Remaster)"
+      : "Équipes Joueurs (Humains) — One-Shot (Pathfinder 2e Remaster)";
+
+    const isDark = getTheme() === "dark";
+    const themeLabel = en ? (isDark ? "☀ Parchment" : "🌙 Slate") : (isDark ? "☀ Parchemin" : "🌙 Ardoise");
+    const visible = PARTIES.filter(p => activeFilter === "all" || p.diff === activeFilter);
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar">
+        <div class="topbar-in">
+          <a class="brand" href="../index.html" title="${en ? "Back to Home" : "Retour à l'accueil"}"><span class="logo-p2">P2</span><span>${en ? "⚔ One-Shot Player Parties (Humans • Spoiler-Free)" : "⚔ Équipes Joueurs du One-Shot (Humains • Sans Spoil)"}</span></a>
+          <div class="top-actions">
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <a class="btn btn-gold" href="../fiches/fiche-type-expliquee.html">${en ? "ⓘ How to Read a Sheet" : "ⓘ Lire une Fiche"}</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <h1>${en ? "Choose Your Party &amp; Class (Human • Level 3)" : "Choisissez Votre Équipe &amp; Classe (Humains • Niveau 3)"}</h1>
+          <p>
+            ${en
+              ? `<strong>100% spoiler-free player page!</strong> All characters are <strong>Humans</strong> with no imposed backstory—pick a party and a class, then enter your own character name (or click <strong>🎲 Generate Name</strong>) directly on your sheet.`
+              : `<strong>Page joueurs 100 % sans spoil !</strong> Tous les personnages sont <strong>Humains</strong> sans passé imposé — choisissez une équipe et une classe, puis remplissez votre propre nom (ou cliquez sur <strong>🎲 Générer un nom</strong>) directement sur la fiche.`}
+          </p>
+        </section>
+
+        <div class="filters">
+          <button type="button" class="btn ${activeFilter === "all" ? "active" : ""}" data-f="all">${en ? "All Parties (5)" : "Toutes les équipes (5)"}</button>
+          <button type="button" class="btn ${activeFilter === "facile" ? "active" : ""}" data-f="facile">${en ? "🟢 Easy" : "🟢 Facile"}</button>
+          <button type="button" class="btn ${activeFilter === "intermediaire" ? "active" : ""}" data-f="intermediaire">${en ? "🟡 Intermediate" : "🟡 Intermédiaire"}</button>
+          <button type="button" class="btn ${activeFilter === "difficile" ? "active" : ""}" data-f="difficile">${en ? "🔴 Hard" : "🔴 Difficile"}</button>
+        </div>
+
+        <div class="grid">
+          ${visible.map(p => `
+            <article class="party-card">
+              <div class="party-head">
+                <h2 class="party-title">${esc(en ? p.titleEn : p.title)}</h2>
+                <div style="display:flex;gap:5px;flex-wrap:wrap">
+                  <span class="pill pill-gold">${esc(en ? p.diffLabelEn : p.diffLabel)}</span>
+                  <span class="pill">${esc(en ? p.sizeLabelEn : p.sizeLabel)}</span>
+                </div>
+              </div>
+              <div class="member-list">
+                ${p.members.map(m => `
+                  <a class="member-link" href="./equipes/${p.slug}/${m.file}">
+                    <span class="member-name">${esc(en ? m.clsEn : m.clsFr)}${m.optional ? ` <span class="member-opt">(${en ? "5th" : "5e"})</span>` : ""}</span>
+                    <span class="member-desc">${esc(en ? m.descEn : m.descFr)}</span>
+                  </a>`).join("")}
+              </div>
+            </article>`).join("")}
+        </div>
+
+        <footer>
+          <span>${en ? "All 23 sheets are Human (Level 3 Remaster), offline-ready, printable A4, with fillable name &amp; random generator." : "Les 23 fiches sont 100 % Humaines (Niveau 3 Remaster), hors ligne, imprimables A4, avec nom remplissable et générateur aléatoire."}</span>
+          <a href="../index.html">${en ? "← Back to Compendium Home" : "← Retour à l'accueil"}</a>
+        </footer>
+      </main>
+    `;
+
+    document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(getTheme() === "dark" ? "light" : "dark"); render(); });
+    document.getElementById("langBtn").addEventListener("click", () => { applyLang(getLang() === "en" ? "fr" : "en"); render(); });
+    document.querySelectorAll("[data-f]").forEach(btn => {
+      btn.addEventListener("click", () => { activeFilter = btn.getAttribute("data-f"); render(); });
+    });
+  }
+
+  window.addEventListener("storage", e => {
+    if (e.key === THEME_KEY) { applyTheme(e.newValue === "light" ? "light" : "dark"); render(); }
+    if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) { applyLang(e.newValue); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

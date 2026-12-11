@@ -114,6 +114,16 @@ h1{
   margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
   font-size:clamp(1.6rem,3.3vw,2.2rem); font-weight:800; color:var(--ink-strong);
 }
+.name-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 4px}
+.name-input{
+  font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.45rem,3vw,2.05rem); font-weight:800; color:var(--ink-strong);
+  background:transparent; border:none; border-bottom:2px dashed var(--gold-border);
+  border-radius:4px 4px 0 0; padding:2px 8px 2px 0; min-width:210px; width:min(100%, 420px);
+  transition:.15s;
+}
+.name-input::placeholder{color:var(--mute); opacity:.72; font-weight:600; font-size:clamp(1rem,2vw,1.28rem)}
+.name-input:focus{outline:none; border-bottom-style:solid; border-bottom-color:var(--gold); background:var(--card-alt); padding-left:6px}
 .hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
 .hero-bio{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:780px; line-height:1.55}
 
@@ -275,6 +285,8 @@ tr:last-child td{border-bottom:none}
     box-shadow:none !important; break-inside:avoid;
   }
   h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .name-input{color:#000 !important; background:transparent !important; border-bottom:1.5px solid #555 !important; width:100% !important}
+  .name-input::placeholder{color:transparent !important}
   .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
   .hero-sub,.hero-bio,.stat-lbl,.stat-sub,.entry-desc,td,th{color:#222 !important}
   th{background:#f3f3f3 !important}
@@ -286,7 +298,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "rogue-3", "buildIdx": 3, "classId": "rogue", "className": "Rogue", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=37", "sourceBook": "Player Core 1", "tradition": "Non-Magical", "name": "Lady Mirabelle the Enigma", "level": 3, "role": "Skill Monkey", "subclass": "Mastermind Racket", "ancestry": "Elf (Ancient)", "bg": "Emissary / Spy", "keyAttr": "Int", "attrs": {"Str": "+0", "Dex": "+3", "Con": "+1", "Int": "+4", "Wis": "+1", "Cha": "+0"}, "attrNote": "9 boosts: Elf (+Dex, +Int, +Wis, -Con) + Spy (+Int, +Dex) + Class (+Int) + 4 Free (+Int, +Dex, +Con, +Con).", "hp": "33 HP", "hpNum": 33, "hpFormula": "6 Elf + 3×(8 Cl. + 1 Con)", "ac": "20", "acFormula": "Studded Leather: 10 +2 arm. +3 Dex +5 T", "perc": "+8", "percRank": "E", "percFormula": "Wis +1 + E +7 (Init +10 w/ Incr. Init.)", "speed": "30 ft", "dc": "DC 19", "dcFormula": "10 + Int +4 + T +5", "saves": {"Fort": {"val": "+6", "rank": "T"}, "Ref": {"val": "+10", "rank": "E"}, "Will": {"val": "+8", "rank": "E"}}, "savesNote": "Fort (Con +1 + T +5), Ref (Dex +3 + E +7), Will (Wis +1 + E +7)", "attacks": [{"name": "+1 Shortbow (Ranged Sneak Attack at 60 ft!)", "bonus": "+9 (+4 / -1)", "traits": ["Deadly d10", "Range 60 ft"], "dmg": "1d6 piercing + 1d6 precision (target Off-Guard after Recall Knowledge!)"}, {"name": "Rapier (Backup)", "bonus": "+8 (+3 / -2)", "traits": ["Finesse", "Deadly d8"], "dmg": "1d6 piercing + 1d6 precision"}], "skills": [{"name": "Society", "mod": "+11", "rank": "E", "item": 0}, {"name": "Arcana", "mod": "+11", "rank": "E", "item": 0}, {"name": "Occultism", "mod": "+9", "rank": "T", "item": 0}, {"name": "Stealth", "mod": "+8", "rank": "T", "item": 0}, {"name": "Thievery", "mod": "+8", "rank": "T", "item": 0}, {"name": "Religion", "mod": "+6", "rank": "T", "item": 0}], "feats": [{"label": "Nimble Dodge [R] (+2 AC)", "url": "https://2e.aonprd.com/Search.aspx?q=Nimble+Dodge"}, {"label": "Quick Identification", "url": "https://2e.aonprd.com/Search.aspx?q=Quick+Identification"}, {"label": "Incredible Initiative (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Incredible+Initiative"}], "gear": "+1 Shortbow, Studded Leather, 2 Expert knowledge skills (+11) at Level 3!", "why": "The <strong>Level 3 Mastermind</strong> makes targets <strong>Off-Guard against ranged attacks</strong> whenever she succeeds at <em>Recall Knowledge</em> against them (1 round on success, 1 full minute on a critical success!), enabling 60-ft <em>Sneak Attacks</em> while feeding monster secrets to her team.", "turn": "<span class='pf-act'>[1]</span> <em>Recall Knowledge</em> (Arcana/Society +11 → target Off-Guard at range!) → <span class='pf-act'>[1]</span> <em>Strike</em> with bow (+9, <code>2d6</code>) → <span class='pf-act'>[1]</span> <em>Hide</em> (+8).", "sources": [{"label": "Class: Rogue", "url": "https://2e.aonprd.com/Classes.aspx?ID=37"}, {"label": "Subclass: Mastermind Racket", "url": "https://2e.aonprd.com/Search.aspx?q=Mastermind+Racket"}, {"label": "Ancestry: Elf", "url": "https://2e.aonprd.com/Search.aspx?q=Elf"}], "bio": "Lady Mirabelle is an impeccably dressed Ancient Elf court spy draped in tailored burgundy silks concealing a sleek recurve shortbow, poisoned hairpins, and forged diplomatic seals. Effortlessly composed in grand ballrooms and lethal from darkened balconies alike, she defeats monsters with sheer intellect—analyzing an opponent's stance in half a glance to spot the exact blind spot for a pinpoint ranged Sneak Attack.", "tactics": "Stay safely at 30–60 ft! Open every turn with Recall Knowledge [1] (using Expert Society/Arcana +11 or Occultism/Nature!)—under the Mastermind Racket, succeeding on Recall Knowledge AUTOMATICALLY makes that enemy Off-Guard to your attacks (for 1 round, or 1 minute on a crit!) with ZERO hiding needed! Follow immediately with +9 Shortbow Sneak Attacks (1d6 + 1d6 precision + Deadly d10 crits!).", "strengths": "Effortless ranged Sneak Attack without relying on flanking or cover, massive knowledge coverage across all 4 monster-ID skills (+9 to +11!), 30-ft Speed, and 2 Expert skills at Lv 3.", "weaknesses": "Low HP (33) and Trained Fortitude (+6); failing Recall Knowledge on high-DC Rare monsters requires falling back on Stealth (+9) or Create a Diversion to trigger Off-Guard.", "exploration": "Own every investigation, social intrigue, and trap corridor (Society +11, Arcana +11, Diplomacy/Deception +7, Thievery +9).", "progression": "Grab a Striking Shortbow at Level 4, Analyze Weakness (Lv 6: adds +2d6 extra Sneak Attack damage against analyzed targets!), and Unmistakable Lore.", "clsFr": "Roublard", "roleFr": "Expert Compétences / Utilitaire", "roleEn": "Skill Specialist / Utility", "traditionFr": "Non-magique", "file": "02-roublard-lady-mirabelle-the-enigma.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
+const B = {"id": "rogue-3", "buildIdx": 3, "classId": "rogue", "className": "Rogue", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=37", "sourceBook": "Player Core 1", "tradition": "Non-Magical", "name": "Lady Mirabelle the Enigma", "level": 3, "role": "Skill Monkey", "subclass": "Mastermind Racket", "ancestry": "Elf (Ancient)", "bg": "Emissary / Spy", "keyAttr": "Int", "attrs": {"Str": "+0", "Dex": "+3", "Con": "+1", "Int": "+4", "Wis": "+1", "Cha": "+0"}, "attrNote": "9 boosts: Elf (+Dex, +Int, +Wis, -Con) + Spy (+Int, +Dex) + Class (+Int) + 4 Free (+Int, +Dex, +Con, +Con).", "hp": "33 HP", "hpNum": 33, "hpFormula": "6 Elf + 3×(8 Cl. + 1 Con)", "ac": "20", "acFormula": "Studded Leather: 10 +2 arm. +3 Dex +5 T", "perc": "+8", "percRank": "E", "percFormula": "Wis +1 + E +7 (Init +10 w/ Incr. Init.)", "speed": "30 ft", "dc": "DC 19", "dcFormula": "10 + Int +4 + T +5", "saves": {"Fort": {"val": "+6", "rank": "T"}, "Ref": {"val": "+10", "rank": "E"}, "Will": {"val": "+8", "rank": "E"}}, "savesNote": "Fort (Con +1 + T +5), Ref (Dex +3 + E +7), Will (Wis +1 + E +7)", "attacks": [{"name": "+1 Shortbow (Ranged Sneak Attack at 60 ft!)", "bonus": "+9 (+4 / -1)", "traits": ["Deadly d10", "Range 60 ft"], "dmg": "1d6 piercing + 1d6 precision (target Off-Guard after Recall Knowledge!)"}, {"name": "Rapier (Backup)", "bonus": "+8 (+3 / -2)", "traits": ["Finesse", "Deadly d8"], "dmg": "1d6 piercing + 1d6 precision"}], "skills": [{"name": "Society", "mod": "+11", "rank": "E", "item": 0}, {"name": "Arcana", "mod": "+11", "rank": "E", "item": 0}, {"name": "Occultism", "mod": "+9", "rank": "T", "item": 0}, {"name": "Stealth", "mod": "+8", "rank": "T", "item": 0}, {"name": "Thievery", "mod": "+8", "rank": "T", "item": 0}, {"name": "Religion", "mod": "+6", "rank": "T", "item": 0}], "feats": [{"label": "Nimble Dodge [R] (+2 AC)", "url": "https://2e.aonprd.com/Search.aspx?q=Nimble+Dodge"}, {"label": "Quick Identification", "url": "https://2e.aonprd.com/Search.aspx?q=Quick+Identification"}, {"label": "Incredible Initiative (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Incredible+Initiative"}], "gear": "+1 Shortbow, Studded Leather, 2 Expert knowledge skills (+11) at Level 3!", "why": "The <strong>Level 3 Mastermind</strong> makes targets <strong>Off-Guard against ranged attacks</strong> whenever she succeeds at <em>Recall Knowledge</em> against them (1 round on success, 1 full minute on a critical success!), enabling 60-ft <em>Sneak Attacks</em> while feeding monster secrets to her team.", "turn": "<span class='pf-act'>[1]</span> <em>Recall Knowledge</em> (Arcana/Society +11 → target Off-Guard at range!) → <span class='pf-act'>[1]</span> <em>Strike</em> with bow (+9, <code>2d6</code>) → <span class='pf-act'>[1]</span> <em>Hide</em> (+8).", "sources": [{"label": "Class: Rogue", "url": "https://2e.aonprd.com/Classes.aspx?ID=37"}, {"label": "Subclass: Mastermind Racket", "url": "https://2e.aonprd.com/Search.aspx?q=Mastermind+Racket"}, {"label": "Ancestry: Elf", "url": "https://2e.aonprd.com/Search.aspx?q=Elf"}], "bio": "Lady Mirabelle is an impeccably dressed Ancient Elf court spy draped in tailored burgundy silks concealing a sleek recurve shortbow, poisoned hairpins, and forged diplomatic seals. Effortlessly composed in grand ballrooms and lethal from darkened balconies alike, she defeats monsters with sheer intellect—analyzing an opponent's stance in half a glance to spot the exact blind spot for a pinpoint ranged Sneak Attack.", "tactics": "Stay safely at 30–60 ft! Open every turn with Recall Knowledge [1] (using Expert Society/Arcana +11 or Occultism/Nature!)—under the Mastermind Racket, succeeding on Recall Knowledge AUTOMATICALLY makes that enemy Off-Guard to your attacks (for 1 round, or 1 minute on a crit!) with ZERO hiding needed! Follow immediately with +9 Shortbow Sneak Attacks (1d6 + 1d6 precision + Deadly d10 crits!).", "strengths": "Effortless ranged Sneak Attack without relying on flanking or cover, massive knowledge coverage across all 4 monster-ID skills (+9 to +11!), 30-ft Speed, and 2 Expert skills at Lv 3.", "weaknesses": "Low HP (33) and Trained Fortitude (+6); failing Recall Knowledge on high-DC Rare monsters requires falling back on Stealth (+9) or Create a Diversion to trigger Off-Guard.", "exploration": "Own every investigation, social intrigue, and trap corridor (Society +11, Arcana +11, Diplomacy/Deception +7, Thievery +9).", "progression": "Grab a Striking Shortbow at Level 4, Analyze Weakness (Lv 6: adds +2d6 extra Sneak Attack damage against analyzed targets!), and Unmistakable Lore.", "fr": {"acFormula": "Armure de cuir clouté : 10 +2 arm. +3 Dex +5 Q", "ancestry": "Elfe (Ancien)", "attacks": [{"dmg": "1d6 perforant + 1d6 précision (cible Prise par surprise après Se souvenir !)", "name": "Arc court +1 (Attaque sournoise à distance à 60 pi !)"}, {"dmg": "1d6 perforant + 1d6 précision", "name": "Rapière (Secours)"}], "attrNote": "9 primes : Elfe (+Dex, +Int, +Sag, -Con) + Espion (+Int, +Dex) + Classe (+Int) + 4 libres (+Int, +Dex, +Con, +Con).", "bg": "Émissaire / Espion", "bio": "Dame Mirabelle est une espionne de cour elfe ancienne à la mise irréprochable, drapée dans des soieries bordeaux taillées sur mesure qui dissimulent un arc court recourbé, des épingles à cheveux empoisonnées et des sceaux diplomatiques falsifiés. Aussi imperturbable dans les grandes salles de bal que mortelle depuis un balcon plongé dans l'ombre, elle terrasse les monstres par la seule force de son intellect — analysant la posture d'un adversaire en un demi-regard pour repérer l'angle mort exact d'une Attaque sournoise à distance d'une précision chirurgicale.", "dcFormula": "10 + Int +4 + Q +5", "exploration": "Domine toutes les enquêtes, intrigues sociales et couloirs piégés (Société +11, Arcanes +11, Diplomatie/Duperie +7, Vol +9).", "gear": "Arc court +1, Armure de cuir clouté, 2 compétences de savoir Expertes (+11) au niveau 3 !", "hpFormula": "6 Elfe + 3×(8 Cl. + 1 Con)", "percFormula": "Sag +1 + E +7 (Init +10 avec Init. incr.)", "progression": "Prenez un Arc court de frappe au niveau 4, Analyser la faiblesse (niv. 6 : ajoute +2d6 dégâts d'Attaque sournoise supplémentaires contre les cibles analysées !) et Connaissances infaillibles.", "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +3 + E +7), Vol (Sag +1 + E +7)", "spells": "", "strengths": "Attaque sournoise à distance sans effort et sans dépendre de la prise en tenaille ou d'un abri, couverture encyclopédique des 4 compétences d'identification de monstres (+9 à +11 !), Vitesse de 30 pi et 2 compétences Expertes au niv. 3.", "subclass": "Spécialité Cerveau", "tactics": "Restez en sécurité à 30–60 pi ! Ouvrez chaque tour avec Se souvenir [1] (en utilisant Société/Arcanes Expert +11, ou Occultisme/Nature !) : grâce à la Spécialité Cerveau, réussir Se souvenir rend AUTOMATIQUEMENT cet ennemi Pris par surprise contre vos attaques (pendant 1 round, ou 1 minute sur un critique !) sans AUCUN besoin de vous cacher ! Enchaînez immédiatement avec des Attaques sournoises à l'Arc court +9 (1d6 + 1d6 précision + critiques Mortel d10 !).", "turn": "<span class='pf-act'>[1]</span> <em>Se souvenir</em> (Arcanes/Société +11 → cible Prise par surprise à distance !) → <span class='pf-act'>[1]</span> <em>Frappe</em> à l'arc (+9, <code>2d6</code>) → <span class='pf-act'>[1]</span> <em>Se cacher</em> (+8).", "weaknesses": "PV faibles (33) et Vigueur Qualifiée (+6) ; rater Se souvenir contre des monstres rares à DD élevé oblige à se rabattre sur Discrétion (+9) ou Créer une diversion pour déclencher Pris par surprise.", "why": "Le <strong>Cerveau de niveau 3</strong> rend ses cibles <strong>Prises par surprise contre ses attaques à distance</strong> dès qu'elle réussit un test de <em>Se souvenir</em> contre elles (1 round sur un succès, 1 minute entière sur un succès critique !), permettant des <em>Attaques sournoises</em> à 60 pi tout en livrant les secrets des monstres à son équipe."}, "clsFr": "Roublard", "roleFr": "Expert Compétences / Utilitaire", "roleEn": "Skill Specialist / Utility", "traditionFr": "Non-magique", "file": "02-roublard-lady-mirabelle-the-enigma.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
 const PARTY = {"num": 6, "slug": "groupe-06-escouade-urbaine", "title": "L'Escouade Urbaine & Critiques", "titleEn": "The Urban Crit Squad", "difficulty": "intermediaire", "diffLabel": "🟡 Intermédiaire", "diffLabelEn": "🟡 Intermediate", "sizeLabel": "5 joueurs", "sizeLabelEn": "5 players", "synergy": "Empile Croc-en-jambe, Off-Guard et Hymne de courage pour créer un écart de +3/+4 qui fait pleuvoir les critiques du Pistolero Sniper et du Bretteur.", "synergyEn": "Stacks Trip, Off-Guard, and Courageous Anthem to swing accuracy by +3/+4, triggering relentless critical hits for the Sniper Gunslinger and Swashbuckler.", "members": [{"id": "swashbuckler-3", "name": "Don Rodrigo the Gymnast", "shortName": "Don Rodrigo", "clsFr": "Bretteur", "clsEn": "Swashbuckler", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "44 HP", "ac": "20", "file": "01-bretteur-don-rodrigo-the-gymnast.html", "optional": false}, {"id": "rogue-3", "name": "Lady Mirabelle the Enigma", "shortName": "Lady Mirabelle", "clsFr": "Roublard", "clsEn": "Rogue", "roleFr": "Expert Compétences / Utilitaire", "roleEn": "Skill Specialist / Utility", "hp": "33 HP", "ac": "20", "file": "02-roublard-lady-mirabelle-the-enigma.html", "optional": false}, {"id": "gunslinger-1", "name": "Silas Lead-Eye", "shortName": "Silas", "clsFr": "Pistolero", "clsEn": "Gunslinger", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "36 HP", "ac": "20", "file": "03-pistolero-silas-lead-eye.html", "optional": false}, {"id": "bard-2", "name": "Caelum Song-Blade", "shortName": "Caelum", "clsFr": "Barde", "clsEn": "Bard", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "38 HP", "ac": "20", "file": "04-barde-caelum-song-blade.html", "optional": false}, {"id": "cleric-1", "name": "Sister Thalia Dawn-Spark", "shortName": "Sister Thalia", "clsFr": "Prêtre", "clsEn": "Cleric", "roleFr": "Soutien / Soins", "roleEn": "Support / Healing", "hp": "41 HP", "ac": "17 (19)", "file": "05-pr-tre-sister-thalia-dawn-spark.html", "optional": false}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
 const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
@@ -455,7 +467,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -504,20 +516,47 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
   }
 
+  const BF = (k) => L((B.fr && B.fr[k]) || B[k] || "", B[k] || "");
+  const TRAIT_FR = {
+    "Agile":"Agile","Finesse":"Finesse","Sweep":"Balayage","Reach":"Allonge","Deadly":"Mortelle",
+    "Fatal":"Fatale","Propulsive":"Propulsive","Thrown":"Lancer","Unarmed":"Mains nues",
+    "Forceful":"Puissante","Parry":"Parade","Shove":"Bousculade","Trip":"Croc-en-jambe",
+    "Versatile":"Polyvalente","Backstabber":"Fourbe","Two-Hand":"Deux mains","Alchemical":"Alchimique",
+    "Fire":"Feu","Splash":"Éclaboussure","Reload":"Rechargement","Volley":"Salve","Disarm":"Désarmer",
+    "Grapple":"Empoignade","Nonlethal":"Non létal","Ranged":"À distance","Spell":"Sort","Cantrip":"Tour de magie",
+    "Focus":"Focalisé","Arcane":"Arcanique","Divine":"Divine","Occult":"Occulte","Primal":"Primale",
+    "Mental":"Mental","Sonic":"Son","Cold":"Froid","Electricity":"Électricité","Acid":"Acide",
+    "Vitality":"Vitalité","Void":"Vide","Spirit":"Esprit","Healing":"Guérison","Concussive":"Percutant",
+    "Twin":"Jumelée","Combination":"Combinée","Modular":"Modulaire","Tethered":"Attachée",
+    "+1 Rune":"Rune +1"
+  };
+  function trTrait(t) {
+    if (isEn()) return t;
+    if (TRAIT_FR[t]) return TRAIT_FR[t];
+    const parts = String(t).split(" ");
+    if (parts.length > 1 && TRAIT_FR[parts[0]]) return TRAIT_FR[parts[0]] + " " + parts.slice(1).join(" ").replace(/\bft\b/g, "pi");
+    return String(t).replace(/\bft\b/g, "pi");
+  }
+
   function renderCombatTab() {
     const en = isEn();
     const AB = en ? AB_EN : AB_FR;
     const RK = en ? RK_EN : RK_FR;
 
-    const atkRows = (B.attacks || []).map(a => `
+    const atkRows = (B.attacks || []).map((a, idx) => {
+      const frAtk = (B.fr && Array.isArray(B.fr.attacks) && B.fr.attacks[idx]) ? B.fr.attacks[idx] : null;
+      const aName = L((frAtk && frAtk.name) || a.name, a.name);
+      const aDmg = L((frAtk && frAtk.dmg) || a.dmg, a.dmg);
+      return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
+          <div style="font-weight:700;color:var(--ink-strong)">${esc(aName)}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(trTrait(t))}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
-        <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
-      </tr>`).join("");
+        <td style="font-size:13px;color:var(--ink-soft)">${esc(aDmg)}</td>
+      </tr>`;
+    }).join("");
 
     const saveOrder = [
       ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
@@ -547,7 +586,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
-          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
+          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("attrNote"))}</div>` : ""}
         </div>
 
         <div class="card">
@@ -563,18 +602,18 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 </div>`;
             }).join("")}
           </div>
-          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.savesNote)}</div>` : ""}
+          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("savesNote"))}</div>` : ""}
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
-          <p class="entry-desc">${esc(B.strengths || "")}</p>
+          <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
-          <p class="entry-desc">${esc(B.weaknesses || "")}</p>
+          <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
   }
@@ -620,7 +659,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(BF("exploration"))}</div>` : ""}
       </div>`;
   }
 
@@ -642,13 +681,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
       <div class="card">
         <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
-          <p class="entry-desc">${esc(B.progression || "")}</p>
+          <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
@@ -761,15 +800,15 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
           <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
-        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
+        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${BF("turn")}</div>
         <div class="grid-2">
           <div class="entry-card">
             <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
-            <p class="entry-desc">${esc(B.tactics || "")}</p>
+            <p class="entry-desc">${esc(BF("tactics"))}</p>
           </div>
           <div class="entry-card">
             <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
-            <p class="entry-desc">${B.why || ""}</p>
+            <p class="entry-desc">${BF("why")}</p>
           </div>
         </div>
       </div>`;
@@ -787,10 +826,12 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
     const res = B.resources || {};
     const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const customName = String(val("customName", "") || "");
+    const displayName = customName.trim() || B.clsFr;
 
     document.title = en
-      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
-      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+      ? `${customName.trim() || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
       { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
@@ -841,16 +882,20 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <div>
               <div class="badge-row">
                 <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
-                <span class="pill pill-gold">${esc(B.subclass)}</span>
+                <span class="pill pill-gold">${esc(BF("subclass"))}</span>
                 <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
                 <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
                 ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
-              <h1>${esc(B.name)}</h1>
+              <div class="name-row">
+                <input type="text" id="charNameInput" class="name-input" data-k="customName" value="${esc(customName)}" placeholder="${L("Nom du personnage… (ou clique sur 🎲)", "Character name… (or click 🎲)")}" aria-label="${L("Nom du personnage", "Character name")}">
+                <button type="button" class="btn btn-xs btn-gold no-print" id="genNameBtn" title="${L("Générer un nom adapté à l'ascendance", "Generate an ancestry-matched name")}">🎲 ${L("Générer un nom", "Generate Name")}</button>
+                ${customName ? `<button type="button" class="btn btn-xs no-print" id="clearNameBtn" title="${L("Effacer le nom", "Clear name")}">✕</button>` : ""}
+              </div>
               <p class="hero-sub">${en
-                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
-                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
-              <p class="hero-bio">${esc(B.bio || "")}</p>
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Preset: ${esc(B.name)}</span>`
+                : `Ascendance : <strong>${esc(BF("ancestry"))}</strong> • Historique : <strong>${esc(BF("bg"))}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Modèle : ${esc(B.name)}</span>`}</p>
+              <p class="hero-bio">${esc(BF("bio"))}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
@@ -886,13 +931,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <div class="stat-card span-2">
             <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
-            <div class="stat-sub">${esc(B.acFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("acFormula"))}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
             <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
-            <div class="stat-sub">${esc(B.percFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("percFormula"))}</div>
           </div>
 
           <div class="stat-card span-2">
@@ -1024,12 +1069,85 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
       });
     }
 
+    function pickRandomName(ancStr, isEn, prev) {
+      const a = String(ancStr || "").toLowerCase();
+      const pools = {
+        dwarf: {
+          first: ["Borin","Helga","Torvald","Brynja","Dain","Krag","Astrid","Thorek","Runa","Galdrik","Hilda","Bram"],
+          lastFr: ["Marteau-Gris","Barbe-d'Acier","Cœur-de-Fer","Brise-Roc","Forge-Foudre","Écu-de-Pierre","Hache-Forte"],
+          lastEn: ["Grayhammer","Steelbeard","Ironheart","Rockbreaker","Stormforge","Stoneshield","Strongaxe"]
+        },
+        elf: {
+          first: ["Aelindra","Thalor","Sylvaris","Elenwe","Caelum","Lyra","Faelan","Soren","Vespera","Lirien","Orym","Nyx"],
+          lastFr: ["Chant-Lune","Vent-d'Or","Feuille-d'Argent","Étoile-Pâle","Brume-Claire","Flèche-Aube","Sève-Vive"],
+          lastEn: ["Moonsong","Goldwind","Silverleaf","Palestar","Clearmist","Dawnarrow","Brightbough"]
+        },
+        goblin: {
+          first: ["Krik","Zog","Snark","Brik","Vex","Rik","Taz","Grib","Mek","Skrit","Pika","Flix"],
+          lastFr: ["Croque-Fer","Pique-Braise","Brise-Dent","Saute-Cendre","Crache-Éclair","Mord-Botte"],
+          lastEn: ["Ironbite","Emberpoke","Toothsnap","Ashhopper","Sparkspit","Bootchewer"]
+        },
+        gnome: {
+          first: ["Pippi","Balthazar","Tinker","Nissa","Orlo","Zook","Mireille","Wren","Fizz","Cora","Albin"],
+          lastFr: ["Éclat-Vif","Rouage-d'Or","Double-Verre","Brille-Mousse","Plume-Folle","Étincelle"],
+          lastEn: ["Brightspark","Goldgear","Twinglass","Mossgleam","Wildquill","Copperwink"]
+        },
+        halfling: {
+          first: ["Milo","Rosie","Pippin","Cora","Toby","Lyla","Bram","Esteban","Nora","Fenn","Dorian"],
+          lastFr: ["Pied-Léger","Bonne-Route","Doux-Foyer","Vive-Lame","Trèfle-Vert","Cœur-Gai"],
+          lastEn: ["Lightfoot","Goodroad","Warmhearth","Quickblade","Greenclover","Merryheart"]
+        },
+        orc: {
+          first: ["Rorek","Ursa","Kragor","Talia","Grom","Zara","Tarik","Valko","Bryn","Malcor","Kael"],
+          lastFr: ["Croc-d'Acier","Poing-d'Ours","Brise-Chaîne","Lame-Rouge","Sang-Vif","Garde-Cendre"],
+          lastEn: ["Steelfang","Bearfist","Chainbreaker","Redblade","Wildblood","Ashguard"]
+        },
+        human: {
+          first: ["Aldous","Clara","Seraphina","Dorian","Isolde","Silas","Solène","Valéria","Yuna","Morwenna","Théo","Alastor","Cassian","Léon","Mélusine","Gaspard"],
+          lastFr: ["Valmont","du Levant","de Rocheclaire","Cœur-de-Braise","Vance","Delacroix","Noire-Étoile","de Clairbois","Faucon-Gris","Lame-d'Aube"],
+          lastEn: ["Valmont","Dawnblade","Blackstar","Emberheart","Vance","Greystone","Ashford","Ravencrest","Sunward","Thornwood"]
+        }
+      };
+      const key = a.includes("dwarf") ? "dwarf"
+        : a.includes("elf") ? "elf"
+        : a.includes("goblin") ? "goblin"
+        : a.includes("gnome") ? "gnome"
+        : a.includes("halfling") ? "halfling"
+        : a.includes("orc") ? "orc"
+        : "human";
+      const p = pools[key];
+      const lasts = isEn ? p.lastEn : p.lastFr;
+      for (let i = 0; i < 8; i++) {
+        const candidate = p.first[Math.floor(Math.random() * p.first.length)] + " " + lasts[Math.floor(Math.random() * lasts.length)];
+        if (candidate !== prev) return candidate;
+      }
+      return p.first[0] + " " + lasts[0];
+    }
+
+    const genNameBtn = document.getElementById("genNameBtn");
+    if (genNameBtn) genNameBtn.addEventListener("click", () => {
+      S.customName = pickRandomName(B.ancestry, getLang() === "en", val("customName", ""));
+      save(); render();
+    });
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    if (clearNameBtn) clearNameBtn.addEventListener("click", () => {
+      S.customName = "";
+      save(); render();
+    });
+
     document.querySelectorAll("[data-k]").forEach(el => {
       const evt = (el.type === "checkbox") ? "change" : "input";
       el.addEventListener(evt, e => {
         const k = e.target.getAttribute("data-k");
         S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
         save();
+        if (k === "customName") {
+          const nm = String(S.customName || "").trim();
+          const isEn = getLang() === "en";
+          document.title = isEn
+            ? `${nm || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+            : `${nm || B.clsFr} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+        }
         if (k === "hp") {
           const cur = Number(val("hp", hpMax));
           const bar = document.querySelector(".hp-bar");

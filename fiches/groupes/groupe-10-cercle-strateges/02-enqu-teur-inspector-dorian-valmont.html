@@ -114,6 +114,16 @@ h1{
   margin:0; font-family:Cinzel,Georgia,"Times New Roman",serif;
   font-size:clamp(1.6rem,3.3vw,2.2rem); font-weight:800; color:var(--ink-strong);
 }
+.name-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 4px}
+.name-input{
+  font-family:Cinzel,Georgia,"Times New Roman",serif;
+  font-size:clamp(1.45rem,3vw,2.05rem); font-weight:800; color:var(--ink-strong);
+  background:transparent; border:none; border-bottom:2px dashed var(--gold-border);
+  border-radius:4px 4px 0 0; padding:2px 8px 2px 0; min-width:210px; width:min(100%, 420px);
+  transition:.15s;
+}
+.name-input::placeholder{color:var(--mute); opacity:.72; font-weight:600; font-size:clamp(1rem,2vw,1.28rem)}
+.name-input:focus{outline:none; border-bottom-style:solid; border-bottom-color:var(--gold); background:var(--card-alt); padding-left:6px}
 .hero-sub{margin:4px 0 0; color:var(--ink-soft); font-size:14px}
 .hero-bio{margin:8px 0 0; color:var(--mute); font-size:13px; max-width:780px; line-height:1.55}
 
@@ -275,6 +285,8 @@ tr:last-child td{border-bottom:none}
     box-shadow:none !important; break-inside:avoid;
   }
   h1,.stat-val,.entry-title,.mini-box .v{color:#000 !important}
+  .name-input{color:#000 !important; background:transparent !important; border-bottom:1.5px solid #555 !important; width:100% !important}
+  .name-input::placeholder{color:transparent !important}
   .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
   .hero-sub,.hero-bio,.stat-lbl,.stat-sub,.entry-desc,td,th{color:#222 !important}
   th{background:#f3f3f3 !important}
@@ -286,7 +298,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "investigator-1", "buildIdx": 1, "classId": "investigator", "className": "Investigator", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=59", "sourceBook": "Player Core 2", "tradition": "Non-Magical", "name": "Inspector Dorian Valmont", "level": 3, "role": "Skill Monkey", "subclass": "Empiricism Methodology", "ancestry": "Human (Versatile)", "bg": "Detective", "keyAttr": "Int", "attrs": {"Str": "+0", "Dex": "+3", "Con": "+1", "Int": "+4", "Wis": "+1", "Cha": "+0"}, "attrNote": "9 boosts: Human (+Int, +Dex) + Detective (+Int, +Wis) + Class (+Int) + 4 Free (+Int, +Dex, +Dex, +Con).", "hp": "35 HP", "hpNum": 35, "hpFormula": "8 Human + 3×(8 Cl. + 1 Con)", "ac": "20", "acFormula": "Studded Leather: 10 +2 arm. +3 Dex +5 T", "perc": "+8", "percRank": "E", "percFormula": "Wis +1 + E +7", "speed": "25 ft (30 ft Fleet)", "dc": "DC 19", "dcFormula": "10 + Int +4 + T +5", "saves": {"Fort": {"val": "+6", "rank": "T"}, "Ref": {"val": "+10", "rank": "E"}, "Will": {"val": "+8", "rank": "E"}}, "savesNote": "Fort (Con +1 + T +5), Ref (Dex +3 + E +7), Will (Wis +1 + E +7)", "attacks": [{"name": "+1 Sword Cane (With INT Stratagem!)", "bonus": "+10 (+6 / +2)", "traits": ["Agile", "Finesse", "Concealable"], "dmg": "1d6 piercing + 1d6 precision (Strategic Strike) using INT (+10) to hit!"}, {"name": "+1 Shortbow (With INT Stratagem!)", "bonus": "+10 (+5 / +0)", "traits": ["Deadly d10"], "dmg": "1d6 piercing + 1d6 precision"}], "skills": [{"name": "Society", "mod": "+11", "rank": "E", "item": 0}, {"name": "Arcana", "mod": "+11", "rank": "E", "item": 0}, {"name": "Occultism", "mod": "+9", "rank": "T", "item": 0}, {"name": "Stealth", "mod": "+8", "rank": "T", "item": 0}, {"name": "Thievery", "mod": "+8", "rank": "T", "item": 0}, {"name": "Diplomacy", "mod": "+5", "rank": "T", "item": 0}], "feats": [{"label": "Known Weaknesses", "url": "https://2e.aonprd.com/Search.aspx?q=Known+Weaknesses"}, {"label": "Shared Stratagem", "url": "https://2e.aonprd.com/Search.aspx?q=Shared+Stratagem"}, {"label": "That's Odd", "url": "https://2e.aonprd.com/Search.aspx?q=That%27s+Odd"}, {"label": "Fleet (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Fleet"}], "gear": "+1 Sword Cane, Shortbow, Magnifying Glass — already has 2 Expert skills at Level 3!", "why": "At <strong>Level 3</strong>, the Investigator already boasts <strong>2 Expert skills (+11)</strong> and <em>Shared Stratagem</em>: when <em>Devise a Stratagem</em> (<span class='pf-act'>[F]</span> vs his Lead) shows a high roll, his +10 Strike also makes the target <strong>Off-Guard</strong> to an ally's next attack!", "turn": "<span class='pf-act'>[F]</span> <em>Devise a Stratagem</em> (+free <em>Recall Knowledge</em>) → <span class='pf-act'>[1]</span> <em>Strike</em> (+10, <code>2d6</code> + target Off-Guard for the Fighter) → <span class='pf-act'>[1]</span> <em>Aid</em> → <span class='pf-act'>[1]</span> <em>Step</em>.", "sources": [{"label": "Class: Investigator", "url": "https://2e.aonprd.com/Classes.aspx?ID=59"}, {"label": "Subclass: Empiricism", "url": "https://2e.aonprd.com/Search.aspx?q=Empiricism"}, {"label": "Ancestry: Human", "url": "https://2e.aonprd.com/Search.aspx?q=Human"}], "bio": "Inspector Dorian Valmont is a crisp, trench-coated human detective with sharp gray eyes, a silver-topped sword cane, and a leather notebook crammed with timelines and suspect sketches. Calm, methodical, and infuriatingly observant, he rarely draws steel until he has already deduced a foe's footing, weak spots, and escape route—delivering one surgical thrust that leaves his target stumbling straight into his allies' blades.", "tactics": "Always designate an active mystery or enemy faction with Pursue a Lead so Devise a Stratagem becomes a FREE ACTION [F]! Preview your d20 roll: if it's high, attack using Intelligence (+10) for 1d6 + 1d6 Strategic Strike AND trigger Shared Stratagem (making the foe Off-Guard to an ally's next attack!). If the d20 is low, DON'T waste an attack—pivot to Recall Knowledge, Aid, Demoralize, or repositioning!", "strengths": "Zero wasted attacks thanks to roll foresight, already has 2 Expert skills (+11 Society/Arcana) at Level 3, free Recall Knowledge via Known Weaknesses, and elite party setup via Shared Stratagem.", "weaknesses": "Low HP (35) and Trained Fortitude (+6) make him vulnerable to poisons and melee crits; encounters against completely un-investigated ambushers cost [1] for Stratagem.", "exploration": "Always keep Pursue a Lead active on the current dungeon or villain! Use Investigate or Search (Expert Perception +8) and That's Odd to automatically spot hidden clues in every room.", "progression": "Grab a Striking rune on your Sword Cane / Shortbow at Level 4 (jumping to 2d6 + 1d6 precision!) and Athletic Strategist or Scalpel's Point.", "clsFr": "Enquêteur", "roleFr": "Expert Compétences / Utilitaire", "roleEn": "Skill Specialist / Utility", "traditionFr": "Non-magique", "file": "02-enqu-teur-inspector-dorian-valmont.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
+const B = {"id": "investigator-1", "buildIdx": 1, "classId": "investigator", "className": "Investigator", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=59", "sourceBook": "Player Core 2", "tradition": "Non-Magical", "name": "Inspector Dorian Valmont", "level": 3, "role": "Skill Monkey", "subclass": "Empiricism Methodology", "ancestry": "Human (Versatile)", "bg": "Detective", "keyAttr": "Int", "attrs": {"Str": "+0", "Dex": "+3", "Con": "+1", "Int": "+4", "Wis": "+1", "Cha": "+0"}, "attrNote": "9 boosts: Human (+Int, +Dex) + Detective (+Int, +Wis) + Class (+Int) + 4 Free (+Int, +Dex, +Dex, +Con).", "hp": "35 HP", "hpNum": 35, "hpFormula": "8 Human + 3×(8 Cl. + 1 Con)", "ac": "20", "acFormula": "Studded Leather: 10 +2 arm. +3 Dex +5 T", "perc": "+8", "percRank": "E", "percFormula": "Wis +1 + E +7", "speed": "25 ft (30 ft Fleet)", "dc": "DC 19", "dcFormula": "10 + Int +4 + T +5", "saves": {"Fort": {"val": "+6", "rank": "T"}, "Ref": {"val": "+10", "rank": "E"}, "Will": {"val": "+8", "rank": "E"}}, "savesNote": "Fort (Con +1 + T +5), Ref (Dex +3 + E +7), Will (Wis +1 + E +7)", "attacks": [{"name": "+1 Sword Cane (With INT Stratagem!)", "bonus": "+10 (+6 / +2)", "traits": ["Agile", "Finesse", "Concealable"], "dmg": "1d6 piercing + 1d6 precision (Strategic Strike) using INT (+10) to hit!"}, {"name": "+1 Shortbow (With INT Stratagem!)", "bonus": "+10 (+5 / +0)", "traits": ["Deadly d10"], "dmg": "1d6 piercing + 1d6 precision"}], "skills": [{"name": "Society", "mod": "+11", "rank": "E", "item": 0}, {"name": "Arcana", "mod": "+11", "rank": "E", "item": 0}, {"name": "Occultism", "mod": "+9", "rank": "T", "item": 0}, {"name": "Stealth", "mod": "+8", "rank": "T", "item": 0}, {"name": "Thievery", "mod": "+8", "rank": "T", "item": 0}, {"name": "Diplomacy", "mod": "+5", "rank": "T", "item": 0}], "feats": [{"label": "Known Weaknesses", "url": "https://2e.aonprd.com/Search.aspx?q=Known+Weaknesses"}, {"label": "Shared Stratagem", "url": "https://2e.aonprd.com/Search.aspx?q=Shared+Stratagem"}, {"label": "That's Odd", "url": "https://2e.aonprd.com/Search.aspx?q=That%27s+Odd"}, {"label": "Fleet (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Fleet"}], "gear": "+1 Sword Cane, Shortbow, Magnifying Glass — already has 2 Expert skills at Level 3!", "why": "At <strong>Level 3</strong>, the Investigator already boasts <strong>2 Expert skills (+11)</strong> and <em>Shared Stratagem</em>: when <em>Devise a Stratagem</em> (<span class='pf-act'>[F]</span> vs his Lead) shows a high roll, his +10 Strike also makes the target <strong>Off-Guard</strong> to an ally's next attack!", "turn": "<span class='pf-act'>[F]</span> <em>Devise a Stratagem</em> (+free <em>Recall Knowledge</em>) → <span class='pf-act'>[1]</span> <em>Strike</em> (+10, <code>2d6</code> + target Off-Guard for the Fighter) → <span class='pf-act'>[1]</span> <em>Aid</em> → <span class='pf-act'>[1]</span> <em>Step</em>.", "sources": [{"label": "Class: Investigator", "url": "https://2e.aonprd.com/Classes.aspx?ID=59"}, {"label": "Subclass: Empiricism", "url": "https://2e.aonprd.com/Search.aspx?q=Empiricism"}, {"label": "Ancestry: Human", "url": "https://2e.aonprd.com/Search.aspx?q=Human"}], "bio": "Inspector Dorian Valmont is a crisp, trench-coated human detective with sharp gray eyes, a silver-topped sword cane, and a leather notebook crammed with timelines and suspect sketches. Calm, methodical, and infuriatingly observant, he rarely draws steel until he has already deduced a foe's footing, weak spots, and escape route—delivering one surgical thrust that leaves his target stumbling straight into his allies' blades.", "tactics": "Always designate an active mystery or enemy faction with Pursue a Lead so Devise a Stratagem becomes a FREE ACTION [F]! Preview your d20 roll: if it's high, attack using Intelligence (+10) for 1d6 + 1d6 Strategic Strike AND trigger Shared Stratagem (making the foe Off-Guard to an ally's next attack!). If the d20 is low, DON'T waste an attack—pivot to Recall Knowledge, Aid, Demoralize, or repositioning!", "strengths": "Zero wasted attacks thanks to roll foresight, already has 2 Expert skills (+11 Society/Arcana) at Level 3, free Recall Knowledge via Known Weaknesses, and elite party setup via Shared Stratagem.", "weaknesses": "Low HP (35) and Trained Fortitude (+6) make him vulnerable to poisons and melee crits; encounters against completely un-investigated ambushers cost [1] for Stratagem.", "exploration": "Always keep Pursue a Lead active on the current dungeon or villain! Use Investigate or Search (Expert Perception +8) and That's Odd to automatically spot hidden clues in every room.", "progression": "Grab a Striking rune on your Sword Cane / Shortbow at Level 4 (jumping to 2d6 + 1d6 precision!) and Athletic Strategist or Scalpel's Point.", "fr": {"acFormula": "Cuir clouté : 10 +2 arm. +3 Dex +5 Q", "ancestry": "Humain (Polyvalent)", "attacks": [{"dmg": "1d6 perforants + 1d6 précision (Frappe stratégique) avec INT (+10) au toucher !", "name": "Canne-épée +1 (avec Stratagème INT !)"}, {"dmg": "1d6 perforants + 1d6 précision", "name": "Arc court +1 (avec Stratagème INT !)"}], "attrNote": "9 primes : Humain (+Int, +Dex) + Détective (+Int, +Sag) + Classe (+Int) + 4 libres (+Int, +Dex, +Dex, +Con).", "bg": "Détective", "bio": "L'inspecteur Dorian Valmont est un détective humain impeccablement mis, vêtu d'un long manteau, aux yeux gris perçants, armé d'une canne-épée à pommeau d'argent et d'un carnet en cuir bourré de chronologies et de croquis de suspects. Calme, méthodique et incroyablement observateur, il dégaine rarement l'acier avant d'avoir déjà déduit les appuis, les points faibles et la voie de fuite d'un adversaire — délivrant une estocade chirurgicale qui laisse sa cible trébucher droit sur les lames de ses alliés.", "dcFormula": "10 + Int +4 + Q +5", "exploration": "Gardez toujours Suivre une piste actif sur le donjon ou le méchant en cours ! Utilisez Enquêter ou Fouiller (Perception Expert +8) et C'est étrange pour repérer automatiquement les indices cachés dans chaque pièce.", "gear": "Canne-épée +1, Arc court, Loupe — possède déjà 2 compétences Expert au niveau 3 !", "hpFormula": "8 Humain + 3×(8 Cl. + 1 Con)", "percFormula": "Sag +1 + E +7", "progression": "Prenez une rune de frappe sur votre Canne-épée / Arc court au niveau 4 (passant à 2d6 + 1d6 précision !) ainsi que Stratège athlétique ou Pointe du scalpel.", "savesNote": "Vig (Con +1 + Q +5), Réf (Dex +3 + E +7), Vol (Sag +1 + E +7)", "spells": "", "strengths": "Zéro attaque gaspillée grâce à la prévision du jet, déjà 2 compétences Expert (+11 Société/Arcanes) au niveau 3, Se souvenir gratuit via Faiblesses connues, et soutien de groupe d'élite via Stratagème partagé.", "subclass": "Méthodologie Empirisme", "tactics": "Désignez toujours un mystère actif ou une faction ennemie avec Suivre une piste afin qu'Élaborer un stratagème devienne une ACTION GRATUITE [F] ! Consultez votre résultat du d20 : s'il est élevé, attaquez avec l'Intelligence (+10) pour 1d6 + 1d6 de Frappe stratégique ET déclenchez Stratagème partagé (rendant l'ennemi Pris par surprise contre la prochaine attaque d'un allié !). Si le d20 est bas, NE gaspillez PAS d'attaque — pivotez vers Se souvenir, Aider, Démoraliser ou un repositionnement !", "turn": "<span class='pf-act'>[F]</span> <em>Élaborer un stratagème</em> (+<em>Se souvenir</em> gratuit) → <span class='pf-act'>[1]</span> <em>Frappe</em> (+10, <code>2d6</code> + cible Prise par surprise pour le Guerrier) → <span class='pf-act'>[1]</span> <em>Aider</em> → <span class='pf-act'>[1]</span> <em>Faire un pas</em>.", "weaknesses": "PV faibles (35) et Vigueur Qualifié (+6) le rendent vulnérable aux poisons et aux critiques en mêlée ; les rencontres contre des embuscades totalement inattendues coûtent [1] pour le Stratagème.", "why": "Au <strong>niveau 3</strong>, l'Investigateur possède déjà <strong>2 compétences Expert (+11)</strong> et <em>Stratagème partagé</em> : quand <em>Élaborer un stratagème</em> (<span class='pf-act'>[F]</span> contre sa Piste) révèle un jet élevé, sa Frappe à +10 rend aussi la cible <strong>Prise par surprise</strong> contre la prochaine attaque d'un allié !"}, "clsFr": "Enquêteur", "roleFr": "Expert Compétences / Utilitaire", "roleEn": "Skill Specialist / Utility", "traditionFr": "Non-magique", "file": "02-enqu-teur-inspector-dorian-valmont.html", "optional": false, "resources": {"focus": 0, "r1": 0, "r2": 0}};
 const PARTY = {"num": 10, "slug": "groupe-10-cercle-strateges", "title": "Le Cercle des Stratèges", "titleEn": "The Circle of Strategists", "difficulty": "difficile", "diffLabel": "🔴 Difficile", "diffLabelEn": "🔴 Hard", "sizeLabel": "4 ou 5 joueurs", "sizeLabelEn": "4 or 5 players", "synergy": "L'Alchimiste et l'Oracle posent faiblesses et malus, la Sorcière Resentment prolonge les états sur les boss, et l'Enquêteur voit son d20 avant d'agir.", "synergyEn": "The Alchemist and Oracle apply weaknesses and debuffs, the Resentment Witch extends boss conditions, and the Investigator sees their d20 roll before acting.", "members": [{"id": "alchemist-2", "name": "Zara Blackpowder", "shortName": "Zara", "clsFr": "Alchimiste", "clsEn": "Alchemist", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "36 HP", "ac": "20", "file": "01-alchimiste-zara-blackpowder.html", "optional": false}, {"id": "investigator-1", "name": "Inspector Dorian Valmont", "shortName": "Inspector Dorian", "clsFr": "Enquêteur", "clsEn": "Investigator", "roleFr": "Expert Compétences / Utilitaire", "roleEn": "Skill Specialist / Utility", "hp": "35 HP", "ac": "20", "file": "02-enqu-teur-inspector-dorian-valmont.html", "optional": false}, {"id": "witch-1", "name": "Morwenna the Resentful", "shortName": "Morwenna", "clsFr": "Sorcière", "clsEn": "Witch", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "32 HP", "ac": "18", "file": "03-sorci-re-morwenna-the-resentful.html", "optional": false}, {"id": "oracle-1", "name": "Solene Ember-Heart", "shortName": "Solene", "clsFr": "Oracle", "clsEn": "Oracle", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "41 HP", "ac": "20", "file": "04-oracle-solene-ember-heart.html", "optional": false}, {"id": "summoner-1", "name": "Talia & Fang (Beast Eidolon)", "shortName": "Talia", "clsFr": "Invocateur", "clsEn": "Summoner", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "48 HP", "ac": "17", "file": "05-invocateur-talia-fang.html", "optional": true}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
 const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
@@ -455,7 +467,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -504,20 +516,47 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
   }
 
+  const BF = (k) => L((B.fr && B.fr[k]) || B[k] || "", B[k] || "");
+  const TRAIT_FR = {
+    "Agile":"Agile","Finesse":"Finesse","Sweep":"Balayage","Reach":"Allonge","Deadly":"Mortelle",
+    "Fatal":"Fatale","Propulsive":"Propulsive","Thrown":"Lancer","Unarmed":"Mains nues",
+    "Forceful":"Puissante","Parry":"Parade","Shove":"Bousculade","Trip":"Croc-en-jambe",
+    "Versatile":"Polyvalente","Backstabber":"Fourbe","Two-Hand":"Deux mains","Alchemical":"Alchimique",
+    "Fire":"Feu","Splash":"Éclaboussure","Reload":"Rechargement","Volley":"Salve","Disarm":"Désarmer",
+    "Grapple":"Empoignade","Nonlethal":"Non létal","Ranged":"À distance","Spell":"Sort","Cantrip":"Tour de magie",
+    "Focus":"Focalisé","Arcane":"Arcanique","Divine":"Divine","Occult":"Occulte","Primal":"Primale",
+    "Mental":"Mental","Sonic":"Son","Cold":"Froid","Electricity":"Électricité","Acid":"Acide",
+    "Vitality":"Vitalité","Void":"Vide","Spirit":"Esprit","Healing":"Guérison","Concussive":"Percutant",
+    "Twin":"Jumelée","Combination":"Combinée","Modular":"Modulaire","Tethered":"Attachée",
+    "+1 Rune":"Rune +1"
+  };
+  function trTrait(t) {
+    if (isEn()) return t;
+    if (TRAIT_FR[t]) return TRAIT_FR[t];
+    const parts = String(t).split(" ");
+    if (parts.length > 1 && TRAIT_FR[parts[0]]) return TRAIT_FR[parts[0]] + " " + parts.slice(1).join(" ").replace(/\bft\b/g, "pi");
+    return String(t).replace(/\bft\b/g, "pi");
+  }
+
   function renderCombatTab() {
     const en = isEn();
     const AB = en ? AB_EN : AB_FR;
     const RK = en ? RK_EN : RK_FR;
 
-    const atkRows = (B.attacks || []).map(a => `
+    const atkRows = (B.attacks || []).map((a, idx) => {
+      const frAtk = (B.fr && Array.isArray(B.fr.attacks) && B.fr.attacks[idx]) ? B.fr.attacks[idx] : null;
+      const aName = L((frAtk && frAtk.name) || a.name, a.name);
+      const aDmg = L((frAtk && frAtk.dmg) || a.dmg, a.dmg);
+      return `
       <tr>
         <td>
-          <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
+          <div style="font-weight:700;color:var(--ink-strong)">${esc(aName)}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(trTrait(t))}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
-        <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
-      </tr>`).join("");
+        <td style="font-size:13px;color:var(--ink-soft)">${esc(aDmg)}</td>
+      </tr>`;
+    }).join("");
 
     const saveOrder = [
       ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
@@ -547,7 +586,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
-          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
+          ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("attrNote"))}</div>` : ""}
         </div>
 
         <div class="card">
@@ -563,18 +602,18 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
                 </div>`;
             }).join("")}
           </div>
-          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.savesNote)}</div>` : ""}
+          ${B.savesNote ? `<div class="stat-sub" style="margin-top:8px">${esc(BF("savesNote"))}</div>` : ""}
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
-          <p class="entry-desc">${esc(B.strengths || "")}</p>
+          <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
-          <p class="entry-desc">${esc(B.weaknesses || "")}</p>
+          <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
   }
@@ -620,7 +659,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(BF("exploration"))}</div>` : ""}
       </div>`;
   }
 
@@ -642,13 +681,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
 
       <div class="card">
         <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
-          <p class="entry-desc">${esc(B.progression || "")}</p>
+          <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
           <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
@@ -761,15 +800,15 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
           <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
-        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
+        <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${BF("turn")}</div>
         <div class="grid-2">
           <div class="entry-card">
             <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
-            <p class="entry-desc">${esc(B.tactics || "")}</p>
+            <p class="entry-desc">${esc(BF("tactics"))}</p>
           </div>
           <div class="entry-card">
             <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
-            <p class="entry-desc">${B.why || ""}</p>
+            <p class="entry-desc">${BF("why")}</p>
           </div>
         </div>
       </div>`;
@@ -787,10 +826,12 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
     const res = B.resources || {};
     const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const customName = String(val("customName", "") || "");
+    const displayName = customName.trim() || B.clsFr;
 
     document.title = en
-      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
-      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+      ? `${customName.trim() || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
       { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
@@ -841,16 +882,20 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
             <div>
               <div class="badge-row">
                 <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
-                <span class="pill pill-gold">${esc(B.subclass)}</span>
+                <span class="pill pill-gold">${esc(BF("subclass"))}</span>
                 <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
                 <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
                 ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
-              <h1>${esc(B.name)}</h1>
+              <div class="name-row">
+                <input type="text" id="charNameInput" class="name-input" data-k="customName" value="${esc(customName)}" placeholder="${L("Nom du personnage… (ou clique sur 🎲)", "Character name… (or click 🎲)")}" aria-label="${L("Nom du personnage", "Character name")}">
+                <button type="button" class="btn btn-xs btn-gold no-print" id="genNameBtn" title="${L("Générer un nom adapté à l'ascendance", "Generate an ancestry-matched name")}">🎲 ${L("Générer un nom", "Generate Name")}</button>
+                ${customName ? `<button type="button" class="btn btn-xs no-print" id="clearNameBtn" title="${L("Effacer le nom", "Clear name")}">✕</button>` : ""}
+              </div>
               <p class="hero-sub">${en
-                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
-                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
-              <p class="hero-bio">${esc(B.bio || "")}</p>
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Preset: ${esc(B.name)}</span>`
+                : `Ascendance : <strong>${esc(BF("ancestry"))}</strong> • Historique : <strong>${esc(BF("bg"))}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong> <span class="no-print" style="color:var(--mute)">• Modèle : ${esc(B.name)}</span>`}</p>
+              <p class="hero-bio">${esc(BF("bio"))}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
@@ -886,13 +931,13 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
           <div class="stat-card span-2">
             <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
-            <div class="stat-sub">${esc(B.acFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("acFormula"))}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
             <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
-            <div class="stat-sub">${esc(B.percFormula || "")}</div>
+            <div class="stat-sub">${esc(BF("percFormula"))}</div>
           </div>
 
           <div class="stat-card span-2">
@@ -1024,12 +1069,85 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
       });
     }
 
+    function pickRandomName(ancStr, isEn, prev) {
+      const a = String(ancStr || "").toLowerCase();
+      const pools = {
+        dwarf: {
+          first: ["Borin","Helga","Torvald","Brynja","Dain","Krag","Astrid","Thorek","Runa","Galdrik","Hilda","Bram"],
+          lastFr: ["Marteau-Gris","Barbe-d'Acier","Cœur-de-Fer","Brise-Roc","Forge-Foudre","Écu-de-Pierre","Hache-Forte"],
+          lastEn: ["Grayhammer","Steelbeard","Ironheart","Rockbreaker","Stormforge","Stoneshield","Strongaxe"]
+        },
+        elf: {
+          first: ["Aelindra","Thalor","Sylvaris","Elenwe","Caelum","Lyra","Faelan","Soren","Vespera","Lirien","Orym","Nyx"],
+          lastFr: ["Chant-Lune","Vent-d'Or","Feuille-d'Argent","Étoile-Pâle","Brume-Claire","Flèche-Aube","Sève-Vive"],
+          lastEn: ["Moonsong","Goldwind","Silverleaf","Palestar","Clearmist","Dawnarrow","Brightbough"]
+        },
+        goblin: {
+          first: ["Krik","Zog","Snark","Brik","Vex","Rik","Taz","Grib","Mek","Skrit","Pika","Flix"],
+          lastFr: ["Croque-Fer","Pique-Braise","Brise-Dent","Saute-Cendre","Crache-Éclair","Mord-Botte"],
+          lastEn: ["Ironbite","Emberpoke","Toothsnap","Ashhopper","Sparkspit","Bootchewer"]
+        },
+        gnome: {
+          first: ["Pippi","Balthazar","Tinker","Nissa","Orlo","Zook","Mireille","Wren","Fizz","Cora","Albin"],
+          lastFr: ["Éclat-Vif","Rouage-d'Or","Double-Verre","Brille-Mousse","Plume-Folle","Étincelle"],
+          lastEn: ["Brightspark","Goldgear","Twinglass","Mossgleam","Wildquill","Copperwink"]
+        },
+        halfling: {
+          first: ["Milo","Rosie","Pippin","Cora","Toby","Lyla","Bram","Esteban","Nora","Fenn","Dorian"],
+          lastFr: ["Pied-Léger","Bonne-Route","Doux-Foyer","Vive-Lame","Trèfle-Vert","Cœur-Gai"],
+          lastEn: ["Lightfoot","Goodroad","Warmhearth","Quickblade","Greenclover","Merryheart"]
+        },
+        orc: {
+          first: ["Rorek","Ursa","Kragor","Talia","Grom","Zara","Tarik","Valko","Bryn","Malcor","Kael"],
+          lastFr: ["Croc-d'Acier","Poing-d'Ours","Brise-Chaîne","Lame-Rouge","Sang-Vif","Garde-Cendre"],
+          lastEn: ["Steelfang","Bearfist","Chainbreaker","Redblade","Wildblood","Ashguard"]
+        },
+        human: {
+          first: ["Aldous","Clara","Seraphina","Dorian","Isolde","Silas","Solène","Valéria","Yuna","Morwenna","Théo","Alastor","Cassian","Léon","Mélusine","Gaspard"],
+          lastFr: ["Valmont","du Levant","de Rocheclaire","Cœur-de-Braise","Vance","Delacroix","Noire-Étoile","de Clairbois","Faucon-Gris","Lame-d'Aube"],
+          lastEn: ["Valmont","Dawnblade","Blackstar","Emberheart","Vance","Greystone","Ashford","Ravencrest","Sunward","Thornwood"]
+        }
+      };
+      const key = a.includes("dwarf") ? "dwarf"
+        : a.includes("elf") ? "elf"
+        : a.includes("goblin") ? "goblin"
+        : a.includes("gnome") ? "gnome"
+        : a.includes("halfling") ? "halfling"
+        : a.includes("orc") ? "orc"
+        : "human";
+      const p = pools[key];
+      const lasts = isEn ? p.lastEn : p.lastFr;
+      for (let i = 0; i < 8; i++) {
+        const candidate = p.first[Math.floor(Math.random() * p.first.length)] + " " + lasts[Math.floor(Math.random() * lasts.length)];
+        if (candidate !== prev) return candidate;
+      }
+      return p.first[0] + " " + lasts[0];
+    }
+
+    const genNameBtn = document.getElementById("genNameBtn");
+    if (genNameBtn) genNameBtn.addEventListener("click", () => {
+      S.customName = pickRandomName(B.ancestry, getLang() === "en", val("customName", ""));
+      save(); render();
+    });
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    if (clearNameBtn) clearNameBtn.addEventListener("click", () => {
+      S.customName = "";
+      save(); render();
+    });
+
     document.querySelectorAll("[data-k]").forEach(el => {
       const evt = (el.type === "checkbox") ? "change" : "input";
       el.addEventListener(evt, e => {
         const k = e.target.getAttribute("data-k");
         S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
         save();
+        if (k === "customName") {
+          const nm = String(S.customName || "").trim();
+          const isEn = getLang() === "en";
+          document.title = isEn
+            ? `${nm || B.className} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+            : `${nm || B.clsFr} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
+        }
         if (k === "hp") {
           const cur = Number(val("hp", hpMax));
           const bar = document.querySelector(".hp-bar");

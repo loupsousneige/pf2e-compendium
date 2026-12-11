@@ -547,15 +547,15 @@ h1{
     fr: [
       {
         id: "c1",
-        name: "Chaîne I — Entrave des Ailes",
-        subtitle: "Clouage d'Obsidienne • Danger / Objet Niveau 3",
+        name: "Entrave I — Chaîne des 6 Armatures d'Ailes",
+        subtitle: "Chaîne enserrant les 6 ailes mutilées • Danger / Objet Niveau 3",
         traits: [["Unholy", "unholy"], ["Magique", "magical"]],
         ac: 16, hpMax: 15, hardness: 2,
         immunities: "Coups critiques, mental, poison, précision, saignement",
         weaknesses: '<span class="ref-link" data-ref="holy">Sacré (Holy)</span> 5',
         disable: [
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="athletics">Athlétisme</span> (Forcer le cadenas — <strong>Difficulté 19</strong>) : arrache le maillon et brise la chaîne.',
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="thievery">Vol</span> (Crocheter la serrure runique — <strong>Difficulté 19</strong>) : ouvre le fermoir sans contrecoup.'
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="athletics">Athlétisme</span> (Briser le maillon — <strong>Difficulté __DC19__</strong>) : arrache la chaîne autour des six armatures d\'ailes.',
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="thievery">Vol</span> (Crocheter le fermoir runique — <strong>Difficulté __DC19__</strong>) : libère les ailes sans contrecoup.'
         ],
         backlash: "Échec critique (compétence) : <strong>1d6 dégâts de <span class=\"ref-link\" data-ref=\"void\">Vide</span></strong> qui brûlent les mains.",
         nerfWhileIntact: "Cloue le Solar au sol (<strong>Vol 0 pied</strong>) et lui inflige <strong class=\"ref-link\" data-ref=\"clumsy\">Maladroit 1</strong> (-1 Classe d'armure / -1 Réflexes).",
@@ -563,49 +563,49 @@ h1{
       },
       {
         id: "c2",
-        name: "Chaîne II — Siphon du Sang Solaire",
-        subtitle: "Drain Rituel du Culte • Danger / Objet Niveau 3",
+        name: "Entrave II — Pieu dans le Cœur",
+        subtitle: "Drain du Sang Ambre vers le Bassin • Danger / Objet Niveau 3",
         traits: [["Unholy", "unholy"], ["Lumière", "light"]],
         ac: 16, hpMax: 15, hardness: 2,
         immunities: "Feu, coups critiques, mental, poison, précision",
         weaknesses: '<span class="ref-link" data-ref="holy">Sacré (Holy)</span> 5, Contondant 3',
         disable: [
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span> ou <span class="ref-link" data-ref="occultism">Occultisme</span> (Dissiper le siphon — <strong>Difficulté 19</strong>) : coupe le drain de sang.',
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="thievery">Vol</span> (Arracher le prisme noir — <strong>Difficulté 20</strong>) : détruit le réceptacle du culte.'
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="athletics">Athlétisme</span> ou <span class="ref-link" data-ref="medicine">Médecine</span> (Extraire le pieu — <strong>Difficulté __DC19__</strong>) : retire le pieu du cœur et stoppe le sang ambre.',
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span> ou <span class="ref-link" data-ref="occultism">Occultisme</span> (Dissiper le siphon — <strong>Difficulté __DC19__</strong>) : brise le sceau du pieu.'
         ],
-        backlash: "Échec critique (compétence) : flash profane — le joueur est <strong class=\"ref-link\" data-ref=\"dazzled\">Ébloui</strong> 1 round.",
-        nerfWhileIntact: "Saigne le Solar (<strong>-5 Points de vie par tour</strong>), <strong>éteint son Aura vacillante</strong> et réduit son Sursaut à <strong>3d6 feu</strong>.",
+        backlash: "Échec critique (compétence) : jaillissement aveuglant — le joueur est <strong class=\"ref-link\" data-ref=\"dazzled\">Ébloui</strong> 1 round.",
+        nerfWhileIntact: "Saigne le Solar vers le bassin (<strong>-5 Points de vie par tour</strong>), <strong>éteint son Aura vacillante</strong> et réduit son Sursaut à <strong>3d6 feu</strong>.",
         boostWhenBroken: "La saignée cesse (<strong>0 dégât/tour</strong>), son <strong>Aura vacillante s'allume</strong> et son Sursaut passe à <strong>4d6 feu + 1d6 esprit</strong> (sans contrecoup) !"
       },
       {
         id: "c3",
-        name: "Chaîne III — Joug d'Épines & Tourment",
-        subtitle: "Verrou d'Arme & d'Esprit • Danger / Objet Niveau 3",
+        name: "Entrave III — Verrou du Halo Brisé",
+        subtitle: "Empêche le Halo de se Ressouder • Danger / Objet Niveau 3",
         traits: [["Unholy", "unholy"], ["Mental", "mental"]],
         ac: 17, hpMax: 15, hardness: 2,
         immunities: "Coups critiques, mental, poison, précision",
         weaknesses: '<span class="ref-link" data-ref="holy">Sacré (Holy)</span> 5, <span class="ref-link" data-ref="spirit">Esprit</span> 3',
         disable: [
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span> ou <span class="ref-link" data-ref="arcana">Arcanes</span> (Briser le verrou — <strong>Difficulté 20</strong>) : rompt le tourment du culte.',
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="diplomacy">Diplomatie</span> ou <span class="ref-link" data-ref="performance">Représentation</span> (Apaiser l\'ange — <strong>Difficulté 20</strong>, si ≥ 1 autre chaîne brisée).'
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span>, <span class="ref-link" data-ref="arcana">Arcanes</span> ou <span class="ref-link" data-ref="thievery">Vol</span> (Ouvrir le verrou — <strong>Difficulté __DC20__</strong>) : libère le halo pour qu\'il puisse se ressouder.',
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="diplomacy">Diplomatie</span> ou <span class="ref-link" data-ref="performance">Représentation</span> (Apaiser l\'ange — <strong>Difficulté __DC20__</strong>, si ≥ 1 autre entrave brisée).'
         ],
         backlash: "Échec critique (compétence) : murmure fanatique — <strong>1d6 dégâts mentaux</strong>.",
-        nerfWhileIntact: "Inflige <strong class=\"ref-link\" data-ref=\"enfeebled\">Affaibli 1</strong> (-1 attaque et dégâts) et <strong>verrouille la Lame dansante</strong>.",
-        boostWhenBroken: "Le Solar retrouve sa force (<strong>+1 attaque et dégâts</strong>, perd Affaibli 1) et déchaîne sa <strong>Lame dansante erratique [1]</strong> !"
+        nerfWhileIntact: "Empêche le halo de se ressouder, inflige <strong class=\"ref-link\" data-ref=\"enfeebled\">Affaibli 1</strong> (-1 attaque et dégâts) et <strong>verrouille la Lame dansante</strong>.",
+        boostWhenBroken: "Le halo se ressoude d'un éclat d'or (<strong>+1 attaque et dégâts</strong>, perd Affaibli 1) et déchaîne la <strong>Lame dansante erratique [1]</strong> !"
       }
     ],
     en: [
       {
         id: "c1",
-        name: "Chain I — Wing Shackle",
-        subtitle: "Obsidian Pinning • Level 3 Hazard / Object",
+        name: "Restraint I — Chain of the 6 Wing Frames",
+        subtitle: "Chain Binding the 6 Stripped Wings • Level 3 Hazard / Object",
         traits: [["Unholy", "unholy"], ["Magical", "magical"]],
         ac: 16, hpMax: 15, hardness: 2,
         immunities: "Critical hits, mental, poison, precision, bleed",
         weaknesses: '<span class="ref-link" data-ref="holy">Holy</span> 5',
         disable: [
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="athletics">Athletics</span> (Force the padlock — <strong>DC 19</strong>): wrenches the link free and breaks the chain.',
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="thievery">Thievery</span> (Pick the runic lock — <strong>DC 19</strong>): opens the clasp with no backlash.'
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="athletics">Athletics</span> (Snap the link — <strong>DC __DC19__</strong>): tears the heavy chain off the six wing frames.',
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="thievery">Thievery</span> (Pick the runic clasp — <strong>DC __DC19__</strong>): frees the wings with no backlash.'
         ],
         backlash: "Critical failure (skill): <strong>1d6 <span class=\"ref-link\" data-ref=\"void\">Void</span> damage</strong> searing the hands.",
         nerfWhileIntact: "Pins the Solar to the ground (<strong>Fly 0 feet</strong>) and inflicts <strong class=\"ref-link\" data-ref=\"clumsy\">Clumsy 1</strong> (-1 AC / -1 Reflex).",
@@ -613,35 +613,35 @@ h1{
       },
       {
         id: "c2",
-        name: "Chain II — Solar Blood Siphon",
-        subtitle: "Cult Ritual Drain • Level 3 Hazard / Object",
+        name: "Restraint II — Stake in the Heart",
+        subtitle: "Amber Blood Drain into the Basin • Level 3 Hazard / Object",
         traits: [["Unholy", "unholy"], ["Light", "light"]],
         ac: 16, hpMax: 15, hardness: 2,
         immunities: "Fire, critical hits, mental, poison, precision",
         weaknesses: '<span class="ref-link" data-ref="holy">Holy</span> 5, Bludgeoning 3',
         disable: [
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span> or <span class="ref-link" data-ref="occultism">Occultism</span> (Dispel the siphon — <strong>DC 19</strong>): severs the blood drain.',
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="thievery">Thievery</span> (Pry out the black prism — <strong>DC 20</strong>): shatters the cult receptacle.'
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="athletics">Athletics</span> or <span class="ref-link" data-ref="medicine">Medicine</span> (Pull the stake — <strong>DC __DC19__</strong>): draws the stake from his heart and halts the amber drain.',
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span> or <span class="ref-link" data-ref="occultism">Occultism</span> (Dispel the seal — <strong>DC __DC19__</strong>): shatters the stake\'s profane binding.'
         ],
-        backlash: "Critical failure (skill): profane flash—the PC is <strong class=\"ref-link\" data-ref=\"dazzled\">Dazzled</strong> for 1 round.",
-        nerfWhileIntact: "Drains the Solar (<strong>-5 Hit Points per turn</strong>), <strong>suppresses his Flickering Aura</strong>, and reduces his Burst to <strong>3d6 fire</strong>.",
+        backlash: "Critical failure (skill): blinding burst—the PC is <strong class=\"ref-link\" data-ref=\"dazzled\">Dazzled</strong> for 1 round.",
+        nerfWhileIntact: "Drains amber blood into the basin (<strong>-5 Hit Points per turn</strong>), <strong>suppresses his Flickering Aura</strong>, and reduces his Burst to <strong>3d6 fire</strong>.",
         boostWhenBroken: "The drain ends (<strong>0 damage/turn</strong>), his <strong>Flickering Aura ignites</strong>, and his Burst escalates to <strong>4d6 fire + 1d6 spirit</strong> (no backlash)!"
       },
       {
         id: "c3",
-        name: "Chain III — Yoke of Thorns & Torment",
-        subtitle: "Weapon & Mind Lock • Level 3 Hazard / Object",
+        name: "Restraint III — Lock of the Shattered Halo",
+        subtitle: "Prevents the Halo from Welding Shut • Level 3 Hazard / Object",
         traits: [["Unholy", "unholy"], ["Mental", "mental"]],
         ac: 17, hpMax: 15, hardness: 2,
         immunities: "Critical hits, mental, poison, precision",
         weaknesses: '<span class="ref-link" data-ref="holy">Holy</span> 5, <span class="ref-link" data-ref="spirit">Spirit</span> 3',
         disable: [
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span> or <span class="ref-link" data-ref="arcana">Arcana</span> (Break the lock — <strong>DC 20</strong>): ends the cult\'s torment.',
-          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="diplomacy">Diplomacy</span> or <span class="ref-link" data-ref="performance">Performance</span> (Soothe the angel — <strong>DC 20</strong>, if ≥ 1 other chain is broken).'
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="religion">Religion</span>, <span class="ref-link" data-ref="arcana">Arcana</span>, or <span class="ref-link" data-ref="thievery">Thievery</span> (Open the lock — <strong>DC __DC20__</strong>): unclamps the shattered halo so it can mend.',
+          '<span class="pf-act">[2]</span> <span class="ref-link" data-ref="diplomacy">Diplomacy</span> or <span class="ref-link" data-ref="performance">Performance</span> (Soothe the angel — <strong>DC __DC20__</strong>, if ≥ 1 other restraint is broken).'
         ],
         backlash: "Critical failure (skill): fanatic whisper—<strong>1d6 mental damage</strong>.",
-        nerfWhileIntact: "Inflicts <strong class=\"ref-link\" data-ref=\"enfeebled\">Enfeebled 1</strong> (-1 attack &amp; damage) and <strong>locks Erratic Dancing Blade</strong>.",
-        boostWhenBroken: "The Solar regains his strength (<strong>+1 attack &amp; damage</strong>, loses Enfeebled 1) and unleashes his <strong>Erratic Dancing Blade [1]</strong>!"
+        nerfWhileIntact: "Stops the halo from mending, inflicts <strong class=\"ref-link\" data-ref=\"enfeebled\">Enfeebled 1</strong> (-1 attack &amp; damage), and <strong>locks Erratic Dancing Blade</strong>.",
+        boostWhenBroken: "The halo welds partially shut in golden light (<strong>+1 attack &amp; damage</strong>, loses Enfeebled 1) and unleashes his <strong>Erratic Dancing Blade [1]</strong>!"
       }
     ]
   };
@@ -655,7 +655,7 @@ h1{
 
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
@@ -692,7 +692,14 @@ h1{
     const round = Number(val("round", 1));
     const activeConds = Array.isArray(val("conds", [])) ? val("conds", []) : [];
 
-    const CHAINS = CHAINS_BY_LANG[lang];
+    const ritualStopped = Boolean(val("ritualStopped", false));
+    const dcShift = ritualStopped ? -4 : 0;
+    const CHAINS = CHAINS_BY_LANG[lang].map(c => ({
+      ...c,
+      disable: c.disable.map(line => line
+        .replace(/__DC19__/g, String(19 + dcShift))
+        .replace(/__DC20__/g, String(20 + dcShift)))
+    }));
     const chainStates = CHAINS.map(c => ({
       ...c,
       hp: Number(val("ch_" + c.id, c.hpMax))
@@ -755,6 +762,9 @@ h1{
             }</button>
             <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
             <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <a class="btn btn-xs" href="./scenario_noble_disparu.html">${en ? "📜 GM Scenario ↗" : "📜 Scénario MJ ↗"}</a>
+            <a class="btn btn-xs" href="./fiches_pnj_oneshot.html">${en ? "🎭 NPC Sheets ↗" : "🎭 Fiches PNJ ↗"}</a>
+            <a class="btn btn-xs" href="./equipes_joueurs.html">${en ? "🧙 Player Parties ↗" : "🧙 Équipes PJ ↗"}</a>
             <a class="btn btn-xs" href="./ascendance_thymeens.html">${en ? "The Thymeans ↗" : "Les Thyméens ↗"}</a>
             <a class="btn btn-xs" href="../guide_traits_pf2e.html" target="_blank" rel="noopener">561 Traits ↗</a>
             <a class="btn btn-xs" href="../dictionnaire_mj_pf2e.html" target="_blank" rel="noopener">${en ? "Dictionary ↗" : "Dictionnaire ↗"}</a>
@@ -1066,14 +1076,14 @@ h1{
           <h2 class="sec-title">
             <span>${
               en
-                ? `⛓ The 3 Cult Blood-Drain Chains (${brokenCount} / 3 broken — ${allChainsBroken ? "RESCUE UNLOCKED!" : "Break all 3 to save the Solar"})`
-                : `⛓ Les 3 Chaînes de Saignée du Culte (${brokenCount} / 3 brisées — ${allChainsBroken ? "SAUVETAGE POSSIBLE !" : "Briser les 3 pour sauver le Solar"})`
+                ? `⛓ The 3 Restraints: Wing Chain, Heart Stake &amp; Halo Lock (${brokenCount} / 3 broken — ${allChainsBroken ? "RESCUE UNLOCKED!" : "Break all 3 to save the Solar"})`
+                : `⛓ Les 3 Entraves : Chaîne des 6 Ailes, Pieu du Cœur &amp; Verrou du Halo (${brokenCount} / 3 brisées — ${allChainsBroken ? "SAUVETAGE POSSIBLE !" : "Briser les 3 pour sauver le Solar"})`
             }</span>
-            <span class="stat-sub">${
-              en
-                ? "Intact = <strong>Nerfs the Solar</strong> • Broken = <strong>Boosts the Solar</strong> (but the only path to save him!)"
-                : "Intactes = <strong>Nerfent le Solar</strong> • Brisées = <strong>Boostent le Solar</strong> (mais seules voies pour le sauver !)"
-            }</span>
+            <button type="button" class="btn btn-xs ${ritualStopped ? "btn-ok" : "btn-solar"} no-print" id="ritualToggleBtn">${
+              ritualStopped
+                ? (en ? "🕊 Ritual Interrupted: Easier Rescue ON (DC −4)" : "🕊 Rituel interrompu : Sauvetage facilité ON (DD −4)")
+                : (en ? "⏳ Ritual Interrupted? Enable Easier Rescue (DC −4)" : "⏳ Rituel interrompu ? Activer Sauvetage facilité (DD −4)")
+            }</button>
           </h2>
           <div class="grid-3">
             ${chainStates.map(ch => `
@@ -1266,6 +1276,12 @@ h1{
       }
       const cd = Number(val("burstCd", 0));
       if (cd > 0) S.burstCd = cd - 1;
+      save(); render();
+    });
+
+    const ritualToggleBtn = document.getElementById("ritualToggleBtn");
+    if (ritualToggleBtn) ritualToggleBtn.addEventListener("click", () => {
+      S.ritualStopped = !Boolean(val("ritualStopped", false));
       save(); render();
     });
 

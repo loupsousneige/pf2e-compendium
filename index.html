@@ -191,7 +191,7 @@ footer{
   const LANG_KEY = "pf2e-lang";
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
-    return "light";
+    return "dark";
   };
   const getLang = () => {
     try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
@@ -235,9 +235,25 @@ footer{
     }
     el.innerHTML = `
       <div class="grid">
+        <a class="nav-card featured" href="./oneshot_noble_disparu/scenario_noble_disparu.html">
+          <div class="nav-head"><span class="nav-title">${en ? "📜 GM Scenario: The Missing Second Prince" : "📜 Scénario MJ : Le Second Prince Disparu"}</span><span class="pill pill-gold">5 Actes</span></div>
+          <p class="nav-desc">${en ? "Full interactive GM dossier: Sorcerer-Monarchs, Palace clues, Empty Village, Great Fallen Chase tracker, Hidden Ritual Timer &amp; Epilogues." : "Dossier MJ complet interactif : Souverains Sorciers, indices, Village vide, Grand Déchu au sac à dos, tracker de Poursuite &amp; Minuteur caché."}</p>
+        </a>
+        <a class="nav-card featured" href="./oneshot_noble_disparu/equipes_joueurs.html">
+          <div class="nav-head"><span class="nav-title">${en ? "🧙 One-Shot Player Parties (Humans • Spoiler-Free)" : "🧙 Équipes Joueurs du One-Shot (Humains • Sans Spoil)"}</span><span class="pill pill-gold">${en ? "5 Parties • 23 Sheets" : "5 Équipes • 23 Fiches"}</span></div>
+          <p class="nav-desc">${en ? "Shareable player selection page (5 Level-3 Human-only parties, class-only descriptions), fillable names &amp; random name generator." : "Page partageable aux joueurs (5 équipes 100 % Humaines Niv. 3, descriptions limitées à la classe), noms remplissables &amp; générateur."}</p>
+        </a>
+        <a class="nav-card featured" href="./oneshot_noble_disparu/fiches_pnj_oneshot.html">
+          <div class="nav-head"><span class="nav-title">${en ? "🎭 One-Shot NPC &amp; Enemy Sheets" : "🎭 Fiches PNJ &amp; Ennemis du One-Shot"}</span><span class="pill pill-gold">4 Fiches</span></div>
+          <p class="nav-desc">${en ? "Interactive sheets with live HP &amp; toggles: Cultists (3 types), Great Fallen of Anguish (Backpack), Lucian Vance (Lv 4/5) &amp; Prince Cassien." : "Fiches interactives avec PV live : Cultistes (3 types), Grand Déchu d'Angoisse (Sac à dos), Lucian Vance (Niv. 4/5) &amp; Prince Cassien."}</p>
+        </a>
+        <a class="nav-card featured" href="./oneshot_noble_disparu/memo_tour_mj.html">
+          <div class="nav-head"><span class="nav-title">${en ? "🎲 GM Turn &amp; Rolls Cheat Sheet" : "🎲 Mémo MJ : Déroulé d'un Tour &amp; Jets"}</span><span class="pill pill-gold">±10</span></div>
+          <p class="nav-desc">${en ? "Step-by-step GM table walkthrough (Attacks, Saves, Maneuvers, Reactions, End of Turn) + instant 2-second ±10 resolver." : "Déroulé pas à pas côté MJ (Attaques, Sauvegardes, Manœuvres, Réactions, Fin de tour) + vérificateur ±10 instantané."}</p>
+        </a>
         <a class="nav-card featured" href="./oneshot_noble_disparu/boss_solar_agonisant.html">
           <div class="nav-head"><span class="nav-title">${en ? "☀ Boss: Fallen &amp; Dying Solar" : "☀ Boss : Solar Déchu et Mourant"}</span><span class="pill pill-gold">One-Shot</span></div>
-          <p class="nav-desc">${en ? "Interactive boss sheet (4 calibrations Lv 6–7), 3 Cult Blood-Drain Chains, and rescue conditions." : "Fiche de boss interactive (4 calibrages Niv. 6–7), 3 Chaînes de Saignée du Culte et conditions de sauvetage."}</p>
+          <p class="nav-desc">${en ? "Interactive boss sheet (4 calibrations Lv 6–7), 3 Restraints (Wing Chain, Heart Stake, Halo Lock) &amp; Easier Rescue mode." : "Fiche de boss interactive (4 calibrages Niv. 6–7), 3 Entraves (Chaîne des 6 ailes, Pieu du cœur, Verrou du halo) &amp; Sauvetage facilité."}</p>
         </a>
         <a class="nav-card featured" href="./oneshot_noble_disparu/ascendance_thymeens.html">
           <div class="nav-head"><span class="nav-title">${en ? "✦ Ancestry: The Thymeans" : "✦ Ascendance : Les Thyméens"}</span><span class="pill pill-gold">Homebrew</span></div>
@@ -274,7 +290,7 @@ footer{
   document.getElementById("themeBtn").addEventListener("click", () => applyTheme(getTheme() === "dark" ? "light" : "dark"));
   document.getElementById("langBtn").addEventListener("click", () => applyLang(lang === "en" ? "fr" : "en"));
   window.addEventListener("storage", (e) => {
-    if (e.key === THEME_KEY) applyTheme(e.newValue === "dark" ? "dark" : "light");
+    if (e.key === THEME_KEY) applyTheme(e.newValue === "light" ? "light" : "dark");
     if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) applyLang(e.newValue);
   });
 })();
