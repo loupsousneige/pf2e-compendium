@@ -20,7 +20,7 @@
   // =========================================================================
   const LANG_KEY = "pf2e_rk_lang_v1";
   const GM_KEY = "pf2e_rk_gm_v1";
-  let lang = storage.getJSON(LANG_KEY, "fr") === "en" ? "en" : "fr";
+  let lang = window.PF2ECore.getLang("fr", LANG_KEY);
   let showGm = storage.getJSON(GM_KEY, true);
 
   const toggleGmBtn = document.getElementById("toggleRkGmBtn");
@@ -307,14 +307,24 @@
   }
   if (toggleLangBtn) {
     toggleLangBtn.addEventListener("click", () => {
-      lang = lang === "fr" ? "en" : "fr";
-      storage.setJSON(LANG_KEY, lang);
+      lang = window.PF2ECore.setLang(lang === "fr" ? "en" : "fr", LANG_KEY);
       applyI18n();
       renderCantripsTable();
       evalCantripCalc(false);
       evalRecallKnowledge();
     });
   }
+  window.PF2ECore.onLangChange((newLang) => {
+    if (newLang !== lang) {
+      lang = newLang;
+      applyI18n();
+      renderCantripsTable();
+      evalCantripCalc(false);
+      evalRecallKnowledge();
+    }
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute("data-lang", lang);
 
   applyI18n();
   renderCantripsTable();

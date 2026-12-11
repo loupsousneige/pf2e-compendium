@@ -6,9 +6,11 @@ Generator for 12 themed PF2e Remaster Level-3 Parties (4 to 5 players, 4 difficu
 
 Features on every sheet:
 - 100% self-contained single-file HTML (sendable standalone to any player)
-- Dual Theme Parchemin & Encre (Clair) <-> Ardoise Moderne (Sombre), synced via localStorage["pf2e-theme"]
+- Full FR <-> EN bilingual toggle synced across tabs via localStorage["pf2e-lang"]
+- Dual Theme Parchemin & Encre / Parchment (Light) <-> Ardoise Moderne / Slate (Dark), synced via localStorage["pf2e-theme"]
+- Full Words / Abbreviations toggle synced via localStorage["pf2e-labels"]
 - Live HP bar, Temp HP, Wounded (0-3, NO Dying counter), Hero Points, AC, Speed, Quick Conditions
-- Interactive tabs + dedicated locked "🔒 Boucle de tour" tab with opening confirmation
+- Interactive tabs + dedicated locked "🔒 Boucle de tour / Turn Loop" tab with opening confirmation
 - Spell/Focus/Resource tracker, coin purse, session notes (persisted in localStorage)
 - Clean A4 @media print stylesheet
 """
@@ -39,10 +41,32 @@ CLASS_FR = {
 ROLE_FR = {
     "Striker": "Striker (Dégâts)",
     "Tank": "Tank / Défenseur",
+    "Defender": "Défenseur / Tank",
     "Support": "Soutien / Soins",
     "Controller": "Contrôleur",
     "Utility": "Utilitaire / Compétences",
+    "Skill Monkey": "Expert Compétences / Utilitaire",
     "Hybrid": "Hybride Polyvalent"
+}
+
+ROLE_EN = {
+    "Striker": "Striker (Damage)",
+    "Tank": "Tank / Defender",
+    "Defender": "Defender / Tank",
+    "Support": "Support / Healing",
+    "Controller": "Controller",
+    "Utility": "Utility / Skills",
+    "Skill Monkey": "Skill Specialist / Utility",
+    "Hybrid": "Versatile Hybrid"
+}
+
+TRADITION_FR = {
+    "Non-Magical": "Non-magique",
+    "Divine": "Divine",
+    "Occult": "Occulte",
+    "Primal": "Primale",
+    "Arcane": "Arcanique",
+    "Variable": "Variable"
 }
 
 SKILL_FR = {
@@ -62,6 +86,25 @@ SKILL_FR = {
     "Stealth": ("Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"),
     "Survival": ("Survie", "Pister, S'orienter, Subsister"),
     "Thievery": ("Vol", "Crocheter, Désamorcer piège, Vol à la tire")
+}
+
+SKILL_EN = {
+    "Acrobatics": ("Acrobatics", "Balance, Tumble Through, Escape"),
+    "Arcana": ("Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"),
+    "Athletics": ("Athletics", "Grapple, Trip, Shove, Climb, Swim"),
+    "Crafting": ("Crafting", "Repair Shield/Item, Craft, Recall Knowledge"),
+    "Deception": ("Deception", "Feint, Lie, Create a Diversion"),
+    "Diplomacy": ("Diplomacy", "Make an Impression, Request, Gather Info"),
+    "Intimidation": ("Intimidation", "Demoralize (-1/-2 to foe!), Coerce"),
+    "Medicine": ("Medicine", "Treat Wounds (10 min), Battle Medicine"),
+    "Nature": ("Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"),
+    "Occultism": ("Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"),
+    "Performance": ("Performance", "Perform, Compositions, Fascinate"),
+    "Religion": ("Religion", "Recall Knowledge (Undead/Fiends/Celestials)"),
+    "Society": ("Society", "Recall Knowledge (Humanoids), Decipher, Forgery"),
+    "Stealth": ("Stealth", "Hide, Sneak, Conceal an Object"),
+    "Survival": ("Survival", "Track, Sense Direction, Subsist"),
+    "Thievery": ("Thievery", "Pick a Lock, Disable Device/Trap, Steal")
 }
 
 CLASS_ACCENTS = {
@@ -93,15 +136,19 @@ CLASS_ACCENTS = {
 }
 
 PARTIES = [
-    # === FACILE ===
+    # === FACILE / EASY ===
     {
         "num": 1,
         "slug": "groupe-01-classique",
         "title": "L'Équipe Classique Insubmersible",
+        "titleEn": "The Unsinkable Classic Party",
         "difficulty": "facile",
         "diffLabel": "🟢 Facile",
+        "diffLabelEn": "🟢 Easy",
         "sizeLabel": "4 ou 5 joueurs",
+        "sizeLabelEn": "4 or 5 players",
         "synergy": "Ultra-stable, boucles directes, gros dégâts et 4 Guérisons gratuites au rang max pour rattraper n'importe quelle erreur.",
+        "synergyEn": "Rock-solid, straightforward turn loops, heavy damage, and 4 free max-rank Heals to recover from any mistake.",
         "members": [
             ("fighter-1", False),
             ("barbarian-1", False),
@@ -114,10 +161,14 @@ PARTIES = [
         "num": 2,
         "slug": "groupe-02-mur-acier-foi",
         "title": "Le Mur d'Acier & Foi",
+        "titleEn": "The Wall of Steel & Faith",
         "difficulty": "facile",
         "diffLabel": "🟢 Facile",
+        "diffLabelEn": "🟢 Easy",
         "sizeLabel": "4 joueurs",
+        "sizeLabelEn": "4 players",
         "synergy": "Le Champion réduit les dégâts sur ses 2 alliés de mêlée en réaction ; Imposition des mains + Guérison rendent le groupe increvable.",
+        "synergyEn": "The Champion mitigates damage on two melee allies as a reaction; Lay on Hands + Heal make the party nearly unbreakable.",
         "members": [
             ("champion-1", False),
             ("fighter-2", False),
@@ -129,10 +180,14 @@ PARTIES = [
         "num": 3,
         "slug": "groupe-03-frontiere",
         "title": "Les Aventuriers de la Frontière",
+        "titleEn": "The Frontier Adventurers",
         "difficulty": "facile",
         "diffLabel": "🟢 Facile",
+        "diffLabelEn": "🟢 Easy",
         "sizeLabel": "5 joueurs",
+        "sizeLabelEn": "5 players",
         "synergy": "Double mêlée qui offre Pris par surprise (Off-Guard) au Roublard en permanence, avec double filet de sécurité en soins (Prêtre + Ensorceleur Primal).",
+        "synergyEn": "Dual front-liners provide constant Off-Guard flanking for the Rogue, backed by a double healing safety net (Cleric + Primal Sorcerer).",
         "members": [
             ("barbarian-2", False),
             ("ranger-1", False),
@@ -142,15 +197,19 @@ PARTIES = [
         ]
     },
 
-    # === INTERMÉDIAIRE ===
+    # === INTERMÉDIAIRE / INTERMEDIATE ===
     {
         "num": 4,
         "slug": "groupe-04-compagnie-equilibree",
         "title": "La Compagnie Équilibrée",
+        "titleEn": "The Balanced Company",
         "difficulty": "intermediaire",
         "diffLabel": "🟡 Intermédiaire",
+        "diffLabelEn": "🟡 Intermediate",
         "sizeLabel": "4 ou 5 joueurs",
+        "sizeLabelEn": "4 or 5 players",
         "synergy": "Enseigne la vraie force tactique de PF2e : tenaille (Off-Guard) + Hymne de courage + libération/protection en réaction + sorts arcaniques.",
+        "synergyEn": "Showcases PF2e's core tactical teamwork: flanking (Off-Guard) + Courageous Anthem + reaction liberation/protection + arcane control.",
         "members": [
             ("champion-2", False),
             ("rogue-2", False),
@@ -163,10 +222,14 @@ PARTIES = [
         "num": 5,
         "slug": "groupe-05-chasseurs-monstres",
         "title": "Les Chasseurs de Monstres",
+        "titleEn": "The Monster Hunters",
         "difficulty": "intermediaire",
         "diffLabel": "🟡 Intermédiaire",
+        "diffLabelEn": "🟡 Intermediate",
         "sizeLabel": "4 joueurs",
+        "sizeLabelEn": "4 players",
         "synergy": "Identifie immédiatement les faiblesses (Rôdeur Outwit + Barde Énigme), verrouille le terrain à la hallebarde et foudroie à distance.",
+        "synergyEn": "Instantly identifies monster weaknesses (Outwit Ranger + Enigma Bard), locks down the battlefield with halberd reach, and blasts from range.",
         "members": [
             ("ranger-2", False),
             ("fighter-3", False),
@@ -178,10 +241,14 @@ PARTIES = [
         "num": 6,
         "slug": "groupe-06-escouade-urbaine",
         "title": "L'Escouade Urbaine & Critiques",
+        "titleEn": "The Urban Crit Squad",
         "difficulty": "intermediaire",
         "diffLabel": "🟡 Intermédiaire",
+        "diffLabelEn": "🟡 Intermediate",
         "sizeLabel": "5 joueurs",
+        "sizeLabelEn": "5 players",
         "synergy": "Empile Croc-en-jambe, Off-Guard et Hymne de courage pour créer un écart de +3/+4 qui fait pleuvoir les critiques du Pistolero Sniper et du Bretteur.",
+        "synergyEn": "Stacks Trip, Off-Guard, and Courageous Anthem to swing accuracy by +3/+4, triggering relentless critical hits for the Sniper Gunslinger and Swashbuckler.",
         "members": [
             ("swashbuckler-3", False),
             ("rogue-3", False),
@@ -191,15 +258,19 @@ PARTIES = [
         ]
     },
 
-    # === AVANCÉ ===
+    # === AVANCÉ / ADVANCED ===
     {
         "num": 7,
         "slug": "groupe-07-lames-arcaniques",
         "title": "Les Lames Arcaniques",
+        "titleEn": "The Arcane Blades",
         "difficulty": "avance",
         "diffLabel": "🟠 Avancé",
+        "diffLabelEn": "🟠 Advanced",
         "sizeLabel": "4 ou 5 joueurs",
+        "sizeLabelEn": "4 or 5 players",
         "synergy": "Exploite toutes les faiblesses ennemies (Thaumaturge + Magus), mais exige une gestion rigoureuse des recharges de Frappe de sort et du placement.",
+        "synergyEn": "Exploits every enemy weakness (Thaumaturge + Magus), while rewarding careful Spellstrike recharge management and tactical positioning.",
         "members": [
             ("magus-2", False),
             ("thaumaturge-2", False),
@@ -212,10 +283,14 @@ PARTIES = [
         "num": 8,
         "slug": "groupe-08-maitres-elements",
         "title": "Les Maîtres des Éléments",
+        "titleEn": "The Masters of the Elements",
         "difficulty": "avance",
         "diffLabel": "🟠 Avancé",
+        "diffLabelEn": "🟠 Advanced",
         "sizeLabel": "4 joueurs",
+        "sizeLabelEn": "4 players",
         "synergy": "Le Kinétiste (Bois & Terre) assure contrôle et boucliers à volonté pendant que le Bretteur, l'Oracle Cosmos et le Magicien rythment les tours.",
+        "synergyEn": "The Wood & Earth Kineticist delivers at-will shields and control while the Swashbuckler, Cosmos Oracle, and Wizard dictate the pace of combat.",
         "members": [
             ("kineticist-2", False),
             ("swashbuckler-1", False),
@@ -227,10 +302,14 @@ PARTIES = [
         "num": 9,
         "slug": "groupe-09-acier-poudre-malefices",
         "title": "Acier, Poudre & Maléfices",
+        "titleEn": "Steel, Powder & Hexes",
         "difficulty": "avance",
         "diffLabel": "🟠 Avancé",
+        "diffLabelEn": "🟠 Advanced",
         "sizeLabel": "5 joueurs",
+        "sizeLabelEn": "5 players",
         "synergy": "Coordination fine entre Overdrive/Unstable, rechargements du Drifter, contrôle à l'allonge, Calice du Thaumaturge et Maléfices de la Sorcière.",
+        "synergyEn": "Fine-tuned coordination between Overdrive/Unstable, Drifter reloads, Reach control, Thaumaturge Chalice, and Witch Hexes.",
         "members": [
             ("inventor-3", False),
             ("gunslinger-3", False),
@@ -240,15 +319,19 @@ PARTIES = [
         ]
     },
 
-    # === DIFFICILE / EXPERT ===
+    # === DIFFICILE / HARD ===
     {
         "num": 10,
         "slug": "groupe-10-cercle-strateges",
         "title": "Le Cercle des Stratèges",
+        "titleEn": "The Circle of Strategists",
         "difficulty": "difficile",
         "diffLabel": "🔴 Difficile",
+        "diffLabelEn": "🔴 Hard",
         "sizeLabel": "4 ou 5 joueurs",
+        "sizeLabelEn": "4 or 5 players",
         "synergy": "L'Alchimiste et l'Oracle posent faiblesses et malus, la Sorcière Resentment prolonge les états sur les boss, et l'Enquêteur voit son d20 avant d'agir.",
+        "synergyEn": "The Alchemist and Oracle apply weaknesses and debuffs, the Resentment Witch extends boss conditions, and the Investigator sees their d20 roll before acting.",
         "members": [
             ("alchemist-2", False),
             ("investigator-1", False),
@@ -261,10 +344,14 @@ PARTIES = [
         "num": 11,
         "slug": "groupe-11-occultistes-esprits",
         "title": "Les Occultistes & Esprits",
+        "titleEn": "The Occultists & Spirits",
         "difficulty": "difficile",
         "diffLabel": "🔴 Difficile",
+        "diffLabelEn": "🔴 Hard",
         "sizeLabel": "4 joueurs",
+        "sizeLabelEn": "4 players",
         "synergy": "Chaque PJ pilote un système unique (Apparitions quotidiennes, Unleash Psyche, Act Together à 2 corps, Esoterica) avec un plafond tactique massif.",
+        "synergyEn": "Every PC pilots a distinct mechanical engine (daily Apparitions, Unleash Psyche, two-body Act Together, Esoterica) with a massive tactical ceiling.",
         "members": [
             ("animist-1", False),
             ("psychic-2", False),
@@ -276,10 +363,14 @@ PARTIES = [
         "num": 12,
         "slug": "groupe-12-artificiers-preparateurs",
         "title": "L'Escouade d'Artificiers & Préparateurs",
+        "titleEn": "The Artificers & Planners Squad",
         "difficulty": "difficile",
         "diffLabel": "🔴 Difficile",
+        "diffLabelEn": "🔴 Hard",
         "sizeLabel": "5 joueurs",
+        "sizeLabelEn": "5 players",
         "synergy": "Préparation matinale chirurgicale : mutagènes, substitution de sorts, médecine légale, Ikons divins de l'Exemplar et malédiction de l'Oracle de Vie.",
+        "synergyEn": "Surgical daily preparation: mutagens, Spell Substitution, forensic medicine, Exemplar divine Ikons, and Life Oracle curse management.",
         "members": [
             ("alchemist-3", False),
             ("wizard-2", False),
@@ -291,12 +382,42 @@ PARTIES = [
 ]
 
 GOBLINS_META = [
-    ("Berserker", "Barbare (Giant Instinct)", "fiche-berserker.html", "48 Points de vie • Classe d'armure 21"),
-    ("Croqueacier", "Guerrier (Razortooth)", "fiche-croqueacier.html", "42 Points de vie • Classe d'armure 20"),
-    ("Danceguerre", "Barde (Trickster)", "fiche-danceguerre.html", "37 Points de vie • Classe d'armure 19"),
-    ("Forgelame", "Runesmith (Irongut)", "fiche-forgelame.html", "33 Points de vie • Classe d'armure 20/22"),
-    ("Pyrochaman", "Oracle (Flames)", "fiche-pyrochaman.html", "33 Points de vie • Classe d'armure 17"),
-    ("Traqueur", "Rôdeur (Outwit)", "fiche-traqueur.html", "39 Points de vie • Classe d'armure 20/22"),
+    {
+        "name": "Berserker",
+        "clsFr": "Barbare (Giant Instinct)", "clsEn": "Barbarian (Giant Instinct)",
+        "file": "fiche-berserker.html",
+        "metaFr": "48 Points de vie • Classe d'armure 21", "metaEn": "48 Hit Points • Armor Class 21",
+    },
+    {
+        "name": "Croqueacier",
+        "clsFr": "Guerrier (Razortooth)", "clsEn": "Fighter (Razortooth)",
+        "file": "fiche-croqueacier.html",
+        "metaFr": "42 Points de vie • Classe d'armure 20", "metaEn": "42 Hit Points • Armor Class 20",
+    },
+    {
+        "name": "Danceguerre",
+        "clsFr": "Barde (Trickster)", "clsEn": "Bard (Trickster)",
+        "file": "fiche-danceguerre.html",
+        "metaFr": "37 Points de vie • Classe d'armure 19", "metaEn": "37 Hit Points • Armor Class 19",
+    },
+    {
+        "name": "Forgelame",
+        "clsFr": "Runesmith (Irongut)", "clsEn": "Runesmith (Irongut)",
+        "file": "fiche-forgelame.html",
+        "metaFr": "33 Points de vie • Classe d'armure 20/22", "metaEn": "33 Hit Points • Armor Class 20/22",
+    },
+    {
+        "name": "Pyrochaman",
+        "clsFr": "Oracle (Flames)", "clsEn": "Oracle (Flames)",
+        "file": "fiche-pyrochaman.html",
+        "metaFr": "33 Points de vie • Classe d'armure 17", "metaEn": "33 Hit Points • Armor Class 17",
+    },
+    {
+        "name": "Traqueur",
+        "clsFr": "Rôdeur (Outwit)", "clsEn": "Ranger (Outwit)",
+        "file": "fiche-traqueur.html",
+        "metaFr": "39 Points de vie • Classe d'armure 20/22", "metaEn": "39 Hit Points • Armor Class 20/22",
+    },
 ]
 
 
@@ -323,29 +444,49 @@ def strip_html(text):
 
 
 def infer_resources(b):
-    """Give each character helpful default daily/focus resource trackers."""
+    """Give each character helpful default daily/focus resource trackers (bilingual)."""
     cls = b["className"]
     if cls == "Cleric":
-        return {"focus": 1, "r1": 3, "r2": 2, "extraLabel": "Font Divine (Heal/Harm Rang 2 gratuits)", "extraCount": 4}
+        return {
+            "focus": 1, "r1": 3, "r2": 2,
+            "extraLabel": "Font Divine (Heal/Harm Rang 2 gratuits)",
+            "extraLabelEn": "Divine Font (Free Rank 2 Heal/Harm)",
+            "extraCount": 4,
+        }
     if cls in ("Bard", "Sorcerer", "Oracle"):
         return {"focus": 1, "r1": 3 if cls != "Oracle" else 4, "r2": 2 if cls != "Oracle" else 3}
     if cls in ("Wizard", "Druid", "Witch", "Animist"):
         return {"focus": 1, "r1": 3, "r2": 2}
     if cls == "Psychic":
-        return {"focus": 2, "r1": 2, "r2": 2, "extraLabel": "Unleash Psyche (tours actifs)", "extraCount": 2}
+        return {
+            "focus": 2, "r1": 2, "r2": 2,
+            "extraLabel": "Unleash Psyche (tours actifs)",
+            "extraLabelEn": "Unleash Psyche (active rounds)",
+            "extraCount": 2,
+        }
     if cls in ("Magus", "Summoner"):
         return {"focus": 1, "r1": 2, "r2": 2}
     if cls == "Alchemist":
-        return {"focus": 0, "r1": 0, "r2": 0, "extraLabel": "Versatile Vials (Fioles polyvalentes)", "extraCount": 6}
+        return {
+            "focus": 0, "r1": 0, "r2": 0,
+            "extraLabel": "Fioles polyvalentes (Versatile Vials)",
+            "extraLabelEn": "Versatile Vials",
+            "extraCount": 6,
+        }
     if cls in ("Champion", "Monk", "Ranger"):
         return {"focus": 1, "r1": 0, "r2": 0}
     if cls == "Inventor":
-        return {"focus": 0, "r1": 0, "r2": 0, "extraLabel": "Action Unstable utilisée", "extraCount": 1}
+        return {
+            "focus": 0, "r1": 0, "r2": 0,
+            "extraLabel": "Action Unstable utilisée",
+            "extraLabelEn": "Unstable Action used",
+            "extraCount": 1,
+        }
     return {"focus": 0, "r1": 0, "r2": 0}
 
 
 SHEET_TEMPLATE = r"""<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -419,6 +560,7 @@ code{
 .team-pill:hover{border-color:var(--gold); color:var(--gold-bright); text-decoration:none}
 .team-pill.current{background:var(--accent-soft); border-color:var(--accent-border); color:var(--on-accent); font-weight:700}
 .team-pill.hub{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.p2-mini{display:inline-flex; align-items:center; justify-content:center; padding:1px 5px; border-radius:4px; background:#8c2323; border:1px solid #d89a58; color:#fdfbf6; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:10.5px; line-height:1.1; margin-right:4px}
 .top-actions{display:flex; flex-wrap:wrap; gap:6px}
 
 .btn{
@@ -615,31 +757,47 @@ __REF_MODAL_CSS__
 const B = __BUILD_JSON__;
 const PARTY = __PARTY_JSON__;
 const SKILL_FR = __SKILL_FR_JSON__;
+const SKILL_EN = __SKILL_EN_JSON__;
 const REF = __REF_JSON__;
 
 (function(){
   "use strict";
 __REF_MODAL_JS__
-  const AB_FR = {Str:"Force",Dex:"Dextérité",Con:"Constitution",Int:"Intelligence",Wis:"Sagesse",Cha:"Charisme"};
+  const AB_FR = {Str:["Force","For"],Dex:["Dextérité","Dex"],Con:["Constitution","Con"],Int:["Intelligence","Int"],Wis:["Sagesse","Sag"],Cha:["Charisme","Cha"]};
+  const AB_EN = {Str:["Strength","Str"],Dex:["Dexterity","Dex"],Con:["Constitution","Con"],Int:["Intelligence","Int"],Wis:["Wisdom","Wis"],Cha:["Charisma","Cha"]};
   const RK_FR = {T:"Qualifié",E:"Expert",M:"Maître",L:"Légendaire"};
+  const RK_EN = {T:"Trained",E:"Expert",M:"Master",L:"Legendary"};
   const QUICK_CONDS = [
-    "Pris par surprise", "Effrayé 1", "Effrayé 2",
-    "À terre", "Maladroit 1", "Affaibli 1",
-    "Empoigné", "Ralenti 1", "Dégâts persistants", "Invisible / Caché"
+    { id: "off-guard", fr: "Pris par surprise", en: "Off-Guard", ref: "off-guard" },
+    { id: "frightened-1", fr: "Effrayé 1", en: "Frightened 1", ref: "frightened" },
+    { id: "frightened-2", fr: "Effrayé 2", en: "Frightened 2", ref: "frightened" },
+    { id: "prone", fr: "À terre", en: "Prone", ref: "prone" },
+    { id: "clumsy-1", fr: "Maladroit 1", en: "Clumsy 1", ref: "clumsy" },
+    { id: "enfeebled-1", fr: "Affaibli 1", en: "Enfeebled 1", ref: "enfeebled" },
+    { id: "grabbed", fr: "Empoigné", en: "Grabbed", ref: "grabbed" },
+    { id: "slowed-1", fr: "Ralenti 1", en: "Slowed 1", ref: "slowed" },
+    { id: "persistent", fr: "Dégâts persistants", en: "Persistent Damage", ref: "persistent" },
+    { id: "hidden", fr: "Invisible / Caché", en: "Invisible / Hidden", ref: "hidden" }
   ];
 
   const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  const speedMeters = str => {
+  const speedMeters = (str, lang) => {
     const m = String(str || "25 ft").match(/(\d+)/);
-    return m ? String((Number(m[1]) * 3) / 10).replace(".", ",") + " m" : "";
+    if (!m) return "";
+    const valStr = String((Number(m[1]) * 3) / 10);
+    return (lang === "en" ? valStr : valStr.replace(".", ",")) + " m";
   };
 
   const STORAGE_KEY = "pf2e-party-" + PARTY.slug + "-" + B.id;
   const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const LABELS_KEY = "pf2e-labels";
+
   let S = {};
   try { S = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { S = {}; }
   const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch(e) {} };
   const val = (k, def) => (k in S ? S[k] : def);
+
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
     return "light";
@@ -651,7 +809,23 @@ __REF_MODAL_JS__
     return clean;
   };
   applyTheme(getTheme());
-  const LABELS_KEY = "pf2e-labels";
+
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const applyLang = lang => {
+    const clean = lang === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(getLang());
+
+  const isEn = () => getLang() === "en";
+  const L = (fr, en) => (isEn() ? en : fr);
+
   const getLabelMode = () => {
     try { const m = localStorage.getItem(LABELS_KEY); if (m === "abbr" || m === "full") return m; } catch(e) {}
     return "full";
@@ -662,6 +836,7 @@ __REF_MODAL_JS__
     return clean;
   };
   const T = (full, short) => (getLabelMode() === "abbr" ? short : full);
+  const TL = (frFull, frShort, enFull, enShort) => (isEn() ? T(enFull, enShort) : T(frFull, frShort));
 
   const hpMax = Number(B.hpNum) || 35;
   let activeTab = val("_tab", "combat");
@@ -670,24 +845,37 @@ __REF_MODAL_JS__
   let showAll = false;
   let skillQuery = "";
 
+  function isCondActive(activeConds, condObj) {
+    return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
+  }
+
   function renderCombatTab() {
+    const en = isEn();
+    const AB = en ? AB_EN : AB_FR;
+    const RK = en ? RK_EN : RK_FR;
+
     const atkRows = (B.attacks || []).map(a => `
       <tr>
         <td>
           <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="Cliquer pour la règle du trait">${esc(t)}</span>`).join("")}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
         <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
       </tr>`).join("");
 
-    const saveOrder = [["Fort","Vigueur"],["Ref","Réflexes"],["Will","Volonté"]];
+    const saveOrder = [
+      ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
+      ["Ref", "Réflexes", "Réf", "Reflex", "Ref"],
+      ["Will", "Volonté", "Vol", "Will", "Will"]
+    ];
+
     return `
       <div class="card">
-        <h2 class="sec-title"><span>⚔ Attaques &amp; Actions offensives</span><span class="stat-sub">${T("Bonus &amp; Malus d'attaques multiples inclus", "Bonus &amp; MAP inclus")}</span></h2>
+        <h2 class="sec-title"><span>${L("⚔ Attaques &amp; Actions offensives", "⚔ Attacks &amp; Offensive Actions")}</span><span class="stat-sub">${TL("Bonus &amp; Malus d'attaques multiples inclus", "Bonus &amp; MAP inclus", "Bonuses &amp; Multiple Attack Penalty included", "Bonuses &amp; MAP included")}</span></h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Attaque / Sort &amp; Traits</th><th class="num">${T("Bonus / Degré de difficulté", "Bonus / DD")}</th><th>Dégâts &amp; Effets</th></tr></thead>
+            <thead><tr><th>${L("Attaque / Sort &amp; Traits", "Attack / Spell &amp; Traits")}</th><th class="num">${TL("Bonus / Degré de difficulté", "Bonus / DD", "Bonus / Difficulty Class", "Bonus / DC")}</th><th>${L("Dégâts &amp; Effets", "Damage &amp; Effects")}</th></tr></thead>
             <tbody>${atkRows}</tbody>
           </table>
         </div>
@@ -695,29 +883,28 @@ __REF_MODAL_JS__
 
       <div class="grid-2">
         <div class="card">
-          <h2 class="sec-title"><span>📊 Caractéristiques</span></h2>
+          <h2 class="sec-title"><span>${L("📊 Caractéristiques", "📊 Attribute Modifiers")}</span></h2>
           <div class="grid-6 ${getLabelMode() === "abbr" ? "is-abbr" : ""}">
-            ${Object.keys(AB_FR).map(k => `
-              <div class="mini-box ref-clickable" data-ref="${k.toLowerCase()}" title="Cliquer pour la règle de ${AB_FR[k]}">
-                <div class="k">${T(AB_FR[k], AB_FR[k].slice(0,3))} ⓘ</div>
+            ${Object.keys(AB).map(k => `
+              <div class="mini-box ref-clickable" data-ref="${k.toLowerCase()}" title="${L("Cliquer pour la règle de " + AB_FR[k][0], "Click for " + AB_EN[k][0] + " rules")}">
+                <div class="k">${T(AB[k][0], AB[k][1])} ⓘ</div>
                 <div class="v">${esc((B.attrs || {})[k] || "+0")}</div>
-                <div class="s">${T("Modificateur", "Mod.")}</div>
+                <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
           ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
         </div>
 
         <div class="card">
-          <h2 class="sec-title"><span>🛡 Jets de sauvegarde</span></h2>
+          <h2 class="sec-title"><span>${L("🛡 Jets de sauvegarde", "🛡 Saving Throws")}</span></h2>
           <div class="grid-3">
-            ${saveOrder.map(([k, lbl]) => {
+            ${saveOrder.map(([k, frFull, frShort, enFull, enShort]) => {
               const sv = (B.saves || {})[k] || {val:"+5", rank:"T"};
-              const shortLbl = k === "Fort" ? "Vig" : (k === "Ref" ? "Réf" : "Vol");
               return `
-                <div class="mini-box ref-clickable" data-ref="${k.toLowerCase()}" title="Cliquer pour la règle de ${lbl}">
-                  <div class="k">${T(lbl, shortLbl)} ⓘ</div>
+                <div class="mini-box ref-clickable" data-ref="${k.toLowerCase()}" title="${L("Cliquer pour la règle de " + frFull, "Click for " + enFull + " save rules")}">
+                  <div class="k">${TL(frFull, frShort, enFull, enShort)} ⓘ</div>
                   <div class="v">${esc(sv.val)}</div>
-                  <div class="s"><span class="rk rk-${esc(sv.rank)}">${esc(RK_FR[sv.rank] || sv.rank)}</span></div>
+                  <div class="s"><span class="rk rk-${esc(sv.rank)}">${esc(RK[sv.rank] || sv.rank)}</span></div>
                 </div>`;
             }).join("")}
           </div>
@@ -727,56 +914,66 @@ __REF_MODAL_JS__
 
       <div class="grid-2">
         <div class="card">
-          <h2 class="sec-title"><span>✅ Points forts</span></h2>
+          <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
           <p class="entry-desc">${esc(B.strengths || "")}</p>
         </div>
         <div class="card">
-          <h2 class="sec-title"><span>⚠ Points de vigilance</span></h2>
+          <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
           <p class="entry-desc">${esc(B.weaknesses || "")}</p>
         </div>
       </div>`;
   }
 
   function renderSkillsTab() {
+    const en = isEn();
+    const RK = en ? RK_EN : RK_FR;
+
     const rows = (B.skills || []).filter(sk => {
       if (!skillQuery) return true;
       const fr = SKILL_FR[sk.name] ? SKILL_FR[sk.name][0] + " " + SKILL_FR[sk.name][1] : "";
-      return (sk.name + " " + fr).toLowerCase().includes(skillQuery.toLowerCase());
+      const enTxt = SKILL_EN[sk.name] ? SKILL_EN[sk.name][0] + " " + SKILL_EN[sk.name][1] : "";
+      return (sk.name + " " + fr + " " + enTxt).toLowerCase().includes(skillQuery.toLowerCase());
     }).map(sk => {
       const frInfo = SKILL_FR[sk.name];
-      const lbl = frInfo ? `${frInfo[0]} <span style="color:var(--mute);font-weight:500">(${esc(sk.name)})</span>` : esc(sk.name);
-      const hint = frInfo ? frInfo[1] : "Compétence spécialisée / Connaissance";
+      const enInfo = SKILL_EN[sk.name];
+      const lbl = en
+        ? (enInfo ? esc(enInfo[0]) : esc(sk.name))
+        : (frInfo ? `${frInfo[0]} <span style="color:var(--mute);font-weight:500">(${esc(sk.name)})</span>` : esc(sk.name));
+      const hint = en
+        ? (enInfo ? enInfo[1] : "Specialized Skill / Lore")
+        : (frInfo ? frInfo[1] : "Compétence spécialisée / Connaissance");
       return `
         <tr>
           <td>
-            <div style="font-weight:700;color:var(--ink-strong)"><span class="ref-link" data-ref="${esc(sk.name)}" title="Cliquer pour la règle de la compétence">${lbl} ⓘ</span></div>
+            <div style="font-weight:700;color:var(--ink-strong)"><span class="ref-link" data-ref="${esc(sk.name)}" title="${L("Cliquer pour la règle de la compétence", "Click for skill rules")}">${lbl} ⓘ</span></div>
             <div class="stat-sub">${esc(hint)}</div>
           </td>
-          <td><span class="rk rk-${esc(sk.rank)}">${esc(RK_FR[sk.rank] || sk.rank)}</span>${sk.item ? ` <span class="stat-sub">(+${sk.item} objet)</span>` : ""}</td>
+          <td><span class="rk rk-${esc(sk.rank)}">${esc(RK[sk.rank] || sk.rank)}</span>${sk.item ? ` <span class="stat-sub">(+${sk.item} ${L("objet", "item")})</span>` : ""}</td>
           <td class="num" style="color:${sk.rank === "E" || sk.rank === "M" ? "var(--rk-e-fg)" : "var(--rk-t-fg)"}">${esc(sk.mod)}</td>
         </tr>`;
     }).join("");
 
     return `
       <div class="card">
-        <h2 class="sec-title"><span>🎯 Compétences clés</span></h2>
+        <h2 class="sec-title"><span>${L("🎯 Compétences clés", "🎯 Key Skills")}</span></h2>
         <div class="filter-bar">
-          <input type="search" id="skillSearch" placeholder="Filtrer une compétence ou action..." value="${esc(skillQuery)}">
+          <input type="search" id="skillSearch" placeholder="${L("Filtrer une compétence ou action...", "Filter a skill or action...")}" value="${esc(skillQuery)}">
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Compétence &amp; Usages</th><th>Maîtrise</th><th class="num">Bonus</th></tr></thead>
-            <tbody>${rows || `<tr><td colspan="3" class="stat-sub">Aucune compétence trouvée.</td></tr>`}</tbody>
+            <thead><tr><th>${L("Compétence &amp; Usages", "Skill &amp; Key Actions")}</th><th>${L("Maîtrise", "Proficiency")}</th><th class="num">${L("Bonus", "Bonus")}</th></tr></thead>
+            <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>Exploration :</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
       </div>`;
   }
 
   function renderFeatsTab() {
+    const en = isEn();
     return `
       <div class="card">
-        <h2 class="sec-title"><span>📜 Dons &amp; Capacités clés</span><span class="stat-sub">Liens Archives of Nethys</span></h2>
+        <h2 class="sec-title"><span>${L("📜 Dons &amp; Capacités clés", "📜 Key Feats &amp; Abilities")}</span><span class="stat-sub">${L("Liens Archives of Nethys", "Archives of Nethys links")}</span></h2>
         <div class="grid-2">
           ${(B.feats || []).map(f => `
             <article class="entry-card">
@@ -789,21 +986,23 @@ __REF_MODAL_JS__
       </div>
 
       <div class="card">
-        <h2 class="sec-title"><span>🎒 Équipement de départ (Niveau ${B.level})</span></h2>
+        <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
         <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h2 class="sec-title"><span>📈 Évolution conseillée (Niveau 4 et plus)</span></h2>
+          <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
           <p class="entry-desc">${esc(B.progression || "")}</p>
         </div>
         <div class="card">
-          <h2 class="sec-title"><span>📚 Références officielles</span></h2>
+          <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
             ${(B.sources || []).map(s => `<a class="btn btn-xs" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}
           </div>
-          <div class="stat-sub" style="margin-top:8px">Source : ${esc(B.sourceBook || "PF2e Remaster")} • Tradition : ${esc(B.tradition || "Non-magique")}</div>
+          <div class="stat-sub" style="margin-top:8px">${en
+            ? `Source: ${esc(B.sourceBook || "PF2e Remaster")} • Tradition: ${esc(B.tradition || "Non-Magical")}`
+            : `Source : ${esc(B.sourceBook || "PF2e Remaster")} • Tradition : ${esc(B.traditionFr || B.tradition || "Non-magique")}`}</div>
         </div>
       </div>`;
   }
@@ -813,65 +1012,72 @@ __REF_MODAL_JS__
     let trackersHtml = "";
     const blocks = [];
     if (res.focus > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">Points de focalisation (${res.focus}) :</span>` +
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Points de focalisation (${res.focus}) :`, `Focus Points (${res.focus}):`)}</span>` +
         Array.from({length: res.focus}, (_, i) => {
           const k = "res_focus_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> Point #${i+1}</label>`;
+          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Point #${i+1}`, `Point #${i+1}`)}</label>`;
         }).join("") + `</div>`);
     }
     if (res.r1 > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">Sorts de Rang 1 (${res.r1} par jour) :</span>` +
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Sorts de Rang 1 (${res.r1} par jour) :`, `Rank 1 Spells (${res.r1}/day):`)}</span>` +
         Array.from({length: res.r1}, (_, i) => {
           const k = "res_r1_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> Emplacement #${i+1}</label>`;
+          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Emplacement #${i+1}`, `Slot #${i+1}`)}</label>`;
         }).join("") + `</div>`);
     }
     if (res.r2 > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">Sorts de Rang 2 (${res.r2} par jour) :</span>` +
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Sorts de Rang 2 (${res.r2} par jour) :`, `Rank 2 Spells (${res.r2}/day):`)}</span>` +
         Array.from({length: res.r2}, (_, i) => {
           const k = "res_r2_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> Emplacement #${i+1}</label>`;
+          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Emplacement #${i+1}`, `Slot #${i+1}`)}</label>`;
         }).join("") + `</div>`);
     }
     if (res.extraCount > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${esc(res.extraLabel)} :</span>` +
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${esc(L(res.extraLabel, res.extraLabelEn || res.extraLabel))}${L(" :", ":")}</span>` +
         Array.from({length: res.extraCount}, (_, i) => {
           const k = "res_ex_" + i;
           return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> #${i+1}</label>`;
         }).join("") + `</div>`);
     }
     if (blocks.length) {
-      trackersHtml = `<div class="card"><h2 class="sec-title"><span>✨ Suivi des emplacements &amp; ressources</span></h2>${blocks.join("")}</div>`;
+      trackersHtml = `<div class="card"><h2 class="sec-title"><span>${L("✨ Suivi des emplacements &amp; ressources", "✨ Spell Slots &amp; Resource Tracker")}</span></h2>${blocks.join("")}</div>`;
     }
+
+    const coins = [
+      ["pp", 0, "Pièces de platine (PP)", "PP", "Platinum Pieces (pp)", "pp"],
+      ["po", 15, "Pièces d'or (PO)", "PO", "Gold Pieces (gp)", "gp"],
+      ["pa", 0, "Pièces d'argent (PA)", "PA", "Silver Pieces (sp)", "sp"],
+      ["pc", 0, "Pièces de cuivre (PC)", "PC", "Copper Pieces (cp)", "cp"]
+    ];
 
     return `
       ${trackersHtml}
       <div class="card">
-        <h2 class="sec-title"><span>💰 Bourse</span><span class="stat-sub">Sauvegardée automatiquement</span></h2>
+        <h2 class="sec-title"><span>${L("💰 Bourse", "💰 Coin Purse")}</span><span class="stat-sub">${L("Sauvegardée automatiquement", "Auto-saved")}</span></h2>
         <div class="money-grid">
-          ${[["pp",0,"Pièces de platine (PP)","PP"],["po",15,"Pièces d'or (PO)","PO"],["pa",0,"Pièces d'argent (PA)","PA"],["pc",0,"Pièces de cuivre (PC)","PC"]].map(([k, d, fullLbl, shortLbl]) => `
+          ${coins.map(([k, d, frFull, frShort, enFull, enShort]) => `
             <label class="money-item">
               <input type="number" data-k="m_${k}" value="${esc(val("m_" + k, d))}" min="0">
-              <span>${T(fullLbl, shortLbl)}</span>
+              <span>${TL(frFull, frShort, enFull, enShort)}</span>
             </label>`).join("")}
         </div>
       </div>
 
       <div class="card">
-        <h2 class="sec-title"><span>📝 Conditions libres &amp; Notes de partie</span></h2>
+        <h2 class="sec-title"><span>${L("📝 Conditions libres &amp; Notes de partie", "📝 Custom Conditions &amp; Session Notes")}</span></h2>
         <div class="grid-2">
           <div>
-            <label class="stat-lbl" style="display:block;margin-bottom:5px">Conditions / sorts actifs</label>
-            <textarea data-k="cond" placeholder="Ex: Bénédiction (+1 att.), Hymne de courage...">${esc(val("cond", ""))}</textarea>
+            <label class="stat-lbl" style="display:block;margin-bottom:5px">${L("Conditions / sorts actifs", "Active conditions / spells")}</label>
+            <textarea data-k="cond" placeholder="${L("Ex: Bénédiction (+1 att.), Hymne de courage...", "e.g. Bless (+1 atk), Courageous Anthem...")}">${esc(val("cond", ""))}</textarea>
           </div>
           <div>
-            <label class="stat-lbl" style="display:block;margin-bottom:5px">Notes de session, loot &amp; sorts préparés</label>
-            <textarea data-k="notes" placeholder="Sorts du matin, indices, loot, PNJ...">${esc(val("notes", ""))}</textarea>
+            <label class="stat-lbl" style="display:block;margin-bottom:5px">${L("Notes de session, loot &amp; sorts préparés", "Session notes, loot &amp; prepared spells")}</label>
+            <textarea data-k="notes" placeholder="${L("Sorts du matin, indices, loot, PNJ...", "Daily spells, clues, loot, NPCs...")}">${esc(val("notes", ""))}</textarea>
           </div>
         </div>
         <div style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px" class="no-print">
-          <span class="stat-sub">Modifications enregistrées localement dans ce navigateur.</span>
-          <button type="button" class="btn btn-danger" id="resetBtn">↺ Réinitialiser la fiche</button>
+          <span class="stat-sub">${L("Modifications enregistrées localement dans ce navigateur.", "Changes are saved locally in this browser.")}</span>
+          <button type="button" class="btn btn-danger" id="resetBtn">${L("↺ Réinitialiser la fiche", "↺ Reset Sheet")}</button>
         </div>
       </div>`;
   }
@@ -881,31 +1087,33 @@ __REF_MODAL_JS__
       return `
         <div class="card tactics-gate" style="text-align:center;padding:28px 20px;border-color:var(--gold-border)">
           <div style="font-size:2rem;line-height:1;margin-bottom:10px">🔒</div>
-          <h2 class="sec-title" style="justify-content:center;border:none;margin-bottom:6px"><span>Confirmation d'ouverture — Boucle de tour conseillée</span></h2>
+          <h2 class="sec-title" style="justify-content:center;border:none;margin-bottom:6px"><span>${L("Confirmation d'ouverture — Boucle de tour conseillée", "Confirm Unlock — Recommended Turn Loop")}</span></h2>
           <p class="stat-sub" style="max-width:540px;margin:0 auto 18px;font-size:13px;color:var(--ink-soft)">
-            Cet onglet contient la boucle de tour recommandée (3 actions) ainsi que les conseils tactiques pour jouer <strong>${esc(B.name)}</strong>.
-            Veux-tu confirmer l'ouverture de cette aide ?
+            ${L(
+              `Cet onglet contient la boucle de tour recommandée (3 actions) ainsi que les conseils tactiques pour jouer <strong>${esc(B.name)}</strong>. Veux-tu confirmer l'ouverture de cette aide ?`,
+              `This tab contains the recommended 3-action turn loop and tactical guidance for playing <strong>${esc(B.name)}</strong>. Confirm that you want to reveal this guide?`
+            )}
           </p>
           <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
-            <button type="button" class="btn btn-gold" id="unlockTacticsBtn">✓ Oui, afficher la boucle de tour</button>
-            <button type="button" class="btn" id="cancelTacticsBtn">← Non, retour au Combat</button>
+            <button type="button" class="btn btn-gold" id="unlockTacticsBtn">${L("✓ Oui, afficher la boucle de tour", "✓ Yes, show the turn loop")}</button>
+            <button type="button" class="btn" id="cancelTacticsBtn">${L("← Non, retour au Combat", "← No, back to Combat")}</button>
           </div>
         </div>`;
     }
     return `
       <div class="card">
         <h2 class="sec-title">
-          <span>🧭 Boucle de tour conseillée (3 actions)</span>
-          <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">🔒 Masquer à nouveau</button>
+          <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
+          <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
         <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
         <div class="grid-2">
           <div class="entry-card">
-            <div class="entry-title">🎯 Plan de jeu &amp; tactique</div>
+            <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
             <p class="entry-desc">${esc(B.tactics || "")}</p>
           </div>
           <div class="entry-card">
-            <div class="entry-title">⭐ Pourquoi ce personnage brille</div>
+            <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
             <p class="entry-desc">${B.why || ""}</p>
           </div>
         </div>
@@ -913,40 +1121,61 @@ __REF_MODAL_JS__
   }
 
   function render() {
+    const en = isEn();
+    const theme = getTheme();
     const curHp = Number(val("hp", hpMax));
     const thp = Number(val("thp", 0));
     const hero = Number(val("hero", 1));
     const wounded = Number(val("wounded", 0));
     const hpPct = Math.max(0, Math.min(100, Math.round((curHp / hpMax) * 100)));
     const hpColor = hpPct > 55 ? "var(--ok)" : (hpPct > 25 ? "var(--warn)" : "var(--danger)");
-    const activeConds = val("quick_conds", []);
+    const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
+    const res = B.resources || {};
+    const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+
+    document.title = en
+      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
-      { id: "combat", label: "⚔ Combat & Statistiques" },
-      { id: "skills", label: "🎯 Compétences" },
-      { id: "feats", label: "📜 Dons & Équipement" },
-      { id: "notes", label: "🎒 Ressources & Notes" },
-      { id: "tactics", label: tacticsOpen ? "🧭 Boucle de tour" : "🔒 Boucle de tour" }
+      { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
+      { id: "skills", label: L("🎯 Compétences", "🎯 Skills") },
+      { id: "feats", label: L("📜 Dons & Équipement", "📜 Feats & Gear") },
+      { id: "notes", label: L("🎒 Ressources & Notes", hasSpellRes ? "✨ Spells, Resources & Notes" : "🎒 Notes & Purse") },
+      { id: "tactics", label: tacticsOpen ? L("🧭 Boucle de tour", "🧭 Turn Loop") : L("🔒 Boucle de tour", "🔒 Turn Loop") }
     ];
     if (!tabs.some(t => t.id === activeTab)) activeTab = "combat";
     document.body.classList.toggle("show-all", showAll);
 
+    const speedDisplay = en
+      ? T(String(B.speed || "25 ft").replace(/\bft\b/g, "feet"), String(B.speed || "25 ft"))
+      : T(String(B.speed || "25 ft").replace(/\bft\b/g, "pieds"), String(B.speed || "25 ft"));
+    const dcDisplay = en
+      ? T(String(B.dc || "").replace(/\bDC\b/g, "Difficulty Class"), String(B.dc || ""))
+      : T(String(B.dc || "").replace(/\bDC\b/g, "Difficulté"), String(B.dc || "").replace(/\bDC\b/g, "DD"));
+
+    const themeLabel = en
+      ? (theme === "dark" ? "☀ Parchment" : "🌙 Slate")
+      : (theme === "dark" ? "☀ Parchemin" : "🌙 Ardoise");
+
     document.getElementById("root").innerHTML = `
       <header class="topbar no-print">
         <div class="topbar-in">
-          <nav class="team-nav" aria-label="Navigation du groupe">
-            <a class="team-pill hub" href="../../index.html">← Tous les Groupes</a>
-            <span class="stat-lbl" style="margin:0 4px">${esc(PARTY.diffLabel)} •</span>
+          <nav class="team-nav" aria-label="${L("Navigation du groupe", "Party navigation")}">
+            <a class="team-pill hub" href="../../../index.html" title="${L("Retour à l'accueil", "Back to Home")}"><span class="p2-mini">P2</span>${L("Accueil", "Home")}</a>
+            <a class="team-pill hub" href="../../index.html">${L("← Tous les Groupes", "← All Parties")}</a>
+            <span class="stat-lbl" style="margin:0 4px">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} •</span>
             ${PARTY.members.map(m => `
-              <a class="team-pill ${m.file === B.file ? "current" : ""}" href="./${m.file}" title="${esc(m.clsFr)}${m.optional ? " (5e joueur optionnel)" : ""}">
-                ${esc(m.shortName)}${m.optional ? " (5e joueur)" : ""}
+              <a class="team-pill ${m.file === B.file ? "current" : ""}" href="./${m.file}" title="${esc(L(m.clsFr, m.clsEn || m.clsFr))}${m.optional ? L(" (5e joueur optionnel)", " (Optional 5th player)") : ""}">
+                ${esc(m.shortName)}${m.optional ? L(" (5e joueur)", " (5th player)") : ""}
               </a>`).join("")}
           </nav>
           <div class="top-actions">
-            <button type="button" class="btn" id="labelModeBtn" title="Basculer entre mots complets et abréviations">${getLabelMode() === "abbr" ? "🔤 Mots complets" : "🔤 Abréviations"}</button>
-            <button type="button" class="btn" id="themeBtn">${getTheme() === "dark" ? "☀ Parchemin" : "🌙 Ardoise"}</button>
-            <button type="button" class="btn ${showAll ? "btn-gold" : ""}" id="toggleAllBtn">${showAll ? "📑 Mode Onglets" : "📄 Tout afficher"}</button>
-            <button type="button" class="btn btn-gold" id="printBtn">🖨 Imprimer</button>
+            <button type="button" class="btn" id="labelModeBtn" title="${L("Basculer entre mots complets et abréviations", "Toggle between full words and abbreviations")}">${getLabelMode() === "abbr" ? L("🔤 Mots complets", "🔤 Full Words") : L("🔤 Abréviations", "🔤 Abbreviations")}</button>
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <button type="button" class="btn ${showAll ? "btn-gold" : ""}" id="toggleAllBtn">${showAll ? L("📑 Mode Onglets", "📑 Tabbed View") : L("📄 Tout afficher", "📄 Show All")}</button>
+            <button type="button" class="btn btn-gold" id="printBtn">${L("🖨 Imprimer", "🖨 Print")}</button>
           </div>
         </div>
       </header>
@@ -956,19 +1185,21 @@ __REF_MODAL_JS__
           <div class="hero-top">
             <div>
               <div class="badge-row">
-                <span class="pill pill-accent">${esc(B.clsFr)} • Niveau ${B.level}</span>
+                <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
                 <span class="pill pill-gold">${esc(B.subclass)}</span>
-                <span class="pill">${esc(B.roleFr)}</span>
-                <span class="pill">${esc(PARTY.diffLabel)} • Groupe #${PARTY.num}</span>
-                ${B.optional ? `<span class="pill pill-gold">5e joueur optionnel</span>` : ""}
+                <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
+                <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
+                ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
               <h1>${esc(B.name)}</h1>
-              <p class="hero-sub">Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong></p>
+              <p class="hero-sub">${en
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
+                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
               <p class="hero-bio">${esc(B.bio || "")}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
-              <div>Fiche autonome 100 % hors ligne</div>
+              <div>${L("Fiche autonome 100 % hors ligne", "100% offline standalone sheet")}</div>
             </div>
           </div>
         </section>
@@ -976,57 +1207,57 @@ __REF_MODAL_JS__
         <section class="dash">
           <div class="stat-card span-4">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="stat-lbl">${T("Points de vie", "PV")}</span>
-              <span class="stat-sub">${T("Maximum", "Max")} ${hpMax}${thp > 0 ? ` <strong style="color:var(--info)">(+${thp} ${T("temporaires", "temp")})</strong>` : ""}</span>
+              <span class="stat-lbl">${TL("Points de vie", "PV", "Hit Points", "HP")}</span>
+              <span class="stat-sub">${TL("Maximum", "Max", "Maximum", "Max")} ${hpMax}${thp > 0 ? ` <strong style="color:var(--info)">(+${thp} ${TL("temporaires", "temp", "temporary", "temp")})</strong>` : ""}</span>
             </div>
             <div class="hp-controls">
-              <input class="hp-input" type="number" data-k="hp" value="${curHp}" min="0" max="${hpMax}" aria-label="Points de vie actuels">
+              <input class="hp-input" type="number" data-k="hp" value="${curHp}" min="0" max="${hpMax}" aria-label="${L("Points de vie actuels", "Current Hit Points")}">
               <span class="stat-sub">/ ${hpMax}</span>
               <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-5">-5</button>
               <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-1">-1</button>
               <button type="button" class="btn btn-xs" data-hpdelta="1">+1</button>
               <button type="button" class="btn btn-xs" data-hpdelta="5">+5</button>
-              <button type="button" class="btn btn-xs btn-gold" data-hpset="${hpMax}">Plein</button>
+              <button type="button" class="btn btn-xs btn-gold" data-hpset="${hpMax}">${L("Plein", "Full")}</button>
             </div>
             <div class="hp-bar-wrap"><div class="hp-bar" style="width:${hpPct}%;background:${hpColor}"></div></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:11.5px;color:var(--mute)">
-              <span>${T("Points de vie temporaires", "PV temp")} : <input type="number" data-k="thp" value="${thp}" min="0" style="width:3.6em;padding:2px 4px"></span>
-              <span><span class="ref-link" data-ref="wounded" title="Règle de Blessé">Blessé ⓘ</span> :
+              <span>${TL("Points de vie temporaires", "PV temp", "Temporary Hit Points", "Temp HP")}${L(" :", ":")} <input type="number" data-k="thp" value="${thp}" min="0" style="width:3.6em;padding:2px 4px"></span>
+              <span><span class="ref-link" data-ref="wounded" title="${L("Règle de Blessé", "Wounded condition rules")}">${L("Blessé", "Wounded")} ⓘ</span>${L(" :", ":")}
                 ${[0,1,2,3].map(n => `<button type="button" class="pip ${wounded === n ? "on" : ""}" style="width:20px;height:20px;font-size:10px" data-set="wounded" data-val="${n}">${n}</button>`).join("")}
               </span>
             </div>
           </div>
 
           <div class="stat-card span-2">
-            <span class="stat-lbl">${T("Classe d'armure", "CA")}</span>
+            <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
             <div class="stat-sub">${esc(B.acFormula || "")}</div>
           </div>
 
-          <div class="stat-card span-2 ref-clickable" data-ref="perception" title="Cliquer pour la règle de Perception">
-            <span class="stat-lbl">${T("Perception", "Perc.")} ⓘ</span>
+          <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
+            <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
             <div class="stat-sub">${esc(B.percFormula || "")}</div>
           </div>
 
           <div class="stat-card span-2">
-            <span class="stat-lbl">${T("Vitesse &amp; Difficulté", "Vitesse &amp; DD")}</span>
-            <div class="stat-val">${esc(T(String(B.speed || "25 ft").replace("ft", "pieds"), String(B.speed || "25 ft")))}</div>
-            <div class="stat-sub">${speedMeters(B.speed)} • ${esc(T(String(B.dc || "").replace("DC", "Difficulté"), String(B.dc || "").replace("DC", "DD")))}</div>
+            <span class="stat-lbl">${TL("Vitesse &amp; Difficulté", "Vitesse &amp; DD", "Speed &amp; Difficulty Class", "Speed &amp; DC")}</span>
+            <div class="stat-val">${esc(speedDisplay)}</div>
+            <div class="stat-sub">${speedMeters(B.speed, en ? "en" : "fr")} • ${esc(dcDisplay)}</div>
           </div>
 
           <div class="stat-card span-2">
-            <span class="stat-lbl">Héroïsme</span>
+            <span class="stat-lbl">${L("Héroïsme", "Hero Points")}</span>
             <div class="pips" style="margin:4px 0">
-              ${[1,2,3].map(n => `<button type="button" class="pip ${hero >= n ? "on" : ""}" data-hero="${n}" title="${n} point(s) d'héroïsme">★</button>`).join("")}
+              ${[1,2,3].map(n => `<button type="button" class="pip ${hero >= n ? "on" : ""}" data-hero="${n}" title="${L(`${n} point(s) d'héroïsme`, `${n} Hero Point(s)`)}">★</button>`).join("")}
             </div>
-            <div class="stat-sub">${hero} / 3 disponible${hero > 1 ? "s" : ""}</div>
+            <div class="stat-sub">${en ? `${hero} / 3 available` : `${hero} / 3 disponible${hero > 1 ? "s" : ""}`}</div>
           </div>
         </section>
 
-        <section class="cond-strip no-print" aria-label="Conditions rapides">
-          <span class="stat-lbl" style="margin-right:4px">Conditions :</span>
-          ${QUICK_CONDS.map(c => `<span class="cond-group"><button type="button" class="cond-chip ${activeConds.includes(c) ? "on" : ""}" data-cond="${esc(c)}">${esc(c)}</button><button type="button" class="btn btn-xs" style="padding:2px 5px;border-radius:999px" data-ref="${esc(c)}" title="Règle de la condition">?</button></span>`).join("")}
+        <section class="cond-strip no-print" aria-label="${L("Conditions rapides", "Quick conditions")}">
+          <span class="stat-lbl" style="margin-right:4px">${L("Conditions :", "Conditions:")}</span>
+          ${QUICK_CONDS.map(c => `<span class="cond-group"><button type="button" class="cond-chip ${isCondActive(activeConds, c) ? "on" : ""}" data-cond="${esc(c.id)}">${esc(L(c.fr, c.en))}</button><button type="button" class="btn btn-xs" style="padding:2px 5px;border-radius:999px" data-ref="${esc(c.ref)}" title="${L("Règle de la condition", "Condition rules")}">?</button></span>`).join("")}
         </section>
 
         <nav class="tabs no-print" role="tablist">
@@ -1063,6 +1294,12 @@ __REF_MODAL_JS__
     const themeBtn = document.getElementById("themeBtn");
     if (themeBtn) themeBtn.addEventListener("click", () => {
       applyTheme(getTheme() === "dark" ? "light" : "dark");
+      render();
+    });
+
+    const langBtn = document.getElementById("langBtn");
+    if (langBtn) langBtn.addEventListener("click", () => {
+      applyLang(getLang() === "en" ? "fr" : "en");
       render();
     });
 
@@ -1109,11 +1346,15 @@ __REF_MODAL_JS__
 
     document.querySelectorAll("[data-cond]").forEach(b => {
       b.addEventListener("click", () => {
-        const c = b.getAttribute("data-cond");
+        const cid = b.getAttribute("data-cond");
+        const condObj = QUICK_CONDS.find(x => x.id === cid);
         const list = Array.isArray(val("quick_conds", [])) ? [...val("quick_conds", [])] : [];
-        const idx = list.indexOf(c);
-        if (idx >= 0) list.splice(idx, 1); else list.push(c);
-        S.quick_conds = list; save(); render();
+        const wasOn = condObj ? isCondActive(list, condObj) : list.includes(cid);
+        const cleaned = condObj
+          ? list.filter(x => x !== condObj.id && x !== condObj.fr && x !== condObj.en)
+          : list.filter(x => x !== cid);
+        if (!wasOn) cleaned.push(cid);
+        S.quick_conds = cleaned; save(); render();
       });
     });
 
@@ -1149,7 +1390,11 @@ __REF_MODAL_JS__
     const resetBtn = document.getElementById("resetBtn");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        if (confirm("Réinitialiser PV, ressources, conditions, bourse et notes de " + B.name + " ?")) {
+        const msg = L(
+          "Réinitialiser PV, ressources, conditions, bourse et notes de " + B.name + " ?",
+          "Reset HP, resources, conditions, purse, and notes for " + B.name + "?"
+        );
+        if (confirm(msg)) {
           S = {};
           try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
           render();
@@ -1157,6 +1402,12 @@ __REF_MODAL_JS__
       });
     }
   }
+
+  window.addEventListener("storage", e => {
+    if (e.key === THEME_KEY) { applyTheme(getTheme()); render(); }
+    else if (e.key === LANG_KEY) { applyLang(getLang()); render(); }
+    else if (e.key === LABELS_KEY) { render(); }
+  });
 
   render();
 })();
@@ -1167,7 +1418,7 @@ __REF_MODAL_JS__
 
 
 INDEX_TEMPLATE = r"""<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1205,7 +1456,9 @@ body{
   max-width:1160px; margin:0 auto; padding:11px 16px;
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
 }
-.brand{font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:16px}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:16px; text-decoration:none; transition:opacity .15s}
+.brand:hover{opacity:.88; color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
 .btn{
   font:600 12px/1.2 inherit; padding:6px 12px; border-radius:8px; cursor:pointer;
   background:var(--card); border:1px solid var(--border); color:var(--ink);
@@ -1248,25 +1501,34 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.6rem,3.4vw,2.25
 .member-name{font-weight:700; font-size:13px; color:var(--ink-strong)}
 .member-meta{font-size:11.5px; color:var(--mute)}
 .member-opt{color:var(--gold-bright); font-weight:700}
+.portal-footer{
+  margin-top:28px; padding-top:16px; border-top:1px solid var(--border);
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;
+  font-size:12.5px; color:var(--mute);
+}
+.portal-footer a{color:var(--gold-bright); text-decoration:none; font-weight:600}
+.portal-footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand">⚔ Portail des Groupes &amp; Fiches Pathfinder 2e Remaster (Niveau 3)</div>
+    <a class="brand" href="../index.html" title="Retour à l'accueil / Back to Home"><span class="logo-p2">P2</span><span id="brandTitle">⚔ Portail des Groupes &amp; Fiches Pathfinder 2e Remaster (Niveau 3)</span></a>
     <div style="display:flex;flex-wrap:wrap;gap:6px">
       <button type="button" class="btn" id="themeBtn"></button>
-      <a class="btn" href="../ultimate_pathfinder_2e_encyclopedia_en.html">Encyclopédie ↗</a>
-      <a class="btn" href="../guide_nouveau_mj_pf2e.html">Guide du Maître du Jeu ↗</a>
-      <a class="btn" href="../guide_classes_subclasses_pf2e.html">25 Classes ↗</a>
+      <button type="button" class="btn" id="langBtn"></button>
+      <a class="btn btn-gold" id="templateGuideLink" href="./fiche-type-expliquee.html" style="background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright)">ⓘ Fiche Type Expliquée</a>
+      <a class="btn" id="encyLink" href="../ultimate_pathfinder_2e_encyclopedia_en.html">Encyclopédie ↗</a>
+      <a class="btn" id="gmGuideLink" href="../guide_nouveau_mj_pf2e.html">Guide du Maître du Jeu ↗</a>
+      <a class="btn" id="classesLink" href="../guide_classes_subclasses_pf2e.html">25 Classes ↗</a>
     </div>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <h1>12 Groupes Prêts à Jouer (4 à 5 joueurs) + Équipe Gobelins</h1>
-    <p>
+    <h1 id="heroTitle">12 Groupes Prêts à Jouer (4 à 5 joueurs) + Équipe Gobelins</h1>
+    <p id="heroDesc">
       <strong>62 fiches de personnage autonomes 100 % hors ligne</strong> (niveau 3 Remaster), classées en 4 niveaux de difficulté de prise en main.
       Chaque fiche inclut le suivi Points de vie / Héroïsme / Conditions, les ressources, la bourse, l'impression A4 propre et un onglet <strong>🔒 Boucle de tour</strong> protégé par confirmation.
     </p>
@@ -1274,6 +1536,8 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.6rem,3.4vw,2.25
 
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
+
+  <footer class="portal-footer" id="portalFooter"></footer>
 </main>
 
 <script>
@@ -1282,19 +1546,36 @@ const GOBLINS = __GOBLINS_JSON__;
 (function(){
   "use strict";
   const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const LABELS_KEY = "pf2e-labels";
+
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
     return "light";
+  };
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const isEn = () => getLang() === "en";
+  const L = (fr, en) => (isEn() ? en : fr);
+
+  const applyLang = lang => {
+    const clean = lang === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", clean);
     try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
-    const btn = document.getElementById("themeBtn");
-    if (btn) btn.textContent = clean === "dark" ? "☀ Parchemin" : "🌙 Ardoise";
+    return clean;
   };
+  applyLang(getLang());
   applyTheme(getTheme());
-  const LABELS_KEY = "pf2e-labels";
+
   const getLabelMode = () => {
     try { const m = localStorage.getItem(LABELS_KEY); if (m === "abbr" || m === "full") return m; } catch(e) {}
     return "full";
@@ -1305,23 +1586,76 @@ const GOBLINS = __GOBLINS_JSON__;
     return clean;
   };
   const T = (full, short) => (getLabelMode() === "abbr" ? short : full);
-  document.getElementById("themeBtn").addEventListener("click", () => applyTheme(getTheme() === "dark" ? "light" : "dark"));
+
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    applyTheme(getTheme() === "dark" ? "light" : "dark");
+    updateChrome();
+  });
+  document.getElementById("langBtn").addEventListener("click", () => {
+    applyLang(getLang() === "en" ? "fr" : "en");
+    render();
+  });
 
   let activeDiff = "all";
   const FILTER_DEFS = [
-    ["all", "Tous (13 groupes • 62 fiches)"],
-    ["facile", "🟢 Facile (3 groupes)"],
-    ["intermediaire", "🟡 Intermédiaire (3 groupes)"],
-    ["avance", "🟠 Avancé (3 groupes)"],
-    ["difficile", "🔴 Difficile (3 groupes)"],
-    ["gobelins", "🎲 Équipe Gobelins (6 fiches)"]
+    ["all", "Tous (13 groupes • 62 fiches)", "All (13 parties • 62 sheets)"],
+    ["facile", "🟢 Facile (3 groupes)", "🟢 Easy (3 parties)"],
+    ["intermediaire", "🟡 Intermédiaire (3 groupes)", "🟡 Intermediate (3 parties)"],
+    ["avance", "🟠 Avancé (3 groupes)", "🟠 Advanced (3 parties)"],
+    ["difficile", "🔴 Difficile (3 groupes)", "🔴 Hard (3 parties)"],
+    ["gobelins", "🎲 Équipe Gobelins (6 fiches)", "🎲 Goblin Squad (6 sheets)"]
   ];
 
-  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function esc(s){return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+  function updateChrome() {
+    const en = isEn();
+    const theme = getTheme();
+    document.title = en
+      ? "Pathfinder 2e Remaster Parties & Character Sheets Portal (Level 3)"
+      : "Portail des Groupes & Fiches Pathfinder 2e Remaster (Niveau 3)";
+
+    const themeBtn = document.getElementById("themeBtn");
+    if (themeBtn) {
+      themeBtn.textContent = en
+        ? (theme === "dark" ? "☀ Parchment" : "🌙 Slate")
+        : (theme === "dark" ? "☀ Parchemin" : "🌙 Ardoise");
+    }
+
+    const langBtn = document.getElementById("langBtn");
+    if (langBtn) {
+      langBtn.textContent = en ? "🌐 EN" : "🌐 FR";
+      langBtn.title = en ? "Passer en français" : "Switch to English";
+    }
+
+    document.getElementById("brandTitle").textContent = en
+      ? "⚔ Pathfinder 2e Remaster Parties & Sheets Portal (Level 3)"
+      : "⚔ Portail des Groupes & Fiches Pathfinder 2e Remaster (Niveau 3)";
+    document.getElementById("templateGuideLink").textContent = en
+      ? "ⓘ Annotated Template Sheet"
+      : "ⓘ Fiche Type Expliquée";
+    document.getElementById("encyLink").textContent = en ? "Encyclopedia ↗" : "Encyclopédie ↗";
+    document.getElementById("gmGuideLink").textContent = en ? "New GM Guide ↗" : "Guide du Maître du Jeu ↗";
+    document.getElementById("classesLink").textContent = "25 Classes ↗";
+
+    document.getElementById("heroTitle").textContent = en
+      ? "12 Ready-to-Play Parties (4–5 Players) + Goblin Squad"
+      : "12 Groupes Prêts à Jouer (4 à 5 joueurs) + Équipe Gobelins";
+    document.getElementById("heroDesc").innerHTML = en
+      ? '<strong>62 standalone 100% offline character sheets</strong> (Level 3 Remaster), organized across 4 mechanical difficulty tiers. Every sheet includes live Hit Points / Hero Points / Conditions tracking, spell &amp; resource slots, coin purse, clean A4 printing, and a confirmation-locked <strong>🔒 Turn Loop</strong> tab.'
+      : '<strong>62 fiches de personnage autonomes 100 % hors ligne</strong> (niveau 3 Remaster), classées en 4 niveaux de difficulté de prise en main. Chaque fiche inclut le suivi Points de vie / Héroïsme / Conditions, les ressources, la bourse, l\'impression A4 propre et un onglet <strong>🔒 Boucle de tour</strong> protégé par confirmation.';
+
+    document.getElementById("portalFooter").innerHTML = en
+      ? '<span>Pathfinder 2e Remaster Compendium — 62 self-contained offline character sheets (Level 3)</span><a href="../index.html">← Back to Main Compendium Hub</a>'
+      : '<span>Compendium Pathfinder 2e Remaster — 62 fiches de personnage autonomes hors ligne (Niveau 3)</span><a href="../index.html">← Retour au Portail Principal</a>';
+  }
 
   function render() {
-    document.getElementById("filters").innerHTML = FILTER_DEFS.map(([k, lbl]) =>
-      `<button type="button" class="btn ${activeDiff === k ? "active" : ""}" data-diff="${k}">${lbl}</button>`
+    const en = isEn();
+    updateChrome();
+
+    document.getElementById("filters").innerHTML = FILTER_DEFS.map(([k, frLbl, enLbl]) =>
+      `<button type="button" class="btn ${activeDiff === k ? "active" : ""}" data-diff="${k}">${en ? enLbl : frLbl}</button>`
     ).join("");
     document.querySelectorAll("[data-diff]").forEach(b => b.addEventListener("click", () => {
       activeDiff = b.getAttribute("data-diff");
@@ -1334,18 +1668,20 @@ const GOBLINS = __GOBLINS_JSON__;
       cards.push(`
         <article class="party-card">
           <div class="party-head">
-            <h2 class="party-title">#${p.num} — ${esc(p.title)}</h2>
+            <h2 class="party-title">#${p.num} — ${esc(L(p.title, p.titleEn || p.title))}</h2>
             <div style="display:flex;gap:5px;flex-wrap:wrap">
-              <span class="pill">${esc(p.diffLabel)}</span>
-              <span class="pill pill-gold">${esc(p.sizeLabel)}</span>
+              <span class="pill">${esc(L(p.diffLabel, p.diffLabelEn || p.diffLabel))}</span>
+              <span class="pill pill-gold">${esc(L(p.sizeLabel, p.sizeLabelEn || p.sizeLabel))}</span>
             </div>
           </div>
-          <p class="synergy">${esc(p.synergy)}</p>
+          <p class="synergy">${esc(L(p.synergy, p.synergyEn || p.synergy))}</p>
           <div class="member-list">
             ${p.members.map(m => `
               <a class="member-link" href="./groupes/${p.slug}/${m.file}">
-                <span class="member-name">${esc(m.name)}${m.optional ? ` <span class="member-opt">(5e joueur)</span>` : ""}</span>
-                <span class="member-meta">${esc(m.clsFr)} • ${esc(String(m.hp).replace("HP", "Points de vie"))} • Classe d'armure ${esc(m.ac)}</span>
+                <span class="member-name">${esc(m.name)}${m.optional ? ` <span class="member-opt">(${L("5e joueur", "5th player")})</span>` : ""}</span>
+                <span class="member-meta">${en
+                  ? `${esc(m.clsEn || m.clsFr)} • ${esc(String(m.hp).replace("HP", "Hit Points"))} • Armor Class ${esc(m.ac)}`
+                  : `${esc(m.clsFr)} • ${esc(String(m.hp).replace("HP", "Points de vie"))} • Classe d'armure ${esc(m.ac)}`}</span>
               </a>`).join("")}
           </div>
         </article>`);
@@ -1355,18 +1691,21 @@ const GOBLINS = __GOBLINS_JSON__;
       cards.push(`
         <article class="party-card">
           <div class="party-head">
-            <h2 class="party-title">🎲 Équipe Gobelins Niveau 3 (Fiches personnalisées)</h2>
+            <h2 class="party-title">${L("🎲 Équipe Gobelins Niveau 3 (Fiches personnalisées)", "🎲 Level 3 Goblin Squad (Custom Sheets)")}</h2>
             <div style="display:flex;gap:5px;flex-wrap:wrap">
-              <span class="pill">🎲 6 Gobelins</span>
-              <span class="pill pill-gold">4 à 6 PJ</span>
+              <span class="pill">${L("🎲 6 Gobelins", "🎲 6 Goblins")}</span>
+              <span class="pill pill-gold">${L("4 à 6 PJ", "4–6 PCs")}</span>
             </div>
           </div>
-          <p class="synergy">Ton équipe de 6 Gobelins personnalisés avec toggles de classe interactifs (Rage, Proie Outwit, Cursebound, Hymne de courage, Répertoire Runesmith) et descriptions 100 % en français.</p>
+          <p class="synergy">${L(
+            "Ton équipe de 6 Gobelins personnalisés avec toggles de classe interactifs (Rage, Proie Outwit, Cursebound, Hymne de courage, Répertoire Runesmith) et descriptions 100 % en français.",
+            "Your custom 6-Goblin squad with interactive class toggles (Rage, Outwit Hunt Prey, Cursebound, Courageous Anthem, Runesmith Repertoire) and full bilingual sheets."
+          )}</p>
           <div class="member-list">
             ${GOBLINS.map(g => `
-              <a class="member-link" href="./${g[2]}">
-                <span class="member-name">${esc(g[0])}</span>
-                <span class="member-meta">${esc(g[1])} • ${esc(g[3])}</span>
+              <a class="member-link" href="./${g.file}">
+                <span class="member-name">${esc(g.name)}</span>
+                <span class="member-meta">${esc(L(g.clsFr, g.clsEn))} • ${esc(L(g.metaFr, g.metaEn))}</span>
               </a>`).join("")}
           </div>
         </article>`);
@@ -1374,6 +1713,11 @@ const GOBLINS = __GOBLINS_JSON__;
 
     document.getElementById("grid").innerHTML = cards.join("");
   }
+
+  window.addEventListener("storage", e => {
+    if (e.key === THEME_KEY) { applyTheme(getTheme()); updateChrome(); }
+    else if (e.key === LANG_KEY) { applyLang(getLang()); render(); }
+  });
 
   render();
 })();
@@ -1409,6 +1753,9 @@ def build_all():
                 "name": b["name"],
                 "shortName": short_name,
                 "clsFr": cls_fr,
+                "clsEn": b["className"],
+                "roleFr": ROLE_FR.get(b.get("role", ""), b.get("role", "")),
+                "roleEn": ROLE_EN.get(b.get("role", ""), b.get("role", "")),
                 "hp": b["hp"],
                 "ac": b["ac"],
                 "file": fname,
@@ -1419,10 +1766,14 @@ def build_all():
             "num": party["num"],
             "slug": party["slug"],
             "title": party["title"],
+            "titleEn": party["titleEn"],
             "difficulty": party["difficulty"],
             "diffLabel": party["diffLabel"],
+            "diffLabelEn": party["diffLabelEn"],
             "sizeLabel": party["sizeLabel"],
+            "sizeLabelEn": party["sizeLabelEn"],
             "synergy": party["synergy"],
+            "synergyEn": party["synergyEn"],
             "members": roster,
         }
         portal_parties.append(party_meta)
@@ -1430,7 +1781,9 @@ def build_all():
         for m_info in roster:
             b = dict(builds[m_info["id"]])
             b["clsFr"] = m_info["clsFr"]
-            b["roleFr"] = ROLE_FR.get(b.get("role", ""), b.get("role", ""))
+            b["roleFr"] = m_info["roleFr"]
+            b["roleEn"] = m_info["roleEn"]
+            b["traditionFr"] = TRADITION_FR.get(b.get("tradition", ""), b.get("tradition", "Non-magique"))
             b["file"] = m_info["file"]
             b["optional"] = m_info["optional"]
             b["resources"] = infer_resources(b)
@@ -1446,6 +1799,7 @@ def build_all():
                 .replace("__BUILD_JSON__", json.dumps(b, ensure_ascii=False))
                 .replace("__PARTY_JSON__", json.dumps(party_meta, ensure_ascii=False))
                 .replace("__SKILL_FR_JSON__", json.dumps(SKILL_FR, ensure_ascii=False))
+                .replace("__SKILL_EN_JSON__", json.dumps(SKILL_EN, ensure_ascii=False))
                 .replace("__REF_JSON__", json.dumps(REF_DATA, ensure_ascii=False))
                 .replace("__REF_MODAL_CSS__", REF_MODAL_CSS)
                 .replace("__REF_MODAL_JS__", build_ref_modal_js("../../../"))

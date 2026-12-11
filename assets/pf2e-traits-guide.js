@@ -38,7 +38,7 @@
   COMBAT_ACTIONS.forEach(a => (a.traits || []).forEach(raw => addRef(matchTraitId(raw), "actions", { id: a.name, name: a.name, cost: a.cost })));
 
   const LANG_KEY = "pf2e_tg_lang_v1";
-  let lang = storage.getJSON(LANG_KEY, "fr") === "en" ? "en" : "fr";
+  let lang = window.PF2ECore.getLang("fr", LANG_KEY);
 
   const I18N = {
     fr: {
@@ -430,10 +430,18 @@
     renderTraits();
   });
   langBtn.addEventListener("click", () => {
-    lang = lang === "fr" ? "en" : "fr";
-    storage.setJSON(LANG_KEY, lang);
+    lang = window.PF2ECore.setLang(lang === "fr" ? "en" : "fr", LANG_KEY);
     applyLang();
   });
+
+  window.PF2ECore.onLangChange((newLang) => {
+    if (newLang !== lang) {
+      lang = newLang;
+      applyLang();
+    }
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute("data-lang", lang);
 
   applyLang();
 })();

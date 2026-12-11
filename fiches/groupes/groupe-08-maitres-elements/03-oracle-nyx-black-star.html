@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,6 +73,7 @@ code{
 .team-pill:hover{border-color:var(--gold); color:var(--gold-bright); text-decoration:none}
 .team-pill.current{background:var(--accent-soft); border-color:var(--accent-border); color:var(--on-accent); font-weight:700}
 .team-pill.hub{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.p2-mini{display:inline-flex; align-items:center; justify-content:center; padding:1px 5px; border-radius:4px; background:#8c2323; border:1px solid #d89a58; color:#fdfbf6; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:10.5px; line-height:1.1; margin-right:4px}
 .top-actions{display:flex; flex-wrap:wrap; gap:6px}
 
 .btn{
@@ -285,40 +286,58 @@ tr:last-child td{border-bottom:none}
 <body>
 <div id="root"></div>
 <script>
-const B = {"id": "oracle-2", "buildIdx": 2, "classId": "oracle", "className": "Oracle", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=61", "sourceBook": "Player Core 2", "tradition": "Divine", "name": "Nyx Black-Star", "level": 3, "role": "Controller", "subclass": "Cosmos Mystery", "ancestry": "Elf (Ancient)", "bg": "Astronomer / Scholar", "keyAttr": "Cha", "attrs": {"Str": "+0", "Dex": "+3", "Con": "+1", "Int": "+1", "Wis": "+0", "Cha": "+4"}, "attrNote": "9 boosts: Elf (+Dex, +Int, +Cha, -Con) + Astronomer (+Cha, +Dex) + Class (+Cha) + 4 Free (+Cha, +Dex, +Con, +Con).", "hp": "33 HP", "hpNum": 33, "hpFormula": "6 Elf + 3×(8 Cl. + 1 Con)", "ac": "20", "acFormula": "Studded Leather: 10 +2 arm. +3 Dex +5 T", "perc": "+5", "percRank": "T", "percFormula": "Wis +0 + T +5", "speed": "30 ft (35 ft Fleet)", "dc": "DC 19", "dcFormula": "10 + Cha +4 + T +5", "saves": {"Fort": {"val": "+6", "rank": "T"}, "Ref": {"val": "+8", "rank": "T"}, "Will": {"val": "+7", "rank": "E"}}, "savesNote": "Fort (Con +1 + T +5), Ref (Dex +3 + T +5), Will (Wis +0 + E +7)", "attacks": [{"name": "Spray of Stars (Rank 2 Focus Spell)", "bonus": "DC 19", "traits": ["Focus", "Fire", "Dazzling"], "dmg": "2d4 fire in a 15-ft cone + Dazzled (DC 19) and reveals invisible foes!"}, {"name": "Whispers of Weakness [1] (Cursebound)", "bonus": "Guaranteed / Support", "traits": ["Cursebound", "Divine"], "dmg": "NO ROLL: exposes target's lowest save & highest weakness + grants +2 status to your next attack!"}], "skills": [{"name": "Diplomacy", "mod": "+11", "rank": "E", "item": 0}, {"name": "Intimidation", "mod": "+9", "rank": "T", "item": 0}, {"name": "Religion", "mod": "+5", "rank": "T", "item": 0}, {"name": "Nature", "mod": "+5", "rank": "T", "item": 0}], "feats": [{"label": "Spray of Stars", "url": "https://2e.aonprd.com/Search.aspx?q=Spray+of+Stars"}, {"label": "Whispers of Weakness (Cursebound)", "url": "https://2e.aonprd.com/Search.aspx?q=Whispers+of+Weakness"}, {"label": "Fleet (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Fleet"}], "gear": "4 Rank 1 + 4 Rank 2 slots (Bless, Fear, Heal, Silence, Revealing Light).", "why": "The <strong>Level 3 Cosmos Mystery</strong> carries one of the strongest tactical Cursebound abilities in the game (<em>Whispers of Weakness</em> <span class='pf-act'>[1]</span>): instantly reveals a boss's lowest save and weakness <strong>without even rolling a die</strong> so the whole party can punish it!", "turn": "<span class='pf-act'>[1]</span> <em>Whispers of Weakness</em> (becomes Cursebound 1, exposes boss's weak save!) → <span class='pf-act'>[2]</span> <em>Fear</em> or <em>Spray of Stars</em> (DC 19).", "sources": [{"label": "Class: Oracle", "url": "https://2e.aonprd.com/Classes.aspx?ID=61"}, {"label": "Subclass: Cosmos Mystery", "url": "https://2e.aonprd.com/Search.aspx?q=Cosmos+Mystery"}, {"label": "Ancestry: Elf", "url": "https://2e.aonprd.com/Search.aspx?q=Elf"}], "bio": "Nyx is a graceful, dark-eyed Ancient Elf stargazer draped in deep-violet traveler's robes speckled with silver constellations that seem to drift slowly when she walks. Touched by the cold expanse between stars during an eclipse, she moves with eerie, weightless grace—whispering uncanny cosmic revelations that lay bare a monster's deepest weaknesses before blinding them in showers of falling starlight.", "tactics": "Open every boss encounter with Whispers of Weakness [1] (Cursebound): NO ROLL REQUIRED—the GM immediately tells you the boss's lowest saving throw AND highest weakness, plus you gain +2 status to your next attack! Follow up with Spray of Stars [2] (15-ft cone: 2d4 fire + Dazzled + reveals invisible foes!) or target that exposed weak save with Fear, Silence, or Command.", "strengths": "Guaranteed zero-roll weakness/save identification via Whispers of Weakness, 8 daily slots (4 Rank 1 + 4 Rank 2), 35-ft Speed (Fleet), and strong Diplomacy (+11).", "weaknesses": "Low HP (33) and Trained Fortitude (+6) require keeping distance; Cursebound penalties make her lighter and easier to shove/grapple if caught.", "exploration": "Lead diplomatic parleys (Diplomacy +11), detect invisible hazards with Detect Magic, and Refocus 10 minutes post-combat to clear Cursebound.", "progression": "Take Vision of Weakness / Interstellar Void (Lv 6: massive cold + Fatigued focus spell!) and a Staff of Illumination or Healing.", "clsFr": "Oracle", "roleFr": "Contrôleur", "file": "03-oracle-nyx-black-star.html", "optional": false, "resources": {"focus": 1, "r1": 4, "r2": 3}};
-const PARTY = {"num": 8, "slug": "groupe-08-maitres-elements", "title": "Les Maîtres des Éléments", "difficulty": "avance", "diffLabel": "🟠 Avancé", "sizeLabel": "4 joueurs", "synergy": "Le Kinétiste (Bois & Terre) assure contrôle et boucliers à volonté pendant que le Bretteur, l'Oracle Cosmos et le Magicien rythment les tours.", "members": [{"id": "kineticist-2", "name": "Sylva Oak-Warden", "shortName": "Sylva", "clsFr": "Kinétiste", "hp": "44 HP", "ac": "19 (21)", "file": "01-kin-tiste-sylva-oak-warden.html", "optional": false}, {"id": "swashbuckler-1", "name": "Esteban Quick-Blade", "shortName": "Esteban", "clsFr": "Bretteur", "hp": "47 HP", "ac": "20", "file": "02-bretteur-esteban-quick-blade.html", "optional": false}, {"id": "oracle-2", "name": "Nyx Black-Star", "shortName": "Nyx", "clsFr": "Oracle", "hp": "33 HP", "ac": "20", "file": "03-oracle-nyx-black-star.html", "optional": false}, {"id": "wizard-1", "name": "Lyra Leaf-Song", "shortName": "Lyra", "clsFr": "Magicien", "hp": "27 HP", "ac": "17", "file": "04-magicien-lyra-leaf-song.html", "optional": false}]};
+const B = {"id": "oracle-2", "buildIdx": 2, "classId": "oracle", "className": "Oracle", "classUrl": "https://2e.aonprd.com/Classes.aspx?ID=61", "sourceBook": "Player Core 2", "tradition": "Divine", "name": "Nyx Black-Star", "level": 3, "role": "Controller", "subclass": "Cosmos Mystery", "ancestry": "Elf (Ancient)", "bg": "Astronomer / Scholar", "keyAttr": "Cha", "attrs": {"Str": "+0", "Dex": "+3", "Con": "+1", "Int": "+1", "Wis": "+0", "Cha": "+4"}, "attrNote": "9 boosts: Elf (+Dex, +Int, +Cha, -Con) + Astronomer (+Cha, +Dex) + Class (+Cha) + 4 Free (+Cha, +Dex, +Con, +Con).", "hp": "33 HP", "hpNum": 33, "hpFormula": "6 Elf + 3×(8 Cl. + 1 Con)", "ac": "20", "acFormula": "Studded Leather: 10 +2 arm. +3 Dex +5 T", "perc": "+5", "percRank": "T", "percFormula": "Wis +0 + T +5", "speed": "30 ft (35 ft Fleet)", "dc": "DC 19", "dcFormula": "10 + Cha +4 + T +5", "saves": {"Fort": {"val": "+6", "rank": "T"}, "Ref": {"val": "+8", "rank": "T"}, "Will": {"val": "+7", "rank": "E"}}, "savesNote": "Fort (Con +1 + T +5), Ref (Dex +3 + T +5), Will (Wis +0 + E +7)", "attacks": [{"name": "Spray of Stars (Rank 2 Focus Spell)", "bonus": "DC 19", "traits": ["Focus", "Fire", "Dazzling"], "dmg": "2d4 fire in a 15-ft cone + Dazzled (DC 19) and reveals invisible foes!"}, {"name": "Whispers of Weakness [1] (Cursebound)", "bonus": "Guaranteed / Support", "traits": ["Cursebound", "Divine"], "dmg": "NO ROLL: exposes target's lowest save & highest weakness + grants +2 status to your next attack!"}], "skills": [{"name": "Diplomacy", "mod": "+11", "rank": "E", "item": 0}, {"name": "Intimidation", "mod": "+9", "rank": "T", "item": 0}, {"name": "Religion", "mod": "+5", "rank": "T", "item": 0}, {"name": "Nature", "mod": "+5", "rank": "T", "item": 0}], "feats": [{"label": "Spray of Stars", "url": "https://2e.aonprd.com/Search.aspx?q=Spray+of+Stars"}, {"label": "Whispers of Weakness (Cursebound)", "url": "https://2e.aonprd.com/Search.aspx?q=Whispers+of+Weakness"}, {"label": "Fleet (Lv 3)", "url": "https://2e.aonprd.com/Search.aspx?q=Fleet"}], "gear": "4 Rank 1 + 4 Rank 2 slots (Bless, Fear, Heal, Silence, Revealing Light).", "why": "The <strong>Level 3 Cosmos Mystery</strong> carries one of the strongest tactical Cursebound abilities in the game (<em>Whispers of Weakness</em> <span class='pf-act'>[1]</span>): instantly reveals a boss's lowest save and weakness <strong>without even rolling a die</strong> so the whole party can punish it!", "turn": "<span class='pf-act'>[1]</span> <em>Whispers of Weakness</em> (becomes Cursebound 1, exposes boss's weak save!) → <span class='pf-act'>[2]</span> <em>Fear</em> or <em>Spray of Stars</em> (DC 19).", "sources": [{"label": "Class: Oracle", "url": "https://2e.aonprd.com/Classes.aspx?ID=61"}, {"label": "Subclass: Cosmos Mystery", "url": "https://2e.aonprd.com/Search.aspx?q=Cosmos+Mystery"}, {"label": "Ancestry: Elf", "url": "https://2e.aonprd.com/Search.aspx?q=Elf"}], "bio": "Nyx is a graceful, dark-eyed Ancient Elf stargazer draped in deep-violet traveler's robes speckled with silver constellations that seem to drift slowly when she walks. Touched by the cold expanse between stars during an eclipse, she moves with eerie, weightless grace—whispering uncanny cosmic revelations that lay bare a monster's deepest weaknesses before blinding them in showers of falling starlight.", "tactics": "Open every boss encounter with Whispers of Weakness [1] (Cursebound): NO ROLL REQUIRED—the GM immediately tells you the boss's lowest saving throw AND highest weakness, plus you gain +2 status to your next attack! Follow up with Spray of Stars [2] (15-ft cone: 2d4 fire + Dazzled + reveals invisible foes!) or target that exposed weak save with Fear, Silence, or Command.", "strengths": "Guaranteed zero-roll weakness/save identification via Whispers of Weakness, 8 daily slots (4 Rank 1 + 4 Rank 2), 35-ft Speed (Fleet), and strong Diplomacy (+11).", "weaknesses": "Low HP (33) and Trained Fortitude (+6) require keeping distance; Cursebound penalties make her lighter and easier to shove/grapple if caught.", "exploration": "Lead diplomatic parleys (Diplomacy +11), detect invisible hazards with Detect Magic, and Refocus 10 minutes post-combat to clear Cursebound.", "progression": "Take Vision of Weakness / Interstellar Void (Lv 6: massive cold + Fatigued focus spell!) and a Staff of Illumination or Healing.", "clsFr": "Oracle", "roleFr": "Contrôleur", "roleEn": "Controller", "traditionFr": "Divine", "file": "03-oracle-nyx-black-star.html", "optional": false, "resources": {"focus": 1, "r1": 4, "r2": 3}};
+const PARTY = {"num": 8, "slug": "groupe-08-maitres-elements", "title": "Les Maîtres des Éléments", "titleEn": "The Masters of the Elements", "difficulty": "avance", "diffLabel": "🟠 Avancé", "diffLabelEn": "🟠 Advanced", "sizeLabel": "4 joueurs", "sizeLabelEn": "4 players", "synergy": "Le Kinétiste (Bois & Terre) assure contrôle et boucliers à volonté pendant que le Bretteur, l'Oracle Cosmos et le Magicien rythment les tours.", "synergyEn": "The Wood & Earth Kineticist delivers at-will shields and control while the Swashbuckler, Cosmos Oracle, and Wizard dictate the pace of combat.", "members": [{"id": "kineticist-2", "name": "Sylva Oak-Warden", "shortName": "Sylva", "clsFr": "Kinétiste", "clsEn": "Kineticist", "roleFr": "Défenseur / Tank", "roleEn": "Defender / Tank", "hp": "44 HP", "ac": "19 (21)", "file": "01-kin-tiste-sylva-oak-warden.html", "optional": false}, {"id": "swashbuckler-1", "name": "Esteban Quick-Blade", "shortName": "Esteban", "clsFr": "Bretteur", "clsEn": "Swashbuckler", "roleFr": "Striker (Dégâts)", "roleEn": "Striker (Damage)", "hp": "47 HP", "ac": "20", "file": "02-bretteur-esteban-quick-blade.html", "optional": false}, {"id": "oracle-2", "name": "Nyx Black-Star", "shortName": "Nyx", "clsFr": "Oracle", "clsEn": "Oracle", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "33 HP", "ac": "20", "file": "03-oracle-nyx-black-star.html", "optional": false}, {"id": "wizard-1", "name": "Lyra Leaf-Song", "shortName": "Lyra", "clsFr": "Magicien", "clsEn": "Wizard", "roleFr": "Contrôleur", "roleEn": "Controller", "hp": "27 HP", "ac": "17", "file": "04-magicien-lyra-leaf-song.html", "optional": false}]};
 const SKILL_FR = {"Acrobatics": ["Acrobaties", "Équilibre, Roulade, Échapper"], "Arcana": ["Arcanes", "Se souvenir (Magie/Dragons), Identifier magie"], "Athletics": ["Athlétisme", "Empoigner, Croc-en-jambe, Pousser, Escalader"], "Crafting": ["Artisanat", "Réparer bouclier/objet, Fabriquer, Se souvenir"], "Deception": ["Duperie", "Feinter, Mentir, Créer une diversion"], "Diplomacy": ["Diplomatie", "Faire bonne impression, Solliciter, Infos"], "Intimidation": ["Intimidation", "Démoraliser (-1/-2 ennemi !), Contraindre"], "Medicine": ["Médecine", "Soigner les blessures (10 min), Médecine de combat"], "Nature": ["Nature", "Se souvenir (Bêtes/Plantes/Fées), Diriger animal"], "Occultism": ["Occultisme", "Se souvenir (Aberrations/Esprits), Identifier"], "Performance": ["Représentation", "Représenter, Compositions, Fasciner"], "Religion": ["Religion", "Se souvenir (Morts-vivants/Fiélons/Célestes)"], "Society": ["Société", "Se souvenir (Humanoïdes), Déchiffrer, Faux"], "Stealth": ["Discrétion", "Se cacher, Se faufiler (Sneak), Dissimuler"], "Survival": ["Survie", "Pister, S'orienter, Subsister"], "Thievery": ["Vol", "Crocheter, Désamorcer piège, Vol à la tire"]};
-const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en": "Strength", "desc": "Mesure ta puissance physique. Détermine tes jets d'attaque et de dégâts au corps à corps (sauf armes Finesse pour l'attaque), les manœuvres d'Athlétisme (Empoigner, Croc-en-jambe, Pousser, Escalader) et ta capacité de charge (Encombrement).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "dex": {"cat": "Caractéristique", "title": "Dextérité (Dexterity)", "en": "Dexterity", "desc": "Mesure ton agilité, ton équilibre et tes réflexes. Détermine ta Classe d'Armure (jusqu'au Cap Dex de ton armure), tes jets de Réflexes, les attaques à distance et Finesse, ainsi qu'Acrobaties, Discrétion et Vol.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "con": {"cat": "Caractéristique", "title": "Constitution (Constitution)", "en": "Constitution", "desc": "Mesure ton endurance et ta vitalité. Ajoute directement ton modificateur à tes Points de Vie à CHAQUE niveau et régit tes jets de sauvegarde de Vigueur (contre poisons, maladies, effets physiques et mort).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "int": {"cat": "Caractéristique", "title": "Intelligence (Intelligence)", "en": "Intelligence", "desc": "Mesure ton raisonnement, ta mémoire et ton érudition. Donne des compétences qualifiées et langues bonus, régit Arcanes, Artisanat, Occultisme, Société et toutes les Connaissances (Lores), ainsi que la magie des Magiciens/Sorcières/Runesmiths/Alchimistes.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "wis": {"cat": "Caractéristique", "title": "Sagesse (Wisdom)", "en": "Wisdom", "desc": "Mesure ton intuition, ta vigilance et ta force mentale. Régit la Perception (et donc la plupart des jets d'Initiative !), les jets de Volonté, ainsi que Médecine, Nature, Religion et Survie.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "cha": {"cat": "Caractéristique", "title": "Charisme (Charisma)", "en": "Charisma", "desc": "Mesure ta présence, ta force de personnalité et ton éloquence. Régit Diplomatie, Duperie, Intimidation (Démoraliser !) et Représentation, ainsi que la magie des Bardes, Ensorceleurs, Oracles, Invocateurs et Thaumaturges.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "fort": {"cat": "Jet de sauvegarde", "title": "Vigueur (Fortitude — Constitution)", "en": "Fortitude", "desc": "Résistance physique du corps : utilisé contre les poisons, maladies, dégâts de froid/nécrotique, paralysies physiques, drain de vie et effets qui altèrent le corps.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "ref": {"cat": "Jet de sauvegarde", "title": "Réflexes (Reflex — Dextérité)", "en": "Reflex", "desc": "Vitesse d'esquive : utilisé contre les explosions (Boule de feu, Sursaut solaire), souffles, pièges mécaniques et effets de zone. Souvent une sauvegarde basique (0 / demi / pleins / doubles dégâts).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "will": {"cat": "Jet de sauvegarde", "title": "Volonté (Will — Sagesse)", "en": "Will", "desc": "Solidité de l'esprit : utilisé contre la Peur (Terreur, Démoraliser), les charmes, illusions, effets mentaux et contrôles d'esprit.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "perception": {"cat": "Sens & Initiative", "title": "Perception (Sagesse)", "en": "Perception", "desc": "Sert par défaut pour lancer l'Initiative au début d'un combat, Chercher [1 action] des créatures cachées ou des pièges, et Détecter un mensonge (Sense Motive).", "local": "dictionnaire_mj_pf2e.html", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2405"}, "acrobatics": {"cat": "Compétence (Dextérité)", "title": "Acrobaties (Acrobatics)", "en": "Acrobatics", "desc": "Actions clés : Traverser en roulade [1 action] (Tumble Through : passe à travers la case d'un ennemi contre son Degré de difficulté de Réflexes), Garder l'équilibre [1 action], Se faufiler, Échapper [1 action] (Escape) à une empoignade.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=34"}, "arcana": {"cat": "Compétence (Intelligence)", "title": "Arcanes (Arcana)", "en": "Arcana", "desc": "Actions clés : Se souvenir [1 action] (Recall Knowledge) sur les Bêtes, Créatures artificielles (Constructs), Dragons et phénomènes arcaniques ; Identifier la magie ; Apprendre un sort.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=35"}, "athletics": {"cat": "Compétence (Force)", "title": "Athlétisme (Athletics)", "en": "Athletics", "desc": "Actions clés en combat (trait Attaque → compte dans le Malus d'attaques multiples) : Empoigner [1 action] (contre Degré de difficulté de Vigueur), Croc-en-jambe [1 action] (contre Réflexes → À terre), Pousser [1 action] (contre Vigueur), Désarmer [1 action], Escalader, Nager, Sauter.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=36"}, "crafting": {"cat": "Compétence (Intelligence)", "title": "Artisanat (Crafting)", "en": "Crafting", "desc": "Actions clés : Réparer un bouclier ou objet brisé (10 minutes, ou 1 minute avec Réparation rapide), Fabriquer objets, alchimie ou runes, Se souvenir [1 action] sur les créatures artificielles et mécanismes.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=37"}, "deception": {"cat": "Compétence (Charisme)", "title": "Duperie (Deception)", "en": "Deception", "desc": "Actions clés : Feinter [1 action] (contre le Degré de difficulté de Perception → ennemi Pris par surprise contre ta prochaine attaque en mêlée), Créer une diversion [1 action] (pour te cacher), Mentir, Se déguiser.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=38"}, "diplomacy": {"cat": "Compétence (Charisme)", "title": "Diplomatie (Diplomacy)", "en": "Diplomacy", "desc": "Actions clés : Faire bonne impression (1 minute), Solliciter [1 action] une faveur ou négociation, Recueillir des informations en ville (2 heures).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=39"}, "intimidation": {"cat": "Compétence (Charisme)", "title": "Intimidation (Intimidation)", "en": "Intimidation", "desc": "Action reine en combat : Démoraliser [1 action] (contre le Degré de difficulté de Volonté à 30 pieds / 9 m, sans malus d'attaques multiples) → inflige Effrayé 1 (Effrayé 2 sur succès critique), soit -1 ou -2 à tous les jets et à la Classe d'armure de la cible ! Aussi Contraindre hors combat.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=40"}, "medicine": {"cat": "Compétence (Sagesse)", "title": "Médecine (Medicine)", "en": "Medicine", "desc": "Indispensable dans Pathfinder 2e ! Soigner les blessures (10 minutes, Degré de difficulté 15 → 2d8 Points de vie, retire l'état Blessé), Premiers secours [2 actions] (stabiliser un allié), et Médecine de combat [1 action] (avec le don) pour soigner en plein combat.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=42"}, "nature": {"cat": "Compétence (Sagesse)", "title": "Nature (Nature)", "en": "Nature", "desc": "Actions clés : Se souvenir [1 action] sur les Animaux, Bêtes, Fées, Champignons, Leshys et Plantes ; Diriger un animal [1 action] ; Identifier la magie primale.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=43"}, "occultism": {"cat": "Compétence (Intelligence)", "title": "Occultisme (Occultism)", "en": "Occultism", "desc": "Actions clés : Se souvenir [1 action] sur les Aberrations, Esprits, Vases (Oozes), Ombres et plans astraux ou éthérés ; Identifier la magie occulte ; Déchiffrer des textes ésotériques.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=44"}, "performance": {"cat": "Compétence (Charisme)", "title": "Représentation (Performance)", "en": "Performance", "desc": "Actions clés : Représenter [1 action] (chants, danses, musique), alimenter les compositions et la Contre-représentation du Barde, Chant gobelin [1 action], et Gagner sa vie.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=45"}, "religion": {"cat": "Compétence (Sagesse)", "title": "Religion (Religion)", "en": "Religion", "desc": "Actions clés : Se souvenir [1 action] sur les Célestes (Anges, Solars), Fiélons (Démons, Daemons, Diables), Morts-vivants et Veilleurs ; Identifier la magie divine.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=46"}, "society": {"cat": "Compétence (Intelligence)", "title": "Société (Society)", "en": "Society", "desc": "Actions clés : Se souvenir [1 action] sur les Humanoïdes, l'histoire, la noblesse et les lois ; Déchiffrer un écrit ; Créer un faux document ; Subsistance urbaine.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=47"}, "stealth": {"cat": "Compétence (Dextérité)", "title": "Discrétion (Stealth)", "en": "Stealth", "desc": "Actions clés : Se cacher [1 action] (contre Perception), Se faufiler [1 action] (à demi-vitesse tout en restant non détecté), Dissimuler un objet, Éviter d'être repéré (permet de lancer l'Initiative en Discrétion).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=48"}, "survival": {"cat": "Compétence (Sagesse)", "title": "Survie (Survival)", "en": "Survival", "desc": "Actions clés : Pister une créature (Track), S'orienter, Subsister en milieu sauvage, Couvrir des traces.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=49"}, "thievery": {"cat": "Compétence (Dextérité)", "title": "Vol (Thievery)", "en": "Thievery", "desc": "Actions clés : Crocheter une serrure [2 actions], Désamorcer un dispositif ou un piège [2 actions], Escamoter (Palm an Object), Voler à la tire.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=50"}, "off-guard": {"cat": "Condition", "title": "Pris par surprise (Off-Guard)", "en": "Off-Guard", "desc": "Anciennement Pris au dépourvu (Flat-Footed) : malus de circonstance de -2 à la Classe d'armure. Déclenché par la tenaille (flanking), l'état À terre, Empoigné, Feinter ou attaquer en étant Caché.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=58"}, "frightened": {"cat": "Condition", "title": "Effrayé X (Frightened)", "en": "Frightened", "desc": "Malus de statut de -X à tous tes jets et Degrés de difficulté (attaques, Classe d'armure, jets de sauvegarde, compétences, sorts). Diminue automatiquement de 1 à la fin de chacun de tes tours.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=76"}, "prone": {"cat": "Condition", "title": "À terre (Prone)", "en": "Prone", "desc": "Tu es Pris par surprise (-2 à la Classe d'armure) et subis un malus de circonstance de -2 aux jets d'attaque. Se relever coûte 1 action avec le trait Mouvement (déclenche Frappe réactive).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=88"}, "clumsy": {"cat": "Condition", "title": "Maladroit X (Clumsy)", "en": "Clumsy", "desc": "Malus de statut de -X à tous les jets et Degrés de difficulté basés sur la Dextérité : Classe d'armure, Réflexes, attaques à distance ou Finesse, Acrobaties, Discrétion et Vol.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=61"}, "enfeebled": {"cat": "Condition", "title": "Affaibli X (Enfeebled)", "en": "Enfeebled", "desc": "Malus de statut de -X aux jets et Degrés de difficulté basés sur la Force : attaques au corps à corps (Force), dégâts au corps à corps (Force) et Athlétisme.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=71"}, "slowed": {"cat": "Condition", "title": "Ralenti X (Slowed)", "en": "Slowed", "desc": "Au début de ton tour, tu gagnes X actions de moins que la normale (Ralenti 1 = 2 actions au lieu de 3). Extrêmement fort contre un boss solo !", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=92"}, "stunned": {"cat": "Condition", "title": "Étourdi X (Stunned)", "en": "Stunned", "desc": "Tu ne peux pas agir (ni utiliser de réactions) et perds X actions au début de ton tour (Étourdi 1 consomme 1 action puis disparaît).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=93"}, "dazzled": {"cat": "Condition", "title": "Ébloui (Dazzled)", "en": "Dazzled", "desc": "Toutes les créatures et objets sont Masqués (Concealed) pour toi : tu dois réussir un test plat Degré de difficulté 5 avant de cibler quelqu'un, sinon ton attaque ou sort échoue.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=65"}, "blinded": {"cat": "Condition", "title": "Aveuglé (Blinded)", "en": "Blinded", "desc": "Tu ne vois plus rien : toutes les cibles sont Cachées (test plat Degré de difficulté 11 pour toucher), le terrain est difficile pour toi, et tu rates automatiquement les tests de Perception visuels.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=59"}, "grabbed": {"cat": "Condition", "title": "Empoigné (Grabbed)", "en": "Grabbed", "desc": "Tu es Immobilisé (ne peux plus te déplacer) et Pris par surprise (-2 à la Classe d'armure). Toute action avec le trait Manipulation exige un test plat Degré de difficulté 5 pour ne pas être perdue.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=77"}, "persistent": {"cat": "Condition", "title": "Dégâts persistants (Persistent Damage)", "en": "Persistent Damage", "desc": "À la fin de chacun de tes tours, tu subis ces dégâts (par exemple 2d4 feu), puis tu fais un test plat Degré de difficulté 15 pour les stopper (Degré de difficulté 10 si un allié t'aide ou avec une méthode adaptée).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=86"}, "wounded": {"cat": "Condition", "title": "Blessé X (Wounded)", "en": "Wounded", "desc": "Augmente de +1 chaque fois que tu reviens de 0 Point de vie. La prochaine fois que tu tombes à 0 Point de vie, ton état critique démarre plus gravement (+X). Se retire entièrement avec Soigner les blessures (Médecine) ou en remontant aux Points de vie maximum avec 10 minutes de repos.", "local": "guide_nouveau_mj_pf2e.html#soins-mort", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=99"}, "unique": {"cat": "Trait (Rareté)", "title": "Unique", "en": "Unique", "desc": "Entité singulière dans le monde : DD de Recall Knowledge majoré de +10 selon la règle stricte (le MJ peut l'assouplir pour un boss narratif).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=723"}, "large": {"cat": "Trait (Taille)", "title": "Grande (Large)", "en": "Large", "desc": "Occupe un espace de 2×2 cases (10 ft × 10 ft) sur la grille tactique et dispose souvent d'une allonge de 10 pieds.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2367"}, "angel": {"cat": "Trait (Créature)", "title": "Ange (Angel)", "en": "Angel", "desc": "Messager céleste des plans supérieurs (Nirvana). Identifié via Religion ; porte presque toujours Céleste + Holy et Faiblesse Unholy.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=532"}, "celestial": {"cat": "Trait (Créature)", "title": "Céleste (Celestial)", "en": "Celestial", "desc": "Créature extraplanaire des plans bienveillants (Anges, Archons, Azatas). Identifiée avec Religion ; typiquement sanctifiée Holy.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=552"}, "holy": {"cat": "Trait (Sanctification)", "title": "Sacré (Holy)", "en": "Holy", "desc": "Sanctification Remaster : déclenche les faiblesses Holy des Fiélons (Démons, Daemons, Diables) et de nombreux Morts-vivants !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=517"}, "unholy": {"cat": "Trait (Sanctification)", "title": "Impie (Unholy)", "en": "Unholy", "desc": "Sanctification Remaster : déclenche les faiblesses Unholy des Célestes (comme le Solar !) et des Champions/Prêtres sacrés.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=521"}, "fire": {"cat": "Trait (Élément)", "title": "Feu (Fire)", "en": "Fire", "desc": "Effet infligeant des dégâts de feu ou manipulant les flammes. Déclenche les faiblesses/résistances au Feu (et la synergie Brûle tout ! / Aura incendiaire).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=604"}, "light": {"cat": "Trait (Magie)", "title": "Lumière (Light)", "en": "Light", "desc": "Effet lumineux qui peut dissiper ou contrer les effets de Ténèbres (Darkness) de rang inférieur ou égal.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=640"}, "concentrate": {"cat": "Trait (Action)", "title": "Concentrer (Concentrate)", "en": "Concentrate", "desc": "Exige une attention mentale : impossible à utiliser en Rage (sauf exceptions comme Démoraliser/Chercher) et perturbé par Fasciné.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=561"}, "manipulate": {"cat": "Trait (Action)", "title": "Manipulation (Manipulate)", "en": "Manipulate", "desc": "Exige un geste physique : déclenche Frappe réactive (Reactive Strike) des ennemis à portée, et exige un test plat DD 5 si tu es Empoigné !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=645"}, "versatile": {"cat": "Trait (Arme)", "title": "Polyvalente (Versatile)", "en": "Versatile", "desc": "Permet de choisir un second type de dégâts (ex. Versatile P = perforant au lieu de tranchant) à chaque attaque pour contourner les résistances.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=724"}, "agile": {"cat": "Trait (Arme)", "title": "Agile", "en": "Agile", "desc": "Réduit le malus d'attaques multiples (MAP) à -4 sur la 2e attaque et -8 sur la 3e+ (au lieu de -5 / -10) !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=526"}, "finesse": {"cat": "Trait (Arme)", "title": "Finesse", "en": "Finesse", "desc": "Permet d'utiliser ta Dextérité à la place de ta Force sur le jet d'attaque (les dégâts restent basés sur la Force, sauf Roublard Voleur).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=602"}, "backstabber": {"cat": "Trait (Arme)", "title": "Sournoise (Backstabber)", "en": "Backstabber", "desc": "Ajoute +1 dégât de précision (+2 avec une rune de puissance +3) lorsque la cible est Prise par surprise (Off-Guard).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=541"}, "reach": {"cat": "Trait (Arme)", "title": "Allonge (Reach)", "en": "Reach", "desc": "Augmente ta portée de mêlée de +5 pieds (généralement 10 pieds / 3 m) : permet de frapper et déclencher Frappe réactive à distance sûre !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=684"}, "deadly": {"cat": "Trait (Arme)", "title": "Mortelle (Deadly)", "en": "Deadly", "desc": "Sur un coup critique, ajoute un dé de dégâts supplémentaire (ex. Deadly d8 → +1d8 après doublement des dégâts normaux !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=570"}, "fatal": {"cat": "Trait (Arme)", "title": "Fatale (Fatal)", "en": "Fatal", "desc": "Sur un coup critique, TOUS les dés d'arme passent au dé indiqué (ex. d6 → d10), puis on ajoute encore 1 dé bonus après doublement !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=597"}, "two-hand": {"cat": "Trait (Arme)", "title": "Deux mains (Two-Hand)", "en": "Two-Hand", "desc": "Arme utilisable à 1 main (avec bouclier) ou à 2 mains pour passer à un dé de dégâts supérieur (ex. Épée bâtarde d8 → d12).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=718"}, "sweep": {"cat": "Trait (Arme)", "title": "Balayage (Sweep)", "en": "Sweep", "desc": "Bonus de circonstance de +1 au jet d'attaque si tu as déjà attaqué une autre créature différente pendant ce tour.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=708"}, "shove": {"cat": "Trait (Arme)", "title": "Bousculade (Shove)", "en": "Shove", "desc": "Permet d'utiliser l'action Pousser (Athlétisme) avec cette arme même sans main libre, en ajoutant son bonus d'objet.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=693"}, "trip": {"cat": "Trait (Arme)", "title": "Croc-en-jambe (Trip)", "en": "Trip", "desc": "Permet de faire un Croc-en-jambe (Athlétisme) avec cette arme sans main libre (et à 10 ft si l'arme a Allonge !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=716"}, "parry": {"cat": "Trait (Arme)", "title": "Parade (Parry)", "en": "Parry", "desc": "Action [1] : positionne l'arme défensivement pour gagner +1 circonstance à la CA jusqu'au début de ton prochain tour.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=667"}, "forceful": {"cat": "Trait (Arme)", "title": "Puissante (Forceful)", "en": "Forceful", "desc": "Ajoute +1 dégât de circonstance par dé d'arme sur la 2e attaque du tour, et +2 par dé sur la 3e+ attaque.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=611"}, "unarmed": {"cat": "Trait (Attaque)", "title": "Mains nues (Unarmed)", "en": "Unarmed", "desc": "Attaque naturelle (mâchoires, poings, griffes) qui ne nécessite pas d'arme tenue et ne peut pas être désarmée.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=719"}, "splash": {"cat": "Trait (Alchimie)", "title": "Éclaboussure (Splash)", "en": "Splash", "desc": "Inflige des dégâts de zone à la cible ET toutes les créatures adjacentes (même sur un échec normal !). Le Bombardier peut restreindre à la cible seule.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=699"}, "alchemical": {"cat": "Trait (Objet)", "title": "Alchimique (Alchemical)", "en": "Alchemical", "desc": "Objet non magique créé par chimie/alchimie (bombes, élixirs, mutagènes, poisons) : fonctionne même dans une zone d'antimagie.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=528"}, "focus": {"cat": "Trait (Magie)", "title": "Sort focalisé (Focus)", "en": "Focus", "desc": "Sort spécial coûtant 1 Point de Focalisation (rechargé en 10 min de Refocalisation entre deux combats) et automatiquement intensifié à moitié du niveau arrondi au supérieur.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=608"}, "divine": {"cat": "Trait (Tradition)", "title": "Divine", "en": "Divine", "desc": "Magie issue des dieux et des plans extérieurs : reine des soins, protections, bénédictions et dégâts sanctifiés (Holy/Unholy).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=579"}, "arcane": {"cat": "Trait (Tradition)", "title": "Arcanique (Arcane)", "en": "Arcane", "desc": "Magie savante et polyvalente : excelle en dégâts de zone, contrôle du terrain, buffs et utilitaires (mais quasiment aucun soin).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=534"}, "occult": {"cat": "Trait (Tradition)", "title": "Occulte (Occult)", "en": "Occult", "desc": "Magie de l'esprit, du son et du mystère : reine des buffs/debuffs mentaux, illusions, peurs et sorts de soutien.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=662"}, "primal": {"cat": "Trait (Tradition)", "title": "Primale (Primal)", "en": "Primal", "desc": "Magie de la nature et des éléments : combine gros dégâts élémentaires, contrôle de terrain et accès à Guérison (Heal).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=676"}, "spirit": {"cat": "Trait (Dégâts)", "title": "Esprit (Spirit)", "en": "Spirit", "desc": "Dégâts Remaster touchant directement l'âme/l'essence spirituelle (remplace les anciens dégâts d'alignement) : touche les créatures incorporelles !", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=737"}, "impulse": {"cat": "Trait (Kinétiste)", "title": "Impulsion (Impulse)", "en": "Impulse", "desc": "Capacité élémentaire à volonté du Kinétiste (ne coûte aucun emplacement de sort) ; porte le trait Concentration.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=502"}, "overflow": {"cat": "Trait (Kinétiste)", "title": "Débordement (Overflow)", "en": "Overflow", "desc": "Impulsion très puissante qui éteint ton Aura cinétique après usage : il faudra utiliser Canaliser les éléments [1] pour la rallumer.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=505"}, "goblin": {"cat": "Trait (Ascendance)", "title": "Gobelin (Goblin)", "en": "Goblin", "desc": "Élément lié à la culture ou biologie gobeline (armes, dons ou capacités accessibles aux Gobelins).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=617"}, "combination": {"cat": "Trait (Arme)", "title": "Combinée (Combination)", "en": "Combination", "desc": "Arme disposant d'un mode mêlée et d'un mode distance (1 action [1] pour basculer entre les deux formes).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=417"}, "thrown": {"cat": "Trait (Arme)", "title": "Lancer (Thrown)", "en": "Thrown", "desc": "Arme de mêlée qui peut être lancée à distance (attaque Dextérité, mais garde ton modificateur de Force aux dégâts !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=711"}, "propulsive": {"cat": "Trait (Arme)", "title": "Propulsive", "en": "Propulsive", "desc": "Ajoute la moitié de ton modificateur de Force (arrondi à l'inférieur) aux dégâts de cette arme à distance (ex. arcs longs/courts).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=677"}, "concussive": {"cat": "Trait (Arme)", "title": "Commotion (Concussive)", "en": "Concussive", "desc": "Applique automatiquement la résistance ou faiblesse la plus avantageuse pour l'attaquant entre Perforant et Contondant.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=401"}, "nonlethal": {"cat": "Trait (Arme)", "title": "Non létal (Nonlethal)", "en": "Nonlethal", "desc": "Met la cible inconsciente à 0 PV au lieu de la tuer (tu peux choisir d'infliger des dégâts létaux avec un malus de -2 à l'attaque).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=661"}, "free-hand": {"cat": "Trait (Arme)", "title": "Main libre (Free-Hand)", "en": "Free-Hand", "desc": "L'arme laisse ta main libre pour tenir un objet, lancer un sort, utiliser Médecine ou Empoigner (tant que tu n'attaques pas avec en même temps).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=613"}, "unstable": {"cat": "Trait (Inventeur)", "title": "Instable (Unstable)", "en": "Unstable", "desc": "Action puissante d'Inventeur : après usage, lance un test plat DD 15 ; en cas d'échec, tes fonctions instables surchauffent jusqu'à 10 min de réparation.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=416"}, "modular": {"cat": "Trait (Arme)", "title": "Modulaire (Modular)", "en": "Modular", "desc": "Action [1] pour changer la configuration de l'arme et basculer entre plusieurs types de dégâts (contondant, perforant, tranchant).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=653"}, "volley": {"cat": "Trait (Arme)", "title": "Volée (Volley)", "en": "Volley", "desc": "Arme longue portée (ex. Arc long) subissant un malus de -2 aux attaques contre des cibles trop proches (dans la distance indiquée, ex. ≤ 30 ft).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=730"}, "mental": {"cat": "Trait (Effet)", "title": "Mental", "en": "Mental", "desc": "Affecte l'esprit de la cible : sans effet contre les créatures Dénuées d'esprit (Mindless) comme de nombreux squelettes, zombies ou automates.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=647"}, "healing": {"cat": "Trait (Magie)", "title": "Guérison (Healing)", "en": "Healing", "desc": "Restaure des Points de Vie ou soigne une affliction.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=623"}, "cold": {"cat": "Trait (Élément)", "title": "Froid (Cold)", "en": "Cold", "desc": "Inflige des dégâts de froid / glace ; déclenche les faiblesses et résistances au Froid.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=555"}, "acid": {"cat": "Trait (Élément)", "title": "Acide (Acid)", "en": "Acid", "desc": "Inflige des dégâts d'acide corrosif ; déclenche les faiblesses et résistances à l'Acide.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=524"}, "electricity": {"cat": "Trait (Élément)", "title": "Électricité (Electricity)", "en": "Electricity", "desc": "Inflige des dégâts électriques / foudre ; déclenche les faiblesses et résistances à l'Électricité.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=586"}, "sonic": {"cat": "Trait (Élément)", "title": "Son (Sonic)", "en": "Sonic", "desc": "Inflige des dégâts soniques (très rarement résistés dans le Bestiaire !).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=697"}, "void": {"cat": "Trait (Énergie)", "title": "Vide (Void)", "en": "Void", "desc": "Ex-Énergie négative (Remaster) : blesse les vivants (et déclenche la faiblesse Vide de certains célestes/créatures), soigne souvent les morts-vivants.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=510"}};
+const SKILL_EN = {"Acrobatics": ["Acrobatics", "Balance, Tumble Through, Escape"], "Arcana": ["Arcana", "Recall Knowledge (Magic/Dragons), Identify Magic"], "Athletics": ["Athletics", "Grapple, Trip, Shove, Climb, Swim"], "Crafting": ["Crafting", "Repair Shield/Item, Craft, Recall Knowledge"], "Deception": ["Deception", "Feint, Lie, Create a Diversion"], "Diplomacy": ["Diplomacy", "Make an Impression, Request, Gather Info"], "Intimidation": ["Intimidation", "Demoralize (-1/-2 to foe!), Coerce"], "Medicine": ["Medicine", "Treat Wounds (10 min), Battle Medicine"], "Nature": ["Nature", "Recall Knowledge (Beasts/Plants/Fey), Command Animal"], "Occultism": ["Occultism", "Recall Knowledge (Aberrations/Spirits), Identify"], "Performance": ["Performance", "Perform, Compositions, Fascinate"], "Religion": ["Religion", "Recall Knowledge (Undead/Fiends/Celestials)"], "Society": ["Society", "Recall Knowledge (Humanoids), Decipher, Forgery"], "Stealth": ["Stealth", "Hide, Sneak, Conceal an Object"], "Survival": ["Survival", "Track, Sense Direction, Subsist"], "Thievery": ["Thievery", "Pick a Lock, Disable Device/Trap, Steal"]};
+const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": "Force (Strength)", "title_en": "Strength", "en": "Strength", "desc": "Mesure ta puissance physique. Détermine tes jets d'attaque et de dégâts au corps à corps (sauf armes Finesse pour l'attaque), les manœuvres d'Athlétisme (Empoigner, Croc-en-jambe, Pousser, Escalader) et ta capacité de charge (Encombrement).", "desc_en": "Measures physical power. Governs melee attack and damage rolls (except Finesse weapons for attack rolls), Athletics maneuvers (Grapple, Trip, Shove, Climb), and carrying capacity (Bulk).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "dex": {"cat": "Caractéristique", "cat_en": "Attribute", "title": "Dextérité (Dexterity)", "title_en": "Dexterity", "en": "Dexterity", "desc": "Mesure ton agilité, ton équilibre et tes réflexes. Détermine ta Classe d'Armure (jusqu'au Cap Dex de ton armure), tes jets de Réflexes, les attaques à distance et Finesse, ainsi qu'Acrobaties, Discrétion et Vol.", "desc_en": "Measures agility, balance, and reflexes. Governs Armor Class (up to your armor's Dex Cap), Reflex saves, ranged and Finesse attack rolls, and Acrobatics, Stealth, and Thievery.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "con": {"cat": "Caractéristique", "cat_en": "Attribute", "title": "Constitution (Constitution)", "title_en": "Constitution", "en": "Constitution", "desc": "Mesure ton endurance et ta vitalité. Ajoute directement ton modificateur à tes Points de Vie à CHAQUE niveau et régit tes jets de sauvegarde de Vigueur (contre poisons, maladies, effets physiques et mort).", "desc_en": "Measures stamina and vitality. Adds directly to your Hit Points at EVERY level and governs Fortitude saving throws (against poisons, diseases, physical trauma, and death effects).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "int": {"cat": "Caractéristique", "cat_en": "Attribute", "title": "Intelligence (Intelligence)", "title_en": "Intelligence", "en": "Intelligence", "desc": "Mesure ton raisonnement, ta mémoire et ton érudition. Donne des compétences qualifiées et langues bonus, régit Arcanes, Artisanat, Occultisme, Société et toutes les Connaissances (Lores), ainsi que la magie des Magiciens/Sorcières/Runesmiths/Alchimistes.", "desc_en": "Measures reasoning, memory, and scholarship. Grants bonus trained skills and languages; governs Arcana, Crafting, Occultism, Society, and all Lore skills, plus Wizard, Witch, Inventor, Investigator, and Alchemist abilities.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "wis": {"cat": "Caractéristique", "cat_en": "Attribute", "title": "Sagesse (Wisdom)", "title_en": "Wisdom", "en": "Wisdom", "desc": "Mesure ton intuition, ta vigilance et ta force mentale. Régit la Perception (et donc la plupart des jets d'Initiative !), les jets de Volonté, ainsi que Médecine, Nature, Religion et Survie.", "desc_en": "Measures intuition, awareness, and mental fortitude. Governs Perception (and therefore most Initiative rolls!), Will saving throws, and Medicine, Nature, Religion, and Survival.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "cha": {"cat": "Caractéristique", "cat_en": "Attribute", "title": "Charisme (Charisma)", "title_en": "Charisma", "en": "Charisma", "desc": "Mesure ta présence, ta force de personnalité et ton éloquence. Régit Diplomatie, Duperie, Intimidation (Démoraliser !) et Représentation, ainsi que la magie des Bardes, Ensorceleurs, Oracles, Invocateurs et Thaumaturges.", "desc_en": "Measures presence, force of personality, and eloquence. Governs Diplomacy, Deception, Intimidation (Demoralize!), and Performance, plus Bard, Sorcerer, Oracle, Summoner, and Thaumaturge abilities.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2027"}, "fort": {"cat": "Jet de sauvegarde", "cat_en": "Saving Throw", "title": "Vigueur (Fortitude — Constitution)", "title_en": "Fortitude (Constitution)", "en": "Fortitude", "desc": "Résistance physique du corps : utilisé contre les poisons, maladies, dégâts de froid/nécrotique, paralysies physiques, drain de vie et effets qui altèrent le corps.", "desc_en": "Physical resilience of the body: rolled against poisons, diseases, cold/void hazards, physical paralysis, life drain, and effects that transform or injure your body.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "ref": {"cat": "Jet de sauvegarde", "cat_en": "Saving Throw", "title": "Réflexes (Reflex — Dextérité)", "title_en": "Reflex (Dexterity)", "en": "Reflex", "desc": "Vitesse d'esquive : utilisé contre les explosions (Boule de feu, Sursaut solaire), souffles, pièges mécaniques et effets de zone. Souvent une sauvegarde basique (0 / demi / pleins / doubles dégâts).", "desc_en": "Dodging speed: rolled against blasts (Fireball, area spells), breath weapons, mechanical traps, and area effects. Usually a basic save (0 / half / full / double damage).", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "will": {"cat": "Jet de sauvegarde", "cat_en": "Saving Throw", "title": "Volonté (Will — Sagesse)", "title_en": "Will (Wisdom)", "en": "Will", "desc": "Solidité de l'esprit : utilisé contre la Peur (Terreur, Démoraliser), les charmes, illusions, effets mentaux et contrôles d'esprit.", "desc_en": "Mental resilience: rolled against fear (Fear spell, Demoralize), charms, illusions, mental attacks, and mind-control effects.", "local": "guide_nouveau_mj_pf2e.html#conditions-saves", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2296"}, "perception": {"cat": "Sens & Initiative", "cat_en": "Senses & Initiative", "title": "Perception (Sagesse)", "title_en": "Perception (Wisdom)", "en": "Perception", "desc": "Sert par défaut pour lancer l'Initiative au début d'un combat, Chercher [1 action] des créatures cachées ou des pièges, et Détecter un mensonge (Sense Motive).", "desc_en": "Default check for Initiative when combat starts, Seek [1 action] to spot hidden creatures or traps, and Sense Motive [1 action] to detect lies or unusual behavior.", "local": "dictionnaire_mj_pf2e.html", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2405"}, "acrobatics": {"cat": "Compétence (Dextérité)", "cat_en": "Skill (Dexterity)", "title": "Acrobaties (Acrobatics)", "title_en": "Acrobatics", "en": "Acrobatics", "desc": "Actions clés : Traverser en roulade [1 action] (Tumble Through : passe à travers la case d'un ennemi contre son Degré de difficulté de Réflexes), Garder l'équilibre [1 action], Se faufiler, Échapper [1 action] (Escape) à une empoignade.", "desc_en": "Key actions: Tumble Through [1 action] (move through an enemy's space vs. their Reflex DC), Balance [1 action], Squeeze, and Escape [1 action] from being grabbed or restrained.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=34"}, "arcana": {"cat": "Compétence (Intelligence)", "cat_en": "Skill (Intelligence)", "title": "Arcanes (Arcana)", "title_en": "Arcana", "en": "Arcana", "desc": "Actions clés : Se souvenir [1 action] (Recall Knowledge) sur les Bêtes, Créatures artificielles (Constructs), Dragons et phénomènes arcaniques ; Identifier la magie ; Apprendre un sort.", "desc_en": "Key actions: Recall Knowledge [1 action] about Beasts, Constructs, Dragons, and arcane phenomena; Identify Magic; Borrow an Arcane Spell; Learn a Spell.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=35"}, "athletics": {"cat": "Compétence (Force)", "cat_en": "Skill (Strength)", "title": "Athlétisme (Athletics)", "title_en": "Athletics", "en": "Athletics", "desc": "Actions clés en combat (trait Attaque → compte dans le Malus d'attaques multiples) : Empoigner [1 action] (contre Degré de difficulté de Vigueur), Croc-en-jambe [1 action] (contre Réflexes → À terre), Pousser [1 action] (contre Vigueur), Désarmer [1 action], Escalader, Nager, Sauter.", "desc_en": "Key combat actions (Attack trait → affected by Multiple Attack Penalty): Grapple [1 action] (vs. Fortitude DC), Trip [1 action] (vs. Reflex DC → Prone), Shove [1 action] (vs. Fortitude DC), Disarm [1 action], plus Climb, Swim, and Long/High Jump.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=36"}, "crafting": {"cat": "Compétence (Intelligence)", "cat_en": "Skill (Intelligence)", "title": "Artisanat (Crafting)", "title_en": "Crafting", "en": "Crafting", "desc": "Actions clés : Réparer un bouclier ou objet brisé (10 minutes, ou 1 minute avec Réparation rapide), Fabriquer objets, alchimie ou runes, Se souvenir [1 action] sur les créatures artificielles et mécanismes.", "desc_en": "Key actions: Repair a damaged shield or item (10 minutes, or 1 minute with Quick Repair), Craft items, alchemy, or runes, and Recall Knowledge [1 action] on constructs and mechanisms.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=37"}, "deception": {"cat": "Compétence (Charisme)", "cat_en": "Skill (Charisma)", "title": "Duperie (Deception)", "title_en": "Deception", "en": "Deception", "desc": "Actions clés : Feinter [1 action] (contre le Degré de difficulté de Perception → ennemi Pris par surprise contre ta prochaine attaque en mêlée), Créer une diversion [1 action] (pour te cacher), Mentir, Se déguiser.", "desc_en": "Key actions: Feint [1 action] (vs. Perception DC → target is Off-Guard against your next melee Strike), Create a Diversion [1 action] (become Hidden), Lie, and Impersonate.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=38"}, "diplomacy": {"cat": "Compétence (Charisme)", "cat_en": "Skill (Charisma)", "title": "Diplomatie (Diplomacy)", "title_en": "Diplomacy", "en": "Diplomacy", "desc": "Actions clés : Faire bonne impression (1 minute), Solliciter [1 action] une faveur ou négociation, Recueillir des informations en ville (2 heures).", "desc_en": "Key actions: Make an Impression (1 minute), Request [1 action] a favor or negotiation, and Gather Information in a settlement (2 hours).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=39"}, "intimidation": {"cat": "Compétence (Charisme)", "cat_en": "Skill (Charisma)", "title": "Intimidation (Intimidation)", "title_en": "Intimidation", "en": "Intimidation", "desc": "Action reine en combat : Démoraliser [1 action] (contre le Degré de difficulté de Volonté à 30 pieds / 9 m, sans malus d'attaques multiples) → inflige Effrayé 1 (Effrayé 2 sur succès critique), soit -1 ou -2 à tous les jets et à la Classe d'armure de la cible ! Aussi Contraindre hors combat.", "desc_en": "Premier combat third action: Demoralize [1 action] (vs. Will DC within 30 ft, no MAP) → inflicts Frightened 1 (Frightened 2 on a critical success), giving -1 or -2 to all the target's checks and DCs including AC! Also Coerce out of combat.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=40"}, "medicine": {"cat": "Compétence (Sagesse)", "cat_en": "Skill (Wisdom)", "title": "Médecine (Medicine)", "title_en": "Medicine", "en": "Medicine", "desc": "Indispensable dans Pathfinder 2e ! Soigner les blessures (10 minutes, Degré de difficulté 15 → 2d8 Points de vie, retire l'état Blessé), Premiers secours [2 actions] (stabiliser un allié), et Médecine de combat [1 action] (avec le don) pour soigner en plein combat.", "desc_en": "Essential in Pathfinder 2e! Treat Wounds (10 minutes, DC 15 → 2d8 HP, clears Wounded), Administer First Aid [2 actions] (stabilize or stop bleeding), and Battle Medicine [1 action] (with the feat) for in-combat healing.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=42"}, "nature": {"cat": "Compétence (Sagesse)", "cat_en": "Skill (Wisdom)", "title": "Nature (Nature)", "title_en": "Nature", "en": "Nature", "desc": "Actions clés : Se souvenir [1 action] sur les Animaux, Bêtes, Fées, Champignons, Leshys et Plantes ; Diriger un animal [1 action] ; Identifier la magie primale.", "desc_en": "Key actions: Recall Knowledge [1 action] about Animals, Beasts, Fey, Fungi, Leshy, and Plants; Command an Animal [1 action]; Identify primal magic.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=43"}, "occultism": {"cat": "Compétence (Intelligence)", "cat_en": "Skill (Intelligence)", "title": "Occultisme (Occultism)", "title_en": "Occultism", "en": "Occultism", "desc": "Actions clés : Se souvenir [1 action] sur les Aberrations, Esprits, Vases (Oozes), Ombres et plans astraux ou éthérés ; Identifier la magie occulte ; Déchiffrer des textes ésotériques.", "desc_en": "Key actions: Recall Knowledge [1 action] about Aberrations, Spirits, Oozes, Shadows, and Astral/Ethereal planes; Identify occult magic; Decipher esoteric writing.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=44"}, "performance": {"cat": "Compétence (Charisme)", "cat_en": "Skill (Charisma)", "title": "Représentation (Performance)", "title_en": "Performance", "en": "Performance", "desc": "Actions clés : Représenter [1 action] (chants, danses, musique), alimenter les compositions et la Contre-représentation du Barde, Chant gobelin [1 action], et Gagner sa vie.", "desc_en": "Key actions: Perform [1 action] (song, dance, music), fuel Bard Lingering Composition and Counter Performance, Goblin Song [1 action], and Earn Income.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=45"}, "religion": {"cat": "Compétence (Sagesse)", "cat_en": "Skill (Wisdom)", "title": "Religion (Religion)", "title_en": "Religion", "en": "Religion", "desc": "Actions clés : Se souvenir [1 action] sur les Célestes (Anges, Solars), Fiélons (Démons, Daemons, Diables), Morts-vivants et Veilleurs ; Identifier la magie divine.", "desc_en": "Key actions: Recall Knowledge [1 action] about Celestials (Angels, Solars), Fiends (Demons, Daemons, Devils), Undead, and Monitors; Identify divine magic.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=46"}, "society": {"cat": "Compétence (Intelligence)", "cat_en": "Skill (Intelligence)", "title": "Société (Society)", "title_en": "Society", "en": "Society", "desc": "Actions clés : Se souvenir [1 action] sur les Humanoïdes, l'histoire, la noblesse et les lois ; Déchiffrer un écrit ; Créer un faux document ; Subsistance urbaine.", "desc_en": "Key actions: Recall Knowledge [1 action] about Humanoids, history, nobility, and local laws; Decipher Writing; Create Forgery; Subsist in settlements.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=47"}, "stealth": {"cat": "Compétence (Dextérité)", "cat_en": "Skill (Dexterity)", "title": "Discrétion (Stealth)", "title_en": "Stealth", "en": "Stealth", "desc": "Actions clés : Se cacher [1 action] (contre Perception), Se faufiler [1 action] (à demi-vitesse tout en restant non détecté), Dissimuler un objet, Éviter d'être repéré (permet de lancer l'Initiative en Discrétion).", "desc_en": "Key actions: Hide [1 action] (vs. Perception DC), Sneak [1 action] (move at half Speed while remaining undetected), Conceal an Object, and Avoid Notice (lets you roll Stealth for Initiative).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=48"}, "survival": {"cat": "Compétence (Sagesse)", "cat_en": "Skill (Wisdom)", "title": "Survie (Survival)", "title_en": "Survival", "en": "Survival", "desc": "Actions clés : Pister une créature (Track), S'orienter, Subsister en milieu sauvage, Couvrir des traces.", "desc_en": "Key actions: Track creatures, Sense Direction, Subsist in the wilderness, and Cover Tracks.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=49"}, "thievery": {"cat": "Compétence (Dextérité)", "cat_en": "Skill (Dexterity)", "title": "Vol (Thievery)", "title_en": "Thievery", "en": "Thievery", "desc": "Actions clés : Crocheter une serrure [2 actions], Désamorcer un dispositif ou un piège [2 actions], Escamoter (Palm an Object), Voler à la tire.", "desc_en": "Key actions: Pick a Lock [2 actions], Disable a Device or trap [2 actions], Palm an Object, and Steal.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#skills", "aon": "https://2e.aonprd.com/Skills.aspx?ID=50"}, "off-guard": {"cat": "Condition", "cat_en": "Condition", "title": "Pris par surprise (Off-Guard)", "title_en": "Off-Guard", "en": "Off-Guard", "desc": "Anciennement Pris au dépourvu (Flat-Footed) : malus de circonstance de -2 à la Classe d'armure. Déclenché par la tenaille (flanking), l'état À terre, Empoigné, Feinter ou attaquer en étant Caché.", "desc_en": "Formerly Flat-Footed: -2 circumstance penalty to Armor Class. Triggered by flanking, being Prone or Grabbed, Feinting, or attacking while Hidden.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=58"}, "frightened": {"cat": "Condition", "cat_en": "Condition", "title": "Effrayé X (Frightened)", "title_en": "Frightened X", "en": "Frightened", "desc": "Malus de statut de -X à tous tes jets et Degrés de difficulté (attaques, Classe d'armure, jets de sauvegarde, compétences, sorts). Diminue automatiquement de 1 à la fin de chacun de tes tours.", "desc_en": "-X status penalty to all checks and DCs (attacks, AC, saving throws, skills, spell DCs). Automatically decreases by 1 at the end of each of your turns.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=76"}, "prone": {"cat": "Condition", "cat_en": "Condition", "title": "À terre (Prone)", "title_en": "Prone", "en": "Prone", "desc": "Tu es Pris par surprise (-2 à la Classe d'armure) et subis un malus de circonstance de -2 aux jets d'attaque. Se relever coûte 1 action avec le trait Mouvement (déclenche Frappe réactive).", "desc_en": "You are Off-Guard (-2 AC) and take a -2 circumstance penalty to attack rolls. Standing up costs 1 action with the Move trait (triggering Reactive Strike).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=88"}, "clumsy": {"cat": "Condition", "cat_en": "Condition", "title": "Maladroit X (Clumsy)", "title_en": "Clumsy X", "en": "Clumsy", "desc": "Malus de statut de -X à tous les jets et Degrés de difficulté basés sur la Dextérité : Classe d'armure, Réflexes, attaques à distance ou Finesse, Acrobaties, Discrétion et Vol.", "desc_en": "-X status penalty to Dexterity-based checks and DCs: AC, Reflex saves, ranged and Finesse attacks, Acrobatics, Stealth, and Thievery.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=61"}, "enfeebled": {"cat": "Condition", "cat_en": "Condition", "title": "Affaibli X (Enfeebled)", "title_en": "Enfeebled X", "en": "Enfeebled", "desc": "Malus de statut de -X aux jets et Degrés de difficulté basés sur la Force : attaques au corps à corps (Force), dégâts au corps à corps (Force) et Athlétisme.", "desc_en": "-X status penalty to Strength-based rolls and DCs: Strength melee attack rolls, Strength melee damage rolls, and Athletics checks.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=71"}, "slowed": {"cat": "Condition", "cat_en": "Condition", "title": "Ralenti X (Slowed)", "title_en": "Slowed X", "en": "Slowed", "desc": "Au début de ton tour, tu gagnes X actions de moins que la normale (Ralenti 1 = 2 actions au lieu de 3). Extrêmement fort contre un boss solo !", "desc_en": "At the start of your turn, you regain X fewer actions than normal (Slowed 1 = 2 actions instead of 3). Extremely powerful against solo bosses!", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=92"}, "stunned": {"cat": "Condition", "cat_en": "Condition", "title": "Étourdi X (Stunned)", "title_en": "Stunned X", "en": "Stunned", "desc": "Tu ne peux pas agir (ni utiliser de réactions) et perds X actions au début de ton tour (Étourdi 1 consomme 1 action puis disparaît).", "desc_en": "You can't act (or use reactions) and lose X actions at the start of your turn (Stunned 1 removes 1 action, then ends).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=93"}, "dazzled": {"cat": "Condition", "cat_en": "Condition", "title": "Ébloui (Dazzled)", "title_en": "Dazzled", "en": "Dazzled", "desc": "Toutes les créatures et objets sont Masqués (Concealed) pour toi : tu dois réussir un test plat Degré de difficulté 5 avant de cibler quelqu'un, sinon ton attaque ou sort échoue.", "desc_en": "All creatures and objects are Concealed from you: you must succeed at a DC 5 flat check to target them, or your attack or spell misses automatically.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=65"}, "blinded": {"cat": "Condition", "cat_en": "Condition", "title": "Aveuglé (Blinded)", "title_en": "Blinded", "en": "Blinded", "desc": "Tu ne vois plus rien : toutes les cibles sont Cachées (test plat Degré de difficulté 11 pour toucher), le terrain est difficile pour toi, et tu rates automatiquement les tests de Perception visuels.", "desc_en": "You can't see: all targets are Hidden from you (DC 11 flat check to target), all terrain is difficult terrain for you, and you automatically critically fail visual Perception checks.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=59"}, "grabbed": {"cat": "Condition", "cat_en": "Condition", "title": "Empoigné (Grabbed)", "title_en": "Grabbed", "en": "Grabbed", "desc": "Tu es Immobilisé (ne peux plus te déplacer) et Pris par surprise (-2 à la Classe d'armure). Toute action avec le trait Manipulation exige un test plat Degré de difficulté 5 pour ne pas être perdue.", "desc_en": "You are Immobilized (cannot use Move actions) and Off-Guard (-2 AC). Any action with the Manipulate trait requires a DC 5 flat check or the action is lost.", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=77"}, "persistent": {"cat": "Condition", "cat_en": "Condition", "title": "Dégâts persistants (Persistent Damage)", "title_en": "Persistent Damage", "en": "Persistent Damage", "desc": "À la fin de chacun de tes tours, tu subis ces dégâts (par exemple 2d4 feu), puis tu fais un test plat Degré de difficulté 15 pour les stopper (Degré de difficulté 10 si un allié t'aide ou avec une méthode adaptée).", "desc_en": "At the end of each of your turns, take the listed damage (e.g. 2d4 fire), then roll a DC 15 flat check to end it (DC 10 with assisted recovery or an appropriate countermeasure).", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=86"}, "wounded": {"cat": "Condition", "cat_en": "Condition", "title": "Blessé X (Wounded)", "title_en": "Wounded X", "en": "Wounded", "desc": "Augmente de +1 chaque fois que tu reviens de 0 Point de vie. La prochaine fois que tu tombes à 0 Point de vie, ton état critique démarre plus gravement (+X). Se retire entièrement avec Soigner les blessures (Médecine) ou en remontant aux Points de vie maximum avec 10 minutes de repos.", "desc_en": "Increases by 1 each time you recover from 0 HP. If you drop to 0 HP again, your Dying value starts higher (+X). Removed completely by Treat Wounds (Medicine) or restoring to full HP and resting 10 minutes.", "local": "guide_nouveau_mj_pf2e.html#soins-mort", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=99"}, "hidden": {"cat": "Condition", "cat_en": "Condition", "title": "Invisible / Caché (Hidden)", "title_en": "Invisible / Hidden", "en": "Hidden", "desc": "Les ennemis connaissent ta case mais ne te voient pas : ils sont Pris par surprise (-2 CA) face à tes attaques et doivent réussir un test plat Degré de difficulté 11 pour te cibler. Si tu es Invisible, tu es Caché ou Non détecté (Undetected) jusqu'à ce que l'ennemi te localise via Chercher [1].", "desc_en": "Enemies know your space but cannot see you: they are Off-Guard (-2 AC) against your attacks and must succeed at a DC 11 flat check to target you. While Invisible, you are Undetected until foes pinpoint you with Seek [1].", "local": "ultimate_pathfinder_2e_encyclopedia_en.html#conditions", "aon": "https://2e.aonprd.com/Conditions.aspx?ID=79"}, "unique": {"cat": "Trait (Rareté)", "cat_en": "Trait (Rarity)", "title": "Unique", "title_en": "Unique", "en": "Unique", "desc": "Entité singulière dans le monde : DD de Recall Knowledge majoré de +10 selon la règle stricte (le MJ peut l'assouplir pour un boss narratif).", "desc_en": "One-of-a-kind entity or option in the world: Recall Knowledge DC increases by +10 under strict rules (the GM may soften this for story bosses).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=723"}, "large": {"cat": "Trait (Taille)", "cat_en": "Trait (Size)", "title": "Grande (Large)", "title_en": "Large", "en": "Large", "desc": "Occupe un espace de 2×2 cases (10 ft × 10 ft) sur la grille tactique et dispose souvent d'une allonge de 10 pieds.", "desc_en": "Occupies a 2×2 square space (10 ft × 10 ft) on the tactical grid and typically has 10-foot melee reach.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Rules.aspx?ID=2367"}, "angel": {"cat": "Trait (Créature)", "cat_en": "Trait (Creature)", "title": "Ange (Angel)", "title_en": "Angel", "en": "Angel", "desc": "Messager céleste des plans supérieurs (Nirvana). Identifié via Religion ; porte presque toujours Céleste + Holy et Faiblesse Unholy.", "desc_en": "Celestial messenger from the upper planes (Nirvana). Identified with Religion; almost always Celestial + Holy with Weakness to Unholy.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=532"}, "celestial": {"cat": "Trait (Créature)", "cat_en": "Trait (Creature)", "title": "Céleste (Celestial)", "title_en": "Celestial", "en": "Celestial", "desc": "Créature extraplanaire des plans bienveillants (Anges, Archons, Azatas). Identifiée avec Religion ; typiquement sanctifiée Holy.", "desc_en": "Extraplanar creature from benevolent planes (Angels, Archons, Azatas). Identified with Religion; typically sanctified Holy.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=552"}, "holy": {"cat": "Trait (Sanctification)", "cat_en": "Trait (Sanctification)", "title": "Sacré (Holy)", "title_en": "Holy", "en": "Holy", "desc": "Sanctification Remaster : déclenche les faiblesses Holy des Fiélons (Démons, Daemons, Diables) et de nombreux Morts-vivants !", "desc_en": "Remaster sanctification: triggers Holy weaknesses on Fiends (Demons, Daemons, Devils) and many Undead!", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=517"}, "unholy": {"cat": "Trait (Sanctification)", "cat_en": "Trait (Sanctification)", "title": "Impie (Unholy)", "title_en": "Unholy", "en": "Unholy", "desc": "Sanctification Remaster : déclenche les faiblesses Unholy des Célestes (comme le Solar !) et des Champions/Prêtres sacrés.", "desc_en": "Remaster sanctification: triggers Unholy weaknesses on Celestials and holy Champions/Clerics.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=521"}, "fire": {"cat": "Trait (Élément)", "cat_en": "Trait (Element)", "title": "Feu (Fire)", "title_en": "Fire", "en": "Fire", "desc": "Effet infligeant des dégâts de feu ou manipulant les flammes. Déclenche les faiblesses/résistances au Feu (et la synergie Brûle tout ! / Aura incendiaire).", "desc_en": "Effect dealing fire damage or manipulating flames. Triggers Fire weaknesses/resistances (and synergies like Burn It! or Incendiary Aura).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=604"}, "light": {"cat": "Trait (Magie)", "cat_en": "Trait (Magic)", "title": "Lumière (Light)", "title_en": "Light", "en": "Light", "desc": "Effet lumineux qui peut dissiper ou contrer les effets de Ténèbres (Darkness) de rang inférieur ou égal.", "desc_en": "Luminous effect that can counteract or suppress Darkness effects of equal or lower rank.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=640"}, "concentrate": {"cat": "Trait (Action)", "cat_en": "Trait (Action)", "title": "Concentrer (Concentrate)", "title_en": "Concentrate", "en": "Concentrate", "desc": "Exige une attention mentale : impossible à utiliser en Rage (sauf exceptions comme Démoraliser/Chercher) et perturbé par Fasciné.", "desc_en": "Requires mental focus: cannot be used while Raging (unless an ability explicitly allows it, like Raging Intimidation) and restricted while Fascinated.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=561"}, "manipulate": {"cat": "Trait (Action)", "cat_en": "Trait (Action)", "title": "Manipulation (Manipulate)", "title_en": "Manipulate", "en": "Manipulate", "desc": "Exige un geste physique : déclenche Frappe réactive (Reactive Strike) des ennemis à portée, et exige un test plat DD 5 si tu es Empoigné !", "desc_en": "Requires physical hand gestures: triggers Reactive Strike from enemies within reach, and requires a DC 5 flat check if you are Grabbed!", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=645"}, "versatile": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Polyvalente (Versatile)", "title_en": "Versatile", "en": "Versatile", "desc": "Permet de choisir un second type de dégâts (ex. Versatile P = perforant au lieu de tranchant) à chaque attaque pour contourner les résistances.", "desc_en": "Lets you choose a secondary damage type (e.g. Versatile P = piercing instead of slashing) on each Strike to bypass resistances.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=724"}, "agile": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Agile", "title_en": "Agile", "en": "Agile", "desc": "Réduit le malus d'attaques multiples (MAP) à -4 sur la 2e attaque et -8 sur la 3e+ (au lieu de -5 / -10) !", "desc_en": "Reduces Multiple Attack Penalty (MAP) to -4 on your 2nd attack and -8 on your 3rd+ (instead of -5 / -10)!", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=526"}, "finesse": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Finesse", "title_en": "Finesse", "en": "Finesse", "desc": "Permet d'utiliser ta Dextérité à la place de ta Force sur le jet d'attaque (les dégâts restent basés sur la Force, sauf Roublard Voleur).", "desc_en": "Lets you use Dexterity instead of Strength on attack rolls (damage still uses Strength, except for Thief Rogues).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=602"}, "backstabber": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Sournoise (Backstabber)", "title_en": "Backstabber", "en": "Backstabber", "desc": "Ajoute +1 dégât de précision (+2 avec une rune de puissance +3) lorsque la cible est Prise par surprise (Off-Guard).", "desc_en": "Adds +1 precision damage (+2 with a +3 weapon potency rune) whenever the target is Off-Guard.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=541"}, "reach": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Allonge (Reach)", "title_en": "Reach", "en": "Reach", "desc": "Augmente ta portée de mêlée de +5 pieds (généralement 10 pieds / 3 m) : permet de frapper et déclencher Frappe réactive à distance sûre !", "desc_en": "Increases melee reach by +5 feet (typically 10 ft): lets you Strike and trigger Reactive Strike from a safer distance!", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=684"}, "deadly": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Mortelle (Deadly)", "title_en": "Deadly", "en": "Deadly", "desc": "Sur un coup critique, ajoute un dé de dégâts supplémentaire (ex. Deadly d8 → +1d8 après doublement des dégâts normaux !).", "desc_en": "On a critical hit, adds an extra damage die (e.g. Deadly d8 → +1d8 added after doubling normal damage!).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=570"}, "fatal": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Fatale (Fatal)", "title_en": "Fatal", "en": "Fatal", "desc": "Sur un coup critique, TOUS les dés d'arme passent au dé indiqué (ex. d6 → d10), puis on ajoute encore 1 dé bonus après doublement !", "desc_en": "On a critical hit, ALL weapon damage dice upgrade to the listed die size (e.g. d6 → d10), plus you add 1 extra die of that size after doubling!", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=597"}, "two-hand": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Deux mains (Two-Hand)", "title_en": "Two-Hand", "en": "Two-Hand", "desc": "Arme utilisable à 1 main (avec bouclier) ou à 2 mains pour passer à un dé de dégâts supérieur (ex. Épée bâtarde d8 → d12).", "desc_en": "Can be wielded one-handed (with a shield or free hand) or two-handed to upgrade its damage die (e.g. Bastard Sword d8 → d12).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=718"}, "sweep": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Balayage (Sweep)", "title_en": "Sweep", "en": "Sweep", "desc": "Bonus de circonstance de +1 au jet d'attaque si tu as déjà attaqué une autre créature différente pendant ce tour.", "desc_en": "+1 circumstance bonus to your attack roll if you already attempted to attack a different creature this turn.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=708"}, "shove": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Bousculade (Shove)", "title_en": "Shove", "en": "Shove", "desc": "Permet d'utiliser l'action Pousser (Athlétisme) avec cette arme même sans main libre, en ajoutant son bonus d'objet.", "desc_en": "Lets you use the Shove Athletics maneuver with this weapon without needing a free hand, adding the weapon's item bonus.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=693"}, "trip": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Croc-en-jambe (Trip)", "title_en": "Trip", "en": "Trip", "desc": "Permet de faire un Croc-en-jambe (Athlétisme) avec cette arme sans main libre (et à 10 ft si l'arme a Allonge !).", "desc_en": "Lets you use the Trip Athletics maneuver with this weapon without a free hand (and at 10-ft reach if the weapon has Reach!), adding its item bonus.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=716"}, "parry": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Parade (Parry)", "title_en": "Parry", "en": "Parry", "desc": "Action [1] : positionne l'arme défensivement pour gagner +1 circonstance à la CA jusqu'au début de ton prochain tour.", "desc_en": "[1] action: position the weapon defensively to gain a +1 circumstance bonus to AC until the start of your next turn.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=667"}, "forceful": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Puissante (Forceful)", "title_en": "Forceful", "en": "Forceful", "desc": "Ajoute +1 dégât de circonstance par dé d'arme sur la 2e attaque du tour, et +2 par dé sur la 3e+ attaque.", "desc_en": "Adds +1 circumstance damage per weapon damage die on your 2nd attack this turn, and +2 per die on your 3rd+ attack.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=611"}, "unarmed": {"cat": "Trait (Attaque)", "cat_en": "Trait (Attack)", "title": "Mains nues (Unarmed)", "title_en": "Unarmed", "en": "Unarmed", "desc": "Attaque naturelle (mâchoires, poings, griffes) qui ne nécessite pas d'arme tenue et ne peut pas être désarmée.", "desc_en": "Natural body attack (jaws, fists, claws) that requires no held weapon and cannot be disarmed.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=719"}, "splash": {"cat": "Trait (Alchimie)", "cat_en": "Trait (Alchemy)", "title": "Éclaboussure (Splash)", "title_en": "Splash", "en": "Splash", "desc": "Inflige des dégâts de zone à la cible ET toutes les créatures adjacentes (même sur un échec normal !). Le Bombardier peut restreindre à la cible seule.", "desc_en": "Deals area damage to the target AND all adjacent creatures (even on a regular miss!). Bomber Alchemists can restrict splash to the primary target only.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=699"}, "alchemical": {"cat": "Trait (Objet)", "cat_en": "Trait (Item)", "title": "Alchimique (Alchemical)", "title_en": "Alchemical", "en": "Alchemical", "desc": "Objet non magique créé par chimie/alchimie (bombes, élixirs, mutagènes, poisons) : fonctionne même dans une zone d'antimagie.", "desc_en": "Non-magical item crafted through alchemy (bombs, elixirs, mutagens, poisons): works even inside antimagic fields.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=528"}, "focus": {"cat": "Trait (Magie)", "cat_en": "Trait (Magic)", "title": "Sort focalisé (Focus)", "title_en": "Focus Spell", "en": "Focus", "desc": "Sort spécial coûtant 1 Point de Focalisation (rechargé en 10 min de Refocalisation entre deux combats) et automatiquement intensifié à moitié du niveau arrondi au supérieur.", "desc_en": "Special spell costing 1 Focus Point (recharged via 10 minutes of Refocusing between fights) and automatically heightened to half your level rounded up.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=608"}, "divine": {"cat": "Trait (Tradition)", "cat_en": "Trait (Tradition)", "title": "Divine", "title_en": "Divine", "en": "Divine", "desc": "Magie issue des dieux et des plans extérieurs : reine des soins, protections, bénédictions et dégâts sanctifiés (Holy/Unholy).", "desc_en": "Magic drawn from deities and outer planes: excels at healing, buffs, wards, and sanctified spirit damage (Holy/Unholy).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=579"}, "arcane": {"cat": "Trait (Tradition)", "cat_en": "Trait (Tradition)", "title": "Arcanique (Arcane)", "title_en": "Arcane", "en": "Arcane", "desc": "Magie savante et polyvalente : excelle en dégâts de zone, contrôle du terrain, buffs et utilitaires (mais quasiment aucun soin).", "desc_en": "Scholarly, ultra-versatile magic: excels at area damage, battlefield control, buffs, and utility (with virtually no healing).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=534"}, "occult": {"cat": "Trait (Tradition)", "cat_en": "Trait (Tradition)", "title": "Occulte (Occult)", "title_en": "Occult", "en": "Occult", "desc": "Magie de l'esprit, du son et du mystère : reine des buffs/debuffs mentaux, illusions, peurs et sorts de soutien.", "desc_en": "Magic of mind, sound, and mystery: excels at buffs, mental debuffs, illusions, fear effects, and party support.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=662"}, "primal": {"cat": "Trait (Tradition)", "cat_en": "Trait (Tradition)", "title": "Primale (Primal)", "title_en": "Primal", "en": "Primal", "desc": "Magie de la nature et des éléments : combine gros dégâts élémentaires, contrôle de terrain et accès à Guérison (Heal).", "desc_en": "Magic of nature and the elements: blends heavy elemental blasting, terrain control, and full access to Heal.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=676"}, "spirit": {"cat": "Trait (Dégâts)", "cat_en": "Trait (Damage)", "title": "Esprit (Spirit)", "title_en": "Spirit", "en": "Spirit", "desc": "Dégâts Remaster touchant directement l'âme/l'essence spirituelle (remplace les anciens dégâts d'alignement) : touche les créatures incorporelles !", "desc_en": "Remaster damage striking the soul directly (replaces legacy alignment damage): fully affects incorporeal creatures!", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=737"}, "impulse": {"cat": "Trait (Kinétiste)", "cat_en": "Trait (Kineticist)", "title": "Impulsion (Impulse)", "title_en": "Impulse", "en": "Impulse", "desc": "Capacité élémentaire à volonté du Kinétiste (ne coûte aucun emplacement de sort) ; porte le trait Concentration.", "desc_en": "At-will elemental Kineticist ability (costs no spell slots); carries the Concentrate trait and scales with your Kineticist class DC.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=502"}, "overflow": {"cat": "Trait (Kinétiste)", "cat_en": "Trait (Kineticist)", "title": "Débordement (Overflow)", "title_en": "Overflow", "en": "Overflow", "desc": "Impulsion très puissante qui éteint ton Aura cinétique après usage : il faudra utiliser Canaliser les éléments [1] pour la rallumer.", "desc_en": "High-impact Kineticist impulse that extinguishes your Kinetic Aura after use: spend Channel Elements [1] to reactivate it.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=505"}, "goblin": {"cat": "Trait (Ascendance)", "cat_en": "Trait (Ancestry)", "title": "Gobelin (Goblin)", "title_en": "Goblin", "en": "Goblin", "desc": "Élément lié à la culture ou biologie gobeline (armes, dons ou capacités accessibles aux Gobelins).", "desc_en": "Item, weapon, feat, or ability tied to Goblin ancestry and culture.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=617"}, "combination": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Combinée (Combination)", "title_en": "Combination", "en": "Combination", "desc": "Arme disposant d'un mode mêlée et d'un mode distance (1 action [1] pour basculer entre les deux formes).", "desc_en": "Weapon with both a melee form and a ranged form (spend 1 Interact action [1] to switch modes).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=417"}, "thrown": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Lancer (Thrown)", "title_en": "Thrown", "en": "Thrown", "desc": "Arme de mêlée qui peut être lancée à distance (attaque Dextérité, mais garde ton modificateur de Force aux dégâts !).", "desc_en": "Melee weapon that can be hurled as a ranged Strike (uses Dexterity to hit, but still adds full Strength to damage!).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=711"}, "propulsive": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Propulsive", "title_en": "Propulsive", "en": "Propulsive", "desc": "Ajoute la moitié de ton modificateur de Force (arrondi à l'inférieur) aux dégâts de cette arme à distance (ex. arcs longs/courts).", "desc_en": "Adds half your Strength modifier (rounded down) to damage rolls with this ranged weapon (e.g. composite bows).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=677"}, "concussive": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Commotion (Concussive)", "title_en": "Concussive", "en": "Concussive", "desc": "Applique automatiquement la résistance ou faiblesse la plus avantageuse pour l'attaquant entre Perforant et Contondant.", "desc_en": "Automatically uses whichever resistance or weakness is more favorable to the attacker between Piercing and Bludgeoning.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=401"}, "nonlethal": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Non létal (Nonlethal)", "title_en": "Nonlethal", "en": "Nonlethal", "desc": "Met la cible inconsciente à 0 PV au lieu de la tuer (tu peux choisir d'infliger des dégâts létaux avec un malus de -2 à l'attaque).", "desc_en": "Knocks the target unconscious at 0 HP instead of killing them (you can opt for lethal damage at a -2 attack penalty).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=661"}, "free-hand": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Main libre (Free-Hand)", "title_en": "Free-Hand", "en": "Free-Hand", "desc": "L'arme laisse ta main libre pour tenir un objet, lancer un sort, utiliser Médecine ou Empoigner (tant que tu n'attaques pas avec en même temps).", "desc_en": "Leaves your hand free to hold items, cast spells, use Medicine, or Grapple (as long as you aren't attacking with the weapon simultaneously).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=613"}, "unstable": {"cat": "Trait (Inventeur)", "cat_en": "Trait (Inventor)", "title": "Instable (Unstable)", "title_en": "Unstable", "en": "Unstable", "desc": "Action puissante d'Inventeur : après usage, lance un test plat DD 15 ; en cas d'échec, tes fonctions instables surchauffent jusqu'à 10 min de réparation.", "desc_en": "High-power Inventor action: after using it, roll a DC 15 flat check; on a failure, your innovation overheats until you spend 10 minutes retuning it.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=416"}, "modular": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Modulaire (Modular)", "title_en": "Modular", "en": "Modular", "desc": "Action [1] pour changer la configuration de l'arme et basculer entre plusieurs types de dégâts (contondant, perforant, tranchant).", "desc_en": "Spend 1 Interact action [1] to reconfigure the weapon and switch between multiple damage types (bludgeoning, piercing, slashing).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=653"}, "volley": {"cat": "Trait (Arme)", "cat_en": "Trait (Weapon)", "title": "Volée (Volley)", "title_en": "Volley", "en": "Volley", "desc": "Arme longue portée (ex. Arc long) subissant un malus de -2 aux attaques contre des cibles trop proches (dans la distance indiquée, ex. ≤ 30 ft).", "desc_en": "Long-range weapon (e.g. Longbow) that takes a -2 penalty to attacks against targets within the listed close range (e.g. ≤ 30 ft).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=730"}, "mental": {"cat": "Trait (Effet)", "cat_en": "Trait (Effect)", "title": "Mental", "title_en": "Mental", "en": "Mental", "desc": "Affecte l'esprit de la cible : sans effet contre les créatures Dénuées d'esprit (Mindless) comme de nombreux squelettes, zombies ou automates.", "desc_en": "Targets the creature's mind: has no effect against Mindless creatures such as many skeletons, zombies, oozes, or constructs.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=647"}, "healing": {"cat": "Trait (Magie)", "cat_en": "Trait (Magic)", "title": "Guérison (Healing)", "title_en": "Healing", "en": "Healing", "desc": "Restaure des Points de Vie ou soigne une affliction.", "desc_en": "Restores Hit Points or cures an affliction or condition.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=623"}, "cold": {"cat": "Trait (Élément)", "cat_en": "Trait (Element)", "title": "Froid (Cold)", "title_en": "Cold", "en": "Cold", "desc": "Inflige des dégâts de froid / glace ; déclenche les faiblesses et résistances au Froid.", "desc_en": "Deals cold / frost damage; triggers Cold weaknesses and resistances.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=555"}, "acid": {"cat": "Trait (Élément)", "cat_en": "Trait (Element)", "title": "Acide (Acid)", "title_en": "Acid", "en": "Acid", "desc": "Inflige des dégâts d'acide corrosif ; déclenche les faiblesses et résistances à l'Acide.", "desc_en": "Deals corrosive acid damage; triggers Acid weaknesses and resistances.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=524"}, "electricity": {"cat": "Trait (Élément)", "cat_en": "Trait (Element)", "title": "Électricité (Electricity)", "title_en": "Electricity", "en": "Electricity", "desc": "Inflige des dégâts électriques / foudre ; déclenche les faiblesses et résistances à l'Électricité.", "desc_en": "Deals electrical / lightning damage; triggers Electricity weaknesses and resistances.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=586"}, "sonic": {"cat": "Trait (Élément)", "cat_en": "Trait (Element)", "title": "Son (Sonic)", "title_en": "Sonic", "en": "Sonic", "desc": "Inflige des dégâts soniques (très rarement résistés dans le Bestiaire !).", "desc_en": "Deals sonic / thunder damage (one of the rarest damage types to be resisted in the Bestiary!).", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=697"}, "void": {"cat": "Trait (Énergie)", "cat_en": "Trait (Energy)", "title": "Vide (Void)", "title_en": "Void", "en": "Void", "desc": "Ex-Énergie négative (Remaster) : blesse les vivants (et déclenche la faiblesse Vide de certains célestes/créatures), soigne souvent les morts-vivants.", "desc_en": "Formerly Negative energy (Remaster): harms living creatures (and triggers Void weaknesses) while often healing Undead.", "local": "guide_traits_pf2e.html", "aon": "https://2e.aonprd.com/Traits.aspx?ID=510"}};
 
 (function(){
   "use strict";
 
   const ROOT_PREFIX = '../../../';
   const REF_ALIASES = {
-    "for":"str","force":"str","strength":"str",
+    "for":"str","force":"str","str":"str","strength":"str",
     "dex":"dex","dextérité":"dex","dexterity":"dex",
     "con":"con","constitution":"con",
     "int":"int","intelligence":"int",
     "sag":"wis","sagesse":"wis","wis":"wis","wisdom":"wis",
     "cha":"cha","charisme":"cha","charisma":"cha",
-    "vigueur":"fort","fortitude":"fort","vig":"fort",
-    "réflexes":"ref","reflex":"ref","réf":"ref",
+    "vigueur":"fort","fortitude":"fort","vig":"fort","fort":"fort",
+    "réflexes":"ref","reflex":"ref","réf":"ref","ref":"ref",
     "volonté":"will","will":"will","vol":"will",
-    "perception":"perception",
-    "acrobaties":"acrobatics","arcanes":"arcana","artisanat":"crafting","athlétisme":"athletics",
-    "diplomatie":"diplomacy","discrétion":"stealth","duperie":"deception","intimidation":"intimidation",
-    "médecine":"medicine","nature":"nature","occultisme":"occultism","religion":"religion",
-    "représentation":"performance","société":"society","survie":"survival","vol (comp)":"thievery","thievery":"thievery",
+    "perception":"perception","perc":"perception","perc.":"perception",
+    "acrobaties":"acrobatics","acrobatics":"acrobatics",
+    "arcanes":"arcana","arcana":"arcana",
+    "artisanat":"crafting","crafting":"crafting",
+    "athlétisme":"athletics","athletics":"athletics",
+    "diplomatie":"diplomacy","diplomacy":"diplomacy",
+    "discrétion":"stealth","stealth":"stealth",
+    "duperie":"deception","deception":"deception",
+    "intimidation":"intimidation",
+    "médecine":"medicine","medicine":"medicine",
+    "nature":"nature",
+    "occultisme":"occultism","occultism":"occultism",
+    "religion":"religion",
+    "représentation":"performance","performance":"performance",
+    "société":"society","society":"society",
+    "survie":"survival","survival":"survival",
+    "vol (comp)":"thievery","thievery":"thievery",
     "grande":"large","ange":"angel","céleste":"celestial","feu":"fire","lumière":"light",
     "concentrer":"concentrate","concentration":"concentrate","manipulation":"manipulate",
     "ébloui":"dazzled","aveuglé":"blinded","maladroit":"clumsy","affaibli":"enfeebled",
     "ralenti":"slowed","étourdi":"stunned","effrayé":"frightened","à terre":"prone",
-    "pris par surprise":"off-guard","empoigné":"grabbed","blessé":"wounded","dégâts persistants":"persistent",
+    "pris par surprise":"off-guard","flat-footed":"off-guard","off guard":"off-guard",
+    "empoigné":"grabbed","blessé":"wounded","dégâts persistants":"persistent","persistent damage":"persistent",
+    "invisible":"hidden","caché":"hidden","invisible / caché":"hidden","invisible / hidden":"hidden",
     "sacré":"holy","impie":"unholy","vide":"void","esprit":"spirit","froid":"cold","acide":"acid",
     "électricité":"electricity","son":"sonic","polyvalente":"versatile","allonge":"reach","mortelle":"deadly",
-    "fatale":"fatal","deux mains":"two-hand","balayage":"sweep","bousculade":"shove","croc-en-jambe":"trip",
-    "parade":"parry","mains nues":"unarmed","éclaboussure":"splash","alchimique":"alchemical","guérison":"healing",
-    "arcanique":"arcane","occulte":"occult","primale":"primal","lancer":"thrown","gobelin":"goblin"
+    "fatale":"fatal","deux mains":"two-hand","two hand":"two-hand","main libre":"free-hand","free hand":"free-hand",
+    "balayage":"sweep","bousculade":"shove","croc-en-jambe":"trip","parade":"parry","puissante":"forceful",
+    "mains nues":"unarmed","éclaboussure":"splash","alchimique":"alchemical","guérison":"healing",
+    "arcanique":"arcane","occulte":"occult","primale":"primal","lancer":"thrown","gobelin":"goblin",
+    "combinée":"combination","commotion":"concussive","non létal":"nonlethal","instable":"unstable",
+    "modulaire":"modular","volée":"volley","impulsion":"impulse","débordement":"overflow"
   };
 
   function ensureRefModal() {
@@ -338,6 +357,7 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
   function openRef(rawKey) {
     const raw = String(rawKey || "").trim();
     if (!raw) return;
+    const isEn = (document.documentElement.getAttribute("data-lang") || document.documentElement.lang || (function(){ try { return localStorage.getItem("pf2e-lang"); } catch(e){ return "fr"; } })()) === "en";
     const low = raw.toLowerCase();
     const firstWord = low.split(/[\s(\[]/)[0];
     const twoWords = low.split(/[\s(\[]/).slice(0, 2).join(" ");
@@ -352,27 +372,37 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
 
     const entry = resolvedKey ? REF[resolvedKey] : {
       cat: "Référence PF2e",
+      cat_en: "PF2e Reference",
       title: raw,
+      title_en: raw,
       en: raw,
       desc: "Consulte la définition officielle dans le Guide des 561 Traits ou sur Archives of Nethys pour les règles détaillées.",
+      desc_en: "Check the official definition in the 561 Traits Guide or on Archives of Nethys for detailed rules.",
       local: "guide_traits_pf2e.html",
       aon: "https://2e.aonprd.com/Search.aspx?q=" + encodeURIComponent(raw)
     };
 
     const bg = ensureRefModal();
-    bg.querySelector("#refModalCat").textContent = entry.cat || "Référence PF2e";
-    bg.querySelector("#refModalTitle").textContent = entry.title || raw;
-    bg.querySelector("#refModalDesc").textContent = entry.desc || "";
+    bg.querySelector("#refModalClose").setAttribute("aria-label", isEn ? "Close" : "Fermer");
+    bg.querySelector("#refModalCat").textContent = isEn ? (entry.cat_en || entry.cat || "PF2e Reference") : (entry.cat || "Référence PF2e");
+    bg.querySelector("#refModalTitle").textContent = isEn ? (entry.title_en || entry.en || entry.title || raw) : (entry.title || raw);
+    bg.querySelector("#refModalDesc").textContent = isEn ? (entry.desc_en || entry.desc || "") : (entry.desc || "");
     const links = [];
     if (entry.local) {
-      const localLabel = entry.local.includes("traits") ? "📖 Guide des 561 Traits ↗"
-        : entry.local.includes("skills") ? "📖 Compétences (Encyclopédie) ↗"
-        : entry.local.includes("conditions") ? "📖 Conditions (Encyclopédie) ↗"
-        : entry.local.includes("dictionnaire") ? "📖 Dictionnaire du Maître du Jeu ↗"
-        : "📖 Guide du Maître du Jeu ↗";
+      const localLabel = isEn
+        ? (entry.local.includes("traits") ? "📖 561 Traits Guide ↗"
+          : entry.local.includes("skills") ? "📖 Skills (Encyclopedia) ↗"
+          : entry.local.includes("conditions") ? "📖 Conditions (Encyclopedia) ↗"
+          : entry.local.includes("dictionnaire") ? "📖 GM Dictionary ↗"
+          : "📖 New GM Guide ↗")
+        : (entry.local.includes("traits") ? "📖 Guide des 561 Traits ↗"
+          : entry.local.includes("skills") ? "📖 Compétences (Encyclopédie) ↗"
+          : entry.local.includes("conditions") ? "📖 Conditions (Encyclopédie) ↗"
+          : entry.local.includes("dictionnaire") ? "📖 Dictionnaire du Maître du Jeu ↗"
+          : "📖 Guide du Maître du Jeu ↗");
       links.push('<a class="btn btn-gold" href="' + ROOT_PREFIX + entry.local + '" target="_blank" rel="noopener">' + localLabel + '</a>');
     }
-    links.push('<a class="btn" href="' + ROOT_PREFIX + 'dictionnaire_mj_pf2e.html" target="_blank" rel="noopener">Dictionnaire du Maître du Jeu ↗</a>');
+    links.push('<a class="btn" href="' + ROOT_PREFIX + 'dictionnaire_mj_pf2e.html" target="_blank" rel="noopener">' + (isEn ? 'GM Dictionary ↗' : 'Dictionnaire du Maître du Jeu ↗') + '</a>');
     if (entry.aon) {
       links.push('<a class="btn" href="' + entry.aon + '" target="_blank" rel="noopener">Archives of Nethys ↗</a>');
     }
@@ -388,26 +418,41 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
     openRef(el.getAttribute("data-ref"));
   });
 
-  const AB_FR = {Str:"Force",Dex:"Dextérité",Con:"Constitution",Int:"Intelligence",Wis:"Sagesse",Cha:"Charisme"};
+  const AB_FR = {Str:["Force","For"],Dex:["Dextérité","Dex"],Con:["Constitution","Con"],Int:["Intelligence","Int"],Wis:["Sagesse","Sag"],Cha:["Charisme","Cha"]};
+  const AB_EN = {Str:["Strength","Str"],Dex:["Dexterity","Dex"],Con:["Constitution","Con"],Int:["Intelligence","Int"],Wis:["Wisdom","Wis"],Cha:["Charisma","Cha"]};
   const RK_FR = {T:"Qualifié",E:"Expert",M:"Maître",L:"Légendaire"};
+  const RK_EN = {T:"Trained",E:"Expert",M:"Master",L:"Legendary"};
   const QUICK_CONDS = [
-    "Pris par surprise", "Effrayé 1", "Effrayé 2",
-    "À terre", "Maladroit 1", "Affaibli 1",
-    "Empoigné", "Ralenti 1", "Dégâts persistants", "Invisible / Caché"
+    { id: "off-guard", fr: "Pris par surprise", en: "Off-Guard", ref: "off-guard" },
+    { id: "frightened-1", fr: "Effrayé 1", en: "Frightened 1", ref: "frightened" },
+    { id: "frightened-2", fr: "Effrayé 2", en: "Frightened 2", ref: "frightened" },
+    { id: "prone", fr: "À terre", en: "Prone", ref: "prone" },
+    { id: "clumsy-1", fr: "Maladroit 1", en: "Clumsy 1", ref: "clumsy" },
+    { id: "enfeebled-1", fr: "Affaibli 1", en: "Enfeebled 1", ref: "enfeebled" },
+    { id: "grabbed", fr: "Empoigné", en: "Grabbed", ref: "grabbed" },
+    { id: "slowed-1", fr: "Ralenti 1", en: "Slowed 1", ref: "slowed" },
+    { id: "persistent", fr: "Dégâts persistants", en: "Persistent Damage", ref: "persistent" },
+    { id: "hidden", fr: "Invisible / Caché", en: "Invisible / Hidden", ref: "hidden" }
   ];
 
   const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  const speedMeters = str => {
+  const speedMeters = (str, lang) => {
     const m = String(str || "25 ft").match(/(\d+)/);
-    return m ? String((Number(m[1]) * 3) / 10).replace(".", ",") + " m" : "";
+    if (!m) return "";
+    const valStr = String((Number(m[1]) * 3) / 10);
+    return (lang === "en" ? valStr : valStr.replace(".", ",")) + " m";
   };
 
   const STORAGE_KEY = "pf2e-party-" + PARTY.slug + "-" + B.id;
   const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const LABELS_KEY = "pf2e-labels";
+
   let S = {};
   try { S = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { S = {}; }
   const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch(e) {} };
   const val = (k, def) => (k in S ? S[k] : def);
+
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
     return "light";
@@ -419,7 +464,23 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
     return clean;
   };
   applyTheme(getTheme());
-  const LABELS_KEY = "pf2e-labels";
+
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const applyLang = lang => {
+    const clean = lang === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(getLang());
+
+  const isEn = () => getLang() === "en";
+  const L = (fr, en) => (isEn() ? en : fr);
+
   const getLabelMode = () => {
     try { const m = localStorage.getItem(LABELS_KEY); if (m === "abbr" || m === "full") return m; } catch(e) {}
     return "full";
@@ -430,6 +491,7 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
     return clean;
   };
   const T = (full, short) => (getLabelMode() === "abbr" ? short : full);
+  const TL = (frFull, frShort, enFull, enShort) => (isEn() ? T(enFull, enShort) : T(frFull, frShort));
 
   const hpMax = Number(B.hpNum) || 35;
   let activeTab = val("_tab", "combat");
@@ -438,24 +500,37 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
   let showAll = false;
   let skillQuery = "";
 
+  function isCondActive(activeConds, condObj) {
+    return activeConds.includes(condObj.id) || activeConds.includes(condObj.fr) || activeConds.includes(condObj.en);
+  }
+
   function renderCombatTab() {
+    const en = isEn();
+    const AB = en ? AB_EN : AB_FR;
+    const RK = en ? RK_EN : RK_FR;
+
     const atkRows = (B.attacks || []).map(a => `
       <tr>
         <td>
           <div style="font-weight:700;color:var(--ink-strong)">${esc(a.name)}</div>
-          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="Cliquer pour la règle du trait">${esc(t)}</span>`).join("")}</div>
+          <div>${(a.traits || []).map(t => `<span class="trait-tag ref-clickable" data-ref="${esc(t)}" title="${L("Cliquer pour la règle du trait", "Click for trait rules")}">${esc(t)}</span>`).join("")}</div>
         </td>
         <td class="num" style="color:var(--rk-e-fg)">${esc(a.bonus)}</td>
         <td style="font-size:13px;color:var(--ink-soft)">${esc(a.dmg)}</td>
       </tr>`).join("");
 
-    const saveOrder = [["Fort","Vigueur"],["Ref","Réflexes"],["Will","Volonté"]];
+    const saveOrder = [
+      ["Fort", "Vigueur", "Vig", "Fortitude", "Fort"],
+      ["Ref", "Réflexes", "Réf", "Reflex", "Ref"],
+      ["Will", "Volonté", "Vol", "Will", "Will"]
+    ];
+
     return `
       <div class="card">
-        <h2 class="sec-title"><span>⚔ Attaques &amp; Actions offensives</span><span class="stat-sub">${T("Bonus &amp; Malus d'attaques multiples inclus", "Bonus &amp; MAP inclus")}</span></h2>
+        <h2 class="sec-title"><span>${L("⚔ Attaques &amp; Actions offensives", "⚔ Attacks &amp; Offensive Actions")}</span><span class="stat-sub">${TL("Bonus &amp; Malus d'attaques multiples inclus", "Bonus &amp; MAP inclus", "Bonuses &amp; Multiple Attack Penalty included", "Bonuses &amp; MAP included")}</span></h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Attaque / Sort &amp; Traits</th><th class="num">${T("Bonus / Degré de difficulté", "Bonus / DD")}</th><th>Dégâts &amp; Effets</th></tr></thead>
+            <thead><tr><th>${L("Attaque / Sort &amp; Traits", "Attack / Spell &amp; Traits")}</th><th class="num">${TL("Bonus / Degré de difficulté", "Bonus / DD", "Bonus / Difficulty Class", "Bonus / DC")}</th><th>${L("Dégâts &amp; Effets", "Damage &amp; Effects")}</th></tr></thead>
             <tbody>${atkRows}</tbody>
           </table>
         </div>
@@ -463,29 +538,28 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
 
       <div class="grid-2">
         <div class="card">
-          <h2 class="sec-title"><span>📊 Caractéristiques</span></h2>
+          <h2 class="sec-title"><span>${L("📊 Caractéristiques", "📊 Attribute Modifiers")}</span></h2>
           <div class="grid-6 ${getLabelMode() === "abbr" ? "is-abbr" : ""}">
-            ${Object.keys(AB_FR).map(k => `
-              <div class="mini-box ref-clickable" data-ref="${k.toLowerCase()}" title="Cliquer pour la règle de ${AB_FR[k]}">
-                <div class="k">${T(AB_FR[k], AB_FR[k].slice(0,3))} ⓘ</div>
+            ${Object.keys(AB).map(k => `
+              <div class="mini-box ref-clickable" data-ref="${k.toLowerCase()}" title="${L("Cliquer pour la règle de " + AB_FR[k][0], "Click for " + AB_EN[k][0] + " rules")}">
+                <div class="k">${T(AB[k][0], AB[k][1])} ⓘ</div>
                 <div class="v">${esc((B.attrs || {})[k] || "+0")}</div>
-                <div class="s">${T("Modificateur", "Mod.")}</div>
+                <div class="s">${TL("Modificateur", "Mod.", "Modifier", "Mod.")}</div>
               </div>`).join("")}
           </div>
           ${B.attrNote ? `<div class="stat-sub" style="margin-top:8px">${esc(B.attrNote)}</div>` : ""}
         </div>
 
         <div class="card">
-          <h2 class="sec-title"><span>🛡 Jets de sauvegarde</span></h2>
+          <h2 class="sec-title"><span>${L("🛡 Jets de sauvegarde", "🛡 Saving Throws")}</span></h2>
           <div class="grid-3">
-            ${saveOrder.map(([k, lbl]) => {
+            ${saveOrder.map(([k, frFull, frShort, enFull, enShort]) => {
               const sv = (B.saves || {})[k] || {val:"+5", rank:"T"};
-              const shortLbl = k === "Fort" ? "Vig" : (k === "Ref" ? "Réf" : "Vol");
               return `
-                <div class="mini-box ref-clickable" data-ref="${k.toLowerCase()}" title="Cliquer pour la règle de ${lbl}">
-                  <div class="k">${T(lbl, shortLbl)} ⓘ</div>
+                <div class="mini-box ref-clickable" data-ref="${k.toLowerCase()}" title="${L("Cliquer pour la règle de " + frFull, "Click for " + enFull + " save rules")}">
+                  <div class="k">${TL(frFull, frShort, enFull, enShort)} ⓘ</div>
                   <div class="v">${esc(sv.val)}</div>
-                  <div class="s"><span class="rk rk-${esc(sv.rank)}">${esc(RK_FR[sv.rank] || sv.rank)}</span></div>
+                  <div class="s"><span class="rk rk-${esc(sv.rank)}">${esc(RK[sv.rank] || sv.rank)}</span></div>
                 </div>`;
             }).join("")}
           </div>
@@ -495,56 +569,66 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
 
       <div class="grid-2">
         <div class="card">
-          <h2 class="sec-title"><span>✅ Points forts</span></h2>
+          <h2 class="sec-title"><span>${L("✅ Points forts", "✅ Strengths")}</span></h2>
           <p class="entry-desc">${esc(B.strengths || "")}</p>
         </div>
         <div class="card">
-          <h2 class="sec-title"><span>⚠ Points de vigilance</span></h2>
+          <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
           <p class="entry-desc">${esc(B.weaknesses || "")}</p>
         </div>
       </div>`;
   }
 
   function renderSkillsTab() {
+    const en = isEn();
+    const RK = en ? RK_EN : RK_FR;
+
     const rows = (B.skills || []).filter(sk => {
       if (!skillQuery) return true;
       const fr = SKILL_FR[sk.name] ? SKILL_FR[sk.name][0] + " " + SKILL_FR[sk.name][1] : "";
-      return (sk.name + " " + fr).toLowerCase().includes(skillQuery.toLowerCase());
+      const enTxt = SKILL_EN[sk.name] ? SKILL_EN[sk.name][0] + " " + SKILL_EN[sk.name][1] : "";
+      return (sk.name + " " + fr + " " + enTxt).toLowerCase().includes(skillQuery.toLowerCase());
     }).map(sk => {
       const frInfo = SKILL_FR[sk.name];
-      const lbl = frInfo ? `${frInfo[0]} <span style="color:var(--mute);font-weight:500">(${esc(sk.name)})</span>` : esc(sk.name);
-      const hint = frInfo ? frInfo[1] : "Compétence spécialisée / Connaissance";
+      const enInfo = SKILL_EN[sk.name];
+      const lbl = en
+        ? (enInfo ? esc(enInfo[0]) : esc(sk.name))
+        : (frInfo ? `${frInfo[0]} <span style="color:var(--mute);font-weight:500">(${esc(sk.name)})</span>` : esc(sk.name));
+      const hint = en
+        ? (enInfo ? enInfo[1] : "Specialized Skill / Lore")
+        : (frInfo ? frInfo[1] : "Compétence spécialisée / Connaissance");
       return `
         <tr>
           <td>
-            <div style="font-weight:700;color:var(--ink-strong)"><span class="ref-link" data-ref="${esc(sk.name)}" title="Cliquer pour la règle de la compétence">${lbl} ⓘ</span></div>
+            <div style="font-weight:700;color:var(--ink-strong)"><span class="ref-link" data-ref="${esc(sk.name)}" title="${L("Cliquer pour la règle de la compétence", "Click for skill rules")}">${lbl} ⓘ</span></div>
             <div class="stat-sub">${esc(hint)}</div>
           </td>
-          <td><span class="rk rk-${esc(sk.rank)}">${esc(RK_FR[sk.rank] || sk.rank)}</span>${sk.item ? ` <span class="stat-sub">(+${sk.item} objet)</span>` : ""}</td>
+          <td><span class="rk rk-${esc(sk.rank)}">${esc(RK[sk.rank] || sk.rank)}</span>${sk.item ? ` <span class="stat-sub">(+${sk.item} ${L("objet", "item")})</span>` : ""}</td>
           <td class="num" style="color:${sk.rank === "E" || sk.rank === "M" ? "var(--rk-e-fg)" : "var(--rk-t-fg)"}">${esc(sk.mod)}</td>
         </tr>`;
     }).join("");
 
     return `
       <div class="card">
-        <h2 class="sec-title"><span>🎯 Compétences clés</span></h2>
+        <h2 class="sec-title"><span>${L("🎯 Compétences clés", "🎯 Key Skills")}</span></h2>
         <div class="filter-bar">
-          <input type="search" id="skillSearch" placeholder="Filtrer une compétence ou action..." value="${esc(skillQuery)}">
+          <input type="search" id="skillSearch" placeholder="${L("Filtrer une compétence ou action...", "Filter a skill or action...")}" value="${esc(skillQuery)}">
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Compétence &amp; Usages</th><th>Maîtrise</th><th class="num">Bonus</th></tr></thead>
-            <tbody>${rows || `<tr><td colspan="3" class="stat-sub">Aucune compétence trouvée.</td></tr>`}</tbody>
+            <thead><tr><th>${L("Compétence &amp; Usages", "Skill &amp; Key Actions")}</th><th>${L("Maîtrise", "Proficiency")}</th><th class="num">${L("Bonus", "Bonus")}</th></tr></thead>
+            <tbody>${rows || `<tr><td colspan="3" class="stat-sub">${L("Aucune compétence trouvée.", "No matching skills found.")}</td></tr>`}</tbody>
           </table>
         </div>
-        ${B.exploration ? `<div class="note-banner">🗺 <strong>Exploration :</strong> ${esc(B.exploration)}</div>` : ""}
+        ${B.exploration ? `<div class="note-banner">🗺 <strong>${L("Exploration :", "Exploration:")}</strong> ${esc(B.exploration)}</div>` : ""}
       </div>`;
   }
 
   function renderFeatsTab() {
+    const en = isEn();
     return `
       <div class="card">
-        <h2 class="sec-title"><span>📜 Dons &amp; Capacités clés</span><span class="stat-sub">Liens Archives of Nethys</span></h2>
+        <h2 class="sec-title"><span>${L("📜 Dons &amp; Capacités clés", "📜 Key Feats &amp; Abilities")}</span><span class="stat-sub">${L("Liens Archives of Nethys", "Archives of Nethys links")}</span></h2>
         <div class="grid-2">
           ${(B.feats || []).map(f => `
             <article class="entry-card">
@@ -557,21 +641,23 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
       </div>
 
       <div class="card">
-        <h2 class="sec-title"><span>🎒 Équipement de départ (Niveau ${B.level})</span></h2>
+        <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
         <p class="entry-desc" style="font-size:13.5px">${B.gear || ""}</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h2 class="sec-title"><span>📈 Évolution conseillée (Niveau 4 et plus)</span></h2>
+          <h2 class="sec-title"><span>${L("📈 Évolution conseillée (Niveau 4 et plus)", "📈 Recommended Progression (Level 4+)")}</span></h2>
           <p class="entry-desc">${esc(B.progression || "")}</p>
         </div>
         <div class="card">
-          <h2 class="sec-title"><span>📚 Références officielles</span></h2>
+          <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
             ${(B.sources || []).map(s => `<a class="btn btn-xs" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}
           </div>
-          <div class="stat-sub" style="margin-top:8px">Source : ${esc(B.sourceBook || "PF2e Remaster")} • Tradition : ${esc(B.tradition || "Non-magique")}</div>
+          <div class="stat-sub" style="margin-top:8px">${en
+            ? `Source: ${esc(B.sourceBook || "PF2e Remaster")} • Tradition: ${esc(B.tradition || "Non-Magical")}`
+            : `Source : ${esc(B.sourceBook || "PF2e Remaster")} • Tradition : ${esc(B.traditionFr || B.tradition || "Non-magique")}`}</div>
         </div>
       </div>`;
   }
@@ -581,65 +667,72 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
     let trackersHtml = "";
     const blocks = [];
     if (res.focus > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">Points de focalisation (${res.focus}) :</span>` +
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Points de focalisation (${res.focus}) :`, `Focus Points (${res.focus}):`)}</span>` +
         Array.from({length: res.focus}, (_, i) => {
           const k = "res_focus_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> Point #${i+1}</label>`;
+          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Point #${i+1}`, `Point #${i+1}`)}</label>`;
         }).join("") + `</div>`);
     }
     if (res.r1 > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">Sorts de Rang 1 (${res.r1} par jour) :</span>` +
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Sorts de Rang 1 (${res.r1} par jour) :`, `Rank 1 Spells (${res.r1}/day):`)}</span>` +
         Array.from({length: res.r1}, (_, i) => {
           const k = "res_r1_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> Emplacement #${i+1}</label>`;
+          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Emplacement #${i+1}`, `Slot #${i+1}`)}</label>`;
         }).join("") + `</div>`);
     }
     if (res.r2 > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">Sorts de Rang 2 (${res.r2} par jour) :</span>` +
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Sorts de Rang 2 (${res.r2} par jour) :`, `Rank 2 Spells (${res.r2}/day):`)}</span>` +
         Array.from({length: res.r2}, (_, i) => {
           const k = "res_r2_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> Emplacement #${i+1}</label>`;
+          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Emplacement #${i+1}`, `Slot #${i+1}`)}</label>`;
         }).join("") + `</div>`);
     }
     if (res.extraCount > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${esc(res.extraLabel)} :</span>` +
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${esc(L(res.extraLabel, res.extraLabelEn || res.extraLabel))}${L(" :", ":")}</span>` +
         Array.from({length: res.extraCount}, (_, i) => {
           const k = "res_ex_" + i;
           return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> #${i+1}</label>`;
         }).join("") + `</div>`);
     }
     if (blocks.length) {
-      trackersHtml = `<div class="card"><h2 class="sec-title"><span>✨ Suivi des emplacements &amp; ressources</span></h2>${blocks.join("")}</div>`;
+      trackersHtml = `<div class="card"><h2 class="sec-title"><span>${L("✨ Suivi des emplacements &amp; ressources", "✨ Spell Slots &amp; Resource Tracker")}</span></h2>${blocks.join("")}</div>`;
     }
+
+    const coins = [
+      ["pp", 0, "Pièces de platine (PP)", "PP", "Platinum Pieces (pp)", "pp"],
+      ["po", 15, "Pièces d'or (PO)", "PO", "Gold Pieces (gp)", "gp"],
+      ["pa", 0, "Pièces d'argent (PA)", "PA", "Silver Pieces (sp)", "sp"],
+      ["pc", 0, "Pièces de cuivre (PC)", "PC", "Copper Pieces (cp)", "cp"]
+    ];
 
     return `
       ${trackersHtml}
       <div class="card">
-        <h2 class="sec-title"><span>💰 Bourse</span><span class="stat-sub">Sauvegardée automatiquement</span></h2>
+        <h2 class="sec-title"><span>${L("💰 Bourse", "💰 Coin Purse")}</span><span class="stat-sub">${L("Sauvegardée automatiquement", "Auto-saved")}</span></h2>
         <div class="money-grid">
-          ${[["pp",0,"Pièces de platine (PP)","PP"],["po",15,"Pièces d'or (PO)","PO"],["pa",0,"Pièces d'argent (PA)","PA"],["pc",0,"Pièces de cuivre (PC)","PC"]].map(([k, d, fullLbl, shortLbl]) => `
+          ${coins.map(([k, d, frFull, frShort, enFull, enShort]) => `
             <label class="money-item">
               <input type="number" data-k="m_${k}" value="${esc(val("m_" + k, d))}" min="0">
-              <span>${T(fullLbl, shortLbl)}</span>
+              <span>${TL(frFull, frShort, enFull, enShort)}</span>
             </label>`).join("")}
         </div>
       </div>
 
       <div class="card">
-        <h2 class="sec-title"><span>📝 Conditions libres &amp; Notes de partie</span></h2>
+        <h2 class="sec-title"><span>${L("📝 Conditions libres &amp; Notes de partie", "📝 Custom Conditions &amp; Session Notes")}</span></h2>
         <div class="grid-2">
           <div>
-            <label class="stat-lbl" style="display:block;margin-bottom:5px">Conditions / sorts actifs</label>
-            <textarea data-k="cond" placeholder="Ex: Bénédiction (+1 att.), Hymne de courage...">${esc(val("cond", ""))}</textarea>
+            <label class="stat-lbl" style="display:block;margin-bottom:5px">${L("Conditions / sorts actifs", "Active conditions / spells")}</label>
+            <textarea data-k="cond" placeholder="${L("Ex: Bénédiction (+1 att.), Hymne de courage...", "e.g. Bless (+1 atk), Courageous Anthem...")}">${esc(val("cond", ""))}</textarea>
           </div>
           <div>
-            <label class="stat-lbl" style="display:block;margin-bottom:5px">Notes de session, loot &amp; sorts préparés</label>
-            <textarea data-k="notes" placeholder="Sorts du matin, indices, loot, PNJ...">${esc(val("notes", ""))}</textarea>
+            <label class="stat-lbl" style="display:block;margin-bottom:5px">${L("Notes de session, loot &amp; sorts préparés", "Session notes, loot &amp; prepared spells")}</label>
+            <textarea data-k="notes" placeholder="${L("Sorts du matin, indices, loot, PNJ...", "Daily spells, clues, loot, NPCs...")}">${esc(val("notes", ""))}</textarea>
           </div>
         </div>
         <div style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px" class="no-print">
-          <span class="stat-sub">Modifications enregistrées localement dans ce navigateur.</span>
-          <button type="button" class="btn btn-danger" id="resetBtn">↺ Réinitialiser la fiche</button>
+          <span class="stat-sub">${L("Modifications enregistrées localement dans ce navigateur.", "Changes are saved locally in this browser.")}</span>
+          <button type="button" class="btn btn-danger" id="resetBtn">${L("↺ Réinitialiser la fiche", "↺ Reset Sheet")}</button>
         </div>
       </div>`;
   }
@@ -649,31 +742,33 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
       return `
         <div class="card tactics-gate" style="text-align:center;padding:28px 20px;border-color:var(--gold-border)">
           <div style="font-size:2rem;line-height:1;margin-bottom:10px">🔒</div>
-          <h2 class="sec-title" style="justify-content:center;border:none;margin-bottom:6px"><span>Confirmation d'ouverture — Boucle de tour conseillée</span></h2>
+          <h2 class="sec-title" style="justify-content:center;border:none;margin-bottom:6px"><span>${L("Confirmation d'ouverture — Boucle de tour conseillée", "Confirm Unlock — Recommended Turn Loop")}</span></h2>
           <p class="stat-sub" style="max-width:540px;margin:0 auto 18px;font-size:13px;color:var(--ink-soft)">
-            Cet onglet contient la boucle de tour recommandée (3 actions) ainsi que les conseils tactiques pour jouer <strong>${esc(B.name)}</strong>.
-            Veux-tu confirmer l'ouverture de cette aide ?
+            ${L(
+              `Cet onglet contient la boucle de tour recommandée (3 actions) ainsi que les conseils tactiques pour jouer <strong>${esc(B.name)}</strong>. Veux-tu confirmer l'ouverture de cette aide ?`,
+              `This tab contains the recommended 3-action turn loop and tactical guidance for playing <strong>${esc(B.name)}</strong>. Confirm that you want to reveal this guide?`
+            )}
           </p>
           <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
-            <button type="button" class="btn btn-gold" id="unlockTacticsBtn">✓ Oui, afficher la boucle de tour</button>
-            <button type="button" class="btn" id="cancelTacticsBtn">← Non, retour au Combat</button>
+            <button type="button" class="btn btn-gold" id="unlockTacticsBtn">${L("✓ Oui, afficher la boucle de tour", "✓ Yes, show the turn loop")}</button>
+            <button type="button" class="btn" id="cancelTacticsBtn">${L("← Non, retour au Combat", "← No, back to Combat")}</button>
           </div>
         </div>`;
     }
     return `
       <div class="card">
         <h2 class="sec-title">
-          <span>🧭 Boucle de tour conseillée (3 actions)</span>
-          <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">🔒 Masquer à nouveau</button>
+          <span>${L("🧭 Boucle de tour conseillée (3 actions)", "🧭 Recommended Turn Loop (3 Actions)")}</span>
+          <button type="button" class="btn btn-xs no-print" id="lockTacticsBtn">${L("🔒 Masquer à nouveau", "🔒 Hide Again")}</button>
         </h2>
         <div class="note-banner" style="margin-top:0;margin-bottom:12px;font-size:13.5px">${B.turn || ""}</div>
         <div class="grid-2">
           <div class="entry-card">
-            <div class="entry-title">🎯 Plan de jeu &amp; tactique</div>
+            <div class="entry-title">${L("🎯 Plan de jeu &amp; tactique", "🎯 Game Plan &amp; Tactics")}</div>
             <p class="entry-desc">${esc(B.tactics || "")}</p>
           </div>
           <div class="entry-card">
-            <div class="entry-title">⭐ Pourquoi ce personnage brille</div>
+            <div class="entry-title">${L("⭐ Pourquoi ce personnage brille", "⭐ Why This Build Shines")}</div>
             <p class="entry-desc">${B.why || ""}</p>
           </div>
         </div>
@@ -681,40 +776,61 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
   }
 
   function render() {
+    const en = isEn();
+    const theme = getTheme();
     const curHp = Number(val("hp", hpMax));
     const thp = Number(val("thp", 0));
     const hero = Number(val("hero", 1));
     const wounded = Number(val("wounded", 0));
     const hpPct = Math.max(0, Math.min(100, Math.round((curHp / hpMax) * 100)));
     const hpColor = hpPct > 55 ? "var(--ok)" : (hpPct > 25 ? "var(--warn)" : "var(--danger)");
-    const activeConds = val("quick_conds", []);
+    const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
+    const res = B.resources || {};
+    const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+
+    document.title = en
+      ? `${B.name} — ${B.className} Lv. ${B.level} (${PARTY.titleEn || PARTY.title})`
+      : `${B.name} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
-      { id: "combat", label: "⚔ Combat & Statistiques" },
-      { id: "skills", label: "🎯 Compétences" },
-      { id: "feats", label: "📜 Dons & Équipement" },
-      { id: "notes", label: "🎒 Ressources & Notes" },
-      { id: "tactics", label: tacticsOpen ? "🧭 Boucle de tour" : "🔒 Boucle de tour" }
+      { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
+      { id: "skills", label: L("🎯 Compétences", "🎯 Skills") },
+      { id: "feats", label: L("📜 Dons & Équipement", "📜 Feats & Gear") },
+      { id: "notes", label: L("🎒 Ressources & Notes", hasSpellRes ? "✨ Spells, Resources & Notes" : "🎒 Notes & Purse") },
+      { id: "tactics", label: tacticsOpen ? L("🧭 Boucle de tour", "🧭 Turn Loop") : L("🔒 Boucle de tour", "🔒 Turn Loop") }
     ];
     if (!tabs.some(t => t.id === activeTab)) activeTab = "combat";
     document.body.classList.toggle("show-all", showAll);
 
+    const speedDisplay = en
+      ? T(String(B.speed || "25 ft").replace(/\bft\b/g, "feet"), String(B.speed || "25 ft"))
+      : T(String(B.speed || "25 ft").replace(/\bft\b/g, "pieds"), String(B.speed || "25 ft"));
+    const dcDisplay = en
+      ? T(String(B.dc || "").replace(/\bDC\b/g, "Difficulty Class"), String(B.dc || ""))
+      : T(String(B.dc || "").replace(/\bDC\b/g, "Difficulté"), String(B.dc || "").replace(/\bDC\b/g, "DD"));
+
+    const themeLabel = en
+      ? (theme === "dark" ? "☀ Parchment" : "🌙 Slate")
+      : (theme === "dark" ? "☀ Parchemin" : "🌙 Ardoise");
+
     document.getElementById("root").innerHTML = `
       <header class="topbar no-print">
         <div class="topbar-in">
-          <nav class="team-nav" aria-label="Navigation du groupe">
-            <a class="team-pill hub" href="../../index.html">← Tous les Groupes</a>
-            <span class="stat-lbl" style="margin:0 4px">${esc(PARTY.diffLabel)} •</span>
+          <nav class="team-nav" aria-label="${L("Navigation du groupe", "Party navigation")}">
+            <a class="team-pill hub" href="../../../index.html" title="${L("Retour à l'accueil", "Back to Home")}"><span class="p2-mini">P2</span>${L("Accueil", "Home")}</a>
+            <a class="team-pill hub" href="../../index.html">${L("← Tous les Groupes", "← All Parties")}</a>
+            <span class="stat-lbl" style="margin:0 4px">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} •</span>
             ${PARTY.members.map(m => `
-              <a class="team-pill ${m.file === B.file ? "current" : ""}" href="./${m.file}" title="${esc(m.clsFr)}${m.optional ? " (5e joueur optionnel)" : ""}">
-                ${esc(m.shortName)}${m.optional ? " (5e joueur)" : ""}
+              <a class="team-pill ${m.file === B.file ? "current" : ""}" href="./${m.file}" title="${esc(L(m.clsFr, m.clsEn || m.clsFr))}${m.optional ? L(" (5e joueur optionnel)", " (Optional 5th player)") : ""}">
+                ${esc(m.shortName)}${m.optional ? L(" (5e joueur)", " (5th player)") : ""}
               </a>`).join("")}
           </nav>
           <div class="top-actions">
-            <button type="button" class="btn" id="labelModeBtn" title="Basculer entre mots complets et abréviations">${getLabelMode() === "abbr" ? "🔤 Mots complets" : "🔤 Abréviations"}</button>
-            <button type="button" class="btn" id="themeBtn">${getTheme() === "dark" ? "☀ Parchemin" : "🌙 Ardoise"}</button>
-            <button type="button" class="btn ${showAll ? "btn-gold" : ""}" id="toggleAllBtn">${showAll ? "📑 Mode Onglets" : "📄 Tout afficher"}</button>
-            <button type="button" class="btn btn-gold" id="printBtn">🖨 Imprimer</button>
+            <button type="button" class="btn" id="labelModeBtn" title="${L("Basculer entre mots complets et abréviations", "Toggle between full words and abbreviations")}">${getLabelMode() === "abbr" ? L("🔤 Mots complets", "🔤 Full Words") : L("🔤 Abréviations", "🔤 Abbreviations")}</button>
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <button type="button" class="btn ${showAll ? "btn-gold" : ""}" id="toggleAllBtn">${showAll ? L("📑 Mode Onglets", "📑 Tabbed View") : L("📄 Tout afficher", "📄 Show All")}</button>
+            <button type="button" class="btn btn-gold" id="printBtn">${L("🖨 Imprimer", "🖨 Print")}</button>
           </div>
         </div>
       </header>
@@ -724,19 +840,21 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
           <div class="hero-top">
             <div>
               <div class="badge-row">
-                <span class="pill pill-accent">${esc(B.clsFr)} • Niveau ${B.level}</span>
+                <span class="pill pill-accent">${esc(L(B.clsFr, B.className))} • ${L("Niveau", "Level")} ${B.level}</span>
                 <span class="pill pill-gold">${esc(B.subclass)}</span>
-                <span class="pill">${esc(B.roleFr)}</span>
-                <span class="pill">${esc(PARTY.diffLabel)} • Groupe #${PARTY.num}</span>
-                ${B.optional ? `<span class="pill pill-gold">5e joueur optionnel</span>` : ""}
+                <span class="pill">${esc(L(B.roleFr, B.roleEn || B.role))}</span>
+                <span class="pill">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} • ${L("Groupe", "Party")} #${PARTY.num}</span>
+                ${B.optional ? `<span class="pill pill-gold">${L("5e joueur optionnel", "Optional 5th Player")}</span>` : ""}
               </div>
               <h1>${esc(B.name)}</h1>
-              <p class="hero-sub">Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong></p>
+              <p class="hero-sub">${en
+                ? `Ancestry: <strong>${esc(B.ancestry)}</strong> • Background: <strong>${esc(B.bg)}</strong> • Party: <strong>${esc(PARTY.titleEn || PARTY.title)}</strong>`
+                : `Ascendance : <strong>${esc(B.ancestry)}</strong> • Historique : <strong>${esc(B.bg)}</strong> • Groupe : <strong>${esc(PARTY.title)}</strong>`}</p>
               <p class="hero-bio">${esc(B.bio || "")}</p>
             </div>
             <div style="text-align:right" class="stat-sub">
               <div><strong style="color:var(--ink-strong)">Pathfinder 2e Remaster</strong></div>
-              <div>Fiche autonome 100 % hors ligne</div>
+              <div>${L("Fiche autonome 100 % hors ligne", "100% offline standalone sheet")}</div>
             </div>
           </div>
         </section>
@@ -744,57 +862,57 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
         <section class="dash">
           <div class="stat-card span-4">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="stat-lbl">${T("Points de vie", "PV")}</span>
-              <span class="stat-sub">${T("Maximum", "Max")} ${hpMax}${thp > 0 ? ` <strong style="color:var(--info)">(+${thp} ${T("temporaires", "temp")})</strong>` : ""}</span>
+              <span class="stat-lbl">${TL("Points de vie", "PV", "Hit Points", "HP")}</span>
+              <span class="stat-sub">${TL("Maximum", "Max", "Maximum", "Max")} ${hpMax}${thp > 0 ? ` <strong style="color:var(--info)">(+${thp} ${TL("temporaires", "temp", "temporary", "temp")})</strong>` : ""}</span>
             </div>
             <div class="hp-controls">
-              <input class="hp-input" type="number" data-k="hp" value="${curHp}" min="0" max="${hpMax}" aria-label="Points de vie actuels">
+              <input class="hp-input" type="number" data-k="hp" value="${curHp}" min="0" max="${hpMax}" aria-label="${L("Points de vie actuels", "Current Hit Points")}">
               <span class="stat-sub">/ ${hpMax}</span>
               <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-5">-5</button>
               <button type="button" class="btn btn-xs btn-danger" data-hpdelta="-1">-1</button>
               <button type="button" class="btn btn-xs" data-hpdelta="1">+1</button>
               <button type="button" class="btn btn-xs" data-hpdelta="5">+5</button>
-              <button type="button" class="btn btn-xs btn-gold" data-hpset="${hpMax}">Plein</button>
+              <button type="button" class="btn btn-xs btn-gold" data-hpset="${hpMax}">${L("Plein", "Full")}</button>
             </div>
             <div class="hp-bar-wrap"><div class="hp-bar" style="width:${hpPct}%;background:${hpColor}"></div></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:11.5px;color:var(--mute)">
-              <span>${T("Points de vie temporaires", "PV temp")} : <input type="number" data-k="thp" value="${thp}" min="0" style="width:3.6em;padding:2px 4px"></span>
-              <span><span class="ref-link" data-ref="wounded" title="Règle de Blessé">Blessé ⓘ</span> :
+              <span>${TL("Points de vie temporaires", "PV temp", "Temporary Hit Points", "Temp HP")}${L(" :", ":")} <input type="number" data-k="thp" value="${thp}" min="0" style="width:3.6em;padding:2px 4px"></span>
+              <span><span class="ref-link" data-ref="wounded" title="${L("Règle de Blessé", "Wounded condition rules")}">${L("Blessé", "Wounded")} ⓘ</span>${L(" :", ":")}
                 ${[0,1,2,3].map(n => `<button type="button" class="pip ${wounded === n ? "on" : ""}" style="width:20px;height:20px;font-size:10px" data-set="wounded" data-val="${n}">${n}</button>`).join("")}
               </span>
             </div>
           </div>
 
           <div class="stat-card span-2">
-            <span class="stat-lbl">${T("Classe d'armure", "CA")}</span>
+            <span class="stat-lbl">${TL("Classe d'armure", "CA", "Armor Class", "AC")}</span>
             <div class="stat-val">${esc(B.ac)}</div>
             <div class="stat-sub">${esc(B.acFormula || "")}</div>
           </div>
 
-          <div class="stat-card span-2 ref-clickable" data-ref="perception" title="Cliquer pour la règle de Perception">
-            <span class="stat-lbl">${T("Perception", "Perc.")} ⓘ</span>
+          <div class="stat-card span-2 ref-clickable" data-ref="perception" title="${L("Cliquer pour la règle de Perception", "Click for Perception rules")}">
+            <span class="stat-lbl">${TL("Perception", "Perc.", "Perception", "Perc.")} ⓘ</span>
             <div class="stat-val">${esc(B.perc)}</div>
             <div class="stat-sub">${esc(B.percFormula || "")}</div>
           </div>
 
           <div class="stat-card span-2">
-            <span class="stat-lbl">${T("Vitesse &amp; Difficulté", "Vitesse &amp; DD")}</span>
-            <div class="stat-val">${esc(T(String(B.speed || "25 ft").replace("ft", "pieds"), String(B.speed || "25 ft")))}</div>
-            <div class="stat-sub">${speedMeters(B.speed)} • ${esc(T(String(B.dc || "").replace("DC", "Difficulté"), String(B.dc || "").replace("DC", "DD")))}</div>
+            <span class="stat-lbl">${TL("Vitesse &amp; Difficulté", "Vitesse &amp; DD", "Speed &amp; Difficulty Class", "Speed &amp; DC")}</span>
+            <div class="stat-val">${esc(speedDisplay)}</div>
+            <div class="stat-sub">${speedMeters(B.speed, en ? "en" : "fr")} • ${esc(dcDisplay)}</div>
           </div>
 
           <div class="stat-card span-2">
-            <span class="stat-lbl">Héroïsme</span>
+            <span class="stat-lbl">${L("Héroïsme", "Hero Points")}</span>
             <div class="pips" style="margin:4px 0">
-              ${[1,2,3].map(n => `<button type="button" class="pip ${hero >= n ? "on" : ""}" data-hero="${n}" title="${n} point(s) d'héroïsme">★</button>`).join("")}
+              ${[1,2,3].map(n => `<button type="button" class="pip ${hero >= n ? "on" : ""}" data-hero="${n}" title="${L(`${n} point(s) d'héroïsme`, `${n} Hero Point(s)`)}">★</button>`).join("")}
             </div>
-            <div class="stat-sub">${hero} / 3 disponible${hero > 1 ? "s" : ""}</div>
+            <div class="stat-sub">${en ? `${hero} / 3 available` : `${hero} / 3 disponible${hero > 1 ? "s" : ""}`}</div>
           </div>
         </section>
 
-        <section class="cond-strip no-print" aria-label="Conditions rapides">
-          <span class="stat-lbl" style="margin-right:4px">Conditions :</span>
-          ${QUICK_CONDS.map(c => `<span class="cond-group"><button type="button" class="cond-chip ${activeConds.includes(c) ? "on" : ""}" data-cond="${esc(c)}">${esc(c)}</button><button type="button" class="btn btn-xs" style="padding:2px 5px;border-radius:999px" data-ref="${esc(c)}" title="Règle de la condition">?</button></span>`).join("")}
+        <section class="cond-strip no-print" aria-label="${L("Conditions rapides", "Quick conditions")}">
+          <span class="stat-lbl" style="margin-right:4px">${L("Conditions :", "Conditions:")}</span>
+          ${QUICK_CONDS.map(c => `<span class="cond-group"><button type="button" class="cond-chip ${isCondActive(activeConds, c) ? "on" : ""}" data-cond="${esc(c.id)}">${esc(L(c.fr, c.en))}</button><button type="button" class="btn btn-xs" style="padding:2px 5px;border-radius:999px" data-ref="${esc(c.ref)}" title="${L("Règle de la condition", "Condition rules")}">?</button></span>`).join("")}
         </section>
 
         <nav class="tabs no-print" role="tablist">
@@ -831,6 +949,12 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
     const themeBtn = document.getElementById("themeBtn");
     if (themeBtn) themeBtn.addEventListener("click", () => {
       applyTheme(getTheme() === "dark" ? "light" : "dark");
+      render();
+    });
+
+    const langBtn = document.getElementById("langBtn");
+    if (langBtn) langBtn.addEventListener("click", () => {
+      applyLang(getLang() === "en" ? "fr" : "en");
       render();
     });
 
@@ -877,11 +1001,15 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
 
     document.querySelectorAll("[data-cond]").forEach(b => {
       b.addEventListener("click", () => {
-        const c = b.getAttribute("data-cond");
+        const cid = b.getAttribute("data-cond");
+        const condObj = QUICK_CONDS.find(x => x.id === cid);
         const list = Array.isArray(val("quick_conds", [])) ? [...val("quick_conds", [])] : [];
-        const idx = list.indexOf(c);
-        if (idx >= 0) list.splice(idx, 1); else list.push(c);
-        S.quick_conds = list; save(); render();
+        const wasOn = condObj ? isCondActive(list, condObj) : list.includes(cid);
+        const cleaned = condObj
+          ? list.filter(x => x !== condObj.id && x !== condObj.fr && x !== condObj.en)
+          : list.filter(x => x !== cid);
+        if (!wasOn) cleaned.push(cid);
+        S.quick_conds = cleaned; save(); render();
       });
     });
 
@@ -917,7 +1045,11 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
     const resetBtn = document.getElementById("resetBtn");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        if (confirm("Réinitialiser PV, ressources, conditions, bourse et notes de " + B.name + " ?")) {
+        const msg = L(
+          "Réinitialiser PV, ressources, conditions, bourse et notes de " + B.name + " ?",
+          "Reset HP, resources, conditions, purse, and notes for " + B.name + "?"
+        );
+        if (confirm(msg)) {
           S = {};
           try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
           render();
@@ -925,6 +1057,12 @@ const REF = {"str": {"cat": "Caractéristique", "title": "Force (Strength)", "en
       });
     }
   }
+
+  window.addEventListener("storage", e => {
+    if (e.key === THEME_KEY) { applyTheme(getTheme()); render(); }
+    else if (e.key === LANG_KEY) { applyLang(getLang()); render(); }
+    else if (e.key === LABELS_KEY) { render(); }
+  });
 
   render();
 })();

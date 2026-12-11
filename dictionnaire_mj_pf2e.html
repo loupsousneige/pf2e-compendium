@@ -15,21 +15,22 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+      <a href="./index.html" class="flex items-center gap-3 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
         <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
         <div>
-          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight">Dictionnaire du MJ (FR / EN)</div>
-          <div class="text-[11px] text-[#94a3b8]">Pathfinder 2e Remaster • Sigles, Règles, Conditions, Traits &amp; Actions</div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-en="GM Dictionary (EN / FR)">Dictionnaire du MJ (FR / EN)</div>
+          <div class="text-[11px] text-[#94a3b8]" data-en="Pathfinder 2e Remaster • Acronyms, Rules, Conditions, Traits &amp; Actions">Pathfinder 2e Remaster • Sigles, Règles, Conditions, Traits &amp; Actions</div>
         </div>
-      </div>
+      </a>
       <nav class="flex flex-wrap items-center gap-1.5 text-xs">
-        <button id="dictPrintBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition">🖨 Imprimer</button>
-        <a href="./guide_nouveau_mj_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">5 Piliers MJ ↗</a>
-        <a href="./guide_bestiary_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition">Bestiaire ↗</a>
+        <button id="dictPrintBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
+        <button id="dictLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
+        <a href="./guide_nouveau_mj_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition" data-en="5 GM Pillars ↗">5 Piliers MJ ↗</a>
+        <a href="./guide_bestiary_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition" data-en="Bestiary ↗">Bestiaire ↗</a>
         <a href="./guide_classes_subclasses_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">25 Classes ↗</a>
         <a href="./guide_recall_knowledge_cantrips_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/70 hover:border-emerald-400 text-emerald-300 font-semibold transition">RK &amp; Cantrips ↗</a>
         <a href="./guide_traits_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-amber-800/70 hover:border-amber-400 text-amber-300 font-semibold transition">561 Traits ↗</a>
-        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie ↗</a>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition" data-en="Encyclopedia ↗">Encyclopédie ↗</a>
       </nav>
     </div>
   </header>
@@ -38,13 +39,13 @@
 
     <!-- Hero Banner -->
     <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl space-y-3">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-en="Quick Table Glossary • English &amp; French PF2e Remaster">
         Lexique Rapide de Table • Français &amp; Anglais PF2e Remaster
       </div>
-      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight" data-en-html="Dictionary of <span class='text-[#d4af37]'>Essential Terms</span> for the GM">
         Dictionnaire des <span class="text-[#d4af37]">Définitions Utiles</span> pour le MJ
       </h1>
-      <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+      <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed" data-en="Every entry pairs the official English and French terms (handy for stat blocks, spells, and Archives of Nethys) with a plain definition, a concrete table example, and a practical GM reflex.">
         Chaque terme inclut son équivalent anglais officiel (utile pour lire les statblocks, sorts et Archives of Nethys), une définition simple, un exemple concret et le réflexe à avoir en partie.
       </p>
     </section>
@@ -54,8 +55,8 @@
       <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0d1017] border border-[#283044] focus-within:border-[#d4af37]">
           <span class="text-[#d4af37] text-sm font-bold">⌕</span>
-          <input id="dictSearchInput" type="text" placeholder="Rechercher un terme FR/EN, sigle ou effet (ex: DD, Off-Guard, MAP, Dying, Tenaille...)" class="flex-1 bg-transparent text-sm text-white placeholder-[#94a3b8] focus:outline-none">
-          <button id="dictClearBtn" class="hidden text-xs px-2 py-0.5 rounded bg-[#283044] text-[#e6e9f0] hover:text-white">Effacer</button>
+          <input id="dictSearchInput" type="text" placeholder="Rechercher un terme FR/EN, sigle ou effet (ex: DD, Off-Guard, MAP, Dying, Tenaille...)" data-en-ph="Search any EN/FR term, acronym, or effect (e.g., DC, Off-Guard, MAP, Dying, Flanking...)" class="flex-1 bg-transparent text-sm text-white placeholder-[#94a3b8] focus:outline-none">
+          <button id="dictClearBtn" type="button" class="hidden text-xs px-2 py-0.5 rounded bg-[#283044] text-[#e6e9f0] hover:text-white" data-en="Clear">Effacer</button>
         </div>
         <div class="flex items-center gap-2 text-xs">
           <span id="dictCountBadge" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/40 text-[#eab308] font-mono font-bold">0 définitions</span>
@@ -63,19 +64,19 @@
       </div>
 
       <div id="dictCategoryBar" class="flex flex-wrap gap-1.5 text-xs">
-        <button data-cat="all" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] border border-[#eab308] font-bold transition">Tout voir</button>
-        <button data-cat="sigles" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Sigles &amp; Abréviations</button>
-        <button data-cat="jets" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Jets &amp; Règles</button>
-        <button data-cat="combat" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Combat &amp; Actions</button>
-        <button data-cat="conditions" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Conditions (États)</button>
-        <button data-cat="magie" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Magie, Traits &amp; Monstres</button>
-        <button data-cat="rythme" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition">Rythme &amp; Table</button>
+        <button type="button" data-cat="all" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] border border-[#eab308] font-bold transition" data-en="Show All">Tout voir</button>
+        <button type="button" data-cat="sigles" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="Acronyms &amp; Abbreviations">Sigles &amp; Abréviations</button>
+        <button type="button" data-cat="jets" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="Checks &amp; Rules">Jets &amp; Règles</button>
+        <button type="button" data-cat="combat" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="Combat &amp; Actions">Combat &amp; Actions</button>
+        <button type="button" data-cat="conditions" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="Conditions">Conditions (États)</button>
+        <button type="button" data-cat="magie" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="Magic, Traits &amp; Monsters">Magie, Traits &amp; Monstres</button>
+        <button type="button" data-cat="rythme" class="dict-cat-btn px-3 py-1.5 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="Pacing &amp; Table">Rythme &amp; Table</button>
       </div>
     </section>
 
     <!-- Dictionary Entries Grid -->
     <section class="space-y-4">
-      <div id="dictEmptyMsg" class="hidden rounded-2xl bg-[#161b26] border border-[#283044] p-8 text-center text-sm text-[#94a3b8]">
+      <div id="dictEmptyMsg" class="hidden rounded-2xl bg-[#161b26] border border-[#283044] p-8 text-center text-sm text-[#94a3b8]" data-en="No definitions match this search. Try another keyword or click “Show All”.">
         Aucune définition ne correspond à cette recherche. Essaie un autre mot-clé ou clique sur « Tout voir ».
       </div>
       <div id="dictGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -87,15 +88,19 @@
   <script>
     (function () {
       "use strict";
-      const escapeHtml = window.PF2ECore ? window.PF2ECore.escapeHtml : (s) => String(s ?? "");
+      const core = window.PF2ECore;
+      const escapeHtml = core ? core.escapeHtml : (s) => String(s ?? "");
+
+      const TITLE_FR = "Dictionnaire du MJ — Termes, Sigles & Règles PF2e Remaster";
+      const TITLE_EN = "GM Dictionary — Terms, Acronyms & PF2e Remaster Rules";
 
       const CAT_META = {
-        sigles: { label: "Sigle", badge: "bg-amber-950/60 text-amber-300 border-amber-700/60" },
-        jets: { label: "Jets & Règles", badge: "bg-sky-950/60 text-sky-300 border-sky-700/60" },
-        combat: { label: "Combat", badge: "bg-red-950/60 text-red-300 border-red-700/60" },
-        conditions: { label: "Condition", badge: "bg-purple-950/60 text-purple-300 border-purple-700/60" },
-        magie: { label: "Magie & Traits", badge: "bg-indigo-950/60 text-indigo-300 border-indigo-700/60" },
-        rythme: { label: "Rythme & Table", badge: "bg-emerald-950/60 text-emerald-300 border-emerald-700/60" }
+        sigles: { label: "Sigle", labelEn: "Acronym", badge: "bg-amber-950/60 text-amber-300 border-amber-700/60" },
+        jets: { label: "Jets & Règles", labelEn: "Checks & Rules", badge: "bg-sky-950/60 text-sky-300 border-sky-700/60" },
+        combat: { label: "Combat", labelEn: "Combat", badge: "bg-red-950/60 text-red-300 border-red-700/60" },
+        conditions: { label: "Condition", labelEn: "Condition", badge: "bg-purple-950/60 text-purple-300 border-purple-700/60" },
+        magie: { label: "Magie & Traits", labelEn: "Magic & Traits", badge: "bg-indigo-950/60 text-indigo-300 border-indigo-700/60" },
+        rythme: { label: "Rythme & Table", labelEn: "Pacing & Table", badge: "bg-emerald-950/60 text-emerald-300 border-emerald-700/60" }
       };
 
       const ENTRIES = [
@@ -106,7 +111,10 @@
           cat: "sigles",
           def: "Nombre cible à atteindre ou dépasser sur un jet (1d20 + modificateur) pour réussir une action, un jet de compétence ou résister à un sort.",
           ex: "Crocheter une serrure DD 18 : 1d20 + Larcin ≥ 18 = Succès (≥ 28 = Succès critique).",
-          tip: "Retiens l'échelle simple : 10 (très facile), 15 (entraîné), 20 (expert), 30 (maître), 40 (légendaire)."
+          tip: "Retiens l'échelle simple : 10 (très facile), 15 (entraîné), 20 (expert), 30 (maître), 40 (légendaire).",
+          defEn: "Target number to meet or beat on a check (1d20 + modifier) to succeed at an action, skill check, or saving throw.",
+          exEn: "Picking a DC 18 lock: 1d20 + Thievery ≥ 18 = Success (≥ 28 = Critical Success).",
+          tipEn: "Keep the simple DC scale handy: 10 (Untrained), 15 (Trained), 20 (Expert), 30 (Master), 40 (Legendary)."
         },
         {
           term: "CA (Classe d'Armure)",
@@ -114,7 +122,10 @@
           cat: "sigles",
           def: "Le Degré de Difficulté (DD) à atteindre pour toucher une créature avec une attaque (frappe mêlée, distance ou attaque de sort).",
           ex: "Un monstre avec CA 18 est touché sur un jet d'attaque ≥ 18, et subit un critique sur ≥ 28.",
-          tip: "Un bouclier ne donne son bonus (+2 CA) que si la créature dépense l'action Lever le bouclier [1] !"
+          tip: "Un bouclier ne donne son bonus (+2 CA) que si la créature dépense l'action Lever le bouclier [1] !",
+          defEn: "The Difficulty Class (DC) an attack roll (melee Strike, ranged Strike, or spell attack) must meet or beat to hit a creature.",
+          exEn: "A monster with AC 18 is hit on an attack roll of 18+ and critically hit on 28+.",
+          tipEn: "A shield only grants its bonus (+2 AC) when the creature spends the Raise a Shield [1] action!"
         },
         {
           term: "PV (Points de Vie)",
@@ -122,7 +133,10 @@
           cat: "sigles",
           def: "Jauge de vitalité d'une créature. À 0 PV, un PJ tombe inconscient et devient Mourant (Dying), alors qu'un monstre meurt ou est vaincu directement.",
           ex: "Un squelette a peu de PV (4) mais des résistances ; un zombie a beaucoup de PV (20) mais une CA basse (12).",
-          tip: "Pour les monstres importants ou PNJ récurrents, tu peux aussi utiliser Dying si le scénario l'exige."
+          tip: "Pour les monstres importants ou PNJ récurrents, tu peux aussi utiliser Dying si le scénario l'exige.",
+          defEn: "A creature's vitality pool. At 0 HP, a PC falls unconscious and gains the Dying condition, whereas a monster is usually killed or knocked out immediately.",
+          exEn: "A skeleton has low HP (4) but resistances; a zombie has high HP (20) but low AC (12).",
+          tipEn: "For major villains or recurring NPCs, you can also use the Dying rules if the story calls for it."
         },
         {
           term: "PJ / PNJ",
@@ -130,7 +144,10 @@
           cat: "sigles",
           def: "PJ = Personnage Joueur (les héros de ta table). PNJ = Personnage Non-Joueur (marchands, gardes, alliés, vilains contrôlés par le MJ).",
           ex: "Les rencontres XP du jeu sont calibrées par défaut pour un groupe de 4 PJ.",
-          tip: "Si tu as 3 ou 5 joueurs, ajuste le budget XP de la rencontre (ex. ±20 XP par PJ d'écart sur un combat Moderate)."
+          tip: "Si tu as 3 ou 5 joueurs, ajuste le budget XP de la rencontre (ex. ±20 XP par PJ d'écart sur un combat Moderate).",
+          defEn: "PC = Player Character (the heroes at your table). NPC = Non-Player Character (merchants, guards, allies, and villains run by the GM).",
+          exEn: "Encounter XP budgets are calibrated by default for a party of 4 PCs.",
+          tipEn: "If you have 3 or 5 players, adjust the encounter XP budget (e.g., ±20 XP per PC difference for a Moderate encounter)."
         },
         {
           term: "PAM / MAP (Malus d'Attaques Multiples)",
@@ -138,7 +155,10 @@
           cat: "sigles",
           def: "Malus progressif appliqué à chaque attaque supplémentaire durant le même tour : 0 sur la 1re, -5 sur la 2e (-4 si Agile), -10 sur la 3e (-8 si Agile).",
           ex: "Un loup qui mord [1] (+9) puis griffe Agile [1] (+9 - 4 = +5) puis mord [1] (+9 - 10 = -1).",
-          tip: "Toutes les actions avec le trait Attack (Grapple, Trip, Shove) comptent dans le MAP."
+          tip: "Toutes les actions avec le trait Attack (Grapple, Trip, Shove) comptent dans le MAP.",
+          defEn: "Progressive penalty applied to each additional attack made on the same turn: 0 on the 1st, -5 on the 2nd (-4 if Agile), -10 on the 3rd+ (-8 if Agile).",
+          exEn: "A wolf Strikes with jaws [1] (+9), then Agile claws [1] (+9 - 4 = +5), then jaws [1] (+9 - 10 = -1).",
+          tipEn: "Every action with the Attack trait (Grapple, Trip, Shove, Escape) both suffers from and increases MAP."
         },
         {
           term: "PL (Niveau du Groupe)",
@@ -146,7 +166,10 @@
           cat: "sigles",
           def: "Niveau actuel des personnages joueurs. Sert de référence pour calculer l'écart de niveau des monstres (PL-2, PL+0, PL+2…).",
           ex: "Pour un groupe Niveau 3 (PL 3), un monstre Niveau 5 est un ennemi PL+2 (80 XP, déjà un mini-boss !).",
-          tip: "À bas niveau (PL 1–3), évite les ennemis PL+3 ou PL+4 en solo."
+          tip: "À bas niveau (PL 1–3), évite les ennemis PL+3 ou PL+4 en solo.",
+          defEn: "The player characters' current level. Used as the baseline to measure monster level differences (PL-2, PL+0, PL+2, etc.).",
+          exEn: "For a Level 3 party (PL 3), a Level 5 monster is a PL+2 threat (80 XP — already a tough mini-boss!).",
+          tipEn: "At low levels (PL 1–3), avoid solo PL+3 or PL+4 bosses."
         },
         {
           term: "XP (Points d'Expérience / Budget de Rencontre)",
@@ -154,7 +177,10 @@
           cat: "sigles",
           def: "Double usage dans PF2e : mesure la difficulté d'un combat (40 Trivial, 60 Low, 80 Moderate, 120 Severe, 160 Extreme) ET fait progresser les PJ (1 000 XP par niveau).",
           ex: "Deux créatures PL+0 (40 XP chacune) forment un combat Moderate à 80 XP.",
-          tip: "Tu peux aussi utiliser l'avancement par paliers (Milestone) tout en gardant le budget XP pour doser tes combats."
+          tip: "Tu peux aussi utiliser l'avancement par paliers (Milestone) tout en gardant le budget XP pour doser tes combats.",
+          defEn: "Serves two roles in PF2e: measures encounter difficulty (40 Trivial, 60 Low, 80 Moderate, 120 Severe, 160 Extreme) AND tracks PC leveling (1,000 XP per level).",
+          exEn: "Two PL+0 creatures (40 XP each) build a balanced 80 XP Moderate encounter.",
+          tipEn: "Even if you use Milestone leveling, still use the XP budget to balance every combat accurately."
         },
         {
           term: "TPK",
@@ -162,7 +188,10 @@
           cat: "sigles",
           def: "Situation où tout le groupe de joueurs est vaincu ou tué dans une même rencontre.",
           ex: "Un boss PL+4 contre des PJ niveau 1 ou deux combats Severe enchaînés sans soins mènent souvent à un TPK.",
-          tip: "Si un combat tourne trop mal, fais fuir les monstres, propose une capture ou applique discrètement le template Weak."
+          tip: "Si un combat tourne trop mal, fais fuir les monstres, propose une capture ou applique discrètement le template Weak.",
+          defEn: "A scenario where the entire party of player characters is defeated or killed in a single encounter.",
+          exEn: "A solo PL+4 boss against Level 1 PCs or two back-to-back Severe fights with no healing often leads to a TPK.",
+          tipEn: "If a fight spirals out of control, let monsters retreat, pivot to capture, or quietly apply the Weak template."
         },
         {
           term: "RK (Se souvenir)",
@@ -170,33 +199,45 @@
           cat: "sigles",
           def: "Action [1] (Concentrate, Secret) pour identifier une créature : pires sauvegardes, faiblesses, résistances ou capacités spéciales.",
           ex: "Un Clerc utilise Religion [1] pour savoir qu'un zombie est faible au Tranchant et à la Vitalité.",
-          tip: "Pas de trait Attack : cela n'augmente pas le MAP ! Fais le jet en secret derrière ton écran."
+          tip: "Pas de trait Attack : cela n'augmente pas le MAP ! Fais le jet en secret derrière ton écran.",
+          defEn: "A [1] action (Concentrate, Secret) to identify a creature's weakest save, weaknesses, resistances, or signature abilities.",
+          exEn: "A Cleric rolls Religion [1] to learn a zombie is weak to slashing and vitality damage.",
+          tipEn: "It lacks the Attack trait, so it doesn't increase MAP! Always roll it secretly behind the GM screen."
         },
         {
           term: "TEML (Les 4 rangs de Maîtrise)",
-          en: "Trained / Expert / Master / Legendary",
+          en: "TEML — Trained / Expert / Master / Legendary",
           cat: "sigles",
           def: "Abréviation des rangs de maîtrise au-dessus de Non-entraîné (Untrained +0) : Entraîné (+2 + Niveau), Expert (+4 + Niveau), Maître (+6 + Niveau), Légendaire (+8 + Niveau).",
           ex: "Un personnage Niveau 3 Entraîné a un bonus de maîtrise de +2 + 3 = +5 (avant attribut et objet).",
-          tip: "Certaines actions nécessitent d'être au minimum Trained pour être tentées (ex. Désamorcer un piège complexe)."
+          tip: "Certaines actions nécessitent d'être au minimum Trained pour être tentées (ex. Désamorcer un piège complexe).",
+          defEn: "Shorthand for proficiency ranks above Untrained (+0): Trained (+2 + Level), Expert (+4 + Level), Master (+6 + Level), Legendary (+8 + Level).",
+          exEn: "A Level 3 character who is Trained has a proficiency bonus of +2 + 3 = +5 (before attribute and item bonuses).",
+          tipEn: "Certain skill actions require at least Trained proficiency to even attempt (e.g., Disable a Device on complex hazards)."
         },
         {
           term: "RAW / RAI",
-          en: "Rules As Written / Rules As Intended",
+          en: "RAW / RAI — Rules As Written / Rules As Intended",
           cat: "sigles",
           def: "RAW = la règle lue mot pour mot. RAI = l'intention des auteurs derrière la règle.",
           ex: "En cas de doute en pleine partie, tranche vite au bon sens (RAI) en 10 secondes et vérifie après la session.",
-          tip: "Le rythme de la table passe toujours avant la recherche d'un point de règle pendant 5 minutes."
+          tip: "Le rythme de la table passe toujours avant la recherche d'un point de règle pendant 5 minutes.",
+          defEn: "RAW = reading the rule strictly word-for-word. RAI = the designers' intent behind the rule.",
+          exEn: "When in doubt mid-session, make a quick common-sense ruling (RAI) in 10 seconds and look it up after the game.",
+          tipEn: "Table momentum always beats pausing combat for 5 minutes to hunt down an edge-case ruling."
         },
 
         // JETS & REGLES
         {
           term: "Règle du ±10 (4 Degrés de Succès)",
-          en: "Four Degrees of Success",
+          en: "The ±10 Rule (Four Degrees of Success)",
           cat: "jets",
           def: "Tout jet produit un Succès critique (≥ DD+10), un Succès (≥ DD), un Échec (< DD) ou un Échec critique (≤ DD-10).",
           ex: "Contre DD 18 : 28+ = Succès critique, 18–27 = Succès, 9–17 = Échec, ≤ 8 = Échec critique.",
-          tip: "Chaque +1/-1 affecte donc à la fois la chance de réussir ET la chance de faire un critique."
+          tip: "Chaque +1/-1 affecte donc à la fois la chance de réussir ET la chance de faire un critique.",
+          defEn: "Every check resolves into one of four outcomes: Critical Success (≥ DC+10), Success (≥ DC), Failure (< DC), or Critical Failure (≤ DC-10).",
+          exEn: "Against DC 18: 28+ = Critical Success, 18–27 = Success, 9–17 = Failure, ≤ 8 = Critical Failure.",
+          tipEn: "Every +1/-1 simultaneously changes both your chance to succeed AND your chance to score a critical."
         },
         {
           term: "20 naturel / 1 naturel",
@@ -204,7 +245,10 @@
           cat: "jets",
           def: "Un 20 sur le dé améliore le degré de succès d'un cran ; un 1 le dégrade d'un cran. Ce n'est pas un succès/échec critique automatique absolu.",
           ex: "Si un total avec 20 naturel reste sous le DD (échec), il devient un Succès normal (pas un critique).",
-          tip: "Inversement, un 1 naturel sur une attaque qui battait déjà la CA devient un Échec simple (pas un Échec critique)."
+          tip: "Inversement, un 1 naturel sur une attaque qui battait déjà la CA devient un Échec simple (pas un Échec critique).",
+          defEn: "Rolling a 20 on the die improves the degree of success by one step; rolling a 1 worsens it by one step. It is not an unconditional auto-crit or auto-fumble.",
+          exEn: "If a natural 20 total still falls below the DC (Failure), it upgrades to a regular Success (not a Critical Success).",
+          tipEn: "Likewise, a natural 1 on a check whose total still beats the DC downgrades to a normal Failure (not a Critical Failure)."
         },
         {
           term: "Test nu",
@@ -212,7 +256,10 @@
           cat: "jets",
           def: "Jet de 1d20 pur, sans AUCUN modificateur, bonus ni malus, contre un DD fixe.",
           ex: "Jet de récupération en Dying (DD 10 + Dying), cibler une créature Concealed (DD 5) ou Hidden (DD 11), arrêter des dégâts persistants (DD 15).",
-          tip: "Aucune compétence ni bonus de statut/circonstance ne s'applique jamais à un Flat Check."
+          tip: "Aucune compétence ni bonus de statut/circonstance ne s'applique jamais à un Flat Check.",
+          defEn: "A pure 1d20 roll with NO modifiers, bonuses, or penalties of any kind, rolled against a fixed DC.",
+          exEn: "Dying recovery check (DC 10 + Dying), targeting a Concealed (DC 5) or Hidden (DC 11) creature, or ending persistent damage (DC 15).",
+          tipEn: "Skills, attributes, status bonuses, and circumstance penalties never apply to a Flat Check."
         },
         {
           term: "Jet secret",
@@ -220,7 +267,10 @@
           cat: "jets",
           def: "Jet lancé par le MJ derrière son écran à la place du joueur, pour que le joueur ne sache pas s'il a réussi, raté ou reçu une fausse information sur un échec critique.",
           ex: "Recall Knowledge (identifier un monstre), Seek (chercher un piège), Perception passive, Stealth (Furtivité).",
-          tip: "Si un joueur fait un échec critique sur Recall Knowledge, invente une information fausse mais crédible !"
+          tip: "Si un joueur fait un échec critique sur Recall Knowledge, invente une information fausse mais crédible !",
+          defEn: "A check rolled secretly by the GM behind the screen on the player's behalf so they don't know whether they succeeded, failed, or received false info on a critical failure.",
+          exEn: "Recall Knowledge (identifying a creature), Seek (spotting traps), passive Perception, and Stealth.",
+          tipEn: "On a Critical Failure for Recall Knowledge, give a plausible-sounding piece of false information!"
         },
         {
           term: "Jets de sauvegarde (Vigueur / Réflexes / Volonté)",
@@ -228,7 +278,10 @@
           cat: "jets",
           def: "Les 3 défenses passives testées contre les sorts, poisons et effets. Vigueur = corps/poison/maladie ; Réflexes = esquive/explosions ; Volonté = mental/peur/illusions.",
           ex: "Un Guerrier a souvent une haute Vigueur mais une Volonté plus fragile ; un Mage a l'inverse.",
-          tip: "En PF2e, c'est toujours la CIBLE qui lance sa sauvegarde contre le DD du lanceur (pas d'attaque de sort contre la Vigueur)."
+          tip: "En PF2e, c'est toujours la CIBLE qui lance sa sauvegarde contre le DD du lanceur (pas d'attaque de sort contre la Vigueur).",
+          defEn: "The 3 reactive defenses against spells, poisons, and hazards. Fortitude = body/poison/disease; Reflex = dodging/blasts; Will = mind/fear/illusions.",
+          exEn: "A Fighter typically has high Fortitude and lower Will, while a Wizard has the reverse.",
+          tipEn: "In PF2e, the TARGET always rolls the saving throw against the caster's spell DC (there are no spell attacks against Fortitude or Will)."
         },
         {
           term: "Sauvegarde basique",
@@ -236,7 +289,10 @@
           cat: "jets",
           def: "Formule standard des sorts de dégâts : Succès crit = 0 dégât ; Succès = moitié des dégâts ; Échec = pleins dégâts ; Échec crit = doubles dégâts.",
           ex: "Boule de feu 6d6 (21 dégâts) avec Réflexes basique : 0 / 10 / 21 / 42 selon le jet de chaque cible.",
-          tip: "Les sorts à sauvegarde basique infligent presque toujours quelque chose sur un succès simple — c'est pour ça qu'ils restent fiables."
+          tip: "Les sorts à sauvegarde basique infligent presque toujours quelque chose sur un succès simple — c'est pour ça qu'ils restent fiables.",
+          defEn: "Standard damage-spell template: Critical Success = no damage; Success = half damage; Failure = full damage; Critical Failure = double damage.",
+          exEn: "A 6d6 Fireball (21 damage) with a basic Reflex save deals 0 / 10 / 21 / 42 depending on each target's roll.",
+          tipEn: "Basic save spells still deal half damage on a normal Success, which is why they remain reliable even against tough bosses."
         },
         {
           term: "Types de bonus & non-cumul",
@@ -244,7 +300,10 @@
           cat: "jets",
           def: "Il existe 3 types : Statut (sorts, Frightened), Circonstance (tenaille, bouclier, couverture) et Objet (armure, rune). On ne cumule JAMAIS deux modificateurs du même type.",
           ex: "Bénédiction (+1 statut) + Chant (+1 statut) = +1 seulement. Mais Chant (+1 statut) + Tenaille (-2 circ. CA) = +3 d'écart !",
-          tip: "Les bonus sans type n'existent quasiment pas en PF2e (seuls les malus comme le MAP n'ont pas de type et se cumulent)."
+          tip: "Les bonus sans type n'existent quasiment pas en PF2e (seuls les malus comme le MAP n'ont pas de type et se cumulent).",
+          defEn: "There are 3 modifier types: Status (spells, Frightened), Circumstance (flanking, shields, cover), and Item (armor, runes). Modifiers of the SAME type never stack.",
+          exEn: "Bless (+1 status) + Courageous Anthem (+1 status) = +1 only. But Anthem (+1 status) + Flanking (-2 circ. AC) = +3 net swing!",
+          tipEn: "Untyped bonuses are virtually nonexistent in PF2e (only untyped penalties like MAP stack with everything)."
         },
         {
           term: "Contre-attaquer / Contre-sort",
@@ -252,7 +311,10 @@
           cat: "jets",
           def: "Mécanique pour dissiper un sort, guérir une maladie ou percer des ténèbres magiques (ex. Dispel Magic). Compare le rang du sort de dissipation à celui de la cible.",
           ex: "Si tu réussis un jet de Counteract avec un sort de rang 2, tu peux dissiper un effet jusqu'au rang 3 (rang + 1).",
-          tip: "Succès crit = jusqu'à rang + 3 ; Succès = rang + 1 ; Échec = inférieur à ton rang ; Échec crit = rien."
+          tip: "Succès crit = jusqu'à rang + 3 ; Succès = rang + 1 ; Échec = inférieur à ton rang ; Échec crit = rien.",
+          defEn: "Mechanic used to dispel magic, cure diseases, or pierce magical darkness (e.g., Dispel Magic). Compares your counteract rank to the target effect's rank.",
+          exEn: "Succeeding on a counteract check with a Rank 2 spell dispels effects up to Rank 3 (your rank + 1).",
+          tipEn: "Quick cheat sheet: Crit Success = up to rank + 3; Success = rank + 1; Failure = lower than your rank; Crit Failure = fails."
         },
 
         // COMBAT & ACTIONS
@@ -262,7 +324,10 @@
           cat: "combat",
           def: "À chaque tour, une créature reçoit 3 actions simples [1] (ou combinables en [2] ou [3] pour un sort/pouvoir) et 1 réaction [R] utilisable hors de son tour.",
           ex: "Lancer un sort coûte souvent [2], laissant [1] pour bouger, Démoraliser ou Lever son bouclier.",
-          tip: "Les actions gratuites [F] ne consomment rien mais ont souvent un déclencheur précis (ex. Rage gratuite sur l'Initiative)."
+          tip: "Les actions gratuites [F] ne consomment rien mais ont souvent un déclencheur précis (ex. Rage gratuite sur l'Initiative).",
+          defEn: "Each turn, a creature gets 3 single actions [1] (which can be combined into [2] or [3] activities/spells) plus 1 reaction [R] triggered outside its turn.",
+          exEn: "Casting a spell usually takes [2], leaving [1] to Stride, Demoralize, or Raise a Shield.",
+          tipEn: "Free actions [F] cost no actions but often require a specific trigger (such as Quick-Tempered Rage on Initiative)."
         },
         {
           term: "Tenaille",
@@ -270,7 +335,10 @@
           cat: "combat",
           def: "Deux alliés situés de part et d'autre d'un ennemi (ligne entre leurs centres traversant des côtés ou coins opposés) le rendent Off-Guard (-2 CA) envers leurs attaques de mêlée.",
           ex: "Le Guerrier et le Roublard encadrent un gobelin : le Roublard gagne le -2 CA ET son Attaque sournoise.",
-          tip: "Ne fonctionne pas à distance (arcs/sorts à distance) et nécessite d'être à portée de mêlée."
+          tip: "Ne fonctionne pas à distance (arcs/sorts à distance) et nécessite d'être à portée de mêlée.",
+          defEn: "Two allies positioned on opposite sides or opposite corners of an enemy (a line between their centers passes through opposite borders) make the foe Off-Guard (-2 AC) to their melee attacks.",
+          exEn: "The Fighter and Rogue bracket a goblin: the Rogue gets both the -2 AC penalty AND Sneak Attack.",
+          tipEn: "Flanking never applies to ranged attacks or ranged spells, and both allies must be able to reach the target in melee."
         },
         {
           term: "Marcher / Faire un pas",
@@ -278,7 +346,10 @@
           cat: "combat",
           def: "Stride déplace jusqu'à sa Vitesse (provoque les réactions de mouvement comme Reactive Strike). Step déplace d'1,5 m (1 case) SANS déclencher de réaction.",
           ex: "Un archer collé au corps-à-corps fait Step [1] pour s'écarter sans se prendre d'attaque gratuite, puis tire.",
-          tip: "Step ne fonctionne pas en terrain difficile."
+          tip: "Step ne fonctionne pas en terrain difficile.",
+          defEn: "Stride moves up to your Speed (triggering move-based reactions like Reactive Strike). Step moves 5 feet (1 square) WITHOUT triggering reactions.",
+          exEn: "An archer cornered in melee takes a Step [1] to disengage safely, then fires their bow.",
+          tipEn: "You cannot Step into difficult terrain (unless an ability explicitly allows it)."
         },
         {
           term: "Frappe Réactive",
@@ -286,7 +357,10 @@
           cat: "combat",
           def: "Réaction [R] rare et puissante (Guerrier niv. 1, certains boss/monstres) : frappe gratuite sans MAP lorsqu'un ennemi adjacent fait une action Move, Manipulate ou une attaque à distance.",
           ex: "La plupart des monstres niveau 1–3 n'ont PAS Reactive Strike : les PJ peuvent donc se repositionner librement !",
-          tip: "Vérifie toujours si un monstre possède Reactive Strike : c'est un marqueur de danger tactique."
+          tip: "Vérifie toujours si un monstre possède Reactive Strike : c'est un marqueur de danger tactique.",
+          defEn: "A rare, powerful reaction [R] (Level 1 Fighters and select monsters/bosses): a free Strike with no MAP when an adjacent foe uses a Move or Manipulate action or makes a ranged attack.",
+          exEn: "Most Level 1–3 monsters do NOT have Reactive Strike, allowing PCs to move dynamically around the battlefield!",
+          tipEn: "Always check a monster's stat block for Reactive Strike — it drastically changes tactical positioning."
         },
         {
           term: "Lever un bouclier & Blocage au bouclier",
@@ -294,7 +368,10 @@
           cat: "combat",
           def: "Raise a Shield [1] donne +2 circonstance à la CA jusqu'au prochain tour. Si la créature possède le don Shield Block [R], elle peut réduire les dégâts subis de la Solidité (Hardness) du bouclier.",
           ex: "Bouclier en acier (Hardness 5) : bloque 5 dégâts ; le surplus passe sur les PV du porteur ET du bouclier.",
-          tip: "Sur un coup trop lourd, mieux vaut parfois encaisser sans bloquer pour ne pas briser son bouclier !"
+          tip: "Sur un coup trop lourd, mieux vaut parfois encaisser sans bloquer pour ne pas briser son bouclier !",
+          defEn: "Raise a Shield [1] grants a +2 circumstance bonus to AC until your next turn. With the Shield Block [R] feat, you can reduce incoming damage by the shield's Hardness.",
+          exEn: "A steel shield (Hardness 5) absorbs 5 damage; any remaining damage is applied to BOTH the wielder and the shield's HP.",
+          tipEn: "Against a massive critical hit, it's often smarter to take the hit without blocking rather than shattering your shield!"
         },
         {
           term: "Démoraliser",
@@ -302,7 +379,10 @@
           cat: "combat",
           def: "Action d'Intimidation contre le DD de Volonté d'un ennemi à 9 m (30 ft) : lui inflige Frightened 1 (ou 2 sur critique). N'augmente pas le MAP !",
           ex: "Excellente 3e action pour un Barbare, Champion ou Barde. La cible devient ensuite immunisée 10 minutes contre ce personnage.",
-          tip: "Sans langue commune, le jet subit -4 circonstance (sauf Intimidating Glare)."
+          tip: "Sans langue commune, le jet subit -4 circonstance (sauf Intimidating Glare).",
+          defEn: "An Intimidation check against the Will DC of a foe within 30 feet: inflicts Frightened 1 (or Frightened 2 on a crit). Does NOT increase MAP!",
+          exEn: "A top-tier 3rd action for Barbarians, Champions, or Bards. Afterward, the target is temporarily immune for 10 minutes.",
+          tipEn: "Without a shared language, the check takes a -4 circumstance penalty (bypassed by Intimidating Glare)."
         },
         {
           term: "Saisir / Faire tomber / Pousser",
@@ -310,7 +390,10 @@
           cat: "combat",
           def: "Manœuvres d'Athlétisme (avec trait Attack → subissent et augmentent le MAP) contre le DD de Vigueur (Grapple/Shove) ou de Réflexes (Trip) de la cible.",
           ex: "Trip réussi met la cible Prone (-2 CA, doit dépenser 1 action pour se relever). Grapple la rend Grabbed (-2 CA, immobilisée).",
-          tip: "Une créature à terre qui se relève (Stand) possède le trait Move et déclenche Reactive Strike !"
+          tip: "Une créature à terre qui se relève (Stand) possède le trait Move et déclenche Reactive Strike !",
+          defEn: "Athletics maneuvers (carrying the Attack trait → affected by and contributing to MAP) targeting Fortitude DC (Grapple/Shove) or Reflex DC (Trip).",
+          exEn: "A successful Trip knocks the target Prone (-2 AC, must spend 1 action to Stand). Grapple leaves them Grabbed (-2 AC, immobilized).",
+          tipEn: "Standing up from Prone has the Move trait, which triggers Reactive Strike!"
         },
         {
           term: "Aider",
@@ -318,7 +401,10 @@
           cat: "combat",
           def: "Dépense [1] à ton tour pour préparer ton aide, puis ta réaction [R] quand l'allié agit contre un DD standard (15) : lui donne +1 circonstance (+2/+3/+4 à plus haut rang/critique).",
           ex: "Un allié qui n'a rien de mieux à faire en 3e action prépare Aid pour le coup décisif du Guerrier.",
-          tip: "Très efficace dès le niveau 5+, quand le DD fixe de 15 devient facile à critiquer (+2 ou +3 au jet de l'allié)."
+          tip: "Très efficace dès le niveau 5+, quand le DD fixe de 15 devient facile à critiquer (+2 ou +3 au jet de l'allié).",
+          defEn: "Spend [1] on your turn to prepare help, then spend your reaction [R] when the ally acts against a typical DC 15 check: grants +1 circumstance (+2/+3/+4 on a crit at higher proficiency).",
+          exEn: "An ally with a spare 3rd action prepares Aid to set up the Fighter's big Strike.",
+          tipEn: "Scales phenomenally from Level 5+, when DC 15 becomes easy to critically succeed for a +2 or +3 bonus."
         },
         {
           term: "Retarder / Préparer une action",
@@ -326,7 +412,10 @@
           cat: "combat",
           def: "Delay décale volontairement ton tour plus tard dans l'initiative (gratuit). Ready coûte [2] + ta réaction [R] pour déclencher une action simple [1] sur un événement précis.",
           ex: "« Je Delay après le Barde pour profiter de son chant » ou « Je Ready une flèche dès qu'il passe la porte ».",
-          tip: "Avec Ready, tu perds 2 actions + ta réaction pour n'en faire qu'une : préfère Delay dès que possible."
+          tip: "Avec Ready, tu perds 2 actions + ta réaction pour n'en faire qu'une : préfère Delay dès que possible.",
+          defEn: "Delay voluntarily shifts your turn later in initiative for free. Ready costs [2] plus your reaction [R] to trigger a single action [1] on a chosen condition.",
+          exEn: "“I Delay until after the Bard casts Courageous Anthem” or “I Ready a bow Strike when they step through the doorway.”",
+          tipEn: "Ready trades 2 actions plus your reaction for just 1 action — prefer Delay whenever possible."
         },
 
         // CONDITIONS (ETATS)
@@ -336,7 +425,10 @@
           cat: "conditions",
           def: "-2 circonstance à la CA. Provoqué par la tenaille, Prone, Grabbed, être attaqué par surprise ou par un ennemi Hidden.",
           ex: "C'est l'état le plus fréquent du jeu et la source n°1 des coups critiques en mêlée.",
-          tip: "En Remaster, 'Flat-Footed' a été renommé 'Off-Guard' — c'est exactement la même règle."
+          tip: "En Remaster, 'Flat-Footed' a été renommé 'Off-Guard' — c'est exactement la même règle.",
+          defEn: "-2 circumstance penalty to AC. Caused by flanking, Prone, Grabbed, being surprised, or being attacked by a Hidden foe.",
+          exEn: "The most common condition in the game and the #1 engine of critical hits in melee.",
+          tipEn: "In the Remaster, “Flat-Footed” was renamed “Off-Guard” — the mechanics are identical."
         },
         {
           term: "Effrayé X",
@@ -344,7 +436,10 @@
           cat: "conditions",
           def: "-X statut à TOUS les jets et DD (attaques, CA, sauvegardes, compétences, DD de sorts). Diminue automatiquement de 1 à la fin de chaque tour de la cible.",
           ex: "Frightened 2 sur un boss baisse sa CA, ses attaques ET ses sauvegardes de -2 pendant un tour crucial !",
-          tip: "Il réduit aussi la CA, donc il se cumule avec Off-Guard (statut + circonstance)."
+          tip: "Il réduit aussi la CA, donc il se cumule avec Off-Guard (statut + circonstance).",
+          defEn: "-X status penalty to ALL checks and DCs (attacks, AC, saves, skills, spell DCs). Automatically decreases by 1 at the end of each of the creature's turns.",
+          exEn: "Frightened 2 on a boss drops its AC, Strikes, AND saves by -2 for a decisive round!",
+          tipEn: "Because it's a status penalty to AC, it stacks with Off-Guard's circumstance penalty."
         },
         {
           term: "Maladroit X",
@@ -352,7 +447,10 @@
           cat: "conditions",
           def: "-X statut à tous les jets et DD basés sur la Dextérité : CA, Réflexes, attaques à distance/finesse, Discrétion, Acrobaties.",
           ex: "Un ennemi Clumsy 2 perd -2 CA et -2 Réflexes : cible idéale pour une Boule de feu ou un archer.",
-          tip: "Ne diminue pas tout seul à la fin du tour (contrairement à Frightened), il dure selon sa source."
+          tip: "Ne diminue pas tout seul à la fin du tour (contrairement à Frightened), il dure selon sa source.",
+          defEn: "-X status penalty to all Dexterity-based checks and DCs: AC, Reflex saves, ranged/finesse attacks, Stealth, and Acrobatics.",
+          exEn: "A Clumsy 2 foe takes -2 to AC and Reflex — prime target for Fireball or ranged Strikes.",
+          tipEn: "Unlike Frightened, Clumsy does not auto-decrement each turn; it lasts for the duration of its source."
         },
         {
           term: "Affaibli X / Stupéfié X",
@@ -360,7 +458,10 @@
           cat: "conditions",
           def: "Enfeebled = -X statut sur les jets/dégâts de Force. Stupefied = -X statut sur les jets/DD mentaux (Volonté, sorts) + Test nu DD (5 + X) pour lancer un sort.",
           ex: "Stupefied 2 contre un nécromancien le force à réussir DD 7 en Flat Check sinon son sort est perdu !",
-          tip: "Enfeebled réduit aussi les dégâts des attaques de Force (mêlée, arcs propulsifs)."
+          tip: "Enfeebled réduit aussi les dégâts des attaques de Force (mêlée, arcs propulsifs).",
+          defEn: "Enfeebled = -X status penalty to Strength-based rolls and damage. Stupefied = -X status penalty to mental checks/DCs (Will, spellcasting) plus a DC (5 + X) Flat Check to Cast a Spell.",
+          exEn: "Stupefied 2 forces an enemy necromancer to pass a DC 7 Flat Check or lose their spell completely!",
+          tipEn: "Remember that Enfeebled also reduces damage on Strength-based attacks (melee and propulsive bows)."
         },
         {
           term: "À terre",
@@ -368,7 +469,10 @@
           cat: "conditions",
           def: "La créature est Off-Guard (-2 CA), subit -2 circonstance à ses attaques et ne peut bouger qu'en rampant (Crawl) jusqu'à dépenser Stand [1] pour se relever.",
           ex: "Mettre un ennemi Prone lui fait perdre 1 action au tour suivant pour se relever (et provoque Reactive Strike).",
-          tip: "On peut aussi se jeter volontairement au sol (Drop Prone [1]) pour gagner un meilleur abri face à des tireurs."
+          tip: "On peut aussi se jeter volontairement au sol (Drop Prone [1]) pour gagner un meilleur abri face à des tireurs.",
+          defEn: "The creature is Off-Guard (-2 AC), takes a -2 circumstance penalty to attack rolls, and can only move by Crawling until it spends Stand [1].",
+          exEn: "Tripping a monster costs it 1 action on its next turn to Stand (and provokes Reactive Strike).",
+          tipEn: "Creatures can also voluntarily Drop Prone [1] to Take Cover (+4 AC) against ranged attacks."
         },
         {
           term: "Ralenti X / Étourdi X / Célérité",
@@ -376,7 +480,10 @@
           cat: "conditions",
           def: "Slowed X retire X actions au début du tour. Stunned X retire X actions (et bloque les réactions tant qu'actif). Quickened donne +1 action [1] (limitée à certains usages comme Stride/Strike).",
           ex: "Le Zombie est Slowed 1 en permanence : il n'a que 2 actions par tour au lieu de 3 !",
-          tip: "Si une créature est à la fois Slowed 1 et Stunned 2, on retire le plus élevé (2 actions, pas 3)."
+          tip: "Si une créature est à la fois Slowed 1 et Stunned 2, on retire le plus élevé (2 actions, pas 3).",
+          defEn: "Slowed X removes X actions at the start of your turn. Stunned X removes X actions (and blocks reactions while active). Quickened grants +1 extra action [1] (restricted to specific uses like Stride/Strike).",
+          exEn: "Zombies are permanently Slowed 1, giving them only 2 actions per turn instead of 3!",
+          tipEn: "If a creature is both Slowed 1 and Stunned 2, they lose only the higher value (2 actions, not 3)."
         },
         {
           term: "Agrippé / Entravé",
@@ -384,7 +491,10 @@
           cat: "conditions",
           def: "Grabbed = Off-Guard + Immobilized (ne peut pas bouger) + Test nu DD 5 pour toute action Manipulate (sorts !). Restrained = pire : aucune action Attack/Manipulate sauf Escape.",
           ex: "Saisir un mage ennemi (Grabbed) lui impose un Flat Check DD 5 à chaque sort qu'il tente de lancer.",
-          tip: "Pour s'en libérer : action Escape [1] (trait Attack → affectée par le MAP)."
+          tip: "Pour s'en libérer : action Escape [1] (trait Attack → affectée par le MAP).",
+          defEn: "Grabbed = Off-Guard + Immobilized + DC 5 Flat Check for any Manipulate action (including spells!). Restrained = worse: no Attack or Manipulate actions allowed except Escape.",
+          exEn: "Grabbing an enemy caster forces them to roll a DC 5 Flat Check every time they try to cast a spell.",
+          tipEn: "Breaking free uses the Escape [1] action, which has the Attack trait and counts toward MAP."
         },
         {
           term: "Dissimulé / Caché / Non détecté",
@@ -392,7 +502,10 @@
           cat: "conditions",
           def: "Concealed = tu vois sa case, mais Test nu DD 5 pour le toucher (brouillard, pénombre). Hidden = tu connais sa case, mais Off-Guard + Test nu DD 11. Undetected = tu ne sais même pas dans quelle case il est.",
           ex: "Invisibility rend Hidden (DD 11) tant qu'on connaît la case, puis Undetected dès que la créature fait Sneak.",
-          tip: "Les sorts de zone (ex. Boule de feu) ignorent le Test nu de Concealed/Hidden."
+          tip: "Les sorts de zone (ex. Boule de feu) ignorent le Test nu de Concealed/Hidden.",
+          defEn: "Concealed = you see their space, DC 5 Flat Check to target (mist, dim light). Hidden = you know their space, Off-Guard + DC 11 Flat Check. Undetected = you don't even know which square they're in.",
+          exEn: "Invisibility makes you Hidden (DC 11) while your square is known, and Undetected once you successfully Sneak.",
+          tipEn: "Area spells (like Fireball) bypass the Concealed and Hidden targeting Flat Checks."
         },
         {
           term: "Dégâts persistants",
@@ -400,7 +513,10 @@
           cat: "conditions",
           def: "Dégâts subis automatiquement à la FIN de chaque tour de la victime (ex. 1d6 feu persistant), suivis immédiatement d'un Test nu DD 15 pour arrêter l'effet.",
           ex: "Aider un allié en feu (verser de l'eau, rouler au sol) abaisse le Test nu à DD 10 (ou l'arrête automatiquement).",
-          tip: "Deux sources de dégâts persistants du même type (feu + feu) ne se cumulent pas ; deux types différents (feu + acide) oui."
+          tip: "Deux sources de dégâts persistants du même type (feu + feu) ne se cumulent pas ; deux types différents (feu + acide) oui.",
+          defEn: "Ongoing damage taken automatically at the END of each of the victim's turns (e.g., 1d6 persistent fire), immediately followed by a DC 15 Flat Check to end it.",
+          exEn: "Assisted recovery (dousing flames with water, dropping and rolling) lowers the Flat Check to DC 10 or ends it automatically.",
+          tipEn: "Persistent damage of the same type doesn't stack (keep the highest), while different types (fire + bleed) DO stack."
         },
         {
           term: "Mourant / Blessé / Condamné",
@@ -408,7 +524,10 @@
           cat: "conditions",
           def: "Dying = à 0 PV (mort à Dying 4). Wounded = s'ajoute à Dying si tu retombes à 0 PV dans le même combat. Doomed = abaisse le seuil de mort (mort à Dying 4 - Doomed).",
           ex: "Un PJ Wounded 1 qui retombe à 0 PV passe directement Dying 2 (ou Dying 3 sur un critique).",
-          tip: "Un PJ qui passe Dying décale son initiative juste avant ce qui l'a mis à terre !"
+          tip: "Un PJ qui passe Dying décale son initiative juste avant ce qui l'a mis à terre !",
+          defEn: "Dying = at 0 HP (death at Dying 4). Wounded = added to Dying if you drop to 0 HP again before recovering. Doomed = lowers your death threshold (death at Dying 4 - Doomed).",
+          exEn: "A Wounded 1 PC who drops to 0 HP again immediately becomes Dying 2 (or Dying 3 from a critical hit).",
+          tipEn: "Always move a newly Dying PC's initiative to right before whatever knocked them out!"
         },
 
         // MAGIE, TRAITS & MONSTRES
@@ -418,7 +537,10 @@
           cat: "magie",
           def: "Sorts à volonté (gratuits, illimités par jour). Ils montent automatiquement au rang égal à ⌈Niveau du PJ / 2⌉ (ex. Niv. 3 → Rang 2, Niv. 5 → Rang 3).",
           ex: "Un Magicien niveau 3 lance Electric Arc au Rang 2 (3d4) sans dépenser d'emplacement de sort.",
-          tip: "C'est l'équivalent de l'attaque de base du lanceur de sorts."
+          tip: "C'est l'équivalent de l'attaque de base du lanceur de sorts.",
+          defEn: "At-will spells (free, unlimited casts per day). They automatically heighten to a spell rank equal to half your level rounded up: ⌈Level / 2⌉ (Lv. 3 → Rank 2, Lv. 5 → Rank 3).",
+          exEn: "A Level 3 Wizard casts Electric Arc at Rank 2 (3d4) without spending any spell slots.",
+          tipEn: "Think of cantrips as a spellcaster's reliable basic weapon attack."
         },
         {
           term: "Sort Focus & Refocus",
@@ -426,15 +548,21 @@
           cat: "magie",
           def: "Sorts spéciaux liés à la classe/domaine (1 à 3 Points de Focus max) automatiquement intensifiés au rang max. On récupère 1 Point de Focus par 10 min de repos (Refocus).",
           ex: "Imposition des Mains du Champion ou Tempête du Druide : utilisables à chaque combat si le groupe prend 10 min.",
-          tip: "En Remaster, on peut Refocus jusqu'à récupérer tous ses Points de Focus (10 min par point)."
+          tip: "En Remaster, on peut Refocus jusqu'à récupérer tous ses Points de Focus (10 min par point).",
+          defEn: "Signature class or domain spells powered by a pool of 1–3 Focus Points, auto-heightened to your highest spell rank. You recover 1 Focus Point per 10 minutes spent Refocusing.",
+          exEn: "A Champion's Lay on Hands or a Druid's Tempest Surge can be used every single encounter if the party takes 10 minutes.",
+          tipEn: "In the Remaster, you can Refocus repeatedly to refill your entire Focus Pool (10 minutes per point)."
         },
         {
           term: "Concentrate / Manipulate",
-          en: "Traits Concentrate & Manipulate",
+          en: "Concentrate & Manipulate Traits",
           cat: "magie",
           def: "Concentrate = nécessite de la concentration mentale (interdit pendant la Rage du Barbare, sauf exceptions). Manipulate = gestes/objets (provoque Reactive Strike et Test nu DD 5 si Grabbed).",
           ex: "La plupart des sorts [2] ont à la fois Concentrate et Manipulate.",
-          tip: "Recall Knowledge a Concentrate mais PAS Manipulate (ne provoque donc pas Reactive Strike)."
+          tip: "Recall Knowledge a Concentrate mais PAS Manipulate (ne provoque donc pas Reactive Strike).",
+          defEn: "Concentrate = requires mental focus (forbidden during Barbarian Rage unless exempted). Manipulate = physical gestures or handling items (triggers Reactive Strike and DC 5 Flat Check while Grabbed).",
+          exEn: "Most 2-action spells carry both the Concentrate and Manipulate traits.",
+          tipEn: "Recall Knowledge has Concentrate but NOT Manipulate — so it never provokes Reactive Strike."
         },
         {
           term: "Incapacitation",
@@ -442,7 +570,10 @@
           cat: "magie",
           def: "Évite qu'un seul sort neutralise un boss d'un coup : toute créature de niveau supérieur au double du rang du sort (ou niveau > niveau du PJ pour une capacité) améliore son degré de succès d'un cran.",
           ex: "Contre un boss Niveau 5, un sort de Rang 2 (2×2 = 4 < 5) voit le boss améliorer sa sauvegarde d'un cran (Échec → Succès).",
-          tip: "Règle indispensable à retenir pour protéger tes boss contre Sleep, Paralysis ou Stunning Fist !"
+          tip: "Règle indispensable à retenir pour protéger tes boss contre Sleep, Paralysis ou Stunning Fist !",
+          defEn: "Prevents a single spell from shutting down a boss: any target whose level exceeds twice the spell's rank (or the user's level for non-spell abilities) upgrades its degree of success by one step.",
+          exEn: "Against a Level 5 boss, a Rank 2 spell (2×2 = 4 < 5) lets the boss bump its save up one step (Failure → Success).",
+          tipEn: "Essential rule to remember so bosses aren't trivialized by Sleep, Paralyze, or Stunning Blows!"
         },
         {
           term: "Weak / Elite (Ajustement rapide de monstre)",
@@ -450,7 +581,10 @@
           cat: "magie",
           def: "Outil officiel pour adapter n'importe quel monstre en 5 secondes : ±1 niveau, ±2 à CA/attaques/DD/saves/compétences/dégâts, et ±10/15/20/30 PV selon le niveau.",
           ex: "Un monstre niveau 2 un peu trop fort passe niveau 1 Weak (-2 partout, -15 PV).",
-          tip: "L'Atlas du Bestiaire du compendium applique ces calculs automatiquement en 1 clic !"
+          tip: "L'Atlas du Bestiaire du compendium applique ces calculs automatiquement en 1 clic !",
+          defEn: "Official tool to rescale any creature in 5 seconds: ±1 level, ±2 to AC/attacks/DCs/saves/skills/damage, and ±10/15/20/30 HP depending on base level.",
+          exEn: "A Level 2 monster that hits too hard drops to Level 1 Weak (-2 across the board, -15 HP).",
+          tipEn: "The Compendium's Bestiary Atlas applies these adjustments automatically in 1 click!"
         },
         {
           term: "Faiblesse / Résistance / Immunité",
@@ -458,7 +592,10 @@
           cat: "magie",
           def: "Faiblesse X = +X dégâts supplémentaires dès qu'au moins 1 dégât de ce type passe. Résistance X = réduit de X. Immunité = 0 effet/dégât de ce type.",
           ex: "Un Squelette a Résistance 5 vs Tranchant/Perforant mais Pas contre Contondant (masses) ; un Zombie a Faiblesse 5 au Tranchant.",
-          tip: "Sur une faiblesse, même 1 seul point de dégât déclenche tout le bonus (+5 sur Faiblesse 5) !"
+          tip: "Sur une faiblesse, même 1 seul point de dégât déclenche tout le bonus (+5 sur Faiblesse 5) !",
+          defEn: "Weakness X = +X extra damage whenever at least 1 damage of that type gets through. Resistance X = reduces damage by X. Immunity = completely unaffected by that type.",
+          exEn: "A Skeleton has Resistance 5 to slashing/piercing (not bludgeoning); a Zombie has Weakness 5 to slashing.",
+          tipEn: "Even 1 single point of the right damage type triggers the full Weakness bonus (+5 on Weakness 5)!"
         },
         {
           term: "Sens : Vision nocturne vs Vision dans le noir",
@@ -466,17 +603,23 @@
           cat: "magie",
           def: "Low-Light Vision voit normalement dans la pénombre (lune, bougie loin) mais est aveugle dans le noir total. Darkvision voit même dans l'obscurité totale (en noir et blanc).",
           ex: "Un Humain sans torche dans une grotte noire est Blinded (tous les ennemis Hidden DD 11).",
-          tip: "Les créatures avec Darkvision ignorent l'obscurité normale, mais pas les ténèbres magiques de haut rang."
+          tip: "Les créatures avec Darkvision ignorent l'obscurité normale, mais pas les ténèbres magiques de haut rang.",
+          defEn: "Low-Light Vision sees clearly in dim light (moonlight, distant torch) but cannot see in total darkness. Darkvision sees clearly even in total darkness (in black and white).",
+          exEn: "A Human without a light source in a pitch-black cave is Blinded (all foes are Hidden, DC 11 Flat Check).",
+          tipEn: "Standard Darkvision sees through natural darkness, but NOT heightened magical Darkness (Rank 4+)."
         },
 
         // RYTHME & TABLE
         {
           term: "Les 3 Modes de jeu",
-          en: "Encounter / Exploration / Downtime",
+          en: "Encounter / Exploration / Downtime Modes",
           cat: "rythme",
           def: "Encounter = tour par tour (6 sec/round, initiative). Exploration = minutes/heures (activité de voyage : Scout, Search, Avoid Notice, Detect Magic). Downtime = jours/semaines (artisanat, revenus).",
           ex: "En Exploration, chaque PJ choisit UNE activité par défaut (ex. le Roublard cherche les pièges pendant que le Guerrier lève son bouclier).",
-          tip: "Annonce clairement le passage en Mode Rencontre (« Lancez l'Initiative ! ») dès qu'un combat démarre."
+          tip: "Annonce clairement le passage en Mode Rencontre (« Lancez l'Initiative ! ») dès qu'un combat démarre.",
+          defEn: "Encounter = turn-by-turn combat (6-second rounds, initiative). Exploration = minutes/hours (travel activities: Scout, Search, Avoid Notice, Detect Magic). Downtime = days/weeks (Crafting, Earn Income).",
+          exEn: "During Exploration, each PC picks ONE default activity (e.g., the Rogue Searches for traps while the Fighter Defends with a raised shield).",
+          tipEn: "Clearly call out the shift to Encounter Mode (“Roll for Initiative!”) the moment combat begins."
         },
         {
           term: "Point d'Héroïsme",
@@ -484,7 +627,10 @@
           cat: "rythme",
           def: "Ressource méta donnée par le MJ : chaque PJ commence la session avec 1 Point (max 3). Peut relancer un d20 (en gardant le nouveau résultat) OU stabiliser automatiquement à 0 PV en dépensant tous ses points.",
           ex: "Donne 1 Hero Point environ toutes les heures de jeu (bonne idée RP, sauvetage héroïque, bonne blague).",
-          tip: "C'est le filet de sécurité principal de PF2e contre la malchance aux dés et la mort subite."
+          tip: "C'est le filet de sécurité principal de PF2e contre la malchance aux dés et la mort subite.",
+          defEn: "Meta-currency awarded by the GM: each PC starts the session with 1 Hero Point (max 3). Spend 1 to reroll a check (must keep the new result), OR spend all remaining points to stabilize automatically at 0 HP.",
+          exEn: "Hand out roughly 1 Hero Point per hour of play for great roleplay, heroic teamwork, or memorable moments.",
+          tipEn: "Hero Points are PF2e's primary safety net against swingy dice and sudden character death."
         },
         {
           term: "Soigner les blessures (hors combat)",
@@ -492,7 +638,10 @@
           cat: "rythme",
           def: "Activité de Médecine (DD 15 par défaut) prenant 10 min par patient : rend 2d8 PV (4d8 sur critique). Cooldown d'1h par cible (réduit à 10 min avec Continual Recovery).",
           ex: "Entre deux salles d'un donjon, laisse le groupe faire 1 ou 2 pauses de 10–30 min pour remonter près de 100 % PV.",
-          tip: "C'est une mécanique attendue par les règles : pas besoin d'acheter 50 potions de soins pour survivre."
+          tip: "C'est une mécanique attendue par les règles : pas besoin d'acheter 50 potions de soins pour survivre.",
+          defEn: "A 10-minute Medicine activity (default DC 15) that heals 2d8 HP (4d8 on a crit). Has a 1-hour immunity per target (reduced to 10 minutes with Continual Recovery).",
+          exEn: "Between dungeon rooms, let the party take 10–30 minute breathers to heal back near 100% HP.",
+          tipEn: "Encounter math expects out-of-combat Treat Wounds — parties don't need to chug piles of healing potions just to survive."
         },
         {
           term: "Rareté (Commun / Peu commun / Rare / Unique)",
@@ -500,10 +649,14 @@
           cat: "rythme",
           def: "Contrôle l'accès narratif à un élément (sort, arme, monstre) et augmente le DD de Recall Knowledge : Peu commun +2, Rare +5, Unique +10.",
           ex: "Un monstre Rare comme un boss unique est beaucoup plus dur à identifier par Recall Knowledge (+5 ou +10 DD).",
-          tip: "La rareté ne signifie PAS « plus puissant » en stats, seulement « moins répandu dans le monde »."
+          tip: "La rareté ne signifie PAS « plus puissant » en stats, seulement « moins répandu dans le monde ».",
+          defEn: "Controls narrative access to an option (spell, item, creature) and adjusts Recall Knowledge DCs: Uncommon +2, Rare +5, Unique +10.",
+          exEn: "A Unique campaign boss is much harder to identify via Recall Knowledge (+10 DC).",
+          tipEn: "Rarity does NOT mean “stronger in stats” — it simply means “less widespread in the setting” and requires GM permission for PCs."
         }
       ];
 
+      let lang = core ? core.getLang("fr") : "fr";
       let activeCat = "all";
       const grid = document.getElementById("dictGrid");
       const emptyMsg = document.getElementById("dictEmptyMsg");
@@ -512,46 +665,76 @@
       const clearBtn = document.getElementById("dictClearBtn");
       const catBar = document.getElementById("dictCategoryBar");
       const printBtn = document.getElementById("dictPrintBtn");
+      const langBtn = document.getElementById("dictLangBtn");
 
       function render() {
+        const isEn = lang === "en";
         const q = (searchInput.value || "").trim().toLowerCase();
         clearBtn.classList.toggle("hidden", !q);
 
         const filtered = ENTRIES.filter((e) => {
           if (activeCat !== "all" && e.cat !== activeCat) return false;
           if (!q) return true;
-          const hay = (e.term + " " + e.en + " " + e.def + " " + e.ex + " " + e.tip).toLowerCase();
+          const hay = (
+            e.term + " " + e.en + " " +
+            e.def + " " + e.ex + " " + e.tip + " " +
+            e.defEn + " " + e.exEn + " " + e.tipEn
+          ).toLowerCase();
           return hay.includes(q);
         });
 
-        countBadge.textContent = filtered.length + " définition" + (filtered.length > 1 ? "s" : "");
+        countBadge.textContent = isEn
+          ? filtered.length + " definition" + (filtered.length !== 1 ? "s" : "")
+          : filtered.length + " définition" + (filtered.length > 1 ? "s" : "");
         emptyMsg.classList.toggle("hidden", filtered.length > 0);
 
         grid.innerHTML = filtered.map((e) => {
           const meta = CAT_META[e.cat] || CAT_META.sigles;
+          const mainTitle = isEn ? e.en : e.term;
+          const subTitle = isEn ? ("FR: " + e.term) : ("EN: " + e.en);
+          const catLabel = isEn ? meta.labelEn : meta.label;
+          const defText = isEn ? e.defEn : e.def;
+          const exLabel = isEn ? "Example:" : "Exemple :";
+          const exText = isEn ? e.exEn : e.ex;
+          const tipLabel = isEn ? "GM Reflex:" : "Réflexe MJ :";
+          const tipText = isEn ? e.tipEn : e.tip;
+
           return `
             <article class="bg-[#161b26] border border-[#283044] hover:border-[#d4af37]/60 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
               <div class="space-y-2">
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <h2 class="font-serif text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(e.term)}</h2>
-                    <div class="text-[11px] font-mono text-[#eab308]">${escapeHtml(e.en)}</div>
+                    <h2 class="font-serif text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(mainTitle)}</h2>
+                    <div class="text-[11px] font-mono text-[#eab308]">${escapeHtml(subTitle)}</div>
                   </div>
-                  <span class="shrink-0 px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${meta.badge}">${escapeHtml(meta.label)}</span>
+                  <span class="shrink-0 px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${meta.badge}">${escapeHtml(catLabel)}</span>
                 </div>
-                <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${escapeHtml(e.def)}</p>
+                <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${escapeHtml(defText)}</p>
               </div>
               <div class="space-y-2 pt-2 border-t border-[#283044]/80 text-xs">
                 <div class="rounded-lg bg-[#0d1017] border border-[#283044] px-3 py-2 text-[#94a3b8]">
-                  <strong class="text-sky-300">Exemple :</strong> ${escapeHtml(e.ex)}
+                  <strong class="text-sky-300">${exLabel}</strong> ${escapeHtml(exText)}
                 </div>
                 <div class="text-emerald-300/95">
-                  <strong>Réflexe MJ :</strong> <span class="text-[#e6e9f0]/90">${escapeHtml(e.tip)}</span>
+                  <strong>${tipLabel}</strong> <span class="text-[#e6e9f0]/90">${escapeHtml(tipText)}</span>
                 </div>
               </div>
             </article>
           `;
         }).join("");
+      }
+
+      function applyLang(nextLang) {
+        lang = nextLang === "en" ? "en" : "fr";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en" ? TITLE_EN : TITLE_FR;
+        if (core) {
+          core.applyBilingualDom(lang);
+          core.updateLangButtons(lang);
+          core.updateThemeButtons(core.getTheme());
+        }
+        render();
       }
 
       if (catBar) {
@@ -581,8 +764,18 @@
         render();
       });
       if (printBtn) printBtn.addEventListener("click", () => window.print());
+      if (langBtn && core) {
+        langBtn.addEventListener("click", () => {
+          core.setLang(lang === "fr" ? "en" : "fr");
+        });
+      }
+      if (core) {
+        core.onLangChange((next) => {
+          if (next !== lang) applyLang(next);
+        });
+      }
 
-      render();
+      applyLang(lang);
     })();
   </script>
 </body>

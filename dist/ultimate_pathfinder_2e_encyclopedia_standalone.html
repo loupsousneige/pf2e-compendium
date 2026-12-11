@@ -1099,13 +1099,13 @@ code {
 
   <!-- Mobile Header -->
   <header class="lg:hidden sticky top-0 z-40 bg-[#0d1017]/95 backdrop-blur border-b border-[#283044] px-4 py-3 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5 min-w-0">
+    <a href="../index.html" class="flex items-center gap-2.5 min-w-0 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
       <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-bold text-white shadow shrink-0">P2</span>
       <div class="min-w-0">
         <div class="font-serif text-sm font-bold text-[#d4af37] leading-tight truncate">Ultimate PF2e Encyclopedia</div>
         <div class="text-[11px] text-[#94a3b8] truncate" data-i18n="headerSub">Rules, GM, 162 PCs &amp; 40 Creatures</div>
       </div>
-    </div>
+    </a>
     <div class="flex items-center gap-2 shrink-0">
       <button id="mobileSearchBtn" aria-label="Search" class="p-2.5 rounded-lg bg-[#161b26] border border-[#283044] text-[#eab308] hover:border-[#d4af37] transition" title="Quick Search (Ctrl+K)">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
@@ -1202,13 +1202,13 @@ code {
     <!-- Fixed Sidebar -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 xl:w-80 shrink-0 bg-[#0a0d13] border-r border-[#283044] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
       <div class="p-4 border-b border-[#283044] flex items-center justify-between">
-        <div class="flex items-center gap-3">
+        <a href="../index.html" class="flex items-center gap-3 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
           <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-lg text-white shadow-lg">P2</div>
           <div>
             <div class="font-serif font-bold text-[#d4af37] text-base leading-tight">Ultimate Encyclopedia</div>
             <div class="text-[11px] text-[#94a3b8]" data-i18n="sidebarSub">162 PCs • 40 Monsters • GM</div>
           </div>
-        </div>
+        </a>
         <button id="closeMenuBtn" aria-label="Close menu" class="lg:hidden p-2 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#161b26]">✕</button>
       </div>
 
@@ -7439,6 +7439,104 @@ window.PF2E_DATA.GM_TOOLBOX = {
   }
 
   // =========================================================================
+  // Shared Language Manager — Français (fr) <-> English (en) via localStorage
+  // =========================================================================
+  const LANG_KEY = "pf2e-lang";
+
+  function readLegacyLang(legacyKey) {
+    if (!legacyKey) return null;
+    try {
+      const raw = global.localStorage ? global.localStorage.getItem(legacyKey) : null;
+      if (!raw) return null;
+      const parsed = raw.startsWith("\"") ? JSON.parse(raw) : raw;
+      if (parsed === "fr" || parsed === "en") return parsed;
+    } catch (_) { /* ignore */ }
+    return null;
+  }
+
+  function getLang(defaultLang, legacyKey) {
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(LANG_KEY) : null;
+      if (saved === "fr" || saved === "en") return saved;
+    } catch (_) { /* ignore */ }
+    const legacy = readLegacyLang(legacyKey);
+    if (legacy) return legacy;
+    return defaultLang === "en" ? "en" : "fr";
+  }
+
+  function updateLangButtons(lang) {
+    const clean = lang === "en" ? "en" : "fr";
+    const title = clean === "en"
+      ? "Passer en français / Switch to French"
+      : "Switch to English / Passer en anglais";
+    document.querySelectorAll(".pf2e-lang-toggle").forEach(btn => {
+      btn.textContent = clean === "en" ? "🌐 EN" : "🌐 FR";
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", clean === "en" ? "true" : "false");
+    });
+  }
+
+  function setLang(lang, legacyKey) {
+    const clean = lang === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try {
+      if (global.localStorage) {
+        global.localStorage.setItem(LANG_KEY, clean);
+        if (legacyKey) global.localStorage.setItem(legacyKey, JSON.stringify(clean));
+      }
+    } catch (_) { /* ignore */ }
+    updateLangButtons(clean);
+    updateThemeButtons(getTheme());
+    try {
+      global.dispatchEvent(new CustomEvent("pf2e:langchange", { detail: { lang: clean } }));
+    } catch (_) { /* ignore */ }
+    return clean;
+  }
+
+  function toggleLang(defaultLang, legacyKey) {
+    return setLang(getLang(defaultLang, legacyKey) === "en" ? "fr" : "en", legacyKey);
+  }
+
+  function onLangChange(cb) {
+    if (typeof cb !== "function") return;
+    global.addEventListener("pf2e:langchange", (e) => {
+      const l = e && e.detail && e.detail.lang === "en" ? "en" : "fr";
+      cb(l);
+    });
+    global.addEventListener("storage", (e) => {
+      if (e.key === LANG_KEY && (e.newValue === "fr" || e.newValue === "en")) {
+        document.documentElement.lang = e.newValue;
+        document.documentElement.setAttribute("data-lang", e.newValue);
+        updateLangButtons(e.newValue);
+        updateThemeButtons(getTheme());
+        cb(e.newValue);
+      }
+    });
+  }
+
+  function applyBilingualDom(lang, root) {
+    const scope = root || document;
+    const isEn = lang === "en";
+    scope.querySelectorAll("[data-en]").forEach(el => {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.textContent;
+      el.textContent = isEn ? el.dataset.en : el.dataset.fr;
+    });
+    scope.querySelectorAll("[data-en-html]").forEach(el => {
+      if (el.dataset.frHtml === undefined) el.dataset.frHtml = el.innerHTML;
+      el.innerHTML = isEn ? el.dataset.enHtml : el.dataset.frHtml;
+    });
+    scope.querySelectorAll("[data-en-ph]").forEach(el => {
+      if (el.dataset.frPh === undefined) el.dataset.frPh = el.getAttribute("placeholder") || "";
+      el.setAttribute("placeholder", isEn ? el.dataset.enPh : el.dataset.frPh);
+    });
+    scope.querySelectorAll("[data-en-title]").forEach(el => {
+      if (el.dataset.frTitle === undefined) el.dataset.frTitle = el.getAttribute("title") || "";
+      el.setAttribute("title", isEn ? el.dataset.enTitle : el.dataset.frTitle);
+    });
+  }
+
+  // =========================================================================
   // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
   // =========================================================================
   const THEME_KEY = "pf2e-theme";
@@ -7452,10 +7550,13 @@ window.PF2E_DATA.GM_TOOLBOX = {
   }
 
   function updateThemeButtons(mode) {
-    const label = mode === "dark" ? "☀ Parchemin" : "🌙 Ardoise";
+    const isEn = (document.documentElement.getAttribute("data-lang") || document.documentElement.lang || getLang("fr")) === "en";
+    const label = mode === "dark"
+      ? (isEn ? "☀ Parchment" : "☀ Parchemin")
+      : (isEn ? "🌙 Slate" : "🌙 Ardoise");
     const title = mode === "dark"
-      ? "Passer au thème clair (Parchemin & Encre)"
-      : "Passer au thème sombre (Ardoise Moderne)";
+      ? (isEn ? "Switch to light theme (Parchment & Ink)" : "Passer au thème clair (Parchemin & Encre)")
+      : (isEn ? "Switch to dark theme (Modern Slate)" : "Passer au thème sombre (Ardoise Moderne)");
     document.querySelectorAll(".pf2e-theme-toggle").forEach(btn => {
       btn.textContent = label;
       btn.setAttribute("title", title);
@@ -7541,9 +7642,17 @@ window.PF2E_DATA.GM_TOOLBOX = {
     escapeHtml,
     createGlossaryHelper,
     bindModal,
+    LANG_KEY,
+    getLang,
+    setLang,
+    toggleLang,
+    onLangChange,
+    updateLangButtons,
+    applyBilingualDom,
     getTheme,
     setTheme,
-    toggleTheme
+    toggleTheme,
+    updateThemeButtons
   };
 })(window);
 
@@ -7618,7 +7727,7 @@ window.PF2E_DATA.GM_TOOLBOX = {
   // UI LANGUAGE SWITCHER (EN / FR)
   // =========================================================================
   const LANG_KEY = "pf2e_enc_lang_v1";
-  let currentLang = storage.getJSON(LANG_KEY, "en") === "fr" ? "fr" : "en";
+  let currentLang = window.PF2ECore.getLang("en", LANG_KEY);
 
   const I18N = {
     en: {
@@ -10103,9 +10212,9 @@ window.PF2E_DATA.GM_TOOLBOX = {
     });
   }
 
-  toggleLangBtn.addEventListener("click", () => {
-    currentLang = currentLang === "en" ? "fr" : "en";
-    storage.setJSON(LANG_KEY, currentLang);
+  function rerenderForLang() {
+    document.documentElement.lang = currentLang;
+    document.documentElement.setAttribute("data-lang", currentLang);
     applyUiState();
     updateSimulator();
     renderCombatActions();
@@ -10120,7 +10229,22 @@ window.PF2E_DATA.GM_TOOLBOX = {
     renderSkills();
     renderTraits();
     if (window.PF2EGmTools) window.PF2EGmTools.rerenderAll();
+    window.PF2ECore.updateThemeButtons(window.PF2ECore.getTheme());
+  }
+
+  toggleLangBtn.addEventListener("click", () => {
+    currentLang = window.PF2ECore.setLang(currentLang === "en" ? "fr" : "en", LANG_KEY);
+    rerenderForLang();
   });
+
+  window.PF2ECore.onLangChange((newLang) => {
+    if (newLang !== currentLang) {
+      currentLang = newLang;
+      rerenderForLang();
+    }
+  });
+  document.documentElement.lang = currentLang;
+  document.documentElement.setAttribute("data-lang", currentLang);
 
   window.PF2E_ENCYCLOPEDIA_BRIDGE = {
     getLang: () => currentLang,

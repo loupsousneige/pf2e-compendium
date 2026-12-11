@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les Thyméens — Héritage Polyvalent &amp; Bestiaire (Pathfinder 2e Remaster)</title>
+<title>Les Thyméens — Héritage Polyvalent, 5 Stades, 21 Facettes &amp; Déchus (Pathfinder 2e Remaster)</title>
 <style>
 :root{
   color-scheme:light;
@@ -15,6 +15,7 @@
   --virtue:#047857; --virtue-soft:rgba(4,120,87,.09); --virtue-bd:rgba(4,120,87,.38);
   --emo:#0369a1; --emo-soft:rgba(3,105,161,.09); --emo-bd:rgba(3,105,161,.38);
   --solar:#b45309; --solar-soft:rgba(180,83,9,.11); --solar-bd:rgba(180,83,9,.42);
+  --fallen:#6b21a8; --fallen-soft:rgba(107,33,168,.09); --fallen-bd:rgba(107,33,168,.38);
   --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
 }
 html[data-theme="dark"]{
@@ -27,6 +28,7 @@ html[data-theme="dark"]{
   --virtue:#34d399; --virtue-soft:rgba(52,211,153,.13); --virtue-bd:rgba(52,211,153,.42);
   --emo:#38bdf8; --emo-soft:rgba(56,189,248,.13); --emo-bd:rgba(56,189,248,.42);
   --solar:#f59e0b; --solar-soft:rgba(245,158,11,.15); --solar-bd:rgba(245,158,11,.45);
+  --fallen:#c084fc; --fallen-soft:rgba(192,132,252,.13); --fallen-bd:rgba(192,132,252,.42);
   --shadow:0 16px 36px rgba(0,0,0,.32);
 }
 *{box-sizing:border-box}
@@ -41,10 +43,12 @@ body{
   backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
 }
 .topbar-in{
-  max-width:1100px; margin:0 auto; padding:10px 16px;
+  max-width:1140px; margin:0 auto; padding:10px 16px;
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
 }
-.brand{font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15.5px}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15.5px; text-decoration:none; transition:opacity .15s}
+.brand:hover{opacity:.88; color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
 .top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
 
 .btn{
@@ -61,12 +65,16 @@ select,input{
 }
 select:focus,input:focus{outline:none; border-color:var(--gold)}
 
-main{max-width:1100px; margin:0 auto; padding:22px 16px 64px}
+main{max-width:1140px; margin:0 auto; padding:22px 16px 64px}
 
 .hero{
   background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 58%, var(--solar-soft) 100%);
   border:1px solid var(--solar-bd); border-radius:16px;
-  padding:22px 24px; box-shadow:var(--shadow); margin-bottom:20px;
+  padding:22px 24px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+.jump-bar{
+  display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;
+  padding:10px 12px; border-radius:12px; background:var(--card); border:1px solid var(--border);
 }
 .badge-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px}
 .trait{
@@ -76,6 +84,7 @@ main{max-width:1100px; margin:0 auto; padding:22px 16px 64px}
 }
 .trait-rare{background:#1e3a8a; border-color:#60a5fa}
 .trait-cel{background:#92400e; border-color:#f59e0b}
+.trait-fallen{background:#581c87; border-color:#c084fc}
 .pill{
   display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700;
   padding:3px 9px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
@@ -84,73 +93,94 @@ main{max-width:1100px; margin:0 auto; padding:22px 16px 64px}
 .pill-virtue{background:var(--virtue-soft); border-color:var(--virtue-bd); color:var(--virtue)}
 .pill-emo{background:var(--emo-soft); border-color:var(--emo-bd); color:var(--emo)}
 .pill-solar{background:var(--solar-soft); border-color:var(--solar-bd); color:var(--solar)}
+.pill-fallen{background:var(--fallen-soft); border-color:var(--fallen-bd); color:var(--fallen)}
 
 h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.7rem,3.6vw,2.45rem); color:var(--ink-strong)}
-.hero-sub{margin:8px 0 0; color:var(--ink-soft); font-size:14.5px; max-width:860px}
+.hero-sub{margin:8px 0 0; color:var(--ink-soft); font-size:14.5px; max-width:900px}
 
 .card{
-  min-width:0; background:var(--card); border:1px solid var(--border); border-radius:14px;
-  padding:16px 18px; margin-bottom:18px; box-shadow:var(--shadow);
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:18px 20px; box-shadow:var(--shadow); margin-bottom:18px; scroll-margin-top:76px;
 }
 .sec-title{
-  font-family:Cinzel,Georgia,serif; font-size:1.2rem; font-weight:700; color:var(--gold);
+  font-family:Cinzel,Georgia,serif; font-size:1.15rem; font-weight:700; color:var(--gold);
   border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 13px;
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
 }
-.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
-.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
-@media (max-width:860px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px}
+.grid-5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:11px}
+@media (max-width:1040px){.grid-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:660px){.grid-2,.grid-3,.grid-5{grid-template-columns:1fr}}
 
 .entry-card{
-  min-width:0; background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
+  background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
   padding:13px 14px; display:flex; flex-direction:column; gap:7px;
 }
-.entry-sin{border-color:var(--sin-bd); background:linear-gradient(180deg, var(--sin-soft), var(--card-alt) 55%)}
-.entry-virtue{border-color:var(--virtue-bd); background:linear-gradient(180deg, var(--virtue-soft), var(--card-alt) 55%)}
-.entry-emo{border-color:var(--emo-bd); background:linear-gradient(180deg, var(--emo-soft), var(--card-alt) 55%)}
-.entry-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px}
-.entry-title{font-weight:800; color:var(--ink-strong); font-size:14.5px; font-family:Cinzel,Georgia,serif}
-.entry-desc{font-size:13px; color:var(--ink-soft); line-height:1.52; margin:0}
-.stat-sub{font-size:12px; color:var(--mute)}
+.entry-card.sin{border-color:var(--sin-bd)}
+.entry-card.virtue{border-color:var(--virtue-bd)}
+.entry-card.emo{border-color:var(--emo-bd)}
+.entry-card.fallen{border-color:var(--fallen-bd)}
+.entry-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.entry-title{font-weight:700; font-size:14.5px; color:var(--ink-strong)}
+.entry-desc{margin:0; font-size:13px; color:var(--ink-soft); line-height:1.52}
+.entry-meta{font-size:12px; color:var(--mute)}
 .pf-act{
-  display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:11px; font-weight:800; padding:1px 6px; border-radius:5px;
-  color:var(--gold-bright); background:var(--gold-soft); border:1px solid var(--gold-border);
-  white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center;
+  font:800 11px/1 ui-monospace,Consolas,monospace;
+  padding:2px 6px; border-radius:5px;
+  background:var(--gold-soft); border:1px solid var(--gold-border); color:var(--gold-bright);
+  vertical-align:baseline; margin-right:3px;
 }
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px}
+.stat-tile{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px;
+  padding:11px 12px;
+}
+.stat-lbl{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); font-weight:700}
+.stat-val{font-size:16px; font-weight:800; color:var(--ink-strong); margin-top:2px}
+.stat-sub{font-size:12px; color:var(--mute); margin-top:2px}
 
-.filter-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:13px}
+.filter-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:13px; align-items:center}
+.filter-btn.active{background:var(--gold-soft); border-color:var(--gold); color:var(--gold-bright); font-weight:700}
+
 .secret-box{
-  margin-top:12px; border-radius:11px; padding:12px 14px;
-  background:var(--solar-soft); border:1px dashed var(--solar-bd); font-size:13px; color:var(--ink-soft);
+  background:var(--solar-soft); border:1px dashed var(--solar-bd); border-radius:11px;
+  padding:12px 14px; font-size:13px; color:var(--ink-soft); margin-top:10px;
 }
-.gen-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:14px}
-@media (max-width:900px){.gen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.gen-grid{grid-template-columns:1fr}}
-.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px}
-@media (max-width:960px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.grid-4{grid-template-columns:1fr}}
+.fallen-box{
+  background:var(--fallen-soft); border:1px solid var(--fallen-bd); border-radius:11px;
+  padding:12px 14px; font-size:13px; color:var(--ink-soft); margin-top:10px;
+}
+.tbl-wrap{overflow-x:auto; margin-top:10px}
+table{width:100%; border-collapse:collapse; font-size:12.5px}
+th,td{padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top}
+th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); background:var(--card-alt)}
+
+.gen-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin-bottom:13px}
 .stage-card{
-  min-width:0; background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
-  padding:13px 14px; display:flex; flex-direction:column; gap:7px;
+  background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
+  padding:12px 13px; display:flex; flex-direction:column; gap:6px;
 }
 .crack-bar{display:flex; gap:4px; margin:2px 0}
 .crack-seg{height:5px; flex:1; border-radius:999px; background:var(--border)}
 .crack-seg.on{background:linear-gradient(90deg, var(--solar), var(--gold-bright))}
+.crack-seg.fallen-on{background:linear-gradient(90deg, var(--fallen), var(--sin))}
 .gen-field label{display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); margin-bottom:4px}
 .gen-field select,.gen-field input{width:100%}
 .gen-output{
   background:var(--card-alt); border:1px solid var(--gold-border); border-radius:12px;
   padding:15px 16px; display:flex; flex-direction:column; gap:8px;
 }
+.gen-output.fallen-out{border-color:var(--fallen-bd); background:linear-gradient(135deg, var(--card-alt), var(--fallen-soft))}
 
 @media print{
   @page{margin:11mm; size:A4}
   body{background:#fff !important; color:#111 !important; font-size:10.5pt}
-  .topbar,.no-print,.filter-row{display:none !important}
+  .topbar,.no-print,.filter-row,.jump-bar{display:none !important}
   main{max-width:100%; padding:0}
-  .hero,.card,.entry-card,.gen-output{
+  .hero,.card,.entry-card,.stage-card,.gen-output{
     background:#fff !important; color:#111 !important; border:1px solid #bbb !important;
     box-shadow:none !important; break-inside:avoid;
   }
@@ -165,6 +195,8 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.7rem,3.6vw,2.45
 (function(){
   "use strict";
   const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+
   const getTheme = () => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
     return "light";
@@ -177,174 +209,864 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.7rem,3.6vw,2.45
   };
   applyTheme(getTheme());
 
-  const FACETS = [
-    // === PÉCHÉS ===
-    {
-      id: "colere", pole: "sin", poleLabel: "🔥 Péché", name: "Colère", title: "Thyméen de Fureur",
-      statName: "Athlétisme & dégâts de mêlée", statAttr: "Force",
-      mark: "Veines d'or incandescentes sur les avant-bras, souffle brûlant quand la tension monte.",
-      passive: "Après avoir subi des dégâts d'un ennemi, ta prochaine attaque au corps à corps avant la fin de ton prochain tour gagne <strong>+1 dégât de circonstance</strong> (<em>+2 au niveau 9</em>).",
-      active: "<span class='pf-act'>[1]</span> <strong>Cri de Braise (1/heure) :</strong> tente de Démoraliser une créature à 30 pieds (9 m) avec un bonus de circonstance de <strong>+1</strong> (ignore la barrière de langue).",
-      flaw: "A du mal à laisser passer une offense ou à reculer tant qu'un ennemi le provoque."
-    },
-    {
-      id: "orgueil", pole: "sin", poleLabel: "🔥 Péché", name: "Orgueil", title: "Thyméen de Couronne",
-      statName: "Intimidation & Volonté contre la Peur", statAttr: "Charisme",
-      mark: "Port altier, reflets métalliques dans les yeux, halo fendu visible dans les miroirs.",
-      passive: "Bonus de circonstance de <strong>+1</strong> aux jets de Volonté contre les effets de <em>Contrainte</em> et de <em>Domination</em>.",
-      active: "<span class='pf-act'>[F]</span> <strong>Refus de l'Échec (1/jour) :</strong> relance un test raté de Diplomatie, Intimidation ou Représentation et garde le second résultat.",
-      flaw: "Supporte mal d'être humilié ou ignoré ; cherche instinctivement à mener."
-    },
-    {
-      id: "envie", pole: "sin", poleLabel: "🔥 Péché", name: "Envie & Avarice", title: "Thyméen de Soif",
-      statName: "Vol (Thievery) & Duperie", statAttr: "Dextérité",
-      mark: "Pupilles dorées qui se dilatent devant la magie ou l'or, bout des doigts légèrement cendrés.",
-      passive: "Tu connais le tour de magie divin inné <strong>Détection de la magie</strong> (Charisme ou Sagesse).",
-      active: "<span class='pf-act'>[R]</span> <strong>Éclat Dérobé (1/jour) :</strong> lorsqu'une créature à 30 pieds (9 m) reçoit un bonus de statut, tu gagnes un bonus de circonstance de <strong>+1</strong> à ton prochain jet avant la fin de ton prochain tour.",
-      flaw: "Obsédé par ce que les autres possèdent — objets, talents ou reconnaissance."
-    },
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const applyLang = mode => {
+    const clean = mode === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(getLang());
 
-    // === QUALITÉS ===
-    {
-      id: "compassion", pole: "virtue", poleLabel: "💎 Qualité", name: "Compassion", title: "Thyméen de Baume",
-      statName: "Médecine & Points de vie soignés", statAttr: "Sagesse",
-      mark: "Paumes perpétuellement tièdes, larmes aux reflets d'ambre clair.",
-      passive: "Tu peux utiliser <strong>Médecine</strong> pour stabiliser un allié (<em>Premiers secours</em>) en 1 seule action au lieu de 2.",
-      active: "<span class='pf-act'>[1]</span> <strong>Main d'Or (1/jour) :</strong> touche un allié vivant adjacent pour lui restaurer <strong>1d6 Points de vie</strong> (<em>+1d6 aux niveaux 5, 9, 13 et 17</em>).",
-      flaw: "Peine à abandonner un blessé ou à achever un ennemi qui supplie."
-    },
-    {
-      id: "courage", pole: "virtue", poleLabel: "💎 Qualité", name: "Courage", title: "Thyméen de Flamme",
-      statName: "Vigueur & sauvegardes contre la Peur", statAttr: "Constitution",
-      mark: "Regard droit et lumineux, ombre légèrement plus grande dans la pénombre.",
-      passive: "Chaque fois que tu reçois l'état <strong>Effrayé</strong>, réduis sa valeur de <strong>1</strong> (minimum 0).",
-      active: "<span class='pf-act'>[1]</span> <strong>Flamme Partagée (1/jour) :</strong> encourage un allié à 30 pieds (9 m), qui gagne <strong>+1 de statut</strong> sur son prochain jet d'attaque ou de sauvegarde avant la fin de son prochain tour.",
-      flaw: "Se jette parfois en première ligne avant d'évaluer le danger."
-    },
-    {
-      id: "verite", pole: "virtue", poleLabel: "💎 Qualité", name: "Vérité & Lucidité", title: "Thyméen de Clarté",
-      statName: "Perception & Se souvenir (Recall Knowledge)", statAttr: "Intelligence",
-      mark: "Iris blanc-or très clairs, voix qui résonne étrangement juste quand il affirme un fait.",
-      passive: "Bonus de circonstance de <strong>+1</strong> en Perception pour <em>Détecter un mensonge</em> et aux sauvegardes contre les <em>Illusions</em>.",
-      active: "Tu connais le tour de magie divin inné <strong>Illuminer</strong> ou <strong>Lire l'aura</strong> (au choix à la création).",
-      flaw: "Détecte maladroitement les faux-semblants mondains et déteste mentir."
-    },
+  const ANCESTRIES = [
+    { id: "human", fr: "Humain (le plus courant)", en: "Human (most common)" },
+    { id: "elf", fr: "Elfe", en: "Elf" },
+    { id: "dwarf", fr: "Nain", en: "Dwarf" },
+    { id: "goblin", fr: "Gobelin", en: "Goblin" },
+    { id: "gnome", fr: "Gnome", en: "Gnome" },
+    { id: "halfling", fr: "Halfelin", en: "Halfling" },
+    { id: "orc", fr: "Orc", en: "Orc" },
+    { id: "beast", fr: "Animal / Bête touchée (PNJ)", en: "Touched Animal / Beast (NPC)" },
+    { id: "other", fr: "Autre créature vivante (PNJ)", en: "Other living creature (NPC)" }
+  ];
 
-    // === ÉMOTIONS BRUTES ===
-    {
-      id: "melancolie", pole: "emo", poleLabel: "🌊 Émotion", name: "Mélancolie", title: "Thyméen de Cendre",
-      statName: "Volonté & Occultisme", statAttr: "Sagesse",
-      mark: "Voix posée, fines poussières dorées tombant des épaules ou des cils dans les moments calmes.",
-      passive: "Ta résistance d'Écho Solaire peut s'appliquer au <strong>Vide</strong> ou au <strong>Mental</strong> (au lieu de Feu/Esprit).",
-      active: "<span class='pf-act'>[2]</span> <strong>Soupir de Cendre (1/jour) :</strong> une cible à 30 pieds (9 m) fait un jet de Volonté (Degré de difficulté de classe/sort) : Échec = <strong>Ralenti 1</strong> pendant 1 round (ou apaise un allié <em>Effrayé</em> en réduisant l'état de 1).",
-      flaw: "Hanté par un sentiment diffus de perte qui ne lui appartient pas tout à fait."
+  // =========================================================================
+  // 5 STADES + TRANSITION PJ NOYAU NAISSANT (Niv. 1-4)
+  // =========================================================================
+  const STAGES_BY_LANG = {
+    fr: [
+      {
+        id: "etincelle", num: 1, segs: 1, name: "Stade 1 — Étincelle", levels: "Niv. -1 à 0",
+        status: "Pas encore un vrai Thyméen", statBonus: "Mineur (+0 permanent)",
+        willDc: "DD 22 (très instable)", defaultLvl: 0, minLvl: -1, maxLvl: 0,
+        desc: "Un brin d'énergie de l'ange déchu s'est logé dans le corps de la créature, souvent à son insu. Elle n'est pas encore un vrai Thyméen : l'étincelle sommeille, provoque des rêves brûlants ou des sursauts émotionnels.",
+        fissures: "Invisibles. N'apparaissent qu'en micro-lueur fugace lors d'un choc vital ou émotionnel extrême.",
+        body: "Aucun changement physique extérieur.",
+        mech: "Résistance 1 au Feu ou à l'Esprit ; pressentiment émotionnel diffus. (Transition PJ Niv. 1–4 : Noyau Naissant — voir encadré ci-dessous.)"
+      },
+      {
+        id: "noyau", num: 2, segs: 2, name: "Stade 2 — Noyau", levels: "Niv. 5 à 8",
+        status: "Vrai Thyméen", statBonus: "+1 statut",
+        willDc: "DD 17", defaultLvl: 6, minLvl: 5, maxLvl: 8,
+        desc: "La créature a senti le brin dans son corps et a réussi à le contrôler pour condenser un noyau plus ou moins complet. Elle devient officiellement un vrai Thyméen, reconnu par la société secrète.",
+        fissures: "Contrôle volontaire : invisibles au repos, révélées à volonté (fierté, salut, défi) ou lors d'une perte de contrôle.",
+        body: "Changements physiques discrets et maîtrisés : iris légèrement métallisés, chaleur ou fraîcheur anormale des mains, posture plus assurée.",
+        mech: "+1 de statut permanent sur la statistique liée à ta Facette ; accès aux dons de Niveau 5 ; contrôle conscient de l'affichage des fissures."
+      },
+      {
+        id: "infusion", num: 3, segs: 3, name: "Stade 3 — Infusion", levels: "Niv. 9 à 14",
+        status: "Thyméen Éveillé", statBonus: "+2 statut + 1 Partie",
+        willDc: "DD 14", defaultLvl: 11, minLvl: 9, maxLvl: 14,
+        desc: "Le Thyméen développe son noyau et apprend à infuser son énergie thyméenne de façon durable dans une ou plusieurs parties ciblées de son corps (bras, yeux, jambes, cœur, voix…).",
+        fissures: "Réseau fin et géométrique sur les zones infusées lorsque révélées ; restent invisibles à volonté en public.",
+        body: "Signes extérieurs plus nets mais toujours contenus : reflets dorés dans les yeux, timbre de voix résonnant, micro-étincelles autour de la partie infusée.",
+        mech: "+2 de statut sur la stat de Facette + choix d'1 Partie du corps infusée (2e partie accessible au Niv. 13 via don)."
+      },
+      {
+        id: "incarnation", num: 4, segs: 4, name: "Stade 4 — Incarnation", levels: "Niv. 15 à 20",
+        status: "Maître Thyméen", statBonus: "+3 statut",
+        willDc: "DD 10 (Échec → Succès)", defaultLvl: 17, minLvl: 15, maxLvl: 20,
+        desc: "Tout le corps est désormais infusé d'énergie thyméenne. La créature incarne purement son émotion, son péché ou sa vertu ; son contrôle intérieur est si abouti que les pertes de contrôle deviennent extrêmement rares.",
+        fissures: "Majeures et majestueuses lorsqu'elle choisit de les montrer (aura noble de porcelaine et d'or), parfaitement dissimulables le reste du temps.",
+        body: "Changements physiques nobles mais limités : teint légèrement lumineux, aura perceptible par les êtres sensibles, ombre ou souffle subtilement altérés.",
+        mech: "+3 de statut sur la stat de Facette ; pertes de contrôle uniquement sur Échec critique (1 naturel) au jet de Volonté ; accès aux dons Niv. 17."
+      },
+      {
+        id: "manifestation", num: 5, segs: 5, name: "Stade 5 — Manifestation", levels: "Niv. 20 à 25",
+        status: "Thyméen Mythique", statBonus: "+4 mythique + Objet/Organe",
+        willDc: "Quasi-immunisé", defaultLvl: 21, minLvl: 20, maxLvl: 25,
+        desc: "Sommet légendaire de l'ascension : l'énergie thyméenne déborde avec une telle précision que la créature façonne un nouvel organe ou un objet permanent (halo, ailes, sceptre, livre, manteau…).",
+        fissures: "Couronne de lumière vive parfaitement domptée ; ses fissures servent d'ancrage à sa Manifestation.",
+        body: "Apparence souveraine : présence presque céleste mais toujours digne et contenue (sauf lorsqu'elle déploie sa Manifestation).",
+        mech: "+4 de statut mythique sur la stat de Facette + création d'1 Organe ou Objet permanent (voir les 5 archétypes de Manifestation)."
+      }
+    ],
+    en: [
+      {
+        id: "etincelle", num: 1, segs: 1, name: "Stage 1 — Spark", levels: "Lv -1 to 0",
+        status: "Not yet a true Thymean", statBonus: "Minor (+0 permanent)",
+        willDc: "DC 22 (very unstable)", defaultLvl: 0, minLvl: -1, maxLvl: 0,
+        desc: "A single strand of the fallen angel's energy has lodged inside the creature's body, often without their knowledge. They are not yet a true Thymean: the spark slumbers, stirring vivid dreams or emotional spikes.",
+        fissures: "Invisible. Only flicker briefly during extreme life-or-death or emotional shock.",
+        body: "No outward physical changes.",
+        mech: "Resistance 1 to Fire or Spirit; faint emotional intuition. (Playable PC Transition Lv 1–4: Nascent Core — see box below.)"
+      },
+      {
+        id: "noyau", num: 2, segs: 2, name: "Stage 2 — Core", levels: "Lv 5 to 8",
+        status: "True Thymean", statBonus: "+1 status",
+        willDc: "DC 17", defaultLvl: 6, minLvl: 5, maxLvl: 8,
+        desc: "The creature has sensed the strand within their body and mastered it enough to condense a more or less complete Core. They become a true Thymean, recognized by the secret society.",
+        fissures: "Voluntary control: hidden at rest, revealed at will (pride, salute, challenge) or during a loss of control.",
+        body: "Limited, restrained physical tells: faint metallic irises, unusually warm or cool hands, poised bearing.",
+        mech: "Permanent +1 status bonus to your Facet's linked stat; access to Level 5 feats; full conscious control over showing fissures."
+      },
+      {
+        id: "infusion", num: 3, segs: 3, name: "Stage 3 — Infusion", levels: "Lv 9 to 14",
+        status: "Awakened Thymean", statBonus: "+2 status + 1 Body Part",
+        willDc: "DC 14", defaultLvl: 11, minLvl: 9, maxLvl: 14,
+        desc: "The Thymean expands their Core and channels Thymean energy permanently into one or more chosen parts of their body (arms, eyes, legs, heart, voice…).",
+        fissures: "Fine geometric lattice across the infused zones when revealed; still hidden at will in public.",
+        body: "Clearer yet still disciplined tells: golden glints in the eyes, resonant vocal timbre, subtle sparks around the infused body part.",
+        mech: "+2 status bonus to your Facet's stat + choose 1 Infused Body Part (a 2nd part can be gained at Lv 13 via feat)."
+      },
+      {
+        id: "incarnation", num: 4, segs: 4, name: "Stage 4 — Incarnation", levels: "Lv 15 to 20",
+        status: "Master Thymean", statBonus: "+3 status",
+        willDc: "DC 10 (Failure → Success)", defaultLvl: 17, minLvl: 15, maxLvl: 20,
+        desc: "The entire body is now infused with Thymean energy. The creature purely embodies their emotion, sin, or virtue; their inner mastery is so complete that losses of control become exceedingly rare.",
+        fissures: "Majestic luminous tracery when displayed (cracked porcelain and gold), seamlessly concealed otherwise.",
+        body: "Noble yet restrained physical presence: faint luminous complexion, aura felt by sensitive beings, subtly altered shadow or breath.",
+        mech: "+3 status bonus to your Facet's stat; loss of control occurs only on a Critical Failure (natural 1) on the Will save; access to Lv 17 feats."
+      },
+      {
+        id: "manifestation", num: 5, segs: 5, name: "Stage 5 — Manifestation", levels: "Lv 20 to 25",
+        status: "Mythic Thymean", statBonus: "+4 mythic + Organ/Object",
+        willDc: "Near-immune", defaultLvl: 21, minLvl: 20, maxLvl: 25,
+        desc: "Legendary pinnacle of ascension: Thymean energy overflows with razor precision to forge a permanent new organ or object (halo, wings, scepter, grimoire, mantle…).",
+        fissures: "Perfectly mastered crown of living light; fissures serve as the anchor for the Manifestation.",
+        body: "Sovereign bearing: near-celestial presence that remains dignified and restrained unless the Manifestation is unfurled.",
+        mech: "+4 mythic status bonus to your Facet's stat + forge 1 permanent Organ or Object (see the 5 Manifestation archetypes)."
+      }
+    ]
+  };
+
+  // Extra virtual option for the generator: Nascent Core (Lv 1-4 playable PC bridge)
+  const NASCENT_STAGE = {
+    fr: {
+      id: "naissant", num: 1.5, segs: 1, name: "Transition — Noyau Naissant (PJ)", levels: "Niv. 1 à 4",
+      status: "Éveil jouable (pré-Noyau)", statBonus: "+1 ponctuel (Facette)",
+      willDc: "DD 20", defaultLvl: 3, minLvl: 1, maxLvl: 4,
+      fissures: "Invisibles au repos ; le PJ commence à les faire apparaître volontairement, mais elles s'ouvrent encore vite sous le choc.",
+      body: "Quasi identique à l'ascendance d'origine ; très léger reflet dans les yeux ou la voix.",
+      mech: "Héritage de base jouable dès le niveau 1 : Vision nocturne, Écho Solaire (Résistance Feu/Esprit = moitié niv., min 1), 1 Facette (bonus +1 ponctuel via passif/actif)."
     },
-    {
-      id: "exaltation", pole: "emo", poleLabel: "🌊 Émotion", name: "Exaltation & Joie", title: "Thyméen d'Étincelle",
-      statName: "Représentation & Acrobaties", statAttr: "Charisme",
-      mark: "Rire lumineux, minuscules étincelles dorées dans les cheveux ou au bout des doigts.",
-      passive: "Lorsque toi ou un allié à 30 pieds (9 m) obtenez un <strong>Succès critique</strong>, ta Vitesse augmente de <strong>+5 pieds (+1,5 m)</strong> jusqu'à la fin de ton prochain tour.",
-      active: "Tu connais le tour de magie divin inné <strong>Assistance (Guidance)</strong>.",
-      flaw: "S'enthousiasme vite et sous-estime parfois la gravité d'une menace."
-    },
-    {
-      id: "angoisse", pole: "emo", poleLabel: "🌊 Émotion", name: "Angoisse & Vigilance", title: "Thyméen de Chute",
-      statName: "Réflexes & Initiative", statAttr: "Dextérité",
-      mark: "Pupilles nerveuses, sursaute aux éclats de lumière vive, peau parcourue de frissons dorés.",
-      passive: "Tu ne peux pas être pris <em>Pris par surprise (Off-Guard)</em> par des ennemis avant d'avoir joué ton premier tour au début d'un combat.",
-      active: "<span class='pf-act'>[R]</span> <strong>Réflexe de Survie (1/jour) :</strong> lorsqu'un ennemi termine un déplacement à 10 pieds (3 m) ou moins de toi, tu peux immédiatement faire un <strong>Pas (Step)</strong> gratuit.",
-      flaw: "S'attend toujours à une trahison ou à un effondrement imminent."
+    en: {
+      id: "naissant", num: 1.5, segs: 1, name: "Bridge — Nascent Core (PC)", levels: "Lv 1 to 4",
+      status: "Playable Awakening (pre-Core)", statBonus: "+1 situational (Facet)",
+      willDc: "DC 20", defaultLvl: 3, minLvl: 1, maxLvl: 4,
+      fissures: "Hidden at rest; the PC is learning to display them at will, though shock still forces them open easily.",
+      body: "Virtually identical to base ancestry; only a subtle glint in the eyes or voice.",
+      mech: "Playable base heritage from 1st level: Low-Light Vision, Solar Echo (Fire/Spirit Resistance = half level, min 1), 1 Facet (+1 situational bonus via passive/active)."
     }
-  ];
+  };
 
-  const FEATS = [
-    { lvl: 1, name: "Lecture d'Éclat", act: "Passif", desc: "Tu sens les courants émotionnels : bonus de circonstance de +1 en Perception et Diplomatie pour deviner l'émotion dominante d'une créature, et tu reconnais instinctivement un autre Thyméen (même dissimulé)." },
-    { lvl: 1, name: "Étincelle de la Chute", act: "Passif", desc: "Tu gagnes un tour de magie divin inné lié à ta Facette au choix parmi : Ignition, Hébétement (Daze), Bouclier (Shield), Assistance (Guidance) ou Illuminer." },
-    { lvl: 1, name: "Cœur Fissuré", act: "Passif", desc: "L'énergie solaire renforce ton esprit : +1 circonstance aux sauvegardes contre les effets ayant le trait Émotion (Emotion)." },
-    { lvl: 5, name: "Ailes de Braise", act: "[1] ou [R]", desc: "1/heure : des ailes dorées fracturées jaillissent un instant. Utilisé en [1] : Saut de 25 pieds sans test. Utilisé en [R] lors d'une chute : divise les dégâts de chute par deux et tu atterris debout." },
-    { lvl: 5, name: "Résonance Contagieuse", act: "[1]", desc: "1/jour (Émanation 15 pieds / 4,5 m, 1 round) : projette ta Facette autour de toi. Choisis : tes alliés gagnent +1 de statut sur leur prochain jet lié à ta Facette, OU les ennemis font un jet de Volonté (Degré de difficulté de classe) pour éviter un malus de -1 de statut pendant 1 round." },
-    { lvl: 5, name: "Sang d'Or Tenace", act: "Passif", desc: "Ta résistance d'Écho Solaire passe à la moitié de ton niveau + 2 (minimum 4), et ton test plat pour arrêter des dégâts de feu persistants est Degré de difficulté 10 au lieu de 15." },
-    { lvl: 9, name: "Incarnation Fracturée", act: "[2]", desc: "1/jour (1 minute) : ton auréole brisée s'embrase pleinement. Tu gagnes une Vitesse de Vol de 20 pieds (doit finir ton tour au sol) et les ennemis à 10 pieds qui ratent un jet de Vigueur (Degré de difficulté de classe) sont Éblouis 1 round." },
-    { lvl: 9, name: "Double Éclat", act: "Passif", desc: "Ton âme s'est stabilisée autour d'une seconde nuance : choisis une 2e Facette (dans un autre Pôle ou le même) et gagne son bonus passif !" },
-    { lvl: 9, name: "Briser les Chaînes", act: "Passif", desc: "Écho de la captivité céleste : +2 circonstance pour Échapper (Escape) et aux sauvegardes contre Immobilisé, Empoigné et Paralysé." },
-    { lvl: 13, name: "Couronne d'Or Brisée", act: "Passif", desc: "Tu peux utiliser le pouvoir actif 1/jour de ta Facette une fois par heure (1/heure) au lieu d'une fois par jour." },
-    { lvl: 17, name: "Apothéose du Thymós", act: "[2]", desc: "1/jour (1 minute) : tu manifestes la splendeur d'un ange solaire — Vol 40 pieds permanent, Résistance 10 au Feu et à l'Esprit, et tes armes gagnent le trait Sacré (Holy) + 1d6 dégâts de feu." }
-  ];
+  // =========================================================================
+  // STADE 3 : 5 PARTIES DU CORPS INFUSÉES
+  // =========================================================================
+  const INFUSIONS_BY_LANG = {
+    fr: [
+      {
+        id: "bras", name: "Bras & Mains — Frappe Infusée", tag: "Offensive & Force",
+        visual: "Lignes dorées fines le long des avant-bras et des phalanges lorsque révélées ; poigne brûlante ou glacée selon la Facette.",
+        mech: "Tes frappes à mains nues et avec l'arme que tu tiens comptent comme <strong>magiques</strong> et gagnent <strong>+1d4 dégâts d'Esprit ou de Feu</strong> (au choix ; <em>+1d6 au niv. 15</em>). Bonus de circonstance de <strong>+1 en Athlétisme</strong> (Empoigner, Pousser, Croc-en-jambe)."
+      },
+      {
+        id: "yeux", name: "Yeux & Esprit — Regard de Braise", tag: "Perception & Volonté",
+        visual: "Iris striés de micro-fissures lumineuses quand l'énergie afflue ; regard pénétrant qui met mal à l'aise les menteurs.",
+        mech: "Tu gagnes la <strong>Vision dans le noir</strong> (ou +1 Perception si tu l'as déjà). Bonus de circonstance de <strong>+1 en Perception et Volonté</strong> contre les <em>Illusions</em> et effets <em>Mentaux</em> ; tu détectes instinctivement les fissures cachées d'un autre Thyméen à 30 pieds (9 m)."
+      },
+      {
+        id: "jambes", name: "Jambes & Souffle — Foulée Ardente", tag: "Mobilité & Esquive",
+        visual: "Légère traînée d'étincelles ou de cendre dans les pas lors d'un sprint ; silhouette souple et tendue.",
+        mech: "Ta Vitesse augmente de <strong>+5 pieds (+1,5 m)</strong> (<strong>+10 pieds</strong> tant que tes fissures sont révélées). Tu ignores le terrain difficile non magique et gagnes <strong>+2 circonstance en Acrobaties</strong> pour Équilibrer et Traverser en roulade."
+      },
+      {
+        id: "coeur", name: "Cœur & Torse — Carapace de Noyau", tag: "Endurance & Survie",
+        visual: "Battement cardiaque lourd et lent qui résonne dans la poitrine ; chaleur radiante autour du sternum.",
+        mech: "Ta résistance d'<strong>Écho Solaire</strong> passe à <strong>moitié du niveau + 3</strong> (Feu/Esprit ou type de ta Facette). Tu gagnes <strong>+1 PV max par niveau</strong> et <strong>+1 circonstance en Vigueur</strong> contre les poisons, maladies et effets de Vide."
+      },
+      {
+        id: "voix", name: "Voix & Présence — Résonance du Noyau", tag: "Social & Aura",
+        visual: "Voix harmonique qui porte naturellement sans crier ; l'air vibre légèrement autour de la gorge.",
+        mech: "Bonus de circonstance de <strong>+1 en Diplomatie, Intimidation et Représentation</strong>. La portée de tes pouvoirs vocaux ou émotionnels (y compris Démoraliser et le pouvoir de ta Facette) est <strong>doublée</strong>, et tu ignores les barrières de langue pour transmettre une émotion."
+      }
+    ],
+    en: [
+      {
+        id: "bras", name: "Arms & Hands — Infused Strike", tag: "Offense & Might",
+        visual: "Fine golden lines along forearms and knuckles when revealed; searing or chilling grip matching the Facet.",
+        mech: "Your unarmed attacks and held weapon Strikes count as <strong>magical</strong> and deal <strong>+1d4 Spirit or Fire damage</strong> (your choice; <em>+1d6 at Lv 15</em>). <strong>+1 circumstance bonus to Athletics</strong> checks to Grapple, Shove, or Trip."
+      },
+      {
+        id: "yeux", name: "Eyes & Mind — Ember Gaze", tag: "Perception & Will",
+        visual: "Irises veined with tiny glowing cracks when channeling; piercing gaze that unsettles liars.",
+        mech: "You gain <strong>Darkvision</strong> (or +1 Perception if you already have it). <strong>+1 circumstance bonus to Perception and Will saves</strong> against <em>Illusions</em> and <em>Mental</em> effects; you instinctively sense concealed fissures of another Thymean within 30 feet."
+      },
+      {
+        id: "jambes", name: "Legs & Breath — Ardent Stride", tag: "Mobility & Evasion",
+        visual: "Faint trail of sparks or ash behind each sprint; lithe, coiled silhouette.",
+        mech: "Your Speed increases by <strong>+5 feet</strong> (<strong>+10 feet</strong> while your fissures are revealed). You ignore non-magical difficult terrain and gain a <strong>+2 circumstance bonus to Acrobatics</strong> to Balance and Tumble Through."
+      },
+      {
+        id: "coeur", name: "Heart & Torso — Core Carapace", tag: "Endurance & Survival",
+        visual: "Slow, resonant heartbeat pulsing in the chest; radiant warmth around the sternum.",
+        mech: "Your <strong>Solar Echo</strong> resistance increases to <strong>half your level + 3</strong> (Fire/Spirit or your Facet's type). You gain <strong>+1 max HP per level</strong> and a <strong>+1 circumstance bonus to Fortitude</strong> against poisons, diseases, and Void effects."
+      },
+      {
+        id: "voix", name: "Voice & Presence — Core Resonance", tag: "Social & Aura",
+        visual: "Harmonic voice that carries effortlessly without shouting; faint shimmer around the throat.",
+        mech: "<strong>+1 circumstance bonus to Diplomacy, Intimidation, and Performance</strong>. The range of your vocal or emotion abilities (including Demoralize and your Facet's active power) is <strong>doubled</strong>, and you ignore language barriers when conveying emotions."
+      }
+    ]
+  };
 
-  const STAGES = [
-    {
-      num: 1, name: "Stade I — L'Effleurement", tag: "1 à 2 failles fines", statBonus: "+1 statut", attrVariant: "+0 Caractéristique",
-      origin: "Contamination indirecte (eau, relique, prière) ou jeune Thyméen (Niveaux 1–4).",
-      visual: "Forme d'origine intacte. Une ou deux minuscules fissures dorées (tempe, paume, clavicule), presque invisibles au repos : elles s'allument brièvement quand l'émotion déborde ou sur un critique.",
-      mech: "Bonus de Faille : +1 de statut sur la stat liée à la Facette. Héritage de base (Vision nocturne, Écho Solaire, 1 Facette)."
-    },
-    {
-      num: 2, name: "Stade II — L'Éveil", tag: "Réseau de failles ramifiées", statBonus: "+2 statut", attrVariant: "+1 Caractéristique (variante)",
-      origin: "Exposition répétée, rituel mineur du culte ou Thyméen aguerri (Niveaux 5–8).",
-      visual: "Les failles se multiplient en réseau lumineux sur les bras, le cou ou la moitié du visage (effet porcelaine craquelée d'or/braise/cendre). Premiers signes morphologiques : yeux luisants, voix résonnante, posture altérée.",
-      mech: "Bonus de Faille : +2 de statut sur la stat liée à la Facette. Résistance renforcée, accès aux dons de Niveau 5 (Ailes de Braise, Résonance)."
-    },
-    {
-      num: 3, name: "Stade III — L'Incarnation", tag: "Corps fracturé & forme altérée", statBonus: "+3 statut", attrVariant: "+1 Caractéristique (variante)",
-      origin: "Ingestion directe de sang divin, lieutenant du culte ou Thyméen puissant (Niveaux 9–14).",
-      visual: "La silhouette commence à se remodeler librement selon la Facette : membres allongés ou massifs, éclats lévitant près des épaules, halo fendu visible, moitié du corps parcourue de failles incandescentes.",
-      mech: "Bonus de Faille : +3 de statut sur la stat liée à la Facette. Accès à Incarnation Fracturée / Double Éclat ; les PNJ deviennent vulnérables à l'émotion opposée."
-    },
-    {
-      num: 4, name: "Stade IV — La Fracture Totale", tag: "Métamorphose complète (Toute forme)", statBonus: "+4 statut", attrVariant: "+2 Caractéristique (variante)",
-      origin: "Surdose rituelle, Apothéose (Niveaux 15–20) ou boss tragique dévoré par sa Facette.",
-      visual: "Toute forme possible ! L'enveloppe d'origine n'est plus qu'un souvenir : colosse de braise fendue, silhouette ailée de verre et de cendre, créature chimérique ou séraphin brisé tenant ensemble par la seule lumière des failles.",
-      mech: "Bonus de Faille : +4 de statut sur la stat liée à la Facette (quasi-mythique !). Apothéose du Thymós ; risque de perte d'identité totale pour un PNJ."
-    }
-  ];
+  // =========================================================================
+  // STADE 5 : 5 ARCHÉTYPES DE MANIFESTATION (Niv. 20-25)
+  // =========================================================================
+  const MANIFESTATIONS_BY_LANG = {
+    fr: [
+      {
+        id: "halo", name: "Halo — Couronne d'Énergie", tag: "Aura & Commandement",
+        desc: "Un anneau fracturé d'or, de braise ou de lumière froide flotte derrière la tête ou les épaules, rétractable en 1 action.",
+        mech: "<strong>Aura permanente (30 pieds / 9 m) :</strong> au début de ton tour, choisis : tes alliés dans l'aura gagnent <strong>+1 statut</strong> aux sauvegardes contre Émotion/Peur, OU les ennemis subissent <strong>−1 statut en Volonté</strong>. Tu es <strong>immunisé à Aveuglé et Effrayé 1–2</strong> et peux projeter une lumière vive solaire à 60 pieds."
+      },
+      {
+        id: "ailes", name: "Ailes — Organe Céleste Fracturé", tag: "Vol & Souveraineté Aérienne",
+        desc: "Deux à six ailes faites de plumes d'énergie, d'éclats de verre lumineux ou de flamme solide se déploient depuis les fissures dorsales.",
+        mech: "Tu gagnes une <strong>Vitesse de Vol permanente de 50 pieds</strong> (manœuvrabilité parfaite, vol stationnaire gratuit). <span class='pf-act'>[2]</span> <strong>Rafale de Manifestation (1/minute) :</strong> cône 30 pieds, 10d6 Feu/Esprit (Vigueur basique, DD de classe/sort) + repousse de 15 pieds sur Échec."
+      },
+      {
+        id: "sceptre", name: "Sceptre ou Arme — Lame de Noyau", tag: "Combat & Focaliseur",
+        desc: "Une arme, un sceptre ou un bâton d'énergie pure matérialisé à la demande, reflet direct de ta Facette.",
+        mech: "Invoqué/rangé en <span class='pf-act'>[F]</span> (impossible à détruire ou désarmer durablement). Compte comme une arme ou focaliseur <strong>+3 Majeure de frappe</strong> avec trait <strong>Sacré</strong> (ou Esprit/Feu), inflige <strong>+2d6 dégâts de Facette</strong> et ignore 15 points de résistance non-divine."
+      },
+      {
+        id: "livre", name: "Livre ou Grimoire — Mémoire des Âmes", tag: "Savoir & Magie Innée",
+        desc: "Un codex flottant fait de feuilles d'énergie où s'inscrivent les échos émotionnels et les vérités du monde.",
+        mech: "Tu peux lancer <strong>3 sorts innés divins ou occultes par jour</strong> (jusqu'au rang 9, liés à ta Facette). Bonus de statut de <strong>+2 à tous les jets de Se souvenir (Recall Knowledge)</strong> et tu obtiens un indice supplémentaire sur chaque Succès."
+      },
+      {
+        id: "manteau", name: "Manteau ou Égide — Armure d'Émotion", tag: "Défense & Riposte",
+        desc: "Un manteau d'énergie vivante, un bouclier flottant ou des plaques de lumière fracturée qui enveloppent le Thyméen.",
+        mech: "Tu gagnes <strong>Résistance 15 au Feu, à l'Esprit et au Mental</strong>. <span class='pf-act'>[R]</span> <strong>Miroir du Noyau (1/round) :</strong> quand une créature te touche ou te cible avec un sort, tu réduis les dégâts de 15 et l'attaquant subit <strong>4d6 dégâts d'Esprit/Mental</strong> (Volonté basique)."
+      }
+    ],
+    en: [
+      {
+        id: "halo", name: "Halo — Crown of Energy", tag: "Aura & Command",
+        desc: "A fractured ring of gold, embers, or pale light floats behind the head or shoulders, dismissible as 1 action.",
+        mech: "<strong>Permanent Aura (30 feet):</strong> At the start of your turn, choose one: allies in the aura gain a <strong>+1 status bonus</strong> to saves vs. Emotion/Fear, OR enemies take a <strong>−1 status penalty to Will</strong>. You are <strong>immune to Blinded and Frightened 1–2</strong> and can shed bright sunlight out to 60 feet."
+      },
+      {
+        id: "ailes", name: "Wings — Fractured Celestial Organ", tag: "Flight & Air Supremacy",
+        desc: "Two to six wings of energy plumes, luminous glass shards, or solid flame unfurl from dorsal fissures.",
+        mech: "You gain a <strong>permanent Fly Speed of 50 feet</strong> (perfect maneuverability, free hover). <span class='pf-act'>[2]</span> <strong>Manifestation Gust (1/minute):</strong> 30-foot cone, 10d6 Fire/Spirit damage (basic Fortitude, class/spell DC) + pushed 15 feet on Failure."
+      },
+      {
+        id: "sceptre", name: "Scepter or Weapon — Core Blade", tag: "Combat & Focus",
+        desc: "A weapon, scepter, or staff of pure solidified energy summoned at will, sculpted by your Facet.",
+        mech: "Summoned or dismissed as <span class='pf-act'>[F]</span> (cannot be permanently destroyed or disarmed). Counts as a <strong>+3 Major Striking</strong> weapon or spell focus with the <strong>Holy</strong> (or Spirit/Fire) trait, deals <strong>+2d6 Facet damage</strong>, and ignores 15 points of non-divine resistance."
+      },
+      {
+        id: "livre", name: "Book or Grimoire — Soul Codex", tag: "Lore & Innate Magic",
+        desc: "A floating tome of luminous pages inscribing emotional echoes and hidden truths of the world.",
+        mech: "You can cast <strong>3 innate divine or occult spells per day</strong> (up to 9th rank, themed to your Facet). <strong>+2 status bonus to all Recall Knowledge checks</strong>, and you learn one extra piece of information on every Success."
+      },
+      {
+        id: "manteau", name: "Mantle or Aegis — Emotion Armor", tag: "Defense & Counter",
+        desc: "A living cloak of energy, floating shield, or fractured light plates wrapping the Thymean.",
+        mech: "You gain <strong>Resistance 15 to Fire, Spirit, and Mental</strong>. <span class='pf-act'>[R]</span> <strong>Mirror of the Core (1/round):</strong> When a creature hits you or targets you with a spell, reduce the damage by 15 and the attacker takes <strong>4d6 Spirit/Mental damage</strong> (basic Will save)."
+      }
+    ]
+  };
 
-  const CULT_NPCS = [
-    {
-      name: "Zélote Thyméen de l'Orgueil", lvl: "Créature 1", pole: "sin",
-      stats: "Classe d'armure 16 • 18 Points de vie • Résistance Feu 2 • Attaque : Dague rituelle +7 (1d4+2)",
-      ability: "<strong>Couronne Fanatique :</strong> immunisé à Effrayé 1 ; 1/combat peut relancer un jet d'Intimidation ou d'attaque raté en criant la gloire de l'idole."
-    },
-    {
-      name: "Garde Thyméen de la Colère", lvl: "Créature 2", pole: "sin",
-      stats: "Classe d'armure 18 • 32 Points de vie • Résistance Feu 2 • Attaque : Hallebarde +10 (1d10+4)",
-      ability: "<strong>Sang Bouillant :</strong> dès qu'il passe sous 50 % Points de vie, ses veines s'illuminent d'or : il gagne +2 dégâts de feu sur toutes ses frappes."
-    },
-    {
-      name: "Domestique Thyméen de Mélancolie", lvl: "PNJ Niveau 2", pole: "emo",
-      stats: "Classe d'armure 15 • 24 Points de vie • Résistance Mental 2 • Compétences : Société +7, Discrétion +7",
-      ability: "<strong>Cendre Silencieuse :</strong> contaminé indirectement par l'eau du manoir ; ses pleurs dorés servent d'indice aux joueurs avant de découvrir le rituel du culte."
-    }
-  ];
+  // =========================================================================
+  // 21 FACETTES : 3 PÔLES × 7 FACETTES (FR & EN)
+  // =========================================================================
+  const FACETS_BY_LANG = {
+    fr: [
+      // === 7 PÉCHÉS CAPITAUX ===
+      {
+        id: "colere", pole: "sin", poleLabel: "🔥 Péché", name: "Colère", title: "Thyméen de Fureur",
+        statName: "Athlétisme & dégâts de mêlée", statAttr: "Force",
+        mark: "Veines d'or incandescentes sur les avant-bras lorsqu'il les révèle, souffle chaud sous tension.",
+        passive: "Après avoir subi des dégâts d'un ennemi, ta prochaine frappe de mêlée avant la fin de ton prochain tour gagne <strong>+1 dégât de circonstance</strong> (<em>+2 au niv. 9</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Cri de Braise (1/heure) :</strong> tente de Démoraliser une créature à 30 pieds (9 m) avec <strong>+1 circonstance</strong> (ignore la barrière de langue).",
+        flaw: "Supporte mal une provocation ou une retraite tant que l'adversaire le nargue."
+      },
+      {
+        id: "orgueil", pole: "sin", poleLabel: "🔥 Péché", name: "Orgueil", title: "Thyméen de Couronne",
+        statName: "Intimidation & Volonté vs Peur", statAttr: "Charisme",
+        mark: "Port altier, iris aux éclats métalliques, reflet d'une fissure en diadème sur le front.",
+        passive: "Bonus de circonstance de <strong>+1 en Volonté</strong> contre les effets de <em>Contrainte</em> et de <em>Domination</em>.",
+        active: "<span class='pf-act'>[F]</span> <strong>Refus de l'Échec (1/jour) :</strong> relance un test raté de Diplomatie, Intimidation ou Représentation et garde le second résultat.",
+        flaw: "Déteste être humilié ou relégué au second plan ; cherche instinctivement à diriger."
+      },
+      {
+        id: "envie", pole: "sin", poleLabel: "🔥 Péché", name: "Envie", title: "Thyméen de Reflet",
+        statName: "Duperie & Perception (Magie/Talents)", statAttr: "Charisme",
+        mark: "Pupilles dorées qui suivent intensément les exploits d'autrui, fines lignes pâles aux tempes.",
+        passive: "Tu connais le tour de magie divin inné <strong>Détection de la magie</strong> (Charisme ou Sagesse).",
+        active: "<span class='pf-act'>[R]</span> <strong>Éclat Dérobé (1/jour) :</strong> lorsqu'une créature à 30 pieds reçoit un bonus de statut, tu gagnes <strong>+1 circonstance</strong> à ton prochain jet avant la fin de ton prochain tour.",
+        flaw: "Se compare sans cesse aux autres et convoite leurs dons ou leur gloire."
+      },
+      {
+        id: "avarice", pole: "sin", poleLabel: "🔥 Péché", name: "Avarice", title: "Thyméen du Trésor",
+        statName: "Vol (Thievery) & Société (Évaluation)", statAttr: "Dextérité",
+        mark: "Fissures couleur or mat aux phalanges, regard précis qui jauge la valeur de chaque objet.",
+        passive: "Bonus de circonstance de <strong>+1 en Vol et Société</strong> pour estimer un objet, négocier ou repérer une cachette ; tu réduis de 1 l'Encombrement de tes pièces et gemmes.",
+        active: "<span class='pf-act'>[R]</span> <strong>Main de Fer (1/jour) :</strong> lorsqu'un ennemi tente de te Désarmer, de te Voler ou de briser un objet que tu portes, tu gagnes <strong>+2 circonstance</strong> à ton DD/sauvegarde et peux faire un Pas gratuit.",
+        flaw: "Peine à partager un butin, une information précieuse ou un avantage acquis."
+      },
+      {
+        id: "gourmandise", pole: "sin", poleLabel: "🔥 Péché", name: "Gourmandise", title: "Thyméen de Brasier",
+        statName: "Vigueur & Survie (Absorption)", statAttr: "Constitution",
+        mark: "Lueur ambrée au creux de la gorge quand il canalise, appétit vif après chaque combat.",
+        passive: "Bonus de circonstance de <strong>+1 en Vigueur</strong> contre les poisons ingérés, maladies et effets <em>Nauséeux</em> ; les élixirs et potions de soin te rendent <strong>+2 PV</strong> (<em>+4 au niv. 9</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Dévorer l'Écho (1/jour) :</strong> lorsqu'une créature tombe à 0 PV à 15 pieds ou quand tu consommes un élixir/potion, tu gagnes des <strong>PV temporaires égaux à ton niveau + mod. Con</strong> (1 minute).",
+        flaw: "En veut toujours plus — énergie, sensations, victoire — au risque de dépasser ses limites."
+      },
+      {
+        id: "luxure", pole: "sin", poleLabel: "🔥 Péché", name: "Luxure & Désir", title: "Thyméen de Magnétisme",
+        statName: "Diplomatie & Représentation", statAttr: "Charisme",
+        mark: "Fissures de cuivre rose discrètes sur la clavicule, charme magnétique et regard captivant.",
+        passive: "Bonus de circonstance de <strong>+1 en Diplomatie</strong> pour <em>Faire bonne impression</em> et aux sauvegardes contre les effets <em>Fasciné</em>.",
+        active: "<span class='pf-act'>[1]</span> <strong>Attraction Solaire (1/jour) :</strong> une créature à 30 pieds tente un jet de Volonté (DD de classe/sort) : Échec = <strong>Fascinée</strong> par toi pendant 1 round (et <em>Prise par surprise</em> contre ton prochain allié si critique).",
+        flaw: "Cherche intensément l'admiration, la passion ou l'emprise émotionnelle sur autrui."
+      },
+      {
+        id: "paresse", pole: "sin", poleLabel: "🔥 Péché", name: "Paresse & Apathie", title: "Thyméen de Stase",
+        statName: "Volonté & Résistance aux altérations", statAttr: "Constitution",
+        mark: "Lueur dorée très lente et apaisée, gestes économes d'une précision surprenante.",
+        passive: "Bonus de circonstance de <strong>+1 aux sauvegardes</strong> contre les effets <em>Fatigué</em>, <em>Ralenti</em> et de sommeil ; tu réduis le temps nécessaire pour te reposer/refocaliser de manière sereine.",
+        active: "<span class='pf-act'>[1]</span> <strong>Poids du Silence (1/jour) :</strong> une cible à 30 pieds fait un jet de Vigueur ou Volonté (DD classe/sort) : Échec = <strong>−10 pieds Vitesse</strong> pendant 1 round (Échec critique = <strong>Ralenti 1</strong>).",
+        flaw: "Répugne à fournir un effort jugé inutile et retarde parfois une décision urgente."
+      },
+
+      // === 7 VERTUS / QUALITÉS ===
+      {
+        id: "compassion", pole: "virtue", poleLabel: "💎 Vertu", name: "Compassion", title: "Thyméen de Baume",
+        statName: "Médecine & Points de vie soignés", statAttr: "Sagesse",
+        mark: "Paumes tièdes parcourues de filaments d'ambre clair lorsqu'il soigne.",
+        passive: "Tu peux utiliser <strong>Médecine</strong> pour stabiliser un allié (<em>Premiers secours</em>) en <strong>1 action</strong> au lieu de 2.",
+        active: "<span class='pf-act'>[1]</span> <strong>Main d'Or (1/jour) :</strong> touche un allié vivant adjacent pour lui restaurer <strong>1d6 PV</strong> (<em>+1d6 aux niv. 5, 9, 13 et 17</em>).",
+        flaw: "Peine à abandonner un blessé ou à achever un ennemi qui implore pitié."
+      },
+      {
+        id: "courage", pole: "virtue", poleLabel: "💎 Vertu", name: "Courage", title: "Thyméen de Flamme",
+        statName: "Vigueur & sauvegardes vs Peur", statAttr: "Constitution",
+        mark: "Regard droit et lumineux, fissure verticale lumineuse au centre du sternum.",
+        passive: "Chaque fois que tu reçois l'état <strong>Effrayé</strong>, réduis sa valeur de <strong>1</strong> (minimum 0).",
+        active: "<span class='pf-act'>[1]</span> <strong>Flamme Partagée (1/jour) :</strong> encourage un allié à 30 pieds, qui gagne <strong>+1 de statut</strong> sur son prochain jet d'attaque ou de sauvegarde avant la fin de son prochain tour.",
+        flaw: "Se place parfois en première ligne avant même d'avoir évalué le danger réel."
+      },
+      {
+        id: "verite", pole: "virtue", poleLabel: "💎 Vertu", name: "Vérité & Lucidité", title: "Thyméen de Clarté",
+        statName: "Perception & Se souvenir", statAttr: "Intelligence",
+        mark: "Iris blanc-or cristallins, voix qui sonne étrangement juste lorsqu'il énonce un fait.",
+        passive: "Bonus de circonstance de <strong>+1 en Perception</strong> pour <em>Détecter un mensonge</em> et aux sauvegardes contre les <em>Illusions</em>.",
+        active: "Tu connais le tour de magie divin inné <strong>Illuminer</strong> ou <strong>Lire l'aura</strong> (au choix à la création).",
+        flaw: "Supporte mal les faux-semblants et hésite à mentir même lorsque la diplomatie l'exige."
+      },
+      {
+        id: "temperance", pole: "virtue", poleLabel: "💎 Vertu", name: "Tempérance", title: "Thyméen d'Équilibre",
+        statName: "Volonté & maîtrise du Noyau", statAttr: "Sagesse",
+        mark: "Fissures symétriques d'or pâle d'une régularité parfaite, respiration calme et profonde.",
+        passive: "Bonus de circonstance de <strong>+2 aux jets de Volonté contre les Pertes de contrôle</strong> (et +1 contre les effets <em>Émotion</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Souffle d'Apaisement (1/heure) :</strong> tente immédiatement un nouveau jet de sauvegarde contre un effet <em>Émotion</em> ou réduis <em>Effrayé</em> / <em>Stupéfié</em> de 1 (sur toi ou un allié adjacent).",
+        flaw: "Se méfie des passions extrêmes et peut paraître distant ou trop rigide."
+      },
+      {
+        id: "humilite", pole: "virtue", poleLabel: "💎 Vertu", name: "Humilité", title: "Thyméen de Voile",
+        statName: "Discrétion & Aide aux alliés", statAttr: "Dextérité",
+        mark: "Fissures douces et mates presque impossibles à remarquer à distance, présence effacée.",
+        passive: "Bonus de circonstance de <strong>+1 aux tests d'Aider (Aid)</strong> pour soutenir un allié, et <strong>+1 Discrétion</strong> pour passer inaperçu dans une foule.",
+        active: "<span class='pf-act'>[R]</span> <strong>Soutien Discret (1/jour) :</strong> lorsqu'un allié à 30 pieds rate un test de compétence de 1 ou 2 points, tu lui accordes un bonus de circonstance de <strong>+2</strong> rétroactif qui peut transformer son Échec en Succès.",
+        flaw: "Minimise ses propres mérites et laisse parfois d'autres récolter la gloire ou décider à sa place."
+      },
+      {
+        id: "justice", pole: "virtue", poleLabel: "💎 Vertu", name: "Justice & Droiture", title: "Thyméen de Balance",
+        statName: "Société & riposte contre agresseurs", statAttr: "Force",
+        mark: "Deux lignes d'or parallèles sur les poignets qui brillent face à une trahison ou une injustice.",
+        passive: "Bonus de circonstance de <strong>+1 aux jets d'attaque</strong> contre une créature qui a blessé un allié plus faible ou attaqué par surprise depuis la fin de ton dernier tour.",
+        active: "<span class='pf-act'>[1]</span> <strong>Sentence Claire (1/jour) :</strong> désigne un ennemi à 30 pieds qui vient de nuire à un allié : jusqu'à la fin de ton prochain tour, tes attaques contre lui ignorent <strong>5 points de résistance</strong> (<em>10 au niv. 11</em>).",
+        flaw: "Peut manquer de souplesse morale et refuser des compromis pragmatiques."
+      },
+      {
+        id: "patience", pole: "virtue", poleLabel: "💎 Vertu", name: "Patience & Persévérance", title: "Thyméen de Roc",
+        statName: "Vigueur & Endurance / Concentration", statAttr: "Constitution",
+        mark: "Fissures profondes aux teintes d'ambre ancien, posture inébranlable.",
+        passive: "Bonus de circonstance de <strong>+1 aux tests plats</strong> pour maintenir la concentration, récupérer de <em>Dying</em> ou arrêter des dégâts persistants.",
+        active: "<span class='pf-act'>[1]</span> <strong>Attente Calculée (1/heure) :</strong> si tu prépares une action (<em>Se tenir prêt / Ready</em>) ou retardes ton tour, ta prochaine attaque ou compétence déclenchée gagne <strong>+1 circonstance</strong>.",
+        flaw: "Hésite parfois trop longtemps avant d'agir lorsque l'urgence impose d'improviser."
+      },
+
+      // === 7 ÉMOTIONS BRUTES ===
+      {
+        id: "melancolie", pole: "emo", poleLabel: "🌊 Émotion", name: "Mélancolie", title: "Thyméen de Cendre",
+        statName: "Volonté & Occultisme", statAttr: "Sagesse",
+        mark: "Voix posée, fine poussière dorée qui tombe des cils dans les instants silencieux.",
+        passive: "Ta résistance d'Écho Solaire peut s'appliquer au <strong>Vide</strong> ou au <strong>Mental</strong> (au lieu de Feu/Esprit).",
+        active: "<span class='pf-act'>[2]</span> <strong>Soupir de Cendre (1/jour) :</strong> une cible à 30 pieds fait un jet de Volonté (DD classe/sort) : Échec = <strong>Ralenti 1</strong> pendant 1 round (ou apaise un allié <em>Effrayé</em> en réduisant l'état de 1).",
+        flaw: "Hanté par un sentiment diffus de perte qui semble provenir de l'ange déchu lui-même."
+      },
+      {
+        id: "exaltation", pole: "emo", poleLabel: "🌊 Émotion", name: "Exaltation & Joie", title: "Thyméen d'Étincelle",
+        statName: "Représentation & Acrobaties", statAttr: "Charisme",
+        mark: "Rire lumineux, minuscules étincelles dorées dans les cheveux lorsqu'il est ravi.",
+        passive: "Lorsque toi ou un allié à 30 pieds obtenez un <strong>Succès critique</strong>, ta Vitesse augmente de <strong>+5 pieds</strong> jusqu'à la fin de ton prochain tour.",
+        active: "Tu connais le tour de magie divin inné <strong>Assistance (Guidance)</strong>.",
+        flaw: "S'emballe vite et sous-estime parfois la gravité réelle d'une menace."
+      },
+      {
+        id: "angoisse", pole: "emo", poleLabel: "🌊 Émotion", name: "Angoisse & Vigilance", title: "Thyméen de Chute",
+        statName: "Réflexes & Initiative", statAttr: "Dextérité",
+        mark: "Pupilles vives et alertes, frissons dorés discrets à l'approche d'un danger.",
+        passive: "Tu ne peux pas être <em>Pris par surprise (Off-Guard)</em> par des ennemis simplement parce que tu n'as pas encore joué au 1er round.",
+        active: "<span class='pf-act'>[R]</span> <strong>Réflexe de Survie (1/jour) :</strong> lorsqu'un ennemi termine un déplacement à 10 pieds ou moins de toi, tu peux immédiatement faire un <strong>Pas (Step)</strong> gratuit.",
+        flaw: "Redoute sans cesse la trahison, l'embuscade ou un effondrement soudain."
+      },
+      {
+        id: "amour", pole: "emo", poleLabel: "🌊 Émotion", name: "Amour & Dévotion", title: "Thyméen de Lien",
+        statName: "Diplomatie & Protection d'allié", statAttr: "Charisme",
+        mark: "Lueur chaude au creux de la poitrine qui pulse plus fort près de ses proches.",
+        passive: "Bonus de circonstance de <strong>+1 aux sauvegardes contre la Peur et le Contrôle mental</strong> tant qu'au moins un allié conscient se trouve à 15 pieds.",
+        active: "<span class='pf-act'>[R]</span> <strong>Bouclier du Lien (1/jour) :</strong> lorsqu'un allié adjacent subit des dégâts, tu absorbes jusqu'à <strong>5 + ton niveau</strong> de ces dégâts à sa place (réduits par tes résistances).",
+        flaw: "Prêt à des sacrifices déraisonnables pour protéger les êtres auxquels il est attaché."
+      },
+      {
+        id: "emerveillement", pole: "emo", poleLabel: "🌊 Émotion", name: "Émerveillement", title: "Thyméen d'Aurore",
+        statName: "Arcanes / Nature & Se souvenir", statAttr: "Intelligence",
+        mark: "Reflets irisés changeants dans les fissures, curiosité insatiable devant l'inconnu.",
+        passive: "Bonus de circonstance de <strong>+1 en Arcanes, Nature et Occultisme</strong> pour <em>Identifier la magie</em> ou étudier un phénomène inconnu.",
+        active: "<span class='pf-act'>[1]</span> <strong>Éclair de Découverte (1/jour) :</strong> tente un test de <em>Se souvenir (Recall Knowledge)</em> gratuit ou relance un test raté ; sur Succès, tu gagnes <strong>+1 circonstance</strong> à ta prochaine action contre la cible.",
+        flaw: "Touche, explore ou questionne des reliques dangereuses par pure fascination."
+      },
+      {
+        id: "rancoeur", pole: "emo", poleLabel: "🌊 Émotion", name: "Rancœur", title: "Thyméen de Braise Froide",
+        statName: "Survie (Pister) & dégâts ciblés", statAttr: "Sagesse",
+        mark: "Fissures rouge sombre comme de la braise qui couve, mémoire implacable des affronts.",
+        passive: "Bonus de circonstance de <strong>+1 en Survie</strong> pour Pister et en Perception pour repérer une créature qui t'a déjà blessé ou trahi.",
+        active: "<span class='pf-act'>[1]</span> <strong>Serment de Cendre (1/jour) :</strong> marque un ennemi à 60 pieds qui t'a nui (ou a nui à un proche) : jusqu'à la fin du combat, tes attaques contre lui gagnent <strong>+1 dégât d'Esprit</strong> (<em>+2 au niv. 9, +3 au niv. 15</em>).",
+        flaw: "N'oublie jamais une offense et peine à pardonner même un ancien adversaire repenti."
+      },
+      {
+        id: "nostalgie", pole: "emo", poleLabel: "🌊 Émotion", name: "Nostalgie", title: "Thyméen d'Écho",
+        statName: "Occultisme & Société (Mémoire)", statAttr: "Intelligence",
+        mark: "Fissures sépia dorées semblables à du vieux parchemin éclairé par le soleil couchant.",
+        passive: "Bonus de circonstance de <strong>+1 en Société et Occultisme</strong> sur l'histoire, les lignées, les ruines et les objets anciens.",
+        active: "<span class='pf-act'>[1]</span> <strong>Mémoire du Passé (1/jour) :</strong> touche un lieu ou un objet pour percevoir la dernière émotion forte vécue ici dans les 24 dernières heures (ou accorde <strong>+1 statut</strong> à ton prochain jet de compétence déjà tenté dans la scène).",
+        flaw: "Idéalise ce qui a disparu et peine à tourner la page sur le passé."
+      }
+    ],
+    en: [
+      // === 7 DEADLY SINS ===
+      {
+        id: "colere", pole: "sin", poleLabel: "🔥 Sin", name: "Wrath", title: "Thymean of Fury",
+        statName: "Athletics & melee damage", statAttr: "Strength",
+        mark: "Incandescent golden veins along the forearms when revealed; scorching breath under pressure.",
+        passive: "After taking damage from an enemy, your next melee Strike before the end of your next turn gains a <strong>+1 circumstance bonus to damage</strong> (<em>+2 at Lv 9</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Ember Cry (1/hour):</strong> Attempt to Demoralize a creature within 30 feet with a <strong>+1 circumstance bonus</strong> (ignores language barriers).",
+        flaw: "Struggles to shrug off taunts or retreat while an enemy is mocking them."
+      },
+      {
+        id: "orgueil", pole: "sin", poleLabel: "🔥 Sin", name: "Pride", title: "Thymean of the Crown",
+        statName: "Intimidation & Will vs. Fear", statAttr: "Charisma",
+        mark: "Regal bearing, metallic-flecked irises, faint diadem-shaped fissure across the brow.",
+        passive: "<strong>+1 circumstance bonus to Will saves</strong> against <em>Compulsion</em> and <em>Domination</em> effects.",
+        active: "<span class='pf-act'>[F]</span> <strong>Refusal to Fail (1/day):</strong> Reroll a failed Diplomacy, Intimidation, or Performance check and take the second result.",
+        flaw: "Hates humiliation or being sidelined; instinctively seeks to take charge."
+      },
+      {
+        id: "envie", pole: "sin", poleLabel: "🔥 Sin", name: "Envy", title: "Thymean of Reflection",
+        statName: "Deception & Perception (Magic/Talents)", statAttr: "Charisma",
+        mark: "Golden pupils that track others' feats intently, pale hairline fissures at the temples.",
+        passive: "You can cast <strong>Detect Magic</strong> as an innate divine cantrip (Charisma or Wisdom).",
+        active: "<span class='pf-act'>[R]</span> <strong>Stolen Gleam (1/day):</strong> When a creature within 30 feet gains a status bonus, you gain a <strong>+1 circumstance bonus</strong> to your next check before the end of your next turn.",
+        flaw: "Constantly compares themselves to others and covets their talents or acclaim."
+      },
+      {
+        id: "avarice", pole: "sin", poleLabel: "🔥 Sin", name: "Greed", title: "Thymean of the Hoard",
+        statName: "Thievery & Society (Appraisal)", statAttr: "Dexterity",
+        mark: "Matte-gold fissures along the knuckles, sharp gaze measuring the worth of every item.",
+        passive: "<strong>+1 circumstance bonus to Thievery and Society</strong> to appraise items, haggle, or spot stashes; reduce the Bulk of your coins and gems by 1.",
+        active: "<span class='pf-act'>[R]</span> <strong>Iron Grasp (1/day):</strong> When an enemy attempts to Disarm you, Steal from you, or damage an item you carry, gain <strong>+2 circumstance</strong> to your DC/save and you may Step for free.",
+        flaw: "Struggles to share loot, valuable secrets, or hard-won leverage."
+      },
+      {
+        id: "gourmandise", pole: "sin", poleLabel: "🔥 Sin", name: "Gluttony", title: "Thymean of the Furnace",
+        statName: "Fortitude & Survival (Absorption)", statAttr: "Constitution",
+        mark: "Amber glow at the hollow of the throat when channeling; fierce appetite after battle.",
+        passive: "<strong>+1 circumstance bonus to Fortitude</strong> against ingested poisons, diseases, and <em>Sickened</em> effects; healing potions and elixirs restore <strong>+2 HP</strong> (<em>+4 at Lv 9</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Devour Echo (1/day):</strong> When a creature drops to 0 HP within 15 feet or you drink an elixir/potion, gain <strong>temporary HP equal to your level + Con modifier</strong> (1 minute).",
+        flaw: "Always craves more—energy, sensation, victory—risking overextension."
+      },
+      {
+        id: "luxure", pole: "sin", poleLabel: "🔥 Sin", name: "Lust & Desire", title: "Thymean of Magnetism",
+        statName: "Diplomacy & Performance", statAttr: "Charisma",
+        mark: "Subtle rose-copper fissures along the collarbone, magnetic poise and captivating gaze.",
+        passive: "<strong>+1 circumstance bonus to Diplomacy</strong> to <em>Make an Impression</em> and to saves against <em>Fascinated</em> effects.",
+        active: "<span class='pf-act'>[1]</span> <strong>Solar Pull (1/day):</strong> A creature within 30 feet attempts a Will save (class/spell DC): Failure = <strong>Fascinated</strong> by you for 1 round (and <em>Off-Guard</em> to your next ally on a Critical Failure).",
+        flaw: "Intensely seeks adoration, passion, or emotional sway over others."
+      },
+      {
+        id: "paresse", pole: "sin", poleLabel: "🔥 Sin", name: "Sloth & Apathy", title: "Thymean of Stasis",
+        statName: "Will & Resistance to Slowing", statAttr: "Constitution",
+        mark: "Slow, serene golden shimmer; remarkably economical, unhurried movements.",
+        passive: "<strong>+1 circumstance bonus to saving throws</strong> against <em>Fatigued</em>, <em>Slowed</em>, and sleep effects; always rests and Refocuses with calm efficiency.",
+        active: "<span class='pf-act'>[1]</span> <strong>Weight of Silence (1/day):</strong> A target within 30 feet attempts a Fortitude or Will save (class/spell DC): Failure = <strong>−10-foot Speed penalty</strong> for 1 round (Critical Failure = <strong>Slowed 1</strong>).",
+        flaw: "Resists effort deemed pointless and sometimes delays urgent action."
+      },
+
+      // === 7 VIRTUES ===
+      {
+        id: "compassion", pole: "virtue", poleLabel: "💎 Virtue", name: "Compassion", title: "Thymean of Balm",
+        statName: "Medicine & Hit Points healed", statAttr: "Wisdom",
+        mark: "Warm palms laced with pale amber filaments whenever tending to wounds.",
+        passive: "You can use <strong>Medicine</strong> to stabilize an ally (<em>Administer First Aid</em>) as <strong>1 action</strong> instead of 2.",
+        active: "<span class='pf-act'>[1]</span> <strong>Golden Hand (1/day):</strong> Touch an adjacent living ally to restore <strong>1d6 HP</strong> (<em>+1d6 at Lv 5, 9, 13, and 17</em>).",
+        flaw: "Finds it painful to leave the wounded behind or strike down a begging foe."
+      },
+      {
+        id: "courage", pole: "virtue", poleLabel: "💎 Virtue", name: "Courage", title: "Thymean of Flame",
+        statName: "Fortitude & saves vs. Fear", statAttr: "Constitution",
+        mark: "Steady, luminous gaze; vertical golden fissure glowing over the sternum.",
+        passive: "Whenever you gain the <strong>Frightened</strong> condition, reduce its value by <strong>1</strong> (minimum 0).",
+        active: "<span class='pf-act'>[1]</span> <strong>Shared Flame (1/day):</strong> Bolster an ally within 30 feet; they gain a <strong>+1 status bonus</strong> to their next attack roll or save before the end of their next turn.",
+        flaw: "Steps into the front line before fully assessing the odds."
+      },
+      {
+        id: "verite", pole: "virtue", poleLabel: "💎 Virtue", name: "Truth & Lucidity", title: "Thymean of Clarity",
+        statName: "Perception & Recall Knowledge", statAttr: "Intelligence",
+        mark: "Crystalline white-gold irises; a voice that rings unmistakably true when stating facts.",
+        passive: "<strong>+1 circumstance bonus to Perception</strong> to <em>Sense Motive</em> and to saves against <em>Illusions</em>.",
+        active: "You can cast either <strong>Light</strong> or <strong>Read Aura</strong> as an innate divine cantrip (chosen at creation).",
+        flaw: "Dislikes polite pretense and hesitates to lie even when diplomacy calls for it."
+      },
+      {
+        id: "temperance", pole: "virtue", poleLabel: "💎 Virtue", name: "Temperance", title: "Thymean of Balance",
+        statName: "Will & Core Self-Control", statAttr: "Wisdom",
+        mark: "Perfectly symmetrical pale-gold fissures, calm and measured breathing.",
+        passive: "<strong>+2 circumstance bonus to Will saves against Loss of Control</strong> (and +1 against <em>Emotion</em> effects).",
+        active: "<span class='pf-act'>[1]</span> <strong>Calming Breath (1/hour):</strong> Immediately attempt a new save against an <em>Emotion</em> effect or reduce <em>Frightened</em> / <em>Stupefied</em> by 1 (on yourself or an adjacent ally).",
+        flaw: "Distrusts extreme passions and can come across as aloof or overly strict."
+      },
+      {
+        id: "humilite", pole: "virtue", poleLabel: "💎 Virtue", name: "Humility", title: "Thymean of the Veil",
+        statName: "Stealth & Aiding Allies", statAttr: "Dexterity",
+        mark: "Soft matte fissures nearly imperceptible at a distance; understated presence.",
+        passive: "<strong>+1 circumstance bonus to Aid checks</strong> supporting an ally, and <strong>+1 Stealth</strong> to blend into crowds.",
+        active: "<span class='pf-act'>[R]</span> <strong>Quiet Support (1/day):</strong> When an ally within 30 feet fails a skill check by 1 or 2, grant a retroactive <strong>+2 circumstance bonus</strong> that can turn Failure into Success.",
+        flaw: "Downplays their own achievements and sometimes yields credit or leadership too readily."
+      },
+      {
+        id: "justice", pole: "virtue", poleLabel: "💎 Virtue", name: "Justice & Righteousness", title: "Thymean of the Scales",
+        statName: "Society & Retribution vs. Aggressors", statAttr: "Strength",
+        mark: "Twin parallel golden lines on the wrists that flare in the face of betrayal or cruelty.",
+        passive: "<strong>+1 circumstance bonus to attack rolls</strong> against a creature that harmed a weaker ally or struck from ambush since the end of your last turn.",
+        active: "<span class='pf-act'>[1]</span> <strong>Clear Verdict (1/day):</strong> Mark an enemy within 30 feet who just harmed an ally: until the end of your next turn, your attacks against them ignore <strong>5 points of resistance</strong> (<em>10 at Lv 11</em>).",
+        flaw: "Can be morally inflexible and reject pragmatic compromises."
+      },
+      {
+        id: "patience", pole: "virtue", poleLabel: "💎 Virtue", name: "Patience & Perseverance", title: "Thymean of Stone",
+        statName: "Fortitude & Endurance / Focus", statAttr: "Constitution",
+        mark: "Deep ancient-amber fissures, unshakeable stance.",
+        passive: "<strong>+1 circumstance bonus to flat checks</strong> to maintain concentration, recover from <em>Dying</em>, or end persistent damage.",
+        active: "<span class='pf-act'>[1]</span> <strong>Measured Wait (1/hour):</strong> When you <em>Ready</em> an action or Delay your turn, your next triggered attack or skill check gains a <strong>+1 circumstance bonus</strong>.",
+        flaw: "Sometimes waits too long to strike when a crisis demands improvisation."
+      },
+
+      // === 7 RAW EMOTIONS ===
+      {
+        id: "melancolie", pole: "emo", poleLabel: "🌊 Emotion", name: "Melancholy", title: "Thymean of Ash",
+        statName: "Will & Occultism", statAttr: "Wisdom",
+        mark: "Measured voice, fine golden dust drifting from lashes in quiet moments.",
+        passive: "Your Solar Echo resistance can apply to <strong>Void</strong> or <strong>Mental</strong> damage (instead of Fire/Spirit).",
+        active: "<span class='pf-act'>[2]</span> <strong>Sigh of Ash (1/day):</strong> A target within 30 feet attempts a Will save (class/spell DC): Failure = <strong>Slowed 1</strong> for 1 round (or soothe a <em>Frightened</em> ally, reducing Frightened by 1).",
+        flaw: "Haunted by a lingering sense of grief that seems echoed from the fallen angel itself."
+      },
+      {
+        id: "exaltation", pole: "emo", poleLabel: "🌊 Emotion", name: "Exaltation & Joy", title: "Thymean of Spark",
+        statName: "Performance & Acrobatics", statAttr: "Charisma",
+        mark: "Radiant laughter, tiny golden sparks dancing in their hair when delighted.",
+        passive: "When you or an ally within 30 feet rolls a <strong>Critical Success</strong>, your Speed increases by <strong>+5 feet</strong> until the end of your next turn.",
+        active: "You can cast <strong>Guidance</strong> as an innate divine cantrip.",
+        flaw: "Gets swept up quickly and sometimes underestimates a serious threat."
+      },
+      {
+        id: "angoisse", pole: "emo", poleLabel: "🌊 Emotion", name: "Anguish & Vigilance", title: "Thymean of the Fall",
+        statName: "Reflex & Initiative", statAttr: "Dexterity",
+        mark: "Alert darting pupils, subtle golden shivers whenever danger approaches.",
+        passive: "You cannot be <em>Off-Guard</em> to enemies simply because you have not acted yet in round 1.",
+        active: "<span class='pf-act'>[R]</span> <strong>Survival Reflex (1/day):</strong> When an enemy ends a movement within 10 feet of you, immediately take a free <strong>Step</strong>.",
+        flaw: "Constantly anticipates betrayal, ambush, or sudden collapse."
+      },
+      {
+        id: "amour", pole: "emo", poleLabel: "🌊 Emotion", name: "Love & Devotion", title: "Thymean of the Bond",
+        statName: "Diplomacy & Protecting Allies", statAttr: "Charisma",
+        mark: "Warm glow over the chest that pulses brighter near loved ones.",
+        passive: "<strong>+1 circumstance bonus to saves vs. Fear and Mental control</strong> while at least one conscious ally is within 15 feet.",
+        active: "<span class='pf-act'>[R]</span> <strong>Shield of the Bond (1/day):</strong> When an adjacent ally takes damage, absorb up to <strong>5 + your level</strong> of that damage in their place (reduced by your resistances).",
+        flaw: "Willing to make reckless sacrifices to shield those they cherish."
+      },
+      {
+        id: "emerveillement", pole: "emo", poleLabel: "🌊 Emotion", name: "Wonder & Curiosity", title: "Thymean of Dawn",
+        statName: "Arcana / Nature & Recall Knowledge", statAttr: "Intelligence",
+        mark: "Iridescent shifting glints inside the fissures, insatiable wonder before the unknown.",
+        passive: "<strong>+1 circumstance bonus to Arcana, Nature, and Occultism</strong> to <em>Identify Magic</em> or study unknown phenomena.",
+        active: "<span class='pf-act'>[1]</span> <strong>Flash of Discovery (1/day):</strong> Attempt a free <em>Recall Knowledge</em> check or reroll a failed one; on a Success, gain <strong>+1 circumstance</strong> to your next action against that target.",
+        flaw: "Touches, probes, or questions dangerous relics out of sheer fascination."
+      },
+      {
+        id: "rancoeur", pole: "emo", poleLabel: "🌊 Emotion", name: "Spite & Grudge", title: "Thymean of Cold Embers",
+        statName: "Survival (Track) & Targeted Damage", statAttr: "Wisdom",
+        mark: "Deep crimson-ember fissures that smolder darkly; unforgiving memory of slights.",
+        passive: "<strong>+1 circumstance bonus to Survival</strong> to Track and to Perception to spot a creature that previously wounded or betrayed you.",
+        active: "<span class='pf-act'>[1]</span> <strong>Ash Oath (1/day):</strong> Mark an enemy within 60 feet who wronged you or an ally: until combat ends, your attacks against them deal <strong>+1 Spirit damage</strong> (<em>+2 at Lv 9, +3 at Lv 15</em>).",
+        flaw: "Never forgets an offense and struggles to forgive even a repentant foe."
+      },
+      {
+        id: "nostalgie", pole: "emo", poleLabel: "🌊 Emotion", name: "Nostalgia & Longing", title: "Thymean of Echoes",
+        statName: "Occultism & Society (Memory)", statAttr: "Intelligence",
+        mark: "Warm sepia-gold fissures reminiscent of old parchment lit by sunset.",
+        passive: "<strong>+1 circumstance bonus to Society and Occultism</strong> regarding history, lineages, ruins, and ancient artifacts.",
+        active: "<span class='pf-act'>[1]</span> <strong>Echo of the Past (1/day):</strong> Touch a place or object to sense the strongest emotion felt there in the last 24 hours (or gain <strong>+1 status</strong> to your next skill check repeating an action from this scene).",
+        flaw: "Idealizes what was lost and struggles to let go of the past."
+      }
+    ]
+  };
+
+  // =========================================================================
+  // LES DÉCHUS (TEMPLATE PROGRESSIF SELON LE STADE RATÉ + BESTIAIRE)
+  // =========================================================================
+  const FALLEN_TIERS_BY_LANG = {
+    fr: [
+      {
+        id: "f1", stage: "Échec Étincelle → Noyau", lvlRange: "Niv. 2 à 5", segs: 1,
+        awareness: "Conscience quasi nulle (Bestial / Frénétique)",
+        body: "Fissures béantes en permanence, membres tordus ou calcinés, voix réduite à un grondement ou des sanglots brûlants.",
+        stats: "+15 PV • +2 dégâts Feu/Esprit • −2 CA • −3 Volonté • Aura chaotique 10 pieds (DD Volonté facile ou Effrayé 1 / émotion brute).",
+        tactics: "Attaque aveuglément tout ce qui déclenche son émotion ; incapable de négocier. Les chasseurs de la société secrète l'abattent vite."
+      },
+      {
+        id: "f2", stage: "Échec Noyau → Infusion", lvlRange: "Niv. 7 à 11", segs: 2,
+        awareness: "Conscience fragmentée (Idée fixe obsessionnelle)",
+        body: "Mutations asymétriques marquées (un bras démesuré de braise, yeux multiples luisants, peau fendue qui s'effrite en cendre).",
+        stats: "+30 PV • +1 attaque / +4 dégâts • −1 CA • Faiblesse 5 à l'émotion opposée • Perte de contrôle permanente (pic de puissance actif).",
+        tactics: "Parle par bribes répétitives ; traque obsessionnellement une proie ou un objet lié à sa Facette. Utilise son environnement avec une ruse animale."
+      },
+      {
+        id: "f3", stage: "Échec Infusion → Incarnation", lvlRange: "Niv. 13 à 17", segs: 3,
+        awareness: "Conscience lucide mais déformée (Stratège tragique)",
+        body: "Corps largement remodelé et chaotique, fissures incandescentes impossibles à éteindre, gravité ou température altérée autour de lui.",
+        stats: "+45 PV • +2 attaque / +6 dégâts • Résistance Feu/Esprit 10 • Aura de faille 20 pieds • Faiblesse 10 à l'émotion opposée.",
+        tactics: "Se souvient parfaitement de qui il était et hait la société secrète qui le pourchasse. Peut parler, marchander ou tendre des pièges complexes."
+      },
+      {
+        id: "f4", stage: "Échec Incarnation → Manifestation", lvlRange: "Niv. 19 à 23", segs: 4,
+        awareness: "Pleine conscience de soi (Boss mythique corrompu)",
+        body: "Esprit presque intact prisonnier d'une Manifestation monstrueuse et instable (halo brisé en lames, ailes d'incendie noir, sceptre dévorant).",
+        stats: "+70 PV • +2 attaque / +8 dégâts • Aura cataclysmique 30 pieds • Manifestation instable (puissance accrue mais s'inflige 2d6 dégâts/round).",
+        tactics: "Antagoniste majeur de fin de campagne : lucide, éloquent, tragique, convaincu que sa forme brisée est la vraie destinée des Thyméens."
+      }
+    ],
+    en: [
+      {
+        id: "f1", stage: "Failed Spark → Core", lvlRange: "Lv 2 to 5", segs: 1,
+        awareness: "Near-zero self-awareness (Feral / Frenzied)",
+        body: "Permanently gaping fissures, twisted or charred limbs, voice reduced to snarls or scorching sobs.",
+        stats: "+15 HP • +2 Fire/Spirit damage • −2 AC • −3 Will • Chaotic Aura 10 ft (easy Will DC or Frightened 1 / raw emotion).",
+        tactics: "Lashes out blindly at anything triggering their emotion; cannot negotiate. Secret-society hunters put them down swiftly."
+      },
+      {
+        id: "f2", stage: "Failed Core → Infusion", lvlRange: "Lv 7 to 11", segs: 2,
+        awareness: "Fragmented awareness (Obsessive fixation)",
+        body: "Pronounced asymmetrical mutations (oversized ember arm, luminous fractured eyes, cracked skin flaking into ash).",
+        stats: "+30 HP • +1 attack / +4 damage • −1 AC • Weakness 5 to opposing emotion • Permanent Loss of Control (surge always active).",
+        tactics: "Speaks in repetitive fragments; obsessively hunts a target or object tied to their Facet. Uses terrain with feral cunning."
+      },
+      {
+        id: "f3", stage: "Failed Infusion → Incarnation", lvlRange: "Lv 13 to 17", segs: 3,
+        awareness: "Lucid yet warped awareness (Tragic strategist)",
+        body: "Heavily reshaped chaotic frame, blazing fissures impossible to dim, ambient heat or gravity subtly warped around them.",
+        stats: "+45 HP • +2 attack / +6 damage • Resistance Fire/Spirit 10 • Fracture Aura 20 ft • Weakness 10 to opposing emotion.",
+        tactics: "Clearly remembers who they were and despises the secret society hunting them. Capable of speech, bargains, and intricate ambushes."
+      },
+      {
+        id: "f4", stage: "Failed Incarnation → Manifestation", lvlRange: "Lv 19 to 23", segs: 4,
+        awareness: "Full self-awareness (Corrupted mythic boss)",
+        body: "Nearly intact mind trapped inside a monstrous unstable Manifestation (shattered blade-halo, black-fire wings, devouring scepter).",
+        stats: "+70 HP • +2 attack / +8 damage • Cataclysmic Aura 30 ft • Unstable Manifestation (heightened output, takes 2d6 self-damage/round).",
+        tactics: "Campaign-climax antagonist: lucid, articulate, tragic, convinced their broken ascension is the true destiny of all Thymeans."
+      }
+    ]
+  };
+
+  const NPCS_BY_LANG = {
+    fr: [
+      {
+        name: "Domestique Thyméen de Mélancolie (Étincelle / Naissant)", lvl: "PNJ Niveau 2", cls: "emo",
+        stats: "CA 15 • 24 PV • Résistance Mental 2 • Compétences : Société +7, Discrétion +7",
+        ability: "<strong>Étincelle silencieuse (Solitaire) :</strong> contaminé indirectement par l'eau du domaine dans <em>Le Noble Disparu</em> ; ignore l'existence de la société secrète. Ses fissures ne luisent qu'en pleurant."
+      },
+      {
+        name: "Zélote Déchu de la Colère (Échec Noyau)", lvl: "Créature 4 • Déchu", cls: "fallen",
+        stats: "CA 19 (21 sans déchéance) • 68 PV • Rés. Feu 4 • Faiblesse Compassion 5 • Griffe de braise +13 (2d6+6 + 1d4 Feu)",
+        ability: "<strong>Fissures Béantes (Conscience quasi nulle) :</strong> aura 10 pieds (Volonté DD 18 ou Effrayé 1). Sous 50 % PV, frappe deux fois avec +2 dégâts mais subit −1 CA."
+      },
+      {
+        name: "Traqueur du Voile — Chasseur de Déchus (Infusion)", lvl: "PNJ Niveau 10 • Société Secrète", cls: "virtue",
+        stats: "CA 29 • 165 PV • Vitesse 35 pieds (Jambes infusées) • Lame solaire +22 (2d8+10 + 1d4 Esprit) • Discrétion +21",
+        ability: "<strong>Protocole de Confinement (Tempérance) :</strong> maîtrise parfaite de ses fissures ; porte des menottes d'étouffement et une aura d'apaisement pour capturer ou éliminer les Déchus avant que les mortels ne les voient."
+      },
+      {
+        name: "Archonte Brisé de l'Orgueil (Échec Incarnation)", lvl: "Boss Créature 16 • Déchu Lucide", cls: "fallen",
+        stats: "CA 37 • 315 PV • Rés. Feu/Esprit 12 • Faiblesse Humilité 10 • Couronne fracturée +32 (3d10+16 + 2d6 Esprit)",
+        ability: "<strong>Souverain Déchu (Lucide) :</strong> ancien haut dignitaire de la société secrète ayant raté son Incarnation. Fissures brûlantes permanentes, Aura de faille 20 pieds (DD 35 Volonté) ; négocie avec éloquence avant d'écraser quiconque le regarde en pitié."
+      }
+    ],
+    en: [
+      {
+        name: "Thymean Servant of Melancholy (Spark / Nascent)", lvl: "NPC Level 2", cls: "emo",
+        stats: "AC 15 • 24 HP • Resistance Mental 2 • Skills: Society +7, Stealth +7",
+        ability: "<strong>Silent Spark (Solitary):</strong> Indirectly tainted by the manor's water in <em>The Missing Noble</em>; unaware of the secret society. Their fissures only shimmer when weeping."
+      },
+      {
+        name: "Fallen Zealot of Wrath (Failed Core)", lvl: "Creature 4 • Fallen", cls: "fallen",
+        stats: "AC 19 (21 unfallen) • 68 HP • Res. Fire 4 • Weakness Compassion 5 • Ember Claw +13 (2d6+6 + 1d4 Fire)",
+        ability: "<strong>Gaping Fissures (Near-zero awareness):</strong> 10-ft aura (DC 18 Will or Frightened 1). Below 50% HP, lashes out with +2 damage at −1 AC."
+      },
+      {
+        name: "Veil Stalker — Fallen Hunter (Infusion)", lvl: "NPC Level 10 • Secret Society", cls: "virtue",
+        stats: "AC 29 • 165 HP • Speed 35 ft (Infused Legs) • Solar Blade +22 (2d8+10 + 1d4 Spirit) • Stealth +21",
+        ability: "<strong>Containment Protocol (Temperance):</strong> Seamless fissure control; carries dampening shackles and a calming aura to capture or eliminate Fallen before mortals witness them."
+      },
+      {
+        name: "Shattered Archon of Pride (Failed Incarnation)", lvl: "Boss Creature 16 • Lucid Fallen", cls: "fallen",
+        stats: "AC 37 • 315 HP • Res. Fire/Spirit 12 • Weakness Humility 10 • Fractured Crown +32 (3d10+16 + 2d6 Spirit)",
+        ability: "<strong>Fallen Sovereign (Lucid):</strong> Former high dignitary of the secret society whose Incarnation shattered. Permanent blazing fissures, 20-ft Fracture Aura (DC 35 Will); speaks with icy eloquence before crushing anyone who pities them."
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 14 DONS D'ASCENDANCE ALIGNÉS SUR LES 5 STADES (Niv. 1, 5, 9, 13, 17, 20)
+  // =========================================================================
+  const FEATS_BY_LANG = {
+    fr: [
+      { lvl: 1, stage: "Noyau Naissant", name: "Fierté des Fissures", act: "[1]", desc: "Tu révèles volontairement tes fissures dans un éclat maîtrisé : bonus de circonstance de +1 à ton prochain test d'Intimidation ou de Diplomatie face à un autre Thyméen (ou pour signaler ton rang), et tu reconnais instinctivement tout Thyméen à 30 pieds." },
+      { lvl: 1, stage: "Noyau Naissant", name: "Étincelle de la Chute", act: "Passif", desc: "Tu gagnes un tour de magie divin inné lié à ta Facette au choix parmi : Ignition, Hébétement (Daze), Bouclier (Shield), Assistance (Guidance) ou Illuminer." },
+      { lvl: 1, stage: "Noyau Naissant", name: "Cœur Fissuré", act: "Passif", desc: "Ton noyau naissant fortifie ton esprit : +1 circonstance aux sauvegardes contre les effets ayant le trait Émotion (Emotion) et +1 contre les Pertes de contrôle." },
+      { lvl: 5, stage: "Stade 2 — Noyau", name: "Noyau Stabilisé", act: "Passif", desc: "Tu réduis de 2 le DD de tes tests de Volonté contre les Pertes de contrôle. De plus, lorsque tu réussis un jet pour résister à une perte de contrôle, tu peux choisir d'obtenir quand même le pic de puissance pendant 1 round sans subir la contrepartie de −1 CA !" },
+      { lvl: 5, stage: "Stade 2 — Noyau", name: "Résonance Contagieuse", act: "[1]", desc: "1/jour (Émanation 15 pieds, 1 round) : révèle brièvement tes fissures pour projeter ta Facette. Choisis : alliés gagnent +1 statut sur leur prochain jet lié à ta Facette, OU ennemis font un jet de Volonté (DD classe) contre −1 statut pendant 1 round." },
+      { lvl: 5, stage: "Stade 2 — Noyau", name: "Sang d'Or Tenace", act: "Passif", desc: "Ta résistance d'Écho Solaire passe à moitié du niveau + 2 (min. 4), et ton test plat pour éteindre des dégâts de feu persistants est DD 10 au lieu de DD 15." },
+      { lvl: 9, stage: "Stade 3 — Infusion", name: "Surcharge d'Infusion", act: "[1]", desc: "1/heure (1 minute) : concentre ton noyau dans ta Partie du corps infusée. Double le bonus numérique de ton Infusion (ex : +2d4 dégâts pour Bras, +10 pieds Vitesse pour Jambes, +2 Perception pour Yeux). Requiert un test de Volonté (DD 14) à la fin pour éviter une brève ouverture des fissures." },
+      { lvl: 9, stage: "Stade 3 — Infusion", name: "Double Éclat", act: "Passif", desc: "Ton noyau résonne avec une seconde nuance : choisis une 2e Facette (dans le même Pôle ou un autre) et gagne son pouvoir passif." },
+      { lvl: 9, stage: "Stade 3 — Infusion", name: "Chasseur de Déchus", act: "Passif", desc: "Entraînement de la société secrète : +2 circonstance pour Se souvenir sur les Déchus et Fiélons, +1 circonstance aux attaques contre un Déchu, et +2 aux jets pour Échapper à une empoignade." },
+      { lvl: 13, stage: "Stade 3 — Infusion", name: "Double Infusion", act: "Passif", desc: "Ton noyau est assez vaste pour alimenter une seconde zone : choisis une 2e Partie du corps infusée parmi les 5 options de Stade 3 !" },
+      { lvl: 13, stage: "Stade 3 — Infusion", name: "Couronne d'Or Brisée", act: "Passif", desc: "Tu peux utiliser le pouvoir actif 1/jour de ta Facette une fois par heure (1/heure) au lieu d'une fois par jour." },
+      { lvl: 17, stage: "Stade 4 — Incarnation", name: "Incarnation Souveraine", act: "[2]", desc: "1/jour (1 minute) : tout ton corps rayonne d'une grâce maîtrisée. Tu gagnes Vol 30 pieds, Résistance 10 au Feu/Esprit, et tu deviens totalement immunisé aux Pertes de contrôle pendant la durée." },
+      { lvl: 17, stage: "Stade 4 — Incarnation", name: "Apaisement du Maître", act: "[2]", desc: "1/heure : touche un Thyméen en perte de contrôle (ou un Déchu d'Infusion ou supérieur) pour l'ancrer. Annule immédiatement une perte de contrôle, ou impose un jet de Volonté (DD classe) à un Déchu pour le rendre Étourdi 1 et réduire son aura d'un cran pendant 1 minute." },
+      { lvl: 20, stage: "Stade 5 — Manifestation", name: "Éveil de la Manifestation", act: "[2]", desc: "Parachève ton ascension au Stade 5 : tu forges définitivement ton Organe ou Objet de Manifestation (Halo, Ailes, Sceptre, Livre ou Manteau), gagnes le bonus mythique +4 de ta Facette, et peux le déployer ou le masquer en action libre [F]." }
+    ],
+    en: [
+      { lvl: 1, stage: "Nascent Core", name: "Pride of the Fissures", act: "[1]", desc: "Deliberately flash your fissures in a controlled gleam: +1 circumstance bonus to your next Intimidation or Diplomacy check against another Thymean (or to display rank), and you instinctively recognize any Thymean within 30 feet." },
+      { lvl: 1, stage: "Nascent Core", name: "Spark of the Fall", act: "Passive", desc: "Gain an innate divine cantrip tied to your Facet chosen from: Ignition, Daze, Shield, Guidance, or Light." },
+      { lvl: 1, stage: "Nascent Core", name: "Cracked Heart", act: "Passive", desc: "Your nascent core steadies your mind: +1 circumstance bonus to saves against Emotion effects and +1 against Loss of Control." },
+      { lvl: 5, stage: "Stage 2 — Core", name: "Stabilized Core", act: "Passive", desc: "Reduce the DC of your Loss of Control Will saves by 2. Whenever you succeed on a save to resist Loss of Control, you may still claim the power surge for 1 round without taking the −1 AC drawback!" },
+      { lvl: 5, stage: "Stage 2 — Core", name: "Contagious Resonance", act: "[1]", desc: "1/day (15-ft Emanation, 1 round): Briefly reveal your fissures to project your Facet. Choose one: allies gain +1 status to their next Facet-linked check, OR enemies attempt a Will save (class DC) or take −1 status for 1 round." },
+      { lvl: 5, stage: "Stage 2 — Core", name: "Tenacious Golden Blood", act: "Passive", desc: "Your Solar Echo resistance increases to half your level + 2 (min 4), and your flat check to end persistent fire damage is DC 10 instead of DC 15." },
+      { lvl: 9, stage: "Stage 3 — Infusion", name: "Infusion Overdrive", act: "[1]", desc: "1/hour (1 minute): Surge Core energy into your Infused Body Part. Double your Infusion's numeric bonus (e.g., +2d4 Arms damage, +10 ft Legs Speed, +2 Eyes Perception). Attempt a DC 14 Will save when it ends or your fissures flare briefly." },
+      { lvl: 9, stage: "Stage 3 — Infusion", name: "Dual Shard", act: "Passive", desc: "Your Core resonates with a second hue: choose a 2nd Facet (from the same Pole or another) and gain its passive power." },
+      { lvl: 9, stage: "Stage 3 — Infusion", name: "Fallen Hunter", act: "Passive", desc: "Secret-society training: +2 circumstance to Recall Knowledge on Fallen and Fiends, +1 circumstance to attacks against a Fallen, and +2 to Escape checks." },
+      { lvl: 13, stage: "Stage 3 — Infusion", name: "Dual Infusion", act: "Passive", desc: "Your Core grows broad enough to empower a second region: choose a 2nd Infused Body Part from the 5 Stage 3 options!" },
+      { lvl: 13, stage: "Stage 3 — Infusion", name: "Shattered Crown of Gold", act: "Passive", desc: "You can use your Facet's 1/day active power once per hour (1/hour) instead of once per day." },
+      { lvl: 17, stage: "Stage 4 — Incarnation", name: "Sovereign Incarnation", act: "[2]", desc: "1/day (1 minute): Your entire frame radiates disciplined grace. Gain Fly 30 feet, Resistance 10 to Fire/Spirit, and complete immunity to Loss of Control for the duration." },
+      { lvl: 17, stage: "Stage 4 — Incarnation", name: "Master's Quelling", act: "[2]", desc: "1/hour: Touch a Thymean losing control (or a Stage 3+ Fallen) to anchor them. Instantly ends a Loss of Control, or forces a Fallen to attempt a Will save (class DC) or become Stunned 1 with dampened aura for 1 minute." },
+      { lvl: 20, stage: "Stage 5 — Manifestation", name: "Awakening of Manifestation", act: "[2]", desc: "Complete your Stage 5 ascension: permanently forge your Manifestation Organ or Object (Halo, Wings, Scepter, Grimoire, or Mantle), gain your Facet's +4 mythic bonus, and unfurl or conceal it as a free action [F]." }
+    ]
+  };
 
   let activePole = "all";
+  let facetSearch = "";
   let activeFeatLvl = "all";
   let showSecret = false;
-  let genAnc = "Humain (le plus courant)";
+
+  // Generator state
+  let genMode = "pc";       // pc | npc | fallen
+  let genAncId = "human";
+  let genStageId = "naissant";
   let genLvl = 3;
   let genFacetId = "colere";
-  let genStage = 1;
-  let genMode = "pc";
+  let genInfusionId = "bras";
+  let genManifId = "halo";
 
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
+  function getGenStages(lang) {
+    const s = STAGES_BY_LANG[lang];
+    return [s[0], NASCENT_STAGE[lang], s[1], s[2], s[3], s[4]];
+  }
+
+  function getFallenTierForStage(stageId, lang) {
+    const tiers = FALLEN_TIERS_BY_LANG[lang];
+    if (stageId === "etincelle" || stageId === "naissant" || stageId === "noyau") return tiers[0];
+    if (stageId === "infusion") return tiers[1];
+    if (stageId === "incarnation") return tiers[2];
+    return tiers[3];
+  }
+
   function render() {
+    const lang = getLang();
+    const en = lang === "en";
+    document.title = en
+      ? "The Thymeans — Versatile Heritage, 5 Stages, 21 Facets & Fallen (Pathfinder 2e Remaster)"
+      : "Les Thyméens — Héritage Polyvalent, 5 Stades, 21 Facettes & Déchus (Pathfinder 2e Remaster)";
+
+    const STAGES = STAGES_BY_LANG[lang];
+    const GEN_STAGES = getGenStages(lang);
+    const INFUSIONS = INFUSIONS_BY_LANG[lang];
+    const MANIFS = MANIFESTATIONS_BY_LANG[lang];
+    const FACETS = FACETS_BY_LANG[lang];
+    const FALLEN_TIERS = FALLEN_TIERS_BY_LANG[lang];
+    const NPCS = NPCS_BY_LANG[lang];
+    const FEATS = FEATS_BY_LANG[lang];
+
+    const ancObj = ANCESTRIES.find(a => a.id === genAncId) || ANCESTRIES[0];
+    const ancLabel = en ? ancObj.en : ancObj.fr;
     const fObj = FACETS.find(f => f.id === genFacetId) || FACETS[0];
-    const stObj = STAGES.find(s => s.num === Number(genStage)) || STAGES[0];
-    const lvlNum = Math.max(1, Math.min(20, Number(genLvl) || 3));
-    const resVal = Math.max(1, Math.floor(lvlNum / 2) + (stObj.num >= 3 ? 2 : 0));
-    const dcEst = 14 + lvlNum + (lvlNum >= 5 ? 1 : 0);
+    const stObj = GEN_STAGES.find(s => s.id === genStageId) || GEN_STAGES[1];
+    const infObj = INFUSIONS.find(x => x.id === genInfusionId) || INFUSIONS[0];
+    const manObj = MANIFS.find(x => x.id === genManifId) || MANIFS[0];
+    const fallenTier = getFallenTierForStage(stObj.id, lang);
+
+    const lvlNum = Math.max(-1, Math.min(25, Number.isNaN(Number(genLvl)) ? stObj.defaultLvl : Number(genLvl)));
+    const isInfused = stObj.num >= 3;
+    const isManif = stObj.num >= 5;
+    const isFallen = genMode === "fallen";
+    const baseRes = Math.max(1, Math.floor(Math.max(1, lvlNum) / 2) + (stObj.num >= 3 ? (genInfusionId === "coeur" ? 3 : 2) : 0));
+    const resVal = isManif && genManifId === "manteau" ? 15 : baseRes;
+    const dcEst = 14 + lvlNum + (lvlNum >= 5 ? 1 : 0) + (lvlNum >= 13 ? 1 : 0);
+
+    const isDark = getTheme() === "dark";
+    const themeLabel = en
+      ? (isDark ? "☀ Parchment" : "🌙 Slate")
+      : (isDark ? "☀ Parchemin" : "🌙 Ardoise");
+
+    const q = facetSearch.trim().toLowerCase();
+    const visibleFacets = FACETS.filter(f => {
+      if (activePole !== "all" && f.pole !== activePole) return false;
+      if (!q) return true;
+      return (f.name + " " + f.title + " " + f.statName + " " + f.statAttr + " " + f.passive + " " + f.active).toLowerCase().includes(q);
+    });
+
+    const visibleFeats = FEATS.filter(f => activeFeatLvl === "all" || String(f.lvl) === activeFeatLvl);
 
     document.getElementById("root").innerHTML = `
       <header class="topbar no-print">
         <div class="topbar-in">
-          <div class="brand">✦ Les Thyméens — Héritage Polyvalent (Pathfinder 2e Remaster)</div>
+          <a class="brand" href="../index.html" title="${en ? "Back to Home" : "Retour à l'accueil"}"><span class="logo-p2">P2</span><span>${en ? "✦ The Thymeans — Versatile Heritage (PF2e Remaster)" : "✦ Les Thyméens — Héritage Polyvalent (PF2e Remaster)"}</span></a>
           <div class="top-actions">
-            <button type="button" class="btn" id="themeBtn">${getTheme() === "dark" ? "☀ Parchemin" : "🌙 Ardoise"}</button>
-            <a class="btn btn-xs" href="./boss_solar_agonisant.html">Boss : Solar Déchu ↗</a>
-            <a class="btn btn-xs" href="../guide_demons_daemons_diables_pf2e.html">Démon / Daemon / Diable ↗</a>
-            <a class="btn btn-xs" href="../guide_traits_pf2e.html">561 Traits ↗</a>
-            <a class="btn btn-xs" href="../dictionnaire_mj_pf2e.html">Dictionnaire ↗</a>
-            <button type="button" class="btn btn-gold" id="printBtn">🖨 Imprimer</button>
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <a class="btn btn-xs" href="./boss_solar_agonisant.html">${en ? "Boss: Fallen Solar ↗" : "Boss : Solar Déchu ↗"}</a>
+            <a class="btn btn-xs" href="../guide_demons_daemons_diables_pf2e.html">${en ? "Fiends Guide ↗" : "Guide Fiélons ↗"}</a>
+            <a class="btn btn-xs" href="../guide_traits_pf2e.html">${en ? "561 Traits ↗" : "561 Traits ↗"}</a>
+            <button type="button" class="btn btn-gold" id="printBtn">${en ? "🖨 Print" : "🖨 Imprimer"}</button>
           </div>
         </div>
       </header>
@@ -352,158 +1074,329 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.7rem,3.6vw,2.45
       <main>
         <section class="hero">
           <div class="badge-row">
-            <span class="trait trait-rare">Peu commun / Rare</span>
-            <span class="trait">Thyméen</span>
-            <span class="trait trait-cel">Céleste (Latent)</span>
-            <span class="pill pill-solar">Héritage polyvalent • Du grec θυμός (âme ardente)</span>
+            <span class="trait trait-rare">${en ? "Uncommon / Rare" : "Peu commun / Rare"}</span>
+            <span class="trait">${en ? "Thymean" : "Thyméen"}</span>
+            <span class="trait trait-cel">${en ? "Celestial (Latent)" : "Céleste (Latent)"}</span>
+            <span class="pill pill-solar">${en ? "Versatile Heritage • 5 Stages • 21 Facets • Fallen" : "Héritage polyvalent • 5 Stades • 21 Facettes • Déchus"}</span>
           </div>
-          <h1>Les Thyméens</h1>
+          <h1>${en ? "The Thymeans" : "Les Thyméens"}</h1>
           <p class="hero-sub">
-            Créatures pouvant prendre <strong>toutes les formes</strong> — issues le plus souvent d'<strong>Humains</strong>, mais aussi de n'importe quelle autre ascendance ou créature vivante — touchées directement ou indirectement par l'énergie fracturée d'une grâce solaire déchue. Leur âme se cristallise autour d'une <strong>Émotion</strong>, d'un <strong>Péché</strong> ou d'une <strong>Vertu</strong>, et des <strong>failles lumineuses se multiplient sur leur corps</strong> à mesure que la contamination s'approfondit ou que leur incarnation devient plus puissante.
+            ${en
+              ? `Creatures of any ancestry touched by a strand of a fallen angel's energy. They ascend across <strong>5 Stages</strong>—from a dormant <em>Spark</em> to a forged <em>Manifestation</em>—around one of <strong>21 Facets</strong> (7 Sins, 7 Virtues, 7 Raw Emotions). Proud of their luminous <strong>fissures</strong>, true Thymeans keep them hidden unless they choose to display them or lose control; those who fail an ascension become permanently scarred, chaotic <strong>Fallen</strong>.`
+              : `Créatures de toute ascendance touchées par un brin d'énergie d'un ange déchu. Ils progressent à travers <strong>5 Stades</strong> — de l'<em>Étincelle</em> dormante à la <em>Manifestation</em> — autour de l'une des <strong>21 Facettes</strong> (7 Péchés, 7 Vertus, 7 Émotions brutes). Très fiers de leurs <strong>fissures</strong>, les vrais Thyméens ne les révèlent qu'à volonté ou en cas de perte de contrôle ; ceux qui ratent une ascension deviennent des <strong>Déchus</strong> aux mutations permanentes et chaotiques.`}
           </p>
           <div style="margin-top:12px" class="no-print">
-            <button type="button" class="btn btn-xs" id="secretBtn">${showSecret ? "🙈 Masquer la note secrète du Maître du Jeu" : "🔒 Note secrète du Maître du Jeu (Origine réelle)"}</button>
+            <button type="button" class="btn btn-xs" id="secretBtn">${
+              showSecret
+                ? (en ? "🙈 Hide Secret GM Note" : "🙈 Masquer la note secrète du Maître du Jeu")
+                : (en ? "🔒 Secret GM Note (True Origin & One-Shot Tie)" : "🔒 Note secrète du Maître du Jeu (Origine réelle & One-Shot)")
+            }</button>
           </div>
           ${showSecret ? `
             <div class="secret-box">
-              <strong>🔒 Secret du Maître du Jeu — Lien avec Samael &amp; « Le Noble Disparu » :</strong><br>
-              Tous les Thyméens doivent leur existence à la chute de <strong>Samael</strong> (le Solar déchu) et surtout au <strong>culte qui le saigne</strong> pour absorber sa puissance divine. Certains ont bu son sang dilué lors de rituels (<em>contamination directe → souvent un Péché ou une Qualité intense</em>) ; d'autres ont simplement vécu près de l'autel, touché une relique ou bu l'eau contaminée du domaine (<em>contamination indirecte → souvent une Émotion brute</em>). Les fissures dorées sur leur peau constituent un indice visuel majeur avant la révélation finale !
+              ${en
+                ? `<strong>🔒 GM Secret — Samael, Ancient Falls &amp; “The Missing Noble”:</strong><br>
+                   Most Thymeans trace their lineage back to ancient celestial falls and formed a <strong>hidden society ordered by the 5 Stages</strong>. In <em>The Missing Noble</em>, however, a new wave of solitary, unaware Thymeans is emerging because a cult is bleeding the fallen Solar <strong>Samael</strong>: drinking his diluted blood triggers sudden Core awakenings (often Sins or Virtues) and high rates of feral <strong>Fallen</strong>, while indirect exposure (tainted manor water, relics) seeds quiet <em>Sparks</em>.`
+                : `<strong>🔒 Secret du Maître du Jeu — Samael, Chutes anciennes &amp; « Le Noble Disparu » :</strong><br>
+                   De nombreux Thyméens descendent de chutes célestes anciennes et ont bâti une <strong>société secrète hiérarchisée selon les 5 Stades</strong>. Dans <em>Le Noble Disparu</em>, une nouvelle vague de Thyméens solitaires et ignorants apparaît parce qu'un culte saigne le Solar déchu <strong>Samael</strong> : boire son sang dilué provoque des éveils brutaux (et de nombreux <strong>Déchus</strong> frénétiques), tandis que l'exposition indirecte (eau du domaine, reliques) sème des <em>Étincelles</em> silencieuses.`}
             </div>` : ""}
         </section>
 
-        <!-- Les 4 Stades de Failles & Métamorphose -->
-        <section class="card">
+        <nav class="jump-bar no-print" aria-label="${en ? "Quick sections" : "Accès rapide"}">
+          <a class="btn btn-xs" href="#sec-stages">${en ? "⚡ 5 Stages" : "⚡ 5 Stades"}</a>
+          <a class="btn btn-xs" href="#sec-control">${en ? "🔥 Fissures & Control" : "🔥 Fissures & Contrôle"}</a>
+          <a class="btn btn-xs" href="#sec-infusion">${en ? "✦ Infusion & Manifestation" : "✦ Infusion & Manifestation"}</a>
+          <a class="btn btn-xs" href="#sec-culture">${en ? "🏛 Culture & Heritage" : "🏛 Culture & Héritage"}</a>
+          <a class="btn btn-xs" href="#sec-facets">${en ? "💎 21 Facets" : "💎 21 Facettes"}</a>
+          <a class="btn btn-xs" href="#sec-fallen">${en ? "☠ The Fallen" : "☠ Les Déchus"}</a>
+          <a class="btn btn-xs" href="#sec-feats">${en ? "📜 14 Feats" : "📜 14 Dons"}</a>
+          <a class="btn btn-xs btn-gold" href="#sec-generator">${en ? "🎲 Generator" : "🎲 Générateur"}</a>
+        </nav>
+
+        <!-- SECTION 1 : LES 5 STADES D'ASCENSION -->
+        <section class="card" id="sec-stages">
           <h2 class="sec-title">
-            <span>⚡ Échelle des Failles — Profondeur de Contamination &amp; Métamorphose</span>
-            <span class="stat-sub">Plus l'incarnation est forte, plus les failles se multiplient et remodèlent librement le corps</span>
+            <span>${en ? "⚡ The 5 Stages of Ascension (PF2e Remaster Balanced)" : "⚡ Les 5 Stades d'Ascension (Équilibrés PF2e Remaster)"}</span>
+            <span class="stat-sub">${en ? "From a dormant strand (-1/0) to forging an organ or artifact (20–25)" : "D'un brin dormant (-1/0) à la création d'un organe ou objet (20–25)"}</span>
           </h2>
-          <p class="entry-desc" style="margin-bottom:12px">
-            Les Thyméens n'ont <strong>aucune morphologie figée</strong> : un effleurement laisse l'apparence d'origine intacte, tandis qu'une contamination profonde ou une incarnation intense fissure toute la silhouette et peut la transformer en <strong>n'importe quelle forme</strong> reflétant son Péché, sa Vertu ou son Émotion (humanoïde altéré, silhouette ailée, colosse de braise, bête marquée d'or, être fragmenté…).
-          </p>
-          <div class="grid-4">
+          <div class="grid-5">
             ${STAGES.map(st => `
-              <article class="stage-card" style="${st.num >= 3 ? "border-color:var(--solar-bd)" : ""}">
+              <article class="stage-card" style="${st.num >= 4 ? "border-color:var(--solar-bd)" : ""}">
                 <div class="entry-head">
                   <span class="entry-title" style="font-size:13.5px">${esc(st.name)}</span>
                 </div>
-                <div class="crack-bar" aria-label="Intensité des failles ${st.num}/4">
-                  ${[1,2,3,4].map(i => `<span class="crack-seg ${i <= st.num ? "on" : ""}"></span>`).join("")}
+                <div class="crack-bar" aria-label="${en ? "Stage" : "Stade"} ${st.num}/5">
+                  ${[1,2,3,4,5].map(i => `<span class="crack-seg ${i <= st.segs ? "on" : ""}"></span>`).join("")}
                 </div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap">
-                  <span class="pill pill-solar">${esc(st.tag)}</span>
-                  <span class="pill pill-virtue">Bonus Facette : ${esc(st.statBonus)}</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap">
+                  <span class="pill pill-solar">${esc(st.levels)}</span>
+                  <span class="pill pill-virtue">${esc(st.statBonus)}</span>
                 </div>
-                <p class="stat-sub" style="margin:0"><strong>Origine :</strong> ${esc(st.origin)}</p>
-                <p class="entry-desc" style="font-size:12.5px"><strong>Apparence &amp; Forme :</strong> ${esc(st.visual)}</p>
-                <p class="entry-desc" style="font-size:12px;border-top:1px solid var(--border);padding-top:6px"><strong>En jeu :</strong> ${esc(st.mech)}</p>
+                <div class="stat-sub" style="font-weight:700;color:var(--gold)">${esc(st.status)}</div>
+                <p class="entry-desc" style="font-size:12.2px">${esc(st.desc)}</p>
+                <p class="entry-meta" style="margin:0"><strong>${en ? "Fissures:" : "Fissures :"}</strong> ${esc(st.fissures)}</p>
+                <p class="entry-meta" style="margin:0"><strong>${en ? "Body:" : "Physique :"}</strong> ${esc(st.body)}</p>
+                <p class="entry-desc" style="font-size:11.8px;border-top:1px solid var(--border);padding-top:6px;margin-top:auto"><strong>${en ? "Mechanics:" : "En jeu :"}</strong> ${esc(st.mech)}</p>
               </article>`).join("")}
           </div>
-          <div class="secret-box" style="margin-top:12px">
-            <strong>📈 Règle de progression du Bonus de Faille :</strong> chaque Facette est associée à une statistique précise (compétence, sauvegarde ou dégâts) et à une caractéristique. Le bonus de <strong>statut</strong> augmente avec la profondeur des failles : <strong>Stade I = +1</strong> • <strong>Stade II = +2</strong> • <strong>Stade III = +3</strong> • <strong>Stade IV = +4</strong>. <em>(Option Maître du Jeu pour PNJ/Boss : tu peux aussi ajouter +1 au modificateur de la caractéristique liée aux Stades II–III, et +2 au Stade IV !)</em>
+          <div class="secret-box">
+            ${en
+              ? `<strong>🌱 Playable PC Bridge — Nascent Core (Levels 1–4):</strong> Ordinary creatures with a <em>Spark</em> (Lv -1 to 0) are not true Thymeans yet. To allow a player character to start at <strong>Level 1</strong>, they begin in the <strong>Nascent Core</strong> transition: the strand is condensing, granting the base Versatile Heritage (Low-Light Vision, Solar Echo, 1 Facet with situational +1 bonus, Level 1 feats), before completing their true <strong>Stage 2 Core</strong> ascension at Level 5!<br>
+                 <strong>🔥 How Ascension Works:</strong> Advancing from one Stage to the next requires an <strong>inner ordeal, intense meditation, or decisive emotional breakthrough</strong> at the threshold level. Mastering it stabilizes the new Stage; failing critically shatters the Core and turns the creature into a <strong>Fallen</strong>.`
+              : `<strong>🌱 Transition PJ Jouable — Noyau Naissant (Niveaux 1–4) :</strong> une créature au stade <em>Étincelle</em> (Niv. -1 à 0) n'est pas encore un vrai Thyméen. Pour jouer un PJ dès le <strong>Niveau 1</strong>, il débute en phase de <strong>Noyau Naissant</strong> : le brin commence à se condenser et octroie l'héritage polyvalent de base (Vision nocturne, Écho Solaire, 1 Facette avec bonus +1 ponctuel, dons Niv. 1), avant d'achever sa véritable ascension au <strong>Stade 2 — Noyau</strong> au niveau 5 !<br>
+                 <strong>🔥 Déroulement d'une Ascension :</strong> passer au stade supérieur demande une <strong>épreuve intérieure, une méditation intense ou un choc émotionnel décisif</strong>. La réussir stabilise le nouveau stade ; un échec critique brise le noyau et transforme la créature en <strong>Déchu</strong>.`}
           </div>
         </section>
 
-        <!-- Identité & Rejet du terme Fiélon -->
-        <section class="card" style="border-color:var(--sin-bd)">
+        <!-- SECTION 2 : FISSURES & PERTE DE CONTRÔLE -->
+        <section class="card" id="sec-control">
           <h2 class="sec-title">
-            <span>🚫 « Nous ne sommes ni Démons, ni Daemons, ni Diables ! »</span>
-            <a class="btn btn-xs no-print" href="../guide_demons_daemons_diables_pf2e.html">Voir le guide des Fiélons ↗</a>
+            <span>${en ? "🔥 Fissure Visibility, Pride &amp; Loss of Control" : "🔥 Visibilité des Fissures, Fierté &amp; Perte de Contrôle"}</span>
+            <span class="stat-sub">${en ? "Hidden at will • Forced open under shock or critical wounds" : "Invisibles par défaut • Ouvertes volontairement ou sous pression"}</span>
           </h2>
           <div class="grid-2">
             <article class="entry-card">
-              <div class="entry-title">Un malentendu tragique (Apparence vs Nature)</div>
+              <div class="entry-title">${en ? "Controlled Display (Voluntary Fissures)" : "Affichage Maîtrisé (Fissures Volontaires)"}</div>
               <p class="entry-desc">
-                Aux Stades II à IV — surtout lorsqu'ils incarnent un Péché ou une Émotion sombre — les Thyméens développent souvent des <strong>ailes carbonisées, des cornes d'éclats, des yeux de braise ou une silhouette monstrueuse</strong> qui rappellent terriblement un <strong>Démon</strong>, un <strong>Diable</strong> ou un <strong>Daemon</strong>. Pourtant, ils <strong>refusent catégoriquement</strong> ces appellations et les vivent comme la pire des insultes : leur étincelle est <strong>mortelle et céleste</strong>, jamais née des Enfers, d'Abaddon ni des Failles Extérieures.
+                ${en
+                  ? `Unlike Fallen, a true Thymean's fissures are <strong>invisible by default</strong>. Outward physical changes remain subtle and restrained (growing gradually across stages). Yet Thymeans take deep <strong>pride in their fissures</strong>: revealing them as a free action <span class="pf-act">[F]</span> among peers serves as a greeting, a display of Stage rank, or a formal challenge—while concealing them keeps mortals from mistaking them for Fiends.`
+                  : `Contrairement aux Déchus, les fissures d'un vrai Thyméen sont <strong>invisibles par défaut</strong> et ses changements physiques extérieurs restent limités (bien que plus nombreux avec les stades). Pourtant, un Thyméen est <strong>très fier de ses fissures</strong> : les révéler en action libre <span class="pf-act">[F]</span> entre pairs sert de salut, de marque de rang ou de défi, tout en les cachant aux mortels qui les confondraient avec des Fiélons.`}
               </p>
             </article>
-            <article class="entry-card">
-              <div class="entry-title">Conséquences concrètes en jeu (Règles &amp; Rôleplay)</div>
+            <article class="entry-card sin">
+              <div class="entry-title">${en ? "Triggers &amp; Surge Mechanics (Loss of Control)" : "Déclencheurs &amp; Mécanique de Débordement"}</div>
               <p class="entry-desc">
-                • <strong>Preuve mécanique :</strong> un Thyméen ne porte <strong>JAMAIS</strong> les traits <em>Fiélon (Fiend)</em> ni <em>Impie (Unholy)</em>. Il n'a <strong>aucune faiblesse au Sacré (Holy), au Fer froid ou à l'Argent</strong> — un prêtre qui lance un sort <em>Holy</em> pour « exorciser le démon » réalise vite son erreur !<br>
-                • <strong>Réaction sociale :</strong> traiter un Thyméen de démon, diable ou daemon dégrade immédiatement son attitude d'<strong>un cran</strong> (et fait flamber ses failles de colère ou de douleur).<br>
-                • <strong>Se souvenir (Recall Knowledge) :</strong> un test de <em>Religion</em> ou <em>Société</em> réussi permet aux joueurs de repérer les failles dorées et de comprendre qu'ils n'ont <strong>pas</strong> affaire à un Fiélon.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <!-- Règles de base -->
-        <section class="card">
-          <h2 class="sec-title"><span>📜 Règles de l'Héritage Polyvalent (Pathfinder 2e Remaster)</span><span class="stat-sub">Applicable sur toute ascendance (Humain par défaut)</span></h2>
-          <div class="grid-2">
-            <article class="entry-card">
-              <div class="entry-title">Traits, Sens &amp; Résistance</div>
-              <p class="entry-desc">
-                • <strong>Traits :</strong> tu gagnes le trait <strong>Thyméen</strong> (et comptes comme ayant une ascendance céleste latente pour les prérequis).<br>
-                • <strong>Sens :</strong> tu gagnes la <strong>Vision nocturne</strong> (ou <strong>Vision dans le noir</strong> si ton ascendance de base possède déjà Vision nocturne).<br>
-                • <strong>Écho Solaire :</strong> tu gagnes une <strong>Résistance au Feu ou à l'Esprit</strong> (au choix à la création) égale à la <strong>moitié de ton niveau (minimum 1)</strong>.
-              </p>
-            </article>
-            <article class="entry-card">
-              <div class="entry-title">Lueur du Thymós &amp; Choix de Facette</div>
-              <p class="entry-desc">
-                • <strong>Fissures dorées (Passif) :</strong> quand tu obtiens un <em>Succès critique</em> ou un <em>Échec critique</em>, de fines lignes dorées brillent sous ta peau (lumière faible 5 pieds / 1,5 m) pendant 1 round, trahissant ton émotion dominante.<br>
-                • <strong>Facette d'Âme :</strong> choisis <strong>1 Facette</strong> ci-dessous (Pôle Péché, Qualité ou Émotion). Tu reçois immédiatement son <strong>bonus passif</strong> et son <strong>pouvoir signature</strong>, ainsi que l'accès aux dons d'ascendance Thyméens.
+                ${en
+                  ? `<strong>Triggers:</strong> (1) A sharp <strong>emotional shock or direct provocation</strong> tied to your Facet, AND/OR (2) dropping <strong>below 50% HP</strong> or taking a <strong>Critical Hit</strong>.<br>
+                     <strong>Roll:</strong> Attempt a <strong>Will save</strong> against your Stage DC (table below).<br>
+                     <strong>On Failure (Surge — 1 min or until <span class="pf-act">[2]</span> Calm Down Will check):</strong><br>
+                     • <strong>Forced Fissures:</strong> Blaze brightly (10-ft bright light, <strong>−2 Stealth/Deception</strong> to hide them).<br>
+                     • <strong>Power Spike:</strong> Your Facet status bonus increases by <strong>+1</strong> (or <strong>+2 Fire/Spirit damage</strong> on strikes/spells).<br>
+                     • <strong>Tactical Drawback:</strong> You take a <strong>−1 status penalty to AC</strong> (or emit an uncontrolled 10-ft emotional aura affecting allies and foes alike) and feel a strong RP pull toward your Facet.`
+                  : `<strong>Déclencheurs :</strong> (1) Un <strong>choc émotionnel fort ou une provocation directe</strong> liée à ta Facette, ET/OU (2) passer <strong>sous 50 % PV</strong> ou subir un <strong>Coup critique</strong>.<br>
+                     <strong>Jet :</strong> fais un <strong>jet de Volonté</strong> contre le DD de ton stade (tableau ci-dessous).<br>
+                     <strong>En cas d'Échec (Débordement — 1 min ou jusqu'à <span class="pf-act">[2]</span> Apaisement, jet de Volonté) :</strong><br>
+                     • <strong>Fissures forcées :</strong> s'illuminent vivement (lumière 10 pieds, <strong>−2 Discrétion/Duperie</strong> pour les cacher).<br>
+                     • <strong>Pic de puissance :</strong> ton bonus de Facette augmente de <strong>+1</strong> (ou <strong>+2 dégâts Feu/Esprit</strong> sur tes frappes/sorts).<br>
+                     • <strong>Contrepartie tactique :</strong> tu subis <strong>−1 de statut à la CA</strong> (ou émets une aura émotionnelle incontrôlée de 10 pieds affectant alliés et ennemis) et une forte pulsion RP liée à ta Facette.`}
               </p>
             </article>
           </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${en ? "Stage" : "Stade"}</th>
+                  <th>${en ? "Will Save DC" : "DD Volonté"}</th>
+                  <th>${en ? "Control Reliability" : "Fiabilité du Contrôle"}</th>
+                  <th>${en ? "Facet Bonus (PF2e)" : "Bonus de Facette (PF2e)"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>${en ? "Stage 1 — Spark (-1 to 0)" : "Stade 1 — Étincelle (-1 à 0)"}</strong></td><td>DD 22</td><td>${en ? "Unconscious; rare micro-flares under extreme shock" : "Inconscient ; rares micro-lueurs sous choc extrême"}</td><td>${en ? "Minor (Res 1)" : "Mineur (Rés. 1)"}</td></tr>
+                <tr><td><strong>${en ? "Nascent Core (PC Lv 1–4)" : "Noyau Naissant (PJ Niv. 1–4)"}</strong></td><td>DD 20</td><td>${en ? "Volatile; frequent surges when provoked or bloodied" : "Volatile ; débordements fréquents si provoqué ou blessé"}</td><td>${en ? "+1 situational (Facet)" : "+1 ponctuel (Facette)"}</td></tr>
+                <tr><td><strong>${en ? "Stage 2 — Core (Lv 5–8)" : "Stade 2 — Noyau (Niv. 5–8)"}</strong></td><td>DD 17</td><td>${en ? "Solid; voluntary display mastered" : "Solide ; affichage volontaire maîtrisé"}</td><td><strong>+1 ${en ? "status" : "statut"}</strong></td></tr>
+                <tr><td><strong>${en ? "Stage 3 — Infusion (Lv 9–14)" : "Stade 3 — Infusion (Niv. 9–14)"}</strong></td><td>DD 14</td><td>${en ? "High mastery; rare surges except heavy trauma" : "Haute maîtrise ; rare sauf traumatisme majeur"}</td><td><strong>+2 ${en ? "status" : "statut"}</strong> + ${en ? "Body Part" : "Partie infusée"}</td></tr>
+                <tr><td><strong>${en ? "Stage 4 — Incarnation (Lv 15–20)" : "Stade 4 — Incarnation (Niv. 15–20)"}</strong></td><td>DD 10 (${en ? "Fail → Success" : "Échec → Succès"})</td><td>${en ? "Extremely rare (only on Critical Failure / nat 1)" : "Extrêmement rare (uniquement sur Échec critique / 1 naturel)"}</td><td><strong>+3 ${en ? "status" : "statut"}</strong></td></tr>
+                <tr><td><strong>${en ? "Stage 5 — Manifestation (Lv 20–25)" : "Stade 5 — Manifestation (Niv. 20–25)"}</strong></td><td>${en ? "Near-immune" : "Quasi-immunisé"}</td><td>${en ? "Only divine cataclysms or rival Stage 5 clashes" : "Uniquement cataclysme divin ou choc contre un autre Stade 5"}</td><td><strong>+4 ${en ? "mythic" : "mythique"}</strong> + ${en ? "Organ/Object" : "Organe/Objet"}</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
-        <!-- Les 9 Facettes -->
-        <section class="card">
+        <!-- SECTION 3 : INFUSION (STADE 3) & MANIFESTATION (STADE 5) -->
+        <section class="card" id="sec-infusion">
           <h2 class="sec-title">
-            <span>✦ Les 9 Facettes du Thymós (3 Pôles)</span>
-            <span class="stat-sub">Choisis 1 Facette lors de la création</span>
+            <span>${en ? "✦ Stage 3 Infusions (Body Parts) &amp; Stage 5 Manifestations (Organs / Objects)" : "✦ Infusions de Stade 3 (Parties du Corps) &amp; Manifestations de Stade 5 (Organes / Objets)"}</span>
           </h2>
-          <div class="filter-row no-print">
-            ${[
-              ["all", "Toutes les Facettes (9)"],
-              ["sin", "🔥 Péchés (3)"],
-              ["virtue", "💎 Qualités (3)"],
-              ["emo", "🌊 Émotions brutes (3)"]
-            ].map(([k, lbl]) => `<button type="button" class="btn ${activePole === k ? "btn-gold" : ""}" data-pole="${k}">${lbl}</button>`).join("")}
-          </div>
-          <div class="grid-3">
-            ${FACETS.filter(f => activePole === "all" || f.pole === activePole).map(f => `
-              <article class="entry-card entry-${f.pole}">
-                <div class="entry-head">
-                  <span class="entry-title">${esc(f.name)}</span>
-                  <span class="pill pill-${f.pole}">${f.poleLabel}</span>
-                </div>
-                <div class="stat-sub"><strong>${esc(f.title)}</strong> • Caractéristique : <strong>${esc(f.statAttr)}</strong></div>
-                <div class="pill pill-solar" style="align-self:flex-start">📈 +1 / +2 / +3 / +4 (Stades I→IV) : ${esc(f.statName)}</div>
-                <p class="entry-desc"><strong>Signe :</strong> ${esc(f.mark)}</p>
-                <p class="entry-desc"><strong>Passif :</strong> ${f.passive}</p>
-                <p class="entry-desc"><strong>Pouvoir :</strong> ${f.active}</p>
-                <p class="stat-sub" style="border-top:1px solid var(--border);padding-top:6px;margin:0"><em>Fissure : ${esc(f.flaw)}</em></p>
-              </article>`).join("")}
-          </div>
-        </section>
 
-        <!-- Dons d'ascendance -->
-        <section class="card">
-          <h2 class="sec-title"><span>⚡ Dons d'Ascendance Thyméens (Niveaux 1 à 17)</span></h2>
-          <div class="filter-row no-print">
-            ${[
-              ["all", "Tous les niveaux (11)"],
-              ["1", "Niveau 1"],
-              ["5", "Niveau 5"],
-              ["9", "Niveau 9"],
-              ["13", "Niveau 13+"]
-            ].map(([k, lbl]) => `<button type="button" class="btn ${activeFeatLvl === k ? "btn-gold" : ""}" data-flvl="${k}">${lbl}</button>`).join("")}
-          </div>
-          <div class="grid-2">
-            ${FEATS.filter(ft => {
-              if (activeFeatLvl === "all") return true;
-              if (activeFeatLvl === "13") return ft.lvl >= 13;
-              return String(ft.lvl) === activeFeatLvl;
-            }).map(ft => `
+          <h3 style="margin:4px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "A. Stage 3 — Infused Body Parts (Lv 9–14 • Choose 1, +1 via Lv 13 Feat)" : "A. Stade 3 — Parties du Corps Infusées (Niv. 9–14 • 1 au choix, +1 via Don Niv. 13)"}</h3>
+          <div class="grid-3" style="margin-bottom:18px">
+            ${INFUSIONS.map(inf => `
               <article class="entry-card">
                 <div class="entry-head">
-                  <span class="entry-title">${esc(ft.name)}</span>
-                  <div style="display:flex;gap:5px">
-                    <span class="pf-act">${esc(ft.act)}</span>
-                    <span class="pill">Niveau ${ft.lvl}</span>
+                  <span class="entry-title">${esc(inf.name)}</span>
+                  <span class="pill pill-emo">${esc(inf.tag)}</span>
+                </div>
+                <p class="entry-meta" style="margin:0">${esc(inf.visual)}</p>
+                <p class="entry-desc">${inf.mech}</p>
+              </article>`).join("")}
+          </div>
+
+          <h3 style="margin:6px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "B. Stage 5 — Manifestations (Lv 20–25 • Forged Energy Organ or Object)" : "B. Stade 5 — Manifestations (Niv. 20–25 • Organe ou Objet d'Énergie Créé)"}</h3>
+          <div class="grid-3">
+            ${MANIFS.map(m => `
+              <article class="entry-card" style="border-color:var(--solar-bd)">
+                <div class="entry-head">
+                  <span class="entry-title">${esc(m.name)}</span>
+                  <span class="pill pill-solar">${esc(m.tag)}</span>
+                </div>
+                <p class="entry-meta" style="margin:0">${esc(m.desc)}</p>
+                <p class="entry-desc">${m.mech}</p>
+              </article>`).join("")}
+          </div>
+        </section>
+
+        <!-- SECTION 4 : CULTURE, SOCIÉTÉ SECRÈTE & HÉRITAGE DE BASE -->
+        <section class="card" id="sec-culture">
+          <h2 class="sec-title">
+            <span>${en ? "🏛 Culture, Secret Society, Solitaries &amp; Base Versatile Heritage" : "🏛 Culture, Société Secrète, Solitaires &amp; Héritage Polyvalent"}</span>
+            <a class="btn btn-xs no-print" href="../guide_demons_daemons_diables_pf2e.html">${en ? "See Fiends Guide ↗" : "Voir le guide des Fiélons ↗"}</a>
+          </h2>
+          <div class="grid-3" style="margin-bottom:14px">
+            <article class="entry-card" style="border-color:var(--gold-border)">
+              <div class="entry-title">${en ? "1. The Secret Society of Five Stages" : "1. La Société Secrète des Cinq Stades"}</div>
+              <p class="entry-desc">
+                ${en
+                  ? `Organized in hidden enclaves and ranked strictly by <strong>Ascension Stage</strong> (Core initiates, Infused wardens, Incarnate elders, and mythic Manifestations). They enforce the <em>Veil of Skin</em> around mortals—and dispatch specialized hunter squads to <strong>track, contain, or execute Fallen</strong> before their chaotic forms expose Thymeankind.`
+                  : `Organisée en enclaves discrètes et hiérarchisée selon les <strong>5 Stades</strong> (initiés du Noyau, gardiens Infusés, anciens Incarnés et rares Manifestations). Elle impose le <em>Voile de Peau</em> face aux mortels — et envoie ses traqueurs <strong>chasser, enfermer ou abattre les Déchus</strong> avant que leurs mutations ne trahissent l'existence des Thyméens.`}
+              </p>
+            </article>
+            <article class="entry-card emo">
+              <div class="entry-title">${en ? "2. Solitary &amp; Unaware Thymeans" : "2. Thyméens Solitaires &amp; Ignorants"}</div>
+              <p class="entry-desc">
+                ${en
+                  ? `Not every Thymean belongs to the Order. Many awaken alone after brushing an ancient relic, a fallen angel's site, or Samael's bloodline—<strong>completely unaware of the secret society</strong>. Navigating their fissures without guidance makes their ascensions far riskier, yet also breeds fiercely independent heroes.`
+                  : `Tous les Thyméens n'appartiennent pas à l'Ordre. Beaucoup s'éveillent seuls après un contact avec une relique, un lieu de chute ou l'énergie de Samael — <strong>sans jamais connaître la société secrète</strong>. Sans mentor, leurs ascensions sont bien plus risquées, mais cela forge aussi des héros farouchement indépendants.`}
+              </p>
+            </article>
+            <article class="entry-card sin">
+              <div class="entry-title">${en ? "3. “Neither Demons, Daemons, nor Devils!”" : "3. « Ni Démons, ni Daemons, ni Diables ! »"}</div>
+              <p class="entry-desc">
+                ${en
+                  ? `Superstitious mortals seeing fiery fissures immediately cry <em>Fiend!</em> Yet Thymeans carry <strong>neither the Fiend nor the Unholy trait</strong>. Their energy is fractured <strong>celestial</strong> grace filtered through mortal emotion—making them deeply offended by the comparison.`
+                  : `Les mortels superstitieux qui aperçoivent leurs fissures crient aussitôt au <em>Fiélon</em> ! Pourtant, les Thyméens ne possèdent <strong>ni le trait Fiélon ni le trait Impie</strong>. Leur énergie est une grâce <strong>céleste</strong> fracturée filtrée par l'émotion mortelle — un amalgame qu'ils ressentent comme une insulte.`}
+              </p>
+            </article>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <div class="stat-lbl">${en ? "PF2e Format" : "Format PF2e"}</div>
+              <div class="stat-val">${en ? "Versatile Heritage" : "Héritage Polyvalent"}</div>
+              <div class="stat-sub">${en ? "Any ancestry + Thymean trait" : "Toute ascendance + trait Thyméen"}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-lbl">${en ? "Senses" : "Sens"}</div>
+              <div class="stat-val">${en ? "Low-Light Vision" : "Vision nocturne"}</div>
+              <div class="stat-sub">${en ? "Darkvision if already Low-Light" : "Vision dans le noir si déjà nocturne"}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-lbl">${en ? "Solar Echo" : "Écho Solaire"}</div>
+              <div class="stat-val">${en ? "Res. Fire or Spirit" : "Rés. Feu ou Esprit"}</div>
+              <div class="stat-sub">${en ? "Half level (min 1) • Scales at Stage 3" : "Moitié du niveau (min 1) • Évolue au Stade 3"}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-lbl">${en ? "Soul Core" : "Noyau d'Âme"}</div>
+              <div class="stat-val">${en ? "1 Facet (of 21)" : "1 Facette (sur 21)"}</div>
+              <div class="stat-sub">${en ? "Passive + Active + Stage Scaling" : "Passif + Actif + Bonus de Stade"}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5 : LES 21 FACETTES (3 PÔLES × 7) -->
+        <section class="card" id="sec-facets">
+          <h2 class="sec-title">
+            <span>${en ? "💎 The 21 Facets of Thymós (3 Poles × 7)" : "💎 Les 21 Facettes du Thymós (3 Pôles × 7)"}</span>
+            <span class="stat-sub">${visibleFacets.length} / 21 ${en ? "shown" : "affichées"}</span>
+          </h2>
+          <div class="filter-row no-print">
+            <button type="button" class="btn filter-btn ${activePole === "all" ? "active" : ""}" data-pole="all">${en ? "All (21)" : "Toutes (21)"}</button>
+            <button type="button" class="btn filter-btn ${activePole === "sin" ? "active" : ""}" data-pole="sin">${en ? "🔥 7 Deadly Sins" : "🔥 7 Péchés capitaux"}</button>
+            <button type="button" class="btn filter-btn ${activePole === "virtue" ? "active" : ""}" data-pole="virtue">${en ? "💎 7 Virtues" : "💎 7 Vertus / Qualités"}</button>
+            <button type="button" class="btn filter-btn ${activePole === "emo" ? "active" : ""}" data-pole="emo">${en ? "🌊 7 Raw Emotions" : "🌊 7 Émotions brutes"}</button>
+            <input type="text" id="facetSearchInput" value="${esc(facetSearch)}" placeholder="${en ? "Filter by name, stat, keyword..." : "Filtrer par nom, stat, mot-clé..."}" style="margin-left:auto;min-width:210px;padding:5px 10px;font-size:12.5px">
+          </div>
+          <div class="grid-3">
+            ${visibleFacets.map(f => `
+              <article class="entry-card ${f.pole}">
+                <div class="entry-head">
+                  <div>
+                    <div class="entry-title">${esc(f.name)}</div>
+                    <div class="stat-sub">${esc(f.title)}</div>
+                  </div>
+                  <span class="pill pill-${f.pole}">${esc(f.poleLabel)}</span>
+                </div>
+                <div class="stat-sub" style="color:var(--gold-bright);font-weight:700">📈 ${en ? "Stage Stat:" : "Stat de Stade :"} ${esc(f.statName)} (${esc(f.statAttr)})</div>
+                <p class="entry-meta" style="margin:0"><strong>${en ? "Fissure mark:" : "Marque de fissure :"}</strong> ${esc(f.mark)}</p>
+                <p class="entry-desc"><strong>${en ? "Passive:" : "Passif :"}</strong> ${f.passive}</p>
+                <p class="entry-desc"><strong>${en ? "Power:" : "Pouvoir :"}</strong> ${f.active}</p>
+                <p class="entry-meta" style="margin:0;border-top:1px solid var(--border);padding-top:5px"><strong>${en ? "RP Flaw:" : "Faille RP :"}</strong> ${esc(f.flaw)}</p>
+              </article>`).join("")}
+          </div>
+        </section>
+
+        <!-- SECTION 6 : LES DÉCHUS (TEMPLATE PF2E + BESTIAIRE) -->
+        <section class="card" id="sec-fallen" style="border-color:var(--fallen-bd)">
+          <h2 class="sec-title" style="color:var(--fallen)">
+            <span>${en ? "☠ The Fallen — Failed Ascensions (PF2e Template &amp; Bestiary)" : "☠ Les Déchus — Échecs d'Ascension (Template PF2e &amp; Bestiaire)"}</span>
+            <span class="trait trait-fallen">${en ? "Irreversible*" : "Irréversible*"}</span>
+          </h2>
+          <p class="entry-desc" style="margin-bottom:12px">
+            ${en
+              ? `When a Thymean fails an ascension ordeal, their Core shatters violently: they become a <strong>Fallen</strong> (<em>irreversible except through a divine miracle or legendary artifact</em>). Their fissures stay <strong>permanently visible and jagged</strong>, chaotic physical mutations erupt across their body, and Loss of Control becomes permanent. Crucially, <strong>the later the stage at which the failure occurs, the more self-awareness the Fallen retains</strong>—turning early Fallen into mindless beasts and late Fallen into lucid, terrifying masterminds.`
+              : `Lorsqu'un Thyméen rate son épreuve d'ascension, son noyau se brise violemment : il devient un <strong>Déchu</strong> (<em>irréversible sauf miracle divin ou artefact légendaire</em>). Ses fissures restent <strong>en permanence visibles et béantes</strong>, des changements physiques nombreux et chaotiques déforment son corps, et la perte de contrôle devient permanente. Fait crucial : <strong>plus l'échec survient à un stade avancé, plus le Déchu conserve sa conscience de soi</strong> — d'une bête frénétique tôt à un stratège lucide et tragique à haut stade.`}
+          </p>
+
+          <div class="grid-2" style="margin-bottom:14px">
+            ${FALLEN_TIERS.map(t => `
+              <article class="entry-card fallen">
+                <div class="entry-head">
+                  <span class="entry-title">${esc(t.stage)}</span>
+                  <span class="pill pill-fallen">${esc(t.lvlRange)}</span>
+                </div>
+                <div class="crack-bar" aria-label="${en ? "Self-awareness" : "Conscience de soi"} ${t.segs}/4">
+                  ${[1,2,3,4].map(i => `<span class="crack-seg ${i <= t.segs ? "fallen-on" : ""}"></span>`).join("")}
+                </div>
+                <div class="stat-sub" style="color:var(--fallen);font-weight:700">🧠 ${esc(t.awareness)}</div>
+                <p class="entry-meta" style="margin:0"><strong>${en ? "Chaotic Mutations:" : "Mutations chaotiques :"}</strong> ${esc(t.body)}</p>
+                <p class="entry-desc"><strong>${en ? "PF2e Template:" : "Template PF2e :"}</strong> ${esc(t.stats)}</p>
+                <p class="entry-desc"><strong>${en ? "Behavior &amp; Tactics:" : "Comportement &amp; Tactique :"}</strong> ${esc(t.tactics)}</p>
+              </article>`).join("")}
+          </div>
+
+          <div class="fallen-box" style="margin-bottom:14px">
+            ${en
+              ? `<strong>🎭 Optional GM Rule for a Player Character Failing Ascension:</strong> Rather than instantly retiring a PC who critically fails an ascension, treat them as entering a dramatic <strong>“Fracturing Arc”</strong>: their fissures lock open (−2 Stealth, permanent Surge active with −1 AC) and chaotic signs begin spreading while the party races to find an <em>Elder of Temperance</em>, a celestial relic, or an artifact capable of re-forging the Core before total Fall sets in!`
+              : `<strong>🎭 Option Narrative pour un PJ qui rate son Ascension :</strong> plutôt que de retirer immédiatement un personnage joueur sur un échec critique d'ascension, lance un <strong>« Arc de Fracture »</strong> dramatique : ses fissures restent bloquées ouvertes (−2 Discrétion, Débordement actif à −1 CA) et les mutations commencent à progresser pendant que le groupe part en quête d'un <em>Ancien de Tempérance</em>, d'une relique céleste ou d'un artefact capable de reforger le noyau avant la déchéance totale !`}
+          </div>
+
+          <h3 style="margin:6px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "Ready-to-Play NPCs, Secret Society Hunters &amp; Fallen" : "PNJ, Chasseurs de la Société Secrète &amp; Déchus Prêts à Jouer"}</h3>
+          <div class="grid-2">
+            ${NPCS.map(n => `
+              <article class="entry-card ${n.cls}">
+                <div class="entry-head">
+                  <span class="entry-title">${esc(n.name)}</span>
+                  <span class="pill pill-${n.cls}">${esc(n.lvl)}</span>
+                </div>
+                <div class="stat-sub" style="font-weight:600">${esc(n.stats)}</div>
+                <p class="entry-desc">${n.ability}</p>
+              </article>`).join("")}
+          </div>
+        </section>
+
+        <!-- SECTION 7 : 14 DONS D'ASCENDANCE -->
+        <section class="card" id="sec-feats">
+          <h2 class="sec-title">
+            <span>${en ? "📜 Thymean Ancestry Feats (Aligned with the 5 Stages)" : "📜 Dons d'Ascendance Thyméens (Alignés sur les 5 Stades)"}</span>
+            <span class="stat-sub">${visibleFeats.length} / ${FEATS.length} ${en ? "feats" : "dons"}</span>
+          </h2>
+          <div class="filter-row no-print">
+            ${["all","1","5","9","13","17","20"].map(lv => `
+              <button type="button" class="btn filter-btn ${activeFeatLvl === lv ? "active" : ""}" data-flvl="${lv}">${
+                lv === "all" ? (en ? "All levels" : "Tous niveaux") : (en ? `Level ${lv}` : `Niveau ${lv}`)
+              }</button>`).join("")}
+          </div>
+          <div class="grid-2">
+            ${visibleFeats.map(ft => `
+              <article class="entry-card">
+                <div class="entry-head">
+                  <div>
+                    <span class="entry-title">${esc(ft.name)}</span>
+                    <div class="stat-sub">${esc(ft.stage)}</div>
+                  </div>
+                  <div style="display:flex;gap:5px;align-items:center">
+                    ${ft.act.startsWith("[") ? `<span class="pf-act">${esc(ft.act)}</span>` : `<span class="pill">${esc(ft.act)}</span>`}
+                    <span class="pill pill-solar">${en ? "Lv" : "Niv."} ${ft.lvl}</span>
                   </div>
                 </div>
                 <p class="entry-desc">${esc(ft.desc)}</p>
@@ -511,96 +1404,160 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.7rem,3.6vw,2.45
           </div>
         </section>
 
-        <!-- Générateur rapide PJ / PNJ -->
-        <section class="card">
-          <h2 class="sec-title"><span>🛠 Générateur rapide de Thyméen (Joueur ou PNJ / Cultiste)</span></h2>
+        <!-- SECTION 8 : GÉNÉRATEUR INTERACTIF PJ / PNJ / DÉCHU -->
+        <section class="card" id="sec-generator">
+          <h2 class="sec-title">
+            <span>${en ? "🎲 Quick Thymean &amp; Fallen Generator (PC / NPC / Boss)" : "🎲 Générateur Rapide de Thyméen &amp; Déchu (PJ / PNJ / Boss)"}</span>
+            <span class="stat-sub">${en ? "Combine Mode, Ancestry, Stage (1–5), Facet (21), Infusion &amp; Manifestation" : "Combine Mode, Ascendance, Stade (1–5), Facette (21), Infusion &amp; Manifestation"}</span>
+          </h2>
           <div class="gen-grid no-print">
             <div class="gen-field">
-              <label for="gAnc">Forme / Ascendance d'origine</label>
-              <select id="gAnc">
-                ${["Humain (le plus courant)", "Elfe", "Nain", "Gobelin", "Gnome", "Halfelin", "Orc", "Animal / Bête touchée", "Forme libre / Chimérique"].map(a =>
-                  `<option value="${a}" ${genAnc === a ? "selected" : ""}>${a}</option>`).join("")}
+              <label for="genMode">${en ? "Profile Mode" : "Type de fiche"}</label>
+              <select id="genMode">
+                <option value="pc" ${genMode === "pc" ? "selected" : ""}>${en ? "Player Character (PC)" : "Personnage Joueur (PJ)"}</option>
+                <option value="npc" ${genMode === "npc" ? "selected" : ""}>${en ? "Thymean NPC / Society" : "PNJ Thyméen / Société"}</option>
+                <option value="fallen" ${genMode === "fallen" ? "selected" : ""}>${en ? "☠ Fallen (Failed Ascension)" : "☠ Déchu (Ascension ratée)"}</option>
               </select>
             </div>
             <div class="gen-field">
-              <label for="gFacet">Facette du Thymós</label>
-              <select id="gFacet">
-                ${FACETS.map(f => `<option value="${f.id}" ${genFacetId === f.id ? "selected" : ""}>${f.poleLabel} — ${f.name}</option>`).join("")}
+              <label for="genAnc">${en ? "Base Ancestry" : "Ascendance d'origine"}</label>
+              <select id="genAnc">
+                ${ANCESTRIES.map(a => `<option value="${a.id}" ${a.id === genAncId ? "selected" : ""}>${esc(en ? a.en : a.fr)}</option>`).join("")}
               </select>
             </div>
             <div class="gen-field">
-              <label for="gStage">Profondeur des Failles</label>
-              <select id="gStage">
-                ${STAGES.map(st => `<option value="${st.num}" ${Number(genStage) === st.num ? "selected" : ""}>Stade ${st.num} — ${st.tag}</option>`).join("")}
+              <label for="genStage">${en ? "Ascension Stage" : "Stade d'Ascension"}</label>
+              <select id="genStage">
+                ${GEN_STAGES.map(s => `<option value="${s.id}" ${s.id === genStageId ? "selected" : ""}>${esc(s.name)} (${esc(s.levels)})</option>`).join("")}
               </select>
             </div>
             <div class="gen-field">
-              <label for="gLvl">Niveau (1 à 20)</label>
-              <input id="gLvl" type="number" min="1" max="20" value="${lvlNum}">
+              <label for="genLvl">${en ? "Level (-1 to 25)" : "Niveau (-1 à 25)"}</label>
+              <input id="genLvl" type="number" min="-1" max="25" value="${lvlNum}">
             </div>
             <div class="gen-field">
-              <label for="gMode">Usage</label>
-              <select id="gMode">
-                <option value="pc" ${genMode === "pc" ? "selected" : ""}>Personnage Joueur</option>
-                <option value="npc" ${genMode === "npc" ? "selected" : ""}>Template PNJ / Cultiste</option>
+              <label for="genFacet">${en ? "Facet (21)" : "Facette (21)"}</label>
+              <select id="genFacet">
+                ${FACETS.map(f => `<option value="${f.id}" ${f.id === genFacetId ? "selected" : ""}>${esc(f.poleLabel)} — ${esc(f.name)}</option>`).join("")}
               </select>
             </div>
+            ${isInfused ? `
+              <div class="gen-field">
+                <label for="genInfusion">${en ? "Stage 3 Infused Body Part" : "Partie Infusée (Stade 3+)"}</label>
+                <select id="genInfusion">
+                  ${INFUSIONS.map(inf => `<option value="${inf.id}" ${inf.id === genInfusionId ? "selected" : ""}>${esc(inf.name)}</option>`).join("")}
+                </select>
+              </div>` : ""}
+            ${isManif ? `
+              <div class="gen-field">
+                <label for="genManif">${en ? "Stage 5 Manifestation" : "Manifestation (Stade 5)"}</label>
+                <select id="genManif">
+                  ${MANIFS.map(m => `<option value="${m.id}" ${m.id === genManifId ? "selected" : ""}>${esc(m.name)}</option>`).join("")}
+                </select>
+              </div>` : ""}
           </div>
 
-          <div class="gen-output">
+          <div class="gen-output ${isFallen ? "fallen-out" : ""}">
             <div class="entry-head">
-              <span class="entry-title">${esc(genAnc.split(" (")[0])} — ${esc(fObj.title)} (Niveau ${lvlNum})</span>
-              <div style="display:flex;gap:5px;flex-wrap:wrap">
-                <span class="pill pill-${fObj.pole}">${fObj.poleLabel} • ${esc(fObj.name)}</span>
-                <span class="pill pill-solar">${esc(stObj.name)} (${esc(stObj.tag)})</span>
+              <div>
+                <div class="entry-title" style="font-size:16px">
+                  ${isFallen ? "☠ " : ""}${esc(ancLabel)} — ${isFallen ? (en ? "Fallen " : "Déchu • ") : ""}${esc(fObj.title)} (${en ? "Level" : "Niveau"} ${lvlNum})
+                </div>
+                <div class="stat-sub">${esc(stObj.name)} • ${esc(stObj.status)}</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="pill pill-${fObj.pole}">${esc(fObj.poleLabel)} : ${esc(fObj.name)}</span>
+                <span class="pill ${isFallen ? "pill-fallen" : "pill-solar"}">${isFallen ? (en ? "Fallen Template" : "Template Déchu") : esc(stObj.statBonus)}</span>
               </div>
             </div>
-            <div class="entry-desc">
-              <strong>Traits :</strong> Thyméen, Céleste (latent) <em>— jamais Fiélon ni Unholy (aucune faiblesse Sacré / Fer froid / Argent)</em> • <strong>Vision :</strong> Vision nocturne (ou Vision dans le noir si déjà Vision nocturne).<br>
-              <strong>Bonus de Faille (${esc(stObj.name)}) :</strong> <strong style="color:var(--gold-bright)">${esc(stObj.statBonus)}</strong> en <strong>${esc(fObj.statName)}</strong> <em>(Caractéristique liée : ${esc(fObj.statAttr)}${stObj.num >= 2 ? " • Variante PNJ/Héroïque : " + stObj.attrVariant : ""})</em>.<br>
-              <strong>Résistance :</strong> ${fObj.id === "melancolie" ? `Vide ou Mental ${resVal}` : `Feu ou Esprit ${resVal}`} •
-              <strong>Degré de difficulté estimé (capacités) :</strong> ${dcEst}.<br>
-              <strong>Failles &amp; Morphologie :</strong> ${esc(stObj.visual)}<br>
-              <strong>Signe de Facette :</strong> ${esc(fObj.mark)}<br>
-              <strong>Passif :</strong> ${fObj.passive}<br>
-              <strong>Pouvoir :</strong> ${fObj.active}
-              ${genMode === "npc" ? `<br><strong>Note Maître du Jeu (PNJ) :</strong> Ajoute ce bloc sur n'importe quelle créature (humain, bête ou monstre) ; aux Stades III–IV, sa forme physique peut être profondément transformée autour de sa Facette !` : ""}
-            </div>
-          </div>
-        </section>
 
-        <!-- Exemples prêts à jouer pour Le Noble Disparu -->
-        <section class="card">
-          <h2 class="sec-title"><span>🕯 3 PNJ Thyméens prêts à jouer pour « Le Noble Disparu »</span></h2>
-          <div class="grid-3">
-            ${CULT_NPCS.map(n => `
-              <article class="entry-card entry-${n.pole}">
-                <div class="entry-head">
-                  <span class="entry-title" style="font-size:13.5px">${esc(n.name)}</span>
-                  <span class="pill">${esc(n.lvl)}</span>
-                </div>
-                <div class="stat-sub">${esc(n.stats)}</div>
-                <p class="entry-desc">${n.ability}</p>
-              </article>`).join("")}
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <div class="stat-lbl">${en ? "Facet Stat Bonus" : "Bonus de Facette"}</div>
+                <div class="stat-val">${esc(stObj.statBonus)}</div>
+                <div class="stat-sub">${esc(fObj.statName)} (${esc(fObj.statAttr)})</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-lbl">${en ? "Solar Echo Resistance" : "Résistance Écho Solaire"}</div>
+                <div class="stat-val">${en ? "Resistance" : "Résistance"} ${resVal}</div>
+                <div class="stat-sub">${fObj.id === "melancolie" ? (en ? "Void or Mental" : "Vide ou Mental") : (en ? "Fire or Spirit" : "Feu ou Esprit")}</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-lbl">${en ? "Class / Ability DC" : "DD de Classe / Pouvoir"}</div>
+                <div class="stat-val">${en ? "DC" : "DD"} ${dcEst}</div>
+                <div class="stat-sub">${en ? "Estimated PF2e Remaster DC" : "DD estimé PF2e Remaster"}</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-lbl">${isFallen ? (en ? "Self-Awareness" : "Conscience de soi") : (en ? "Loss of Control DC" : "DD Perte de contrôle")}</div>
+                <div class="stat-val" style="font-size:14px">${isFallen ? esc(fallenTier.awareness.split("(")[0].trim()) : esc(stObj.willDc)}</div>
+                <div class="stat-sub">${isFallen ? esc(fallenTier.stage) : (en ? "Will save when triggered" : "Jet de Volonté si déclenché")}</div>
+              </div>
+            </div>
+
+            <p class="entry-desc"><strong>${en ? "Fissures &amp; Appearance:" : "Fissures &amp; Apparence :"}</strong> ${
+              isFallen ? esc(fallenTier.body) : `${esc(stObj.fissures)} ${esc(fObj.mark)}`
+            }</p>
+            <p class="entry-desc"><strong>${en ? "Facet Passive:" : "Passif de Facette :"}</strong> ${fObj.passive}</p>
+            <p class="entry-desc"><strong>${en ? "Facet Power:" : "Pouvoir de Facette :"}</strong> ${fObj.active}</p>
+            ${isInfused ? `<p class="entry-desc"><strong>${en ? "Infused Body Part (" + infObj.name + "):" : "Partie Infusée (" + infObj.name + ") :"}</strong> ${infObj.mech}</p>` : ""}
+            ${isManif ? `<p class="entry-desc"><strong>${en ? "Manifestation (" + manObj.name + "):" : "Manifestation (" + manObj.name + ") :"}</strong> ${manObj.mech}</p>` : ""}
+            ${isFallen
+              ? `<p class="entry-desc" style="color:var(--fallen)"><strong>${en ? "Fallen Adjustments:" : "Ajustements Déchu :"}</strong> ${esc(fallenTier.stats)} — ${esc(fallenTier.tactics)}</p>`
+              : `<p class="entry-meta" style="margin:0"><strong>${en ? "RP Flaw:" : "Faille RP :"}</strong> ${esc(fObj.flaw)}</p>`}
           </div>
         </section>
       </main>
     `;
 
+    // Bind interactive controls
     document.getElementById("themeBtn").addEventListener("click", () => {
       applyTheme(getTheme() === "dark" ? "light" : "dark");
       render();
     });
+    document.getElementById("langBtn").addEventListener("click", () => {
+      applyLang(getLang() === "en" ? "fr" : "en");
+      render();
+    });
     document.getElementById("printBtn").addEventListener("click", () => window.print());
     document.getElementById("secretBtn").addEventListener("click", () => { showSecret = !showSecret; render(); });
-    document.querySelectorAll("[data-pole]").forEach(b => b.addEventListener("click", () => { activePole = b.getAttribute("data-pole"); render(); }));
-    document.querySelectorAll("[data-flvl]").forEach(b => b.addEventListener("click", () => { activeFeatLvl = b.getAttribute("data-flvl"); render(); }));
-    document.getElementById("gAnc").addEventListener("change", e => { genAnc = e.target.value; render(); });
-    document.getElementById("gFacet").addEventListener("change", e => { genFacetId = e.target.value; render(); });
-    document.getElementById("gStage").addEventListener("change", e => { genStage = Number(e.target.value); render(); });
-    document.getElementById("gLvl").addEventListener("input", e => { genLvl = e.target.value; render(); });
-    document.getElementById("gMode").addEventListener("change", e => { genMode = e.target.value; render(); });
+
+    document.querySelectorAll("[data-pole]").forEach(btn => {
+      btn.addEventListener("click", () => { activePole = btn.getAttribute("data-pole"); render(); });
+    });
+    const fSearch = document.getElementById("facetSearchInput");
+    if (fSearch) {
+      fSearch.addEventListener("input", e => {
+        const pos = e.target.selectionStart;
+        facetSearch = e.target.value;
+        render();
+        const el = document.getElementById("facetSearchInput");
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      });
+    }
+    document.querySelectorAll("[data-flvl]").forEach(btn => {
+      btn.addEventListener("click", () => { activeFeatLvl = btn.getAttribute("data-flvl"); render(); });
+    });
+
+    document.getElementById("genMode").addEventListener("change", e => { genMode = e.target.value; render(); });
+    document.getElementById("genAnc").addEventListener("change", e => { genAncId = e.target.value; render(); });
+    document.getElementById("genStage").addEventListener("change", e => {
+      genStageId = e.target.value;
+      const chosen = getGenStages(getLang()).find(s => s.id === genStageId);
+      if (chosen && (genLvl < chosen.minLvl || genLvl > chosen.maxLvl)) genLvl = chosen.defaultLvl;
+      render();
+    });
+    document.getElementById("genLvl").addEventListener("change", e => { genLvl = Number(e.target.value); render(); });
+    document.getElementById("genFacet").addEventListener("change", e => { genFacetId = e.target.value; render(); });
+    const infSel = document.getElementById("genInfusion");
+    if (infSel) infSel.addEventListener("change", e => { genInfusionId = e.target.value; render(); });
+    const manSel = document.getElementById("genManif");
+    if (manSel) manSel.addEventListener("change", e => { genManifId = e.target.value; render(); });
   }
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) { applyTheme(e.newValue === "dark" ? "dark" : "light"); render(); }
+    if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) { applyLang(e.newValue); render(); }
+  });
 
   render();
 })();

@@ -37,6 +37,9 @@ def inline_html(filename, out_name):
 
     html = re.sub(r'<script\s+src="(\./[^"]+)"></script>', replace_js, html)
 
+    # Point home links from dist/ back to root index.html
+    html = html.replace('href="./index.html"', 'href="../index.html"')
+
     # Update cross-links between standalone HTMLs (with or without leading ./)
     for src_name, standalone_name in [
         ("guide_recall_knowledge_cantrips_pf2e.html", "guide_recall_knowledge_cantrips_standalone.html"),

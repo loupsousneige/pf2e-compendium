@@ -33,7 +33,7 @@
   const SHARED_ENC_KEY = "pf2e_enc_list_v1";
 
   let showGm = storage.getJSON(GM_KEY, true);
-  let lang = storage.getJSON(LANG_KEY, "fr") === "en" ? "en" : "fr";
+  let lang = window.PF2ECore.getLang("fr", LANG_KEY);
   let activeTheme = "all";
   let allDossiersOpen = true;
   const tplState = {}; // { [creatureId]: "weak" | "normal" | "elite" }
@@ -1184,9 +1184,11 @@
 
   function applyUi() {
     document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
     document.body.classList.toggle("gm-hidden", !showGm);
     document.getElementById("toggleBgGmBtn").textContent = showGm ? t("gmOn") : t("gmOff");
     document.getElementById("toggleBgLangBtn").textContent = t("langLabel");
+    window.PF2ECore.updateThemeButtons(window.PF2ECore.getTheme());
 
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const val = t(el.dataset.i18n);
@@ -1212,9 +1214,15 @@
   });
 
   document.getElementById("toggleBgLangBtn").addEventListener("click", () => {
-    lang = lang === "fr" ? "en" : "fr";
-    storage.setJSON(LANG_KEY, lang);
+    lang = window.PF2ECore.setLang(lang === "fr" ? "en" : "fr", LANG_KEY);
     applyUi();
+  });
+
+  window.PF2ECore.onLangChange((newLang) => {
+    if (newLang !== lang) {
+      lang = newLang;
+      applyUi();
+    }
   });
 
   applyUi();

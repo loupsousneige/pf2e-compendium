@@ -66,7 +66,7 @@
   // UI LANGUAGE SWITCHER (EN / FR)
   // =========================================================================
   const LANG_KEY = "pf2e_enc_lang_v1";
-  let currentLang = storage.getJSON(LANG_KEY, "en") === "fr" ? "fr" : "en";
+  let currentLang = window.PF2ECore.getLang("en", LANG_KEY);
 
   const I18N = {
     en: {
@@ -2551,9 +2551,9 @@
     });
   }
 
-  toggleLangBtn.addEventListener("click", () => {
-    currentLang = currentLang === "en" ? "fr" : "en";
-    storage.setJSON(LANG_KEY, currentLang);
+  function rerenderForLang() {
+    document.documentElement.lang = currentLang;
+    document.documentElement.setAttribute("data-lang", currentLang);
     applyUiState();
     updateSimulator();
     renderCombatActions();
@@ -2568,7 +2568,22 @@
     renderSkills();
     renderTraits();
     if (window.PF2EGmTools) window.PF2EGmTools.rerenderAll();
+    window.PF2ECore.updateThemeButtons(window.PF2ECore.getTheme());
+  }
+
+  toggleLangBtn.addEventListener("click", () => {
+    currentLang = window.PF2ECore.setLang(currentLang === "en" ? "fr" : "en", LANG_KEY);
+    rerenderForLang();
   });
+
+  window.PF2ECore.onLangChange((newLang) => {
+    if (newLang !== currentLang) {
+      currentLang = newLang;
+      rerenderForLang();
+    }
+  });
+  document.documentElement.lang = currentLang;
+  document.documentElement.setAttribute("data-lang", currentLang);
 
   window.PF2E_ENCYCLOPEDIA_BRIDGE = {
     getLang: () => currentLang,

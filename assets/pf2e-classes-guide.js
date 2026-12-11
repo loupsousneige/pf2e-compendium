@@ -30,7 +30,7 @@
   const ANALYZER_KEY = "pf2e_cg_analyzer_v1";
 
   let showGm = storage.getJSON(GM_KEY, true);
-  let lang = storage.getJSON(LANG_KEY, "fr") === "en" ? "en" : "fr";
+  let lang = window.PF2ECore.getLang("fr", LANG_KEY);
   let activeRole = "all";
   let allSubsOpen = false;
   let analyzerSlots = storage.getJSON(ANALYZER_KEY, ["fighter", "cleric", "rogue", "wizard"]);
@@ -1025,6 +1025,8 @@
 
     langBtn.textContent = t("langLabel");
     document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    window.PF2ECore.updateThemeButtons(window.PF2ECore.getTheme());
     document.getElementById("cgSearchInput").placeholder = t("searchPlaceholder");
     document.getElementById("cgToggleAllSubsBtn").innerHTML = allSubsOpen ? t("collapseSubsBtn") : t("expandSubsBtn");
 
@@ -1047,13 +1049,23 @@
   });
 
   langBtn.addEventListener("click", () => {
-    lang = lang === "fr" ? "en" : "fr";
-    storage.setJSON(LANG_KEY, lang);
+    lang = window.PF2ECore.setLang(lang === "fr" ? "en" : "fr", LANG_KEY);
     applyUi();
     renderAnalyzerSelectors();
     renderAnalyzerOutput();
     renderClassesAtlas();
     renderComparisonTable();
+  });
+
+  window.PF2ECore.onLangChange((newLang) => {
+    if (newLang !== lang) {
+      lang = newLang;
+      applyUi();
+      renderAnalyzerSelectors();
+      renderAnalyzerOutput();
+      renderClassesAtlas();
+      renderComparisonTable();
+    }
   });
 
   applyUi();

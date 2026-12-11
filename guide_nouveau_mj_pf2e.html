@@ -15,26 +15,27 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+      <a href="./index.html" class="flex items-center gap-3 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
         <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
         <div>
-          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight">Guide du Nouveau MJ</div>
-          <div class="text-[11px] text-[#94a3b8]">Pathfinder 2e Remaster • Les 5 Concepts Fondamentaux à Maîtriser</div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-en="New GM Guide">Guide du Nouveau MJ</div>
+          <div class="text-[11px] text-[#94a3b8]" data-en="Pathfinder 2e Remaster • The 5 Core Concepts to Master">Pathfinder 2e Remaster • Les 5 Concepts Fondamentaux à Maîtriser</div>
         </div>
-      </div>
+      </a>
       <nav class="flex flex-wrap items-center gap-1.5 text-xs">
         <a href="#regle-10" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. ±10</a>
         <a href="#actions-map" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">2. 3 Actions &amp; MAP</a>
-        <a href="#xp-niveaux" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">3. XP &amp; Boss</a>
-        <a href="#conditions-saves" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">4. Bonus &amp; Saves</a>
-        <a href="#soins-mort" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">5. Soins &amp; Dying</a>
-        <button id="printGmGuideBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition">🖨 Imprimer</button>
-        <a href="./dictionnaire_mj_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-purple-700/60 hover:border-purple-400 text-purple-300 font-semibold transition">Dictionnaire ↗</a>
-        <a href="./guide_bestiary_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition">Bestiaire ↗</a>
+        <a href="#xp-niveaux" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition" data-en="3. XP &amp; Bosses">3. XP &amp; Boss</a>
+        <a href="#conditions-saves" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition" data-en="4. Bonuses &amp; Saves">4. Bonus &amp; Saves</a>
+        <a href="#soins-mort" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition" data-en="5. Healing &amp; Dying">5. Soins &amp; Dying</a>
+        <button id="printGmGuideBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
+        <button id="guideLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
+        <a href="./dictionnaire_mj_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-purple-700/60 hover:border-purple-400 text-purple-300 font-semibold transition" data-en="Dictionary ↗">Dictionnaire ↗</a>
+        <a href="./guide_bestiary_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition" data-en="Bestiary ↗">Bestiaire ↗</a>
         <a href="./guide_classes_subclasses_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">25 Classes ↗</a>
         <a href="./guide_recall_knowledge_cantrips_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/70 hover:border-emerald-400 text-emerald-300 font-semibold transition">RK &amp; Cantrips ↗</a>
         <a href="./guide_traits_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-amber-800/70 hover:border-amber-400 text-amber-300 font-semibold transition">561 Traits ↗</a>
-        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie ↗</a>
+        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition" data-en="Encyclopedia ↗">Encyclopédie ↗</a>
       </nav>
     </div>
   </header>
@@ -43,21 +44,21 @@
 
     <!-- Hero Banner -->
     <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-9 shadow-2xl space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-en="Pathfinder 2e Remaster • Essential New GM Cheat Sheet">
         Pathfinder 2e Remaster • Aide-Mémoire Essentiel du MJ Débutant
       </div>
-      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight" data-en-html="The <span class='text-[#d4af37]'>5 Core Concepts</span> Every New GM Must Master">
         Les <span class="text-[#d4af37]">5 Concepts Clés</span> à Maîtriser Parfaitement en Tant que MJ
       </h1>
-      <p class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed">
+      <p class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed" data-en="Pathfinder 2e has remarkably reliable math, yet it plays very differently from other d20 systems. Mastering these five pillars lets you balance encounters effortlessly, run dynamic tactical combat, and avoid 90% of beginner GM pitfalls.">
         Pathfinder 2e possède des mathématiques très fiables mais très différentes d'autres jeux d20. Maîtriser ces cinq piliers permet d'équilibrer vos rencontres sans stress, de rendre les combats dynamiques et d'éviter 90 % des erreurs de débutant.
       </p>
       <div class="flex flex-wrap gap-2 pt-1 text-xs">
-        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-[#eab308]">1. Règle du ±10 :</strong> chaque +1/-1 compte double</span>
-        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-sky-300">2. 3 Actions &amp; MAP :</strong> bouger au lieu de 3 attaques</span>
-        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-red-400">3. Budget XP :</strong> attention aux boss PJ +3/+4</span>
-        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-purple-300">4. Bonus &amp; Conditions :</strong> non-cumul &amp; Off-Guard</span>
-        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-emerald-400">5. Soins &amp; Dying :</strong> PV pleins &amp; Wounded</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-[#eab308]'>1. ±10 Rule:</strong> every +1/-1 counts double"><strong class="text-[#eab308]">1. Règle du ±10 :</strong> chaque +1/-1 compte double</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-sky-300'>2. 3 Actions &amp; MAP:</strong> move instead of making 3 Strikes"><strong class="text-sky-300">2. 3 Actions &amp; MAP :</strong> bouger au lieu de 3 attaques</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-red-400'>3. XP Budget:</strong> beware PL +3/+4 solo bosses"><strong class="text-red-400">3. Budget XP :</strong> attention aux boss PJ +3/+4</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-purple-300'>4. Bonuses &amp; Conditions:</strong> non-stacking &amp; Off-Guard"><strong class="text-purple-300">4. Bonus &amp; Conditions :</strong> non-cumul &amp; Off-Guard</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-emerald-400'>5. Healing &amp; Dying:</strong> full HP &amp; Wounded"><strong class="text-emerald-400">5. Soins &amp; Dying :</strong> PV pleins &amp; Wounded</span>
       </div>
     </section>
 
@@ -65,68 +66,68 @@
     <section id="regle-10" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">1. La règle du ±10 et les 4 degrés de succès</h2>
-          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Le cœur mathématique de Pathfinder 2e : pourquoi chaque +1 ou -1 change le cours d'un combat.</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="1. The ±10 Rule &amp; the Four Degrees of Success">1. La règle du ±10 et les 4 degrés de succès</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="The mathematical heart of Pathfinder 2e: why every single +1 or -1 can turn the tide of a fight.">Le cœur mathématique de Pathfinder 2e : pourquoi chaque +1 ou -1 change le cours d'un combat.</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
-          <h3 class="font-serif text-base font-bold text-white">Les 4 résultats possibles sur chaque jet</h3>
+          <h3 class="font-serif text-base font-bold text-white" data-en="The 4 Possible Outcomes on Every Check">Les 4 résultats possibles sur chaque jet</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="rounded-xl bg-emerald-950/35 border border-emerald-700/50 p-3.5 space-y-1">
-              <div class="font-bold text-emerald-300">Succès critique</div>
-              <div class="font-mono text-white">Total ≥ DD + 10</div>
-              <p class="text-[#94a3b8]">Dégâts doublés sur une attaque, effet majeur ou aucun dégât sur une sauvegarde basique.</p>
+              <div class="font-bold text-emerald-300" data-en="Critical Success">Succès critique</div>
+              <div class="font-mono text-white" data-en="Total ≥ DC + 10">Total ≥ DD + 10</div>
+              <p class="text-[#94a3b8]" data-en="Double damage on a Strike, major extra effect, or zero damage on a basic saving throw.">Dégâts doublés sur une attaque, effet majeur ou aucun dégât sur une sauvegarde basique.</p>
             </div>
             <div class="rounded-xl bg-sky-950/35 border border-sky-700/50 p-3.5 space-y-1">
-              <div class="font-bold text-sky-300">Succès</div>
-              <div class="font-mono text-white">Total ≥ DD</div>
-              <p class="text-[#94a3b8]">Effet normal de l'attaque, de la compétence ou demi-dégâts sur sauvegarde basique.</p>
+              <div class="font-bold text-sky-300" data-en="Success">Succès</div>
+              <div class="font-mono text-white" data-en="Total ≥ DC">Total ≥ DD</div>
+              <p class="text-[#94a3b8]" data-en="Normal attack or skill effect, or half damage taken on a basic saving throw.">Effet normal de l'attaque, de la compétence ou demi-dégâts sur sauvegarde basique.</p>
             </div>
             <div class="rounded-xl bg-amber-950/35 border border-amber-700/50 p-3.5 space-y-1">
-              <div class="font-bold text-amber-300">Échec</div>
-              <div class="font-mono text-white">Total &lt; DD</div>
-              <p class="text-[#94a3b8]">Attaque ratée, action sans effet ou pleins dégâts subis sur une sauvegarde basique.</p>
+              <div class="font-bold text-amber-300" data-en="Failure">Échec</div>
+              <div class="font-mono text-white" data-en="Total &lt; DC">Total &lt; DD</div>
+              <p class="text-[#94a3b8]" data-en="Missed attack, ineffective action, or full damage taken on a basic saving throw.">Attaque ratée, action sans effet ou pleins dégâts subis sur une sauvegarde basique.</p>
             </div>
             <div class="rounded-xl bg-red-950/40 border border-red-700/50 p-3.5 space-y-1">
-              <div class="font-bold text-red-300">Échec critique</div>
-              <div class="font-mono text-white">Total ≤ DD - 10</div>
-              <p class="text-[#94a3b8]">Conséquence aggravée, fausse piste sur <em>Recall Knowledge</em> ou dégâts doublés sur sauvegarde.</p>
+              <div class="font-bold text-red-300" data-en="Critical Failure">Échec critique</div>
+              <div class="font-mono text-white" data-en="Total ≤ DC - 10">Total ≤ DD - 10</div>
+              <p class="text-[#94a3b8]" data-en-html="Severe drawback, false information on <em>Recall Knowledge</em>, or double damage on a basic save.">Conséquence aggravée, fausse piste sur <em>Recall Knowledge</em> ou dégâts doublés sur sauvegarde.</p>
             </div>
           </div>
 
           <div class="rounded-xl bg-[#0d1017] border border-[#d4af37]/35 p-4 text-xs space-y-2 leading-relaxed">
-            <div><strong class="text-[#eab308]">Règle du 20 naturel / 1 naturel :</strong> un <code class="text-emerald-300 font-bold">20</code> naturel décale le résultat d'<strong>un cran vers le haut</strong> (un échec devient un succès ; un succès devient un succès critique). Un <code class="text-red-400 font-bold">1</code> naturel décale d'<strong>un cran vers le bas</strong>.</div>
-            <div><strong class="text-white">Conséquence pour le MJ :</strong> dans PF2e, un <code class="text-sky-300">+1</code> ou <code class="text-sky-300">-1</code> ne vaut pas seulement +5 % de toucher : il augmente aussi de +5 % la plage de <strong>coups critiques</strong> (environ +15 % à +20 % de dégâts attendus). Le jeu récompense donc le travail d'équipe (tenaille, chant, <em>Démoraliser</em>).</div>
+            <div data-en-html="<strong class='text-[#eab308]'>Natural 20 / Natural 1 Rule:</strong> a natural <code class='text-emerald-300 font-bold'>20</code> improves the degree of success by <strong>one step</strong> (a failure becomes a success; a success becomes a critical success). A natural <code class='text-red-400 font-bold'>1</code> worsens it by <strong>one step</strong>."><strong class="text-[#eab308]">Règle du 20 naturel / 1 naturel :</strong> un <code class="text-emerald-300 font-bold">20</code> naturel décale le résultat d'<strong>un cran vers le haut</strong> (un échec devient un succès ; un succès devient un succès critique). Un <code class="text-red-400 font-bold">1</code> naturel décale d'<strong>un cran vers le bas</strong>.</div>
+            <div data-en-html="<strong class='text-white'>GM Takeaway:</strong> in PF2e, a <code class='text-sky-300'>+1</code> or <code class='text-sky-300'>-1</code> isn't just +5% to hit — it also expands your <strong>critical hit</strong> range by +5% (roughly +15% to +20% expected damage). The system heavily rewards teamwork (flanking, <em>Courageous Anthem</em>, <em>Demoralize</em>)."><strong class="text-white">Conséquence pour le MJ :</strong> dans PF2e, un <code class="text-sky-300">+1</code> ou <code class="text-sky-300">-1</code> ne vaut pas seulement +5 % de toucher : il augmente aussi de +5 % la plage de <strong>coups critiques</strong> (environ +15 % à +20 % de dégâts attendus). Le jeu récompense donc le travail d'équipe (tenaille, chant, <em>Démoraliser</em>).</div>
           </div>
         </div>
 
         <!-- Mini Simulateur +/- 10 -->
         <div class="lg:col-span-5 bg-[#161b26] border border-[#d4af37]/45 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="font-serif text-base font-bold text-[#d4af37]">Testeur rapide ±10</h3>
+            <h3 class="font-serif text-base font-bold text-[#d4af37]" data-en="Quick ±10 Tester">Testeur rapide ±10</h3>
             <span class="text-[11px] font-mono text-[#94a3b8]">PF2ECore</span>
           </div>
-          <p class="text-xs text-[#94a3b8]">Vérifie instantanément l'effet d'un 20 naturel ou d'un modificateur de ±1/±2.</p>
+          <p class="text-xs text-[#94a3b8]" data-en="Instantly test how a natural 20 or a ±1/±2 modifier shifts the degree of success.">Vérifie instantanément l'effet d'un 20 naturel ou d'un modificateur de ±1/±2.</p>
           <div class="grid grid-cols-3 gap-2.5 text-xs">
             <label class="space-y-1">
               <span class="text-[#94a3b8] block">d20</span>
               <input id="gmSimDie" type="number" min="1" max="20" value="16" class="w-full px-2.5 py-2 rounded-lg bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-white font-mono">
             </label>
             <label class="space-y-1">
-              <span class="text-[#94a3b8] block">Modificateur</span>
+              <span class="text-[#94a3b8] block" data-en="Modifier">Modificateur</span>
               <input id="gmSimMod" type="number" min="-10" max="50" value="9" class="w-full px-2.5 py-2 rounded-lg bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-white font-mono">
             </label>
             <label class="space-y-1">
-              <span class="text-[#94a3b8] block">DD / CA cible</span>
+              <span class="text-[#94a3b8] block" data-en="Target DC / AC">DD / CA cible</span>
               <input id="gmSimDc" type="number" min="1" max="60" value="18" class="w-full px-2.5 py-2 rounded-lg bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-white font-mono">
             </label>
           </div>
           <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <button data-sim-preset="16,9,18" class="gm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0]">Normal (16 + 9 vs 18)</button>
-            <button data-sim-preset="16,11,18" class="gm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-emerald-300">+2 Tenaille/Chant</button>
-            <button data-sim-preset="20,2,25" class="gm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-sky-300">Nat 20 sur échec</button>
+            <button type="button" data-sim-preset="16,9,18" class="gm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0]">Normal (16 + 9 vs 18)</button>
+            <button type="button" data-sim-preset="16,11,18" class="gm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-emerald-300" data-en="+2 Flank/Anthem">+2 Tenaille/Chant</button>
+            <button type="button" data-sim-preset="20,2,25" class="gm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-sky-300" data-en="Nat 20 on Failure">Nat 20 sur échec</button>
           </div>
           <div id="gmSimResult" class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 text-xs space-y-1"></div>
         </div>
@@ -137,48 +138,48 @@
     <section id="actions-map" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">2. Économie des 3 actions &amp; Malus d'Attaques Multiples (MAP)</h2>
-          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Pourquoi attaquer 3 fois sur place est presque toujours un piège, autant pour les PJ que pour les monstres.</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="2. The 3-Action Economy &amp; Multiple Attack Penalty (MAP)">2. Économie des 3 actions &amp; Malus d'Attaques Multiples (MAP)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Why standing still and attacking 3 times is almost always a trap — for both PCs and monsters.">Pourquoi attaquer 3 fois sur place est presque toujours un piège, autant pour les PJ que pour les monstres.</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs">
         <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="font-serif text-base font-bold text-white">Budget d'un tour</h3>
+            <h3 class="font-serif text-base font-bold text-white" data-en="Turn Budget">Budget d'un tour</h3>
             <span class="font-mono text-[#eab308] font-bold">[1][1][1] + [R]</span>
           </div>
-          <p class="text-[#e6e9f0]/90 leading-relaxed">
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="No rigid “Action / Move / Bonus Action” split. Every creature freely chooses how to spend its <strong>3 actions</strong> (plus <strong>1 reaction</strong> outside its turn).">
             Pas de distinction rigide « Action / Mouvement / Bonus ». Chaque créature choisit librement comment dépenser ses <strong>3 actions</strong> (et sa <strong>1 réaction</strong> hors de son tour).
           </p>
           <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1.5 font-mono">
-            <div class="flex justify-between"><span class="text-[#94a3b8]">1re attaque :</span><span class="text-emerald-300 font-bold">+0</span></div>
-            <div class="flex justify-between"><span class="text-[#94a3b8]">2e attaque :</span><span class="text-amber-300 font-bold">-5 (-4 si Agile)</span></div>
-            <div class="flex justify-between"><span class="text-[#94a3b8]">3e+ attaque :</span><span class="text-red-400 font-bold">-10 (-8 si Agile)</span></div>
+            <div class="flex justify-between"><span class="text-[#94a3b8]" data-en="1st attack:">1re attaque :</span><span class="text-emerald-300 font-bold">+0</span></div>
+            <div class="flex justify-between"><span class="text-[#94a3b8]" data-en="2nd attack:">2e attaque :</span><span class="text-amber-300 font-bold" data-en="-5 (-4 if Agile)">-5 (-4 si Agile)</span></div>
+            <div class="flex justify-between"><span class="text-[#94a3b8]" data-en="3rd+ attack:">3e+ attaque :</span><span class="text-red-400 font-bold" data-en="-10 (-8 if Agile)">-10 (-8 si Agile)</span></div>
           </div>
-          <p class="text-[11px] text-[#94a3b8]">
+          <p class="text-[11px] text-[#94a3b8]" data-en-html="Watch out: maneuvers with the <span class='badge-trait'>Attack</span> trait (<em>Grapple</em>, <em>Trip</em>, <em>Shove</em>, <em>Disarm</em>) also count toward MAP!">
             Attention : les manœuvres avec le trait <span class="badge-trait">Attack</span> (<em>Grapple</em>, <em>Trip</em>, <em>Shove</em>, <em>Disarm</em>) comptent aussi dans le MAP !
           </p>
         </div>
 
         <div class="bg-[#161b26] border border-red-900/50 rounded-2xl p-5 space-y-3">
-          <h3 class="font-serif text-base font-bold text-red-300">Piège classique : le « sac à PV statique »</h3>
-          <p class="text-[#e6e9f0]/90 leading-relaxed">
+          <h3 class="font-serif text-base font-bold text-red-300" data-en="Classic Trap: The “Static HP Sponge”">Piège classique : le « sac à PV statique »</h3>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="If your monster stays glued to the Fighter and goes <strong>Strike → Strike (-5) → Strike (-10)</strong>:">
             Si ton monstre reste collé au Guerrier et fait <strong>Frappe → Frappe (-5) → Frappe (-10)</strong> :
           </p>
           <ul class="space-y-1.5 text-[#e6e9f0]/90">
-            <li>• Sa 3e attaque rate presque à coup sûr (ou ne sert qu'à provoquer un 1 naturel).</li>
-            <li>• Les PJ n'ont même pas à bouger au tour suivant et peuvent enchaîner sorts + attaques sans dépenser d'action de déplacement.</li>
+            <li data-en="• Its 3rd attack almost always misses (or just risks rolling a natural 1).">• Sa 3e attaque rate presque à coup sûr (ou ne sert qu'à provoquer un 1 naturel).</li>
+            <li data-en="• The PCs don't even have to move on their next turn and can unload spells and attacks without spending actions on movement.">• Les PJ n'ont même pas à bouger au tour suivant et peuvent enchaîner sorts + attaques sans dépenser d'action de déplacement.</li>
           </ul>
         </div>
 
         <div class="bg-[#161b26] border border-emerald-800/50 rounded-2xl p-5 space-y-3">
-          <h3 class="font-serif text-base font-bold text-emerald-300">Réflexe MJ : quoi faire en 3e action ?</h3>
+          <h3 class="font-serif text-base font-bold text-emerald-300" data-en="GM Reflex: What to Do With Your 3rd Action?">Réflexe MJ : quoi faire en 3e action ?</h3>
           <ul class="space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
-            <li>• <span class="pf-act">[1]</span> <strong>Bouger / Step :</strong> reculer après deux coups force le Guerrier à dépenser une action pour suivre.</li>
-            <li>• <span class="pf-act">[1]</span> <strong>Démoraliser (Intimidation) :</strong> pas de MAP ! Donne <span class="badge-cond">Frightened 1</span> (-1 partout).</li>
-            <li>• <span class="pf-act">[1]</span> <strong>Lever un bouclier :</strong> +2 CA jusqu'au prochain tour (+ Blocage au bouclier en <span class="pf-act">[R]</span>).</li>
-            <li>• <span class="pf-act">[1]</span> <strong>Saisir / Faire tomber en 1re ou 2e action :</strong> donne <span class="badge-cond">Off-Guard</span> (-2 CA) pour tout le groupe.</li>
+            <li data-en-html="• <span class='pf-act'>[1]</span> <strong>Stride / Step:</strong> backing away after two hits forces the Fighter to spend an action chasing.">• <span class="pf-act">[1]</span> <strong>Bouger / Step :</strong> reculer après deux coups force le Guerrier à dépenser une action pour suivre.</li>
+            <li data-en-html="• <span class='pf-act'>[1]</span> <strong>Demoralize (Intimidation):</strong> no MAP! Inflicts <span class='badge-cond'>Frightened 1</span> (-1 to everything).">• <span class="pf-act">[1]</span> <strong>Démoraliser (Intimidation) :</strong> pas de MAP ! Donne <span class="badge-cond">Frightened 1</span> (-1 partout).</li>
+            <li data-en-html="• <span class='pf-act'>[1]</span> <strong>Raise a Shield:</strong> +2 AC until your next turn (plus Shield Block as a <span class='pf-act'>[R]</span>).">• <span class="pf-act">[1]</span> <strong>Lever un bouclier :</strong> +2 CA jusqu'au prochain tour (+ Blocage au bouclier en <span class="pf-act">[R]</span>).</li>
+            <li data-en-html="• <span class='pf-act'>[1]</span> <strong>Grapple / Trip as 1st or 2nd action:</strong> makes the target <span class='badge-cond'>Off-Guard</span> (-2 AC) for the entire party.">• <span class="pf-act">[1]</span> <strong>Saisir / Faire tomber en 1re ou 2e action :</strong> donne <span class="badge-cond">Off-Guard</span> (-2 CA) pour tout le groupe.</li>
           </ul>
         </div>
       </div>
@@ -188,49 +189,49 @@
     <section id="xp-niveaux" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">3. Le Niveau, le Budget d'XP et le piège des boss solitaires</h2>
-          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">La priorité n°1 pour doser la difficulté : les mathématiques d'XP de PF2e sont exactes.</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="3. Level, XP Budget &amp; the Solo Boss Trap">3. Le Niveau, le Budget d'XP et le piège des boss solitaires</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Priority #1 for tuning difficulty: PF2e's encounter XP math actually works.">La priorité n°1 pour doser la difficulté : les mathématiques d'XP de PF2e sont exactes.</p>
         </div>
-        <a href="./guide_bestiary_pf2e.html#gm-bestiaire" class="text-xs font-semibold text-[#eab308] hover:underline">Ouvrir le Calculateur XP complet ↗</a>
+        <a href="./guide_bestiary_pf2e.html#gm-bestiaire" class="text-xs font-semibold text-[#eab308] hover:underline" data-en="Open full XP Calculator ↗">Ouvrir le Calculateur XP complet ↗</a>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
         <!-- Budget XP -->
         <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
-          <h3 class="font-serif text-base font-bold text-white">Budget d'XP officiel (pour 4 PJ)</h3>
+          <h3 class="font-serif text-base font-bold text-white" data-en="Official XP Budget (for 4 PCs)">Budget d'XP officiel (pour 4 PJ)</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-[#283044] text-[#d4af37] uppercase tracking-wider text-[11px]">
-                  <th class="py-2 pr-3">Difficulté</th>
-                  <th class="py-2 pr-3">Budget (4 PJ)</th>
-                  <th class="py-2">À quoi s'attendre</th>
+                  <th class="py-2 pr-3" data-en="Threat">Difficulté</th>
+                  <th class="py-2 pr-3" data-en="Budget (4 PCs)">Budget (4 PJ)</th>
+                  <th class="py-2" data-en="What to Expect">À quoi s'attendre</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#283044]">
-                <tr><td class="py-2 pr-3 font-bold text-slate-300">Trivial</td><td class="py-2 pr-3 font-mono text-white">40 XP</td><td class="py-2 text-[#94a3b8]">Échauffement narratif, victoire quasi certaine.</td></tr>
-                <tr><td class="py-2 pr-3 font-bold text-emerald-300">Low</td><td class="py-2 pr-3 font-mono text-white">60 XP</td><td class="py-2 text-[#94a3b8]">Rencontre légère, consomme peu de sorts/PV.</td></tr>
-                <tr class="bg-sky-950/20"><td class="py-2 pr-3 font-bold text-sky-300">Moderate</td><td class="py-2 pr-3 font-mono text-white">80 XP</td><td class="py-2 text-[#e6e9f0]">Vrai combat tactique standard (idéal par défaut).</td></tr>
-                <tr class="bg-amber-950/20"><td class="py-2 pr-3 font-bold text-amber-300">Severe</td><td class="py-2 pr-3 font-mono text-white">120 XP</td><td class="py-2 text-[#e6e9f0]">Difficile : nécessite coordination et PV pleins.</td></tr>
-                <tr class="bg-red-950/25"><td class="py-2 pr-3 font-bold text-red-400">Extreme</td><td class="py-2 pr-3 font-mono text-white">160 XP</td><td class="py-2 text-[#e6e9f0]">Fin de campagne / risque réel de morts ou TPK.</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-slate-300">Trivial</td><td class="py-2 pr-3 font-mono text-white">40 XP</td><td class="py-2 text-[#94a3b8]" data-en="Narrative warm-up; victory is virtually guaranteed.">Échauffement narratif, victoire quasi certaine.</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-emerald-300">Low</td><td class="py-2 pr-3 font-mono text-white">60 XP</td><td class="py-2 text-[#94a3b8]" data-en="Light skirmish; drains few spells or Hit Points.">Rencontre légère, consomme peu de sorts/PV.</td></tr>
+                <tr class="bg-sky-950/20"><td class="py-2 pr-3 font-bold text-sky-300">Moderate</td><td class="py-2 pr-3 font-mono text-white">80 XP</td><td class="py-2 text-[#e6e9f0]" data-en="Genuine tactical fight (ideal default encounter).">Vrai combat tactique standard (idéal par défaut).</td></tr>
+                <tr class="bg-amber-950/20"><td class="py-2 pr-3 font-bold text-amber-300">Severe</td><td class="py-2 pr-3 font-mono text-white">120 XP</td><td class="py-2 text-[#e6e9f0]" data-en="Hard fight: requires teamwork and starting near full HP.">Difficile : nécessite coordination et PV pleins.</td></tr>
+                <tr class="bg-red-950/25"><td class="py-2 pr-3 font-bold text-red-400">Extreme</td><td class="py-2 pr-3 font-mono text-white">160 XP</td><td class="py-2 text-[#e6e9f0]" data-en="Campaign climax — real risk of PC deaths or a TPK.">Fin de campagne / risque réel de morts ou TPK.</td></tr>
               </tbody>
             </table>
           </div>
 
-          <h4 class="font-serif text-sm font-bold text-[#d4af37] pt-1">Coût XP selon l'écart de niveau (Créature − PJ)</h4>
+          <h4 class="font-serif text-sm font-bold text-[#d4af37] pt-1" data-en="XP Cost by Level Difference (Creature − Party Level)">Coût XP selon l'écart de niveau (Créature − PJ)</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-center border-collapse font-mono">
               <thead>
                 <tr class="border-b border-[#283044] text-[#94a3b8] text-[11px]">
-                  <th class="py-1.5 px-2">PJ -4</th>
-                  <th class="py-1.5 px-2">PJ -3</th>
-                  <th class="py-1.5 px-2">PJ -2</th>
-                  <th class="py-1.5 px-2">PJ -1</th>
-                  <th class="py-1.5 px-2 text-white">PJ +0</th>
-                  <th class="py-1.5 px-2 text-sky-300">PJ +1</th>
-                  <th class="py-1.5 px-2 text-amber-300">PJ +2</th>
-                  <th class="py-1.5 px-2 text-orange-400">PJ +3</th>
-                  <th class="py-1.5 px-2 text-red-400">PJ +4</th>
+                  <th class="py-1.5 px-2" data-en="PL -4">PJ -4</th>
+                  <th class="py-1.5 px-2" data-en="PL -3">PJ -3</th>
+                  <th class="py-1.5 px-2" data-en="PL -2">PJ -2</th>
+                  <th class="py-1.5 px-2" data-en="PL -1">PJ -1</th>
+                  <th class="py-1.5 px-2 text-white" data-en="PL +0">PJ +0</th>
+                  <th class="py-1.5 px-2 text-sky-300" data-en="PL +1">PJ +1</th>
+                  <th class="py-1.5 px-2 text-amber-300" data-en="PL +2">PJ +2</th>
+                  <th class="py-1.5 px-2 text-orange-400" data-en="PL +3">PJ +3</th>
+                  <th class="py-1.5 px-2 text-red-400" data-en="PL +4">PJ +4</th>
                 </tr>
               </thead>
               <tbody>
@@ -253,28 +254,28 @@
         <!-- Alerte Boss + Weak/Elite + DD Niveau -->
         <div class="lg:col-span-5 space-y-5">
           <div class="bg-[#161b26] border border-red-700/60 rounded-2xl p-5 space-y-2.5">
-            <h3 class="font-serif text-base font-bold text-red-300">La règle d'or à bas niveau (Niv. 1–3)</h3>
-            <p class="text-[#e6e9f0]/90 leading-relaxed">
+            <h3 class="font-serif text-base font-bold text-red-300" data-en="Golden Rule at Low Levels (Lv. 1–3)">La règle d'or à bas niveau (Niv. 1–3)</h3>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Even when the XP budget technically fits, <strong>avoid solo bosses at <code>PL + 3</code> or <code>PL + 4</code></strong> at levels 1–3: their AC is punishingly high, they crit constantly, and a single hit can drop a PC to <code>0 HP</code>.">
               Même si le budget XP semble tenir, <strong>évite les boss solitaires <code>PJ + 3</code> ou <code>PJ + 4</code></strong> aux niveaux 1–3 : leur CA est très haute, leurs attaques critiquent souvent et peuvent mettre un PJ à <code>0 PV</code> en un seul coup.
             </p>
-            <p class="text-[#e6e9f0]/90 leading-relaxed">
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Favor <strong>2 to 4 creatures</strong> between <code>PL - 1</code> and <code>PL + 1</code> (e.g. for 80 XP: two <code>PL + 0</code> foes, or one <code>PL + 1</code> lieutenant + one <code>PL - 2</code> minion).">
               Préfère <strong>2 à 4 créatures</strong> entre <code>PJ - 1</code> et <code>PJ + 1</code> (ex. pour 80 XP : deux créatures <code>PJ + 0</code>, ou un lieutenant <code>PJ + 1</code> + un sbire <code>PJ - 2</code>).
             </p>
           </div>
 
           <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2.5">
-            <h3 class="font-serif text-base font-bold text-sky-300">Ajustement rapide : Weak / Elite</h3>
-            <p class="text-[#e6e9f0]/90 leading-relaxed">
+            <h3 class="font-serif text-base font-bold text-sky-300" data-en="Quick Adjustment: Weak / Elite">Ajustement rapide : Weak / Elite</h3>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="<strong class='text-sky-300'>Weak (-1 level):</strong> <code class='text-white'>-2</code> to AC, attacks, DCs, saves, skills &amp; damage; HP reduced by <code>10</code> (lv. ≤ 1), <code>15</code> (lv. 2–4), <code>20</code> (lv. 5–19), <code>30</code> (lv. 20+).">
               <strong class="text-sky-300">Weak (-1 niv.) :</strong> <code class="text-white">-2</code> à CA, attaques, DD, sauvegardes, compétences &amp; dégâts ; PV réduits de <code>10</code> (niv. ≤ 1), <code>15</code> (niv. 2–4), <code>20</code> (niv. 5–19), <code>30</code> (niv. 20+).
             </p>
-            <p class="text-[#e6e9f0]/90 leading-relaxed">
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="<strong class='text-red-300'>Elite (+1 level):</strong> the exact opposite (<code class='text-white'>+2</code> across the board and <code class='text-white'>+10/15/20/30</code> HP).">
               <strong class="text-red-300">Elite (+1 niv.) :</strong> exactement l'inverse (<code class="text-white">+2</code> partout et <code class="text-white">+10/15/20/30</code> PV).
             </p>
           </div>
 
           <div class="bg-[#161b26] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-serif text-sm font-bold text-[#d4af37]">DD standard par Niveau (-1 à 25)</h3>
+              <h3 class="font-serif text-sm font-bold text-[#d4af37]" data-en="Standard Level-Based DC (-1 to 25)">DD standard par Niveau (-1 à 25)</h3>
               <select id="gmLevelDcSelect" class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-white font-mono text-xs"></select>
             </div>
             <div id="gmLevelDcOut" class="rounded-xl bg-[#0d1017] border border-[#283044] px-3.5 py-2.5 font-mono text-xs text-white"></div>
@@ -287,54 +288,54 @@
     <section id="conditions-saves" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">4. Cumul des bonus/malus, Conditions clés &amp; Sauvegardes</h2>
-          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Éviter l'inflation de bonus et faire briller les attaques tactiques et les sorts de contrôle.</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="4. Bonus/Penalty Stacking, Key Conditions &amp; Saving Throws">4. Cumul des bonus/malus, Conditions clés &amp; Sauvegardes</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Preventing modifier bloat while letting tactical maneuvers and control spells shine.">Éviter l'inflation de bonus et faire briller les attaques tactiques et les sorts de contrôle.</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
         <div class="lg:col-span-5 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
-          <h3 class="font-serif text-base font-bold text-white">Règle de non-cumul (3 types)</h3>
-          <p class="text-[#e6e9f0]/90 leading-relaxed">
+          <h3 class="font-serif text-base font-bold text-white" data-en="Non-Stacking Rule (3 Types)">Règle de non-cumul (3 types)</h3>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Almost every bonus or penalty has a type: <strong class='text-emerald-300'>Status</strong> (spells, <em>Frightened</em>), <strong class='text-sky-300'>Circumstance</strong> (flanking, shields, cover), or <strong class='text-amber-300'>Item</strong> (armor, runes).">
             Tous les bonus et malus ont un type : <strong class="text-emerald-300">Statut</strong> (sorts, <em>Frightened</em>), <strong class="text-sky-300">Circonstance</strong> (tenaille, bouclier, couverture) ou <strong class="text-amber-300">Objet</strong> (armure, rune).
           </p>
-          <div class="rounded-xl bg-[#0d1017] border border-[#d4af37]/35 p-3.5 leading-relaxed">
+          <div class="rounded-xl bg-[#0d1017] border border-[#d4af37]/35 p-3.5 leading-relaxed" data-en-html="<strong>Same-type modifiers NEVER stack:</strong><br>• <em>Bless</em> (+1 status) + <em>Courageous Anthem</em> (+1 status) = <strong>+1 status</strong>.<br>• <em>Courageous Anthem</em> (+1 status) + Flanking (-2 circ. AC) + <em>Frightened 1</em> (-1 status AC) = <strong>+4 net swing</strong>!">
             <strong>Jamais de cumul dans un même type :</strong><br>
             • <em>Bénédiction</em> (+1 statut) + <em>Courageous Anthem</em> (+1 statut) = <strong>+1 statut</strong>.<br>
             • <em>Courageous Anthem</em> (+1 statut) + Tenaille (-2 circ. CA) + <em>Frightened 1</em> (-1 statut CA) = <strong>écart net de +4</strong> !
           </div>
-          <h3 class="font-serif text-base font-bold text-[#d4af37] pt-2">Cibler les 3 Sauvegardes</h3>
-          <p class="text-[#e6e9f0]/90 leading-relaxed">
+          <h3 class="font-serif text-base font-bold text-[#d4af37] pt-2" data-en="Targeting the 3 Saving Throws">Cibler les 3 Sauvegardes</h3>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Nearly every monster has one strong save, one moderate save, and one <strong>weak save</strong> (e.g., a hulking brute has high Fortitude but poor Reflex/Will). Encourage players to use <span class='pf-act'>[1]</span> <strong>Recall Knowledge</strong> (secret GM roll) to expose that weakness.">
             Presque chaque créature a une sauvegarde forte, une moyenne et une <strong>faible</strong> (ex. un colosse a haute Vigueur mais faibles Réflexes/Volonté). Encourage les joueurs à utiliser <span class="pf-act">[1]</span> <strong>Recall Knowledge</strong> (jet secret du MJ) pour découvrir cette faille.
           </p>
         </div>
 
         <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
-          <h3 class="font-serif text-base font-bold text-white">Les 6 conditions les plus fréquentes à table</h3>
+          <h3 class="font-serif text-base font-bold text-white" data-en="The 6 Most Common Conditions at the Table">Les 6 conditions les plus fréquentes à table</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
-              <div class="font-bold text-[#eab308]">Off-Guard (Pris au dépourvu)</div>
-              <p class="text-[#94a3b8]"><code>-2</code> circonstance à la CA (tenaille, <em>Prone</em>, <em>Grabbed</em>, attaques surprises). Source n°1 de critiques.</p>
+              <div class="font-bold text-[#eab308]" data-en="Off-Guard (ex-Flat-Footed)">Off-Guard (Pris au dépourvu)</div>
+              <p class="text-[#94a3b8]" data-en-html="<code>-2</code> circumstance penalty to AC (flanking, <em>Prone</em>, <em>Grabbed</em>, hidden foes). The #1 source of critical hits."><code>-2</code> circonstance à la CA (tenaille, <em>Prone</em>, <em>Grabbed</em>, attaques surprises). Source n°1 de critiques.</p>
             </div>
             <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
-              <div class="font-bold text-red-300">Frightened X (Effrayé)</div>
-              <p class="text-[#94a3b8]"><code>-X</code> statut à <strong>tous</strong> les jets et DD (CA incluse). Diminue de <code>1</code> à la fin de chaque tour.</p>
+              <div class="font-bold text-red-300" data-en="Frightened X">Frightened X (Effrayé)</div>
+              <p class="text-[#94a3b8]" data-en-html="<code>-X</code> status penalty to <strong>all</strong> checks and DCs (including AC). Decreases by <code>1</code> at the end of each turn."><code>-X</code> statut à <strong>tous</strong> les jets et DD (CA incluse). Diminue de <code>1</code> à la fin de chaque tour.</p>
             </div>
             <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
-              <div class="font-bold text-amber-300">Clumsy X (Maladroit)</div>
-              <p class="text-[#94a3b8]"><code>-X</code> statut aux jets et DD basés sur la Dextérité (CA, Réflexes, attaques finesse/distance).</p>
+              <div class="font-bold text-amber-300" data-en="Clumsy X">Clumsy X (Maladroit)</div>
+              <p class="text-[#94a3b8]" data-en-html="<code>-X</code> status penalty to Dexterity-based checks and DCs (AC, Reflex, ranged &amp; finesse attacks)."><code>-X</code> statut aux jets et DD basés sur la Dextérité (CA, Réflexes, attaques finesse/distance).</p>
             </div>
             <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
-              <div class="font-bold text-orange-300">Enfeebled X (Affaibli)</div>
-              <p class="text-[#94a3b8]"><code>-X</code> statut aux jets et dégâts basés sur la Force (frappes mêlée, Athlétisme).</p>
+              <div class="font-bold text-orange-300" data-en="Enfeebled X">Enfeebled X (Affaibli)</div>
+              <p class="text-[#94a3b8]" data-en-html="<code>-X</code> status penalty to Strength-based rolls and damage (melee Strikes, Athletics)."><code>-X</code> statut aux jets et dégâts basés sur la Force (frappes mêlée, Athlétisme).</p>
             </div>
             <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
-              <div class="font-bold text-sky-300">Prone (À terre)</div>
-              <p class="text-[#94a3b8]"><em>Off-Guard</em> (<code>-2 CA</code>), <code>-2</code> circonstance aux attaques ; coûte 1 action <em>Stand</em> <span class="pf-act">[1]</span> pour se relever.</p>
+              <div class="font-bold text-sky-300" data-en="Prone">Prone (À terre)</div>
+              <p class="text-[#94a3b8]" data-en-html="<em>Off-Guard</em> (<code>-2 AC</code>), <code>-2</code> circumstance penalty to attacks; costs 1 <em>Stand</em> <span class='pf-act'>[1]</span> action to get up."><em>Off-Guard</em> (<code>-2 CA</code>), <code>-2</code> circonstance aux attaques ; coûte 1 action <em>Stand</em> <span class="pf-act">[1]</span> pour se relever.</p>
             </div>
             <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
               <div class="font-bold text-purple-300">Slowed X / Stunned X</div>
-              <p class="text-[#94a3b8]">Réduit le nombre d'actions au début du tour de <code>X</code> (et <em>Stunned</em> empêche les réactions tant qu'il dure).</p>
+              <p class="text-[#94a3b8]" data-en-html="Reduces actions regained at the start of your turn by <code>X</code> (and <em>Stunned</em> prevents reactions while active).">Réduit le nombre d'actions au début du tour de <code>X</code> (et <em>Stunned</em> empêche les réactions tant qu'il dure).</p>
             </div>
           </div>
         </div>
@@ -345,30 +346,30 @@
     <section id="soins-mort" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]">5. Soins hors-combat &amp; Gestion de la mort (Dying / Wounded)</h2>
-          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1">Garder le rythme du groupe juste sans rendre les combats artificiellement mortels.</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="5. Out-of-Combat Healing &amp; Death Rules (Dying / Wounded)">5. Soins hors-combat &amp; Gestion de la mort (Dying / Wounded)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Keeping party pacing fair without making encounters artificially lethal.">Garder le rythme du groupe juste sans rendre les combats artificiellement mortels.</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
         <div class="lg:col-span-5 bg-[#161b26] border border-emerald-800/50 rounded-2xl p-5 space-y-3">
-          <h3 class="font-serif text-base font-bold text-emerald-300">Hors-combat : laisser les PJ récupérer</h3>
-          <p class="text-[#e6e9f0]/90 leading-relaxed">
+          <h3 class="font-serif text-base font-bold text-emerald-300" data-en="Out of Combat: Let the PCs Recover">Hors-combat : laisser les PJ récupérer</h3>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="PF2e encounter balance assumes the party enters most fights <strong>at full HP</strong> (or close to it), taking <strong>10 to 30 minutes</strong> after a battle to <em>Treat Wounds</em> (Medicine), <em>Refocus</em>, and cast healing focus spells.">
             L'équilibrage de PF2e suppose que le groupe commence la plupart des rencontres <strong>à PV plets</strong> (ou presque), en prenant <strong>10 à 30 minutes</strong> après un combat pour utiliser <em>Treat Wounds</em> (Médecine), <em>Refocus</em> et les sorts Focus de soin.
           </p>
-          <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5 text-[#94a3b8] leading-relaxed">
+          <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5 text-[#94a3b8] leading-relaxed" data-en-html="<strong class='text-white'>GM Tip:</strong> don't routinely ambush the party during healing breaks. Chaining two <em>Moderate</em> encounters with no recovery quickly plays like a <em>Severe</em> or <em>Extreme</em> fight.">
             <strong class="text-white">Conseil MJ :</strong> n'interromps pas systématiquement leurs soins par des embuscades gratuites. Enchaîner deux combats <em>Moderate</em> sans récupération équivaut rapidement à une rencontre <em>Severe</em> ou <em>Extreme</em>.
           </div>
         </div>
 
         <div class="lg:col-span-7 bg-[#161b26] border border-red-900/50 rounded-2xl p-5 space-y-3">
-          <h3 class="font-serif text-base font-bold text-red-300">En combat : séquence exacte à 0 PV</h3>
+          <h3 class="font-serif text-base font-bold text-red-300" data-en="In Combat: Exact Sequence at 0 HP">En combat : séquence exacte à 0 PV</h3>
           <ol class="space-y-2 text-[#e6e9f0]/95 leading-relaxed">
-            <li><strong class="text-white">1. Passage à 0 PV :</strong> le PJ devient <em>Inconscient</em> et passe <strong>Dying 1</strong> (ou <strong>Dying 2</strong> si le coup était critique).</li>
-            <li><strong class="text-[#eab308]">2. Décalage d'initiative (règle souvent oubliée !) :</strong> son initiative recule <strong>juste avant</strong> le tour de la créature ou de l'effet qui l'a mis à terre — ses alliés ont ainsi un tour complet pour le soigner avant son jet de récupération.</li>
-            <li><strong class="text-white">3. Jet de récupération (Recovery Check) :</strong> test nu (d20 sans modificateur) contre <code>DD 10 + valeur de Dying</code>. Succès : <code>Dying -1</code> (<code>-2</code> sur critique) ; échec : <code>Dying +1</code> (<code>+2</code> sur échec critique).</li>
-            <li><strong class="text-sky-300">4. Relevé par un soin :</strong> dès qu'il remonte à ≥ 1 PV, il perd <em>Dying</em> et gagne <strong>Wounded +1</strong> (se retire uniquement après 10 min à PV complets ou un soin critique de <em>Treat Wounds</em>).</li>
-            <li><strong class="text-red-400">5. Rechute &amp; Mort :</strong> s'il retombe à <code>0 PV</code> avec <em>Wounded X</em>, il commence à <code>Dying (1 + X)</code> (ou <code>2 + X</code> sur un critique). À <strong>Dying 4</strong>, le personnage meurt.</li>
+            <li data-en-html="<strong class='text-white'>1. Dropping to 0 HP:</strong> the PC falls <em>Unconscious</em> and gains <strong>Dying 1</strong> (or <strong>Dying 2</strong> if the blow was a critical hit or critical failure on a save)."><strong class="text-white">1. Passage à 0 PV :</strong> le PJ devient <em>Inconscient</em> et passe <strong>Dying 1</strong> (ou <strong>Dying 2</strong> si le coup était critique).</li>
+            <li data-en-html="<strong class='text-[#eab308]'>2. Initiative Shift (commonly missed rule!):</strong> their initiative moves to <strong>immediately before</strong> the creature or effect that knocked them out — giving allies a full round to heal them before their first recovery check."><strong class="text-[#eab308]">2. Décalage d'initiative (règle souvent oubliée !) :</strong> son initiative recule <strong>juste avant</strong> le tour de la créature ou de l'effet qui l'a mis à terre — ses alliés ont ainsi un tour complet pour le soigner avant son jet de récupération.</li>
+            <li data-en-html="<strong class='text-white'>3. Recovery Check:</strong> a flat check (unmodified d20) against <code>DC 10 + Dying value</code>. Success: <code>Dying -1</code> (<code>-2</code> on a crit); failure: <code>Dying +1</code> (<code>+2</code> on a crit fail)."><strong class="text-white">3. Jet de récupération (Recovery Check) :</strong> test nu (d20 sans modificateur) contre <code>DD 10 + valeur de Dying</code>. Succès : <code>Dying -1</code> (<code>-2</code> sur critique) ; échec : <code>Dying +1</code> (<code>+2</code> sur échec critique).</li>
+            <li data-en-html="<strong class='text-sky-300'>4. Brought Back Up:</strong> upon regaining ≥ 1 HP, they lose <em>Dying</em> and gain <strong>Wounded +1</strong> (removed only by resting 10 min at full HP or receiving a successful <em>Treat Wounds</em>)."><strong class="text-sky-300">4. Relevé par un soin :</strong> dès qu'il remonte à ≥ 1 PV, il perd <em>Dying</em> et gagne <strong>Wounded +1</strong> (se retire uniquement après 10 min à PV complets ou un soin critique de <em>Treat Wounds</em>).</li>
+            <li data-en-html="<strong class='text-red-400'>5. Dropping Again &amp; Death:</strong> if they drop to <code>0 HP</code> again with <em>Wounded X</em>, they start at <code>Dying (1 + X)</code> (or <code>2 + X</code> on a crit). At <strong>Dying 4</strong>, the character dies."><strong class="text-red-400">5. Rechute &amp; Mort :</strong> s'il retombe à <code>0 PV</code> avec <em>Wounded X</em>, il commence à <code>Dying (1 + X)</code> (ou <code>2 + X</code> sur un critique). À <strong>Dying 4</strong>, le personnage meurt.</li>
           </ol>
         </div>
       </div>
@@ -376,23 +377,23 @@
 
     <!-- SECTION 6 : LIENS RAPIDES COMPENDIUM -->
     <section class="space-y-4">
-      <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]">Aller plus loin dans le Compendium</h2>
+      <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]" data-en="Explore More of the Compendium">Aller plus loin dans le Compendium</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
         <a href="./guide_bestiary_pf2e.html" class="block bg-[#161b26] border border-[#283044] hover:border-red-400 rounded-2xl p-4 space-y-1.5 transition">
-          <div class="font-serif font-bold text-sm text-red-300">Atlas du Bestiaire (40) ↗</div>
-          <p class="text-[#94a3b8]">Calculateur XP interactif, Weak/Normal/Elite en direct, tactiques et dossiers MJ.</p>
+          <div class="font-serif font-bold text-sm text-red-300" data-en="Bestiary Atlas (40) ↗">Atlas du Bestiaire (40) ↗</div>
+          <p class="text-[#94a3b8]" data-en="Interactive XP calculator, live Weak/Normal/Elite templates, tactics, and GM dossiers.">Calculateur XP interactif, Weak/Normal/Elite en direct, tactiques et dossiers MJ.</p>
         </a>
         <a href="./guide_classes_subclasses_pf2e.html" class="block bg-[#161b26] border border-[#283044] hover:border-sky-400 rounded-2xl p-4 space-y-1.5 transition">
-          <div class="font-serif font-bold text-sm text-sky-300">25 Classes &amp; 147 Sous-classes ↗</div>
-          <p class="text-[#94a3b8]">Préparer sa Session 0, éviter les pièges de classes et situer les rôles d'équipe.</p>
+          <div class="font-serif font-bold text-sm text-sky-300" data-en="25 Classes &amp; 147 Subclasses ↗">25 Classes &amp; 147 Sous-classes ↗</div>
+          <p class="text-[#94a3b8]" data-en="Prep Session 0, avoid class pitfalls, and map out party roles.">Préparer sa Session 0, éviter les pièges de classes et situer les rôles d'équipe.</p>
         </a>
         <a href="./guide_recall_knowledge_cantrips_pf2e.html" class="block bg-[#161b26] border border-[#283044] hover:border-emerald-400 rounded-2xl p-4 space-y-1.5 transition">
           <div class="font-serif font-bold text-sm text-emerald-300">Recall Knowledge &amp; Cantrips ↗</div>
-          <p class="text-[#94a3b8]">Simulateur de jet secret MJ, DD complets (-1 à 25) et calculateur de cantrips.</p>
+          <p class="text-[#94a3b8]" data-en="Secret GM roll simulator, full level DCs (-1 to 25), and cantrip damage calculator.">Simulateur de jet secret MJ, DD complets (-1 à 25) et calculateur de cantrips.</p>
         </a>
         <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" class="block bg-[#161b26] border border-[#283044] hover:border-[#eab308] rounded-2xl p-4 space-y-1.5 transition">
-          <div class="font-serif font-bold text-sm text-[#eab308]">Encyclopédie PF2e ↗</div>
-          <p class="text-[#94a3b8]">Règles complètes, 162 fiches PJ, glossaire cliquable et mode sans spoilers (GM Notes).</p>
+          <div class="font-serif font-bold text-sm text-[#eab308]" data-en="PF2e Encyclopedia ↗">Encyclopédie PF2e ↗</div>
+          <p class="text-[#94a3b8]" data-en="Complete rules reference, 162 PC sheets, clickable glossary, and spoiler-free GM Notes toggle.">Règles complètes, 162 fiches PJ, glossaire cliquable et mode sans spoilers (GM Notes).</p>
         </a>
       </div>
     </section>
@@ -406,29 +407,86 @@
       const core = window.PF2ECore;
       if (!core) return;
 
-      const labels = [
-        { text: "Échec critique", cls: "text-red-400" },
-        { text: "Échec", cls: "text-amber-300" },
-        { text: "Succès", cls: "text-sky-300" },
-        { text: "Succès critique", cls: "text-emerald-300" }
-      ];
+      const TITLE_FR = "Guide du Nouveau MJ — Les 5 Piliers de Pathfinder 2e Remaster";
+      const TITLE_EN = "New GM Guide — The 5 Pillars of Pathfinder 2e Remaster";
+
+      const LABELS = {
+        fr: [
+          { text: "Échec critique", cls: "text-red-400" },
+          { text: "Échec", cls: "text-amber-300" },
+          { text: "Succès", cls: "text-sky-300" },
+          { text: "Succès critique", cls: "text-emerald-300" }
+        ],
+        en: [
+          { text: "Critical Failure", cls: "text-red-400" },
+          { text: "Failure", cls: "text-amber-300" },
+          { text: "Success", cls: "text-sky-300" },
+          { text: "Critical Success", cls: "text-emerald-300" }
+        ]
+      };
+
+      let lang = core.getLang("fr");
 
       const dieEl = document.getElementById("gmSimDie");
       const modEl = document.getElementById("gmSimMod");
       const dcEl = document.getElementById("gmSimDc");
       const outEl = document.getElementById("gmSimResult");
+      const lvlSelect = document.getElementById("gmLevelDcSelect");
+      const lvlOut = document.getElementById("gmLevelDcOut");
 
       function updateSim() {
         const res = core.evaluateDegree(dieEl.value, modEl.value, dcEl.value);
-        const info = labels[res.degreeIndex];
+        const isEn = lang === "en";
+        const info = LABELS[lang][res.degreeIndex];
         const natNote = res.natType === "nat20"
-          ? ' <span class="text-emerald-300">(20 nat. : +1 cran)</span>'
+          ? (isEn ? ' <span class="text-emerald-300">(Nat 20: +1 step)</span>' : ' <span class="text-emerald-300">(20 nat. : +1 cran)</span>')
           : res.natType === "nat1"
-            ? ' <span class="text-red-400">(1 nat. : -1 cran)</span>'
+            ? (isEn ? ' <span class="text-red-400">(Nat 1: -1 step)</span>' : ' <span class="text-red-400">(1 nat. : -1 cran)</span>')
             : "";
+        const rollLine = isEn
+          ? 'Roll: ' + res.die + ' + (' + res.mod + ') = <strong class="text-white">' + res.total + '</strong> vs DC <strong class="text-white">' + res.dc + '</strong>'
+          : 'Jet : ' + res.die + ' + (' + res.mod + ') = <strong class="text-white">' + res.total + '</strong> vs DD <strong class="text-white">' + res.dc + '</strong>';
         outEl.innerHTML =
           '<div class="font-bold text-sm ' + info.cls + '">' + info.text + natNote + '</div>' +
-          '<div class="font-mono text-[#94a3b8]">Jet : ' + res.die + ' + (' + res.mod + ') = <strong class="text-white">' + res.total + '</strong> vs DD <strong class="text-white">' + res.dc + '</strong></div>';
+          '<div class="font-mono text-[#94a3b8]">' + rollLine + '</div>';
+      }
+
+      function populateLevelOptions() {
+        if (!lvlSelect) return;
+        const current = lvlSelect.value || "3";
+        const prefix = lang === "en" ? "Level " : "Niveau ";
+        lvlSelect.innerHTML = "";
+        for (let l = -1; l <= 25; l++) {
+          const opt = document.createElement("option");
+          opt.value = String(l);
+          opt.textContent = prefix + l;
+          if (String(l) === current) opt.selected = true;
+          lvlSelect.appendChild(opt);
+        }
+      }
+
+      function renderDc() {
+        if (!lvlSelect || !lvlOut) return;
+        const l = lvlSelect.value;
+        const dc = core.LEVEL_DC[l] || 18;
+        if (lang === "en") {
+          lvlOut.innerHTML = "Level " + l + " → Base DC = <strong class=\"text-[#eab308]\">" + dc + "</strong> <span class=\"text-[#94a3b8]\">(Uncommon +2 = " + (dc + 2) + " • Rare +5 = " + (dc + 5) + ")</span>";
+        } else {
+          lvlOut.innerHTML = "Niveau " + l + " → DD de base = <strong class=\"text-[#eab308]\">" + dc + "</strong> <span class=\"text-[#94a3b8]\">(Peu commun +2 = " + (dc + 2) + " • Rare +5 = " + (dc + 5) + ")</span>";
+        }
+      }
+
+      function applyLang(nextLang) {
+        lang = nextLang === "en" ? "en" : "fr";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en" ? TITLE_EN : TITLE_FR;
+        core.applyBilingualDom(lang);
+        core.updateLangButtons(lang);
+        core.updateThemeButtons(core.getTheme());
+        populateLevelOptions();
+        updateSim();
+        renderDc();
       }
 
       [dieEl, modEl, dcEl].forEach(el => el && el.addEventListener("input", updateSim));
@@ -441,30 +499,24 @@
           updateSim();
         });
       });
-      updateSim();
 
-      // Official Level-Based DC selector
-      const lvlSelect = document.getElementById("gmLevelDcSelect");
-      const lvlOut = document.getElementById("gmLevelDcOut");
-      if (lvlSelect && lvlOut) {
-        for (let l = -1; l <= 25; l++) {
-          const opt = document.createElement("option");
-          opt.value = String(l);
-          opt.textContent = "Niveau " + l;
-          if (l === 3) opt.selected = true;
-          lvlSelect.appendChild(opt);
-        }
-        const renderDc = () => {
-          const l = lvlSelect.value;
-          const dc = core.LEVEL_DC[l] || 18;
-          lvlOut.innerHTML = "Niveau " + l + " → DD de base = <strong class=\"text-[#eab308]\">" + dc + "</strong> <span class=\"text-[#94a3b8]\">(Peu commun +2 = " + (dc + 2) + " • Rare +5 = " + (dc + 5) + ")</span>";
-        };
-        lvlSelect.addEventListener("change", renderDc);
-        renderDc();
-      }
+      if (lvlSelect) lvlSelect.addEventListener("change", renderDc);
 
       const printBtn = document.getElementById("printGmGuideBtn");
       if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+      const langBtn = document.getElementById("guideLangBtn");
+      if (langBtn) {
+        langBtn.addEventListener("click", () => {
+          core.setLang(lang === "fr" ? "en" : "fr");
+        });
+      }
+
+      core.onLangChange((next) => {
+        if (next !== lang) applyLang(next);
+      });
+
+      applyLang(lang);
     })();
   </script>
 </body>

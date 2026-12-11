@@ -365,6 +365,104 @@
   }
 
   // =========================================================================
+  // Shared Language Manager — Français (fr) <-> English (en) via localStorage
+  // =========================================================================
+  const LANG_KEY = "pf2e-lang";
+
+  function readLegacyLang(legacyKey) {
+    if (!legacyKey) return null;
+    try {
+      const raw = global.localStorage ? global.localStorage.getItem(legacyKey) : null;
+      if (!raw) return null;
+      const parsed = raw.startsWith("\"") ? JSON.parse(raw) : raw;
+      if (parsed === "fr" || parsed === "en") return parsed;
+    } catch (_) { /* ignore */ }
+    return null;
+  }
+
+  function getLang(defaultLang, legacyKey) {
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(LANG_KEY) : null;
+      if (saved === "fr" || saved === "en") return saved;
+    } catch (_) { /* ignore */ }
+    const legacy = readLegacyLang(legacyKey);
+    if (legacy) return legacy;
+    return defaultLang === "en" ? "en" : "fr";
+  }
+
+  function updateLangButtons(lang) {
+    const clean = lang === "en" ? "en" : "fr";
+    const title = clean === "en"
+      ? "Passer en français / Switch to French"
+      : "Switch to English / Passer en anglais";
+    document.querySelectorAll(".pf2e-lang-toggle").forEach(btn => {
+      btn.textContent = clean === "en" ? "🌐 EN" : "🌐 FR";
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", clean === "en" ? "true" : "false");
+    });
+  }
+
+  function setLang(lang, legacyKey) {
+    const clean = lang === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try {
+      if (global.localStorage) {
+        global.localStorage.setItem(LANG_KEY, clean);
+        if (legacyKey) global.localStorage.setItem(legacyKey, JSON.stringify(clean));
+      }
+    } catch (_) { /* ignore */ }
+    updateLangButtons(clean);
+    updateThemeButtons(getTheme());
+    try {
+      global.dispatchEvent(new CustomEvent("pf2e:langchange", { detail: { lang: clean } }));
+    } catch (_) { /* ignore */ }
+    return clean;
+  }
+
+  function toggleLang(defaultLang, legacyKey) {
+    return setLang(getLang(defaultLang, legacyKey) === "en" ? "fr" : "en", legacyKey);
+  }
+
+  function onLangChange(cb) {
+    if (typeof cb !== "function") return;
+    global.addEventListener("pf2e:langchange", (e) => {
+      const l = e && e.detail && e.detail.lang === "en" ? "en" : "fr";
+      cb(l);
+    });
+    global.addEventListener("storage", (e) => {
+      if (e.key === LANG_KEY && (e.newValue === "fr" || e.newValue === "en")) {
+        document.documentElement.lang = e.newValue;
+        document.documentElement.setAttribute("data-lang", e.newValue);
+        updateLangButtons(e.newValue);
+        updateThemeButtons(getTheme());
+        cb(e.newValue);
+      }
+    });
+  }
+
+  function applyBilingualDom(lang, root) {
+    const scope = root || document;
+    const isEn = lang === "en";
+    scope.querySelectorAll("[data-en]").forEach(el => {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.textContent;
+      el.textContent = isEn ? el.dataset.en : el.dataset.fr;
+    });
+    scope.querySelectorAll("[data-en-html]").forEach(el => {
+      if (el.dataset.frHtml === undefined) el.dataset.frHtml = el.innerHTML;
+      el.innerHTML = isEn ? el.dataset.enHtml : el.dataset.frHtml;
+    });
+    scope.querySelectorAll("[data-en-ph]").forEach(el => {
+      if (el.dataset.frPh === undefined) el.dataset.frPh = el.getAttribute("placeholder") || "";
+      el.setAttribute("placeholder", isEn ? el.dataset.enPh : el.dataset.frPh);
+    });
+    scope.querySelectorAll("[data-en-title]").forEach(el => {
+      if (el.dataset.frTitle === undefined) el.dataset.frTitle = el.getAttribute("title") || "";
+      el.setAttribute("title", isEn ? el.dataset.enTitle : el.dataset.frTitle);
+    });
+  }
+
+  // =========================================================================
   // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
   // =========================================================================
   const THEME_KEY = "pf2e-theme";
@@ -378,10 +476,13 @@
   }
 
   function updateThemeButtons(mode) {
-    const label = mode === "dark" ? "☀ Parchemin" : "🌙 Ardoise";
+    const isEn = (document.documentElement.getAttribute("data-lang") || document.documentElement.lang || getLang("fr")) === "en";
+    const label = mode === "dark"
+      ? (isEn ? "☀ Parchment" : "☀ Parchemin")
+      : (isEn ? "🌙 Slate" : "🌙 Ardoise");
     const title = mode === "dark"
-      ? "Passer au thème clair (Parchemin & Encre)"
-      : "Passer au thème sombre (Ardoise Moderne)";
+      ? (isEn ? "Switch to light theme (Parchment & Ink)" : "Passer au thème clair (Parchemin & Encre)")
+      : (isEn ? "Switch to dark theme (Modern Slate)" : "Passer au thème sombre (Ardoise Moderne)");
     document.querySelectorAll(".pf2e-theme-toggle").forEach(btn => {
       btn.textContent = label;
       btn.setAttribute("title", title);
@@ -467,8 +568,16 @@
     escapeHtml,
     createGlossaryHelper,
     bindModal,
+    LANG_KEY,
+    getLang,
+    setLang,
+    toggleLang,
+    onLangChange,
+    updateLangButtons,
+    applyBilingualDom,
     getTheme,
     setTheme,
-    toggleTheme
+    toggleTheme,
+    updateThemeButtons
   };
 })(window);
