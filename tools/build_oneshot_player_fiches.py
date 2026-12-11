@@ -22,8 +22,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pf2e_ref_fr import REF_DATA, REF_MODAL_CSS, build_ref_modal_js
+from oneshot_abilities_i18n import FEATS_I18N, SKILL_FR_RICH, SKILL_EN_RICH
 from build_party_fiches import (
-    CLASS_FR, CLASS_ACCENTS, ROLE_FR, ROLE_EN, SKILL_FR, SKILL_EN,
+    CLASS_FR, CLASS_ACCENTS, ROLE_FR, ROLE_EN,
     TRADITION_FR, SHEET_TEMPLATE, load_lv3_builds, infer_resources
 )
 
@@ -191,24 +192,30 @@ def humanize_build(raw_b, class_hp):
             new_sources.append(src)
     b["sources"] = new_sources
 
-    # Replace any non-human ancestry feat with clean Human ancestry feat
+    # Replace any non-human ancestry feat with clean Human ancestry feat & enrich every feat with FR/EN descriptions
     new_feats = []
     for f in b.get("feats", []):
         if isinstance(f, dict):
             fn = f.get("label", "") or f.get("name", "")
             fcat = str(f.get("cat", "") or f.get("type", "")).lower()
             if "ancestry" in fcat or any(kw in fn.lower() for kw in NON_HUMAN_KEYWORDS):
-                new_feats.append({
+                entry = {
                     "label": "Natural Ambition / General Training (Human)",
                     "url": "https://2e.aonprd.com/Feats.aspx?ID=4478"
-                })
+                }
             else:
-                new_feats.append(f)
+                entry = dict(f)
+                entry["label"] = fn
         else:
-            if any(kw in str(f).lower() for kw in NON_HUMAN_KEYWORDS):
-                new_feats.append("Natural Ambition (Human)")
-            else:
-                new_feats.append(f)
+            lbl = "Natural Ambition / General Training (Human)" if any(kw in str(f).lower() for kw in NON_HUMAN_KEYWORDS) else str(f)
+            entry = {"label": lbl, "url": "https://2e.aonprd.com/Search.aspx?q=" + lbl.replace(" ", "+")}
+        meta = FEATS_I18N.get(entry["label"])
+        if meta:
+            entry["labelFr"] = meta["fr"]
+            entry["act"] = meta["act"]
+            entry["descFr"] = meta["descFr"]
+            entry["descEn"] = meta["descEn"]
+        new_feats.append(entry)
     b["feats"] = new_feats
     return b
 
@@ -536,8 +543,8 @@ def main():
                 .replace("__PARTY_JSON__", json.dumps(party_payload, ensure_ascii=False))
                 .replace("__REF_JSON__", ref_json)
                 .replace("__REF_MODAL_JS__", ref_modal_js)
-                .replace("__SKILL_FR_JSON__", json.dumps(SKILL_FR, ensure_ascii=False))
-                .replace("__SKILL_EN_JSON__", json.dumps(SKILL_EN, ensure_ascii=False))
+                .replace("__SKILL_FR_JSON__", json.dumps(SKILL_FR_RICH, ensure_ascii=False))
+                .replace("__SKILL_EN_JSON__", json.dumps(SKILL_EN_RICH, ensure_ascii=False))
                 .replace('esc(m.shortName)', 'esc(L(m.shortName, m.shortNameEn || m.shortName))')
                 .replace('pf2e_party_fiche_v1_', 'pf2e_oneshot_human_fiche_v1_')
             )

@@ -1014,13 +1014,22 @@ __REF_MODAL_JS__
       <div class="card">
         <h2 class="sec-title"><span>${L("📜 Dons &amp; Capacités clés", "📜 Key Feats &amp; Abilities")}</span><span class="stat-sub">${L("Liens Archives of Nethys", "Archives of Nethys links")}</span></h2>
         <div class="grid-2">
-          ${(B.feats || []).map(f => `
+          ${(B.feats || []).map(f => {
+            const fTitle = L(f.labelFr || f.label, f.label);
+            const fDesc = L(f.descFr || f.desc || "", f.descEn || f.desc || "");
+            const fAct = f.act ? (f.act === "Passif" ? L("Passif", "Passive") : f.act) : "";
+            return `
             <article class="entry-card">
               <div class="entry-head">
-                <span class="entry-title">${esc(f.label)}</span>
-                <a class="aon-link" href="${esc(f.url)}" target="_blank" rel="noopener">${T("Archives of Nethys", "AoN")} ↗</a>
+                <span class="entry-title">${fAct && fAct.startsWith("[") ? `<span class="pf-act">${esc(fAct)}</span> ` : ""}${esc(fTitle)}</span>
+                <div style="display:flex;gap:5px;align-items:center">
+                  ${fAct && !fAct.startsWith("[") ? `<span class="pill">${esc(fAct)}</span>` : ""}
+                  <a class="aon-link" href="${esc(f.url)}" target="_blank" rel="noopener">${T("Archives of Nethys", "AoN")} ↗</a>
+                </div>
               </div>
-            </article>`).join("")}
+              ${fDesc ? `<p class="entry-desc">${esc(fDesc)}</p>` : ""}
+            </article>`;
+          }).join("")}
         </div>
       </div>
 
