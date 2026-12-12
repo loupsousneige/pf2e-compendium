@@ -22,10 +22,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pf2e_ref_fr import REF_DATA, REF_MODAL_CSS, build_ref_modal_js
+from pf2e_spells_lv3 import build_spellbook_for
 from oneshot_abilities_i18n import FEATS_I18N, SKILL_FR_RICH, SKILL_EN_RICH
 from build_party_fiches import (
     CLASS_FR, CLASS_ACCENTS, ROLE_FR, ROLE_EN,
-    TRADITION_FR, SHEET_TEMPLATE, load_lv3_builds, infer_resources
+    TRADITION_FR, SHEET_TEMPLATE, load_lv3_builds, infer_resources, enrich_feats
 )
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -143,21 +144,56 @@ NON_HUMAN_KEYWORDS = (
 )
 
 
+# Exact 9-boost, 0-flaw Human attribute spreads for builds converted from non-Human ancestries with a -1 flaw
+HUMAN_ATTR_OVERRIDES = {
+    "fighter-1":     {"Str": "+4", "Dex": "+0", "Con": "+3", "Int": "+0", "Wis": "+2", "Cha": "+0"},
+    "cleric-1":      {"Str": "+0", "Dex": "+2", "Con": "+2", "Int": "+0", "Wis": "+4", "Cha": "+1"},
+    "bard-1":        {"Str": "+0", "Dex": "+3", "Con": "+2", "Int": "+0", "Wis": "+0", "Cha": "+4"},
+    "cleric-2":      {"Str": "+3", "Dex": "+1", "Con": "+1", "Int": "+0", "Wis": "+4", "Cha": "+0"},
+    "druid-1":       {"Str": "+0", "Dex": "+2", "Con": "+3", "Int": "+0", "Wis": "+4", "Cha": "+0"},
+    "summoner-1":    {"Str": "+0", "Dex": "+2", "Con": "+3", "Int": "+0", "Wis": "+0", "Cha": "+4"},
+    "thaumaturge-3": {"Str": "+0", "Dex": "+3", "Con": "+2", "Int": "+0", "Wis": "+0", "Cha": "+4"},
+}
+
+SKILL_ATTR_MAP = {
+    "Acrobatics": "Dex", "Arcana": "Int", "Athletics": "Str", "Crafting": "Int",
+    "Deception": "Cha", "Diplomacy": "Cha", "Intimidation": "Cha", "Medicine": "Wis",
+    "Nature": "Wis", "Occultism": "Int", "Performance": "Cha", "Religion": "Wis",
+    "Society": "Int", "Stealth": "Dex", "Survival": "Wis", "Thievery": "Dex",
+    "Esoteric Lore": "Cha", "Bardic Lore": "Int", "Warfare Lore": "Int", "Academia Lore": "Int"
+}
+PROF_MOD = {"T": 5, "E": 7, "M": 9}
+
+
 def parse_mod(s):
     return int(str(s).replace("−", "-").replace("+", "").strip())
 
 
+def fmt_mod(n):
+    return f"+{n}" if n >= 0 else str(n)
+
+
 def humanize_build(raw_b, class_hp):
     b = copy.deepcopy(raw_b)
+    bid = b["id"]
     cn = b["className"]
-    con = parse_mod(b["attrs"]["Con"])
+
+    # 1. Remove any non-Human -1 flaw so every Human has strictly 9 boosts, 0 flaws
+    if bid in HUMAN_ATTR_OVERRIDES:
+        b["attrs"] = dict(HUMAN_ATTR_OVERRIDES[bid])
+
+    attrs = {k: parse_mod(v) for k, v in b["attrs"].items()}
+    con = attrs["Con"]
+    wis = attrs["Wis"]
+    dex = attrs["Dex"]
+
     feats_joined = " ".join(
         (f.get("label", "") or f.get("name", "") if isinstance(f, dict) else str(f)) for f in b.get("feats", [])
     ).lower()
     has_tough = "toughness" in feats_joined
     has_fleet = "fleet" in feats_joined or "fleet" in str(b.get("speed", "")).lower()
 
-    # Exact PF2e Remaster Human Level-3 HP: 8 Human + 3*(classHp + Con) + (3 if Toughness)
+    # 2. Exact PF2e Remaster Human Level-3 HP: 8 Human + 3*(classHp + Con) + (3 if Toughness)
     hp_num = 8 + 3 * (class_hp + con) + (3 if has_tough else 0)
     b["ancestry"] = "Human (Versatile)"
     b["ancestryFr"] = "Humain (Polyvalent)"
@@ -165,7 +201,38 @@ def humanize_build(raw_b, class_hp):
     b["hp"] = f"{hp_num} HP"
     b["hpFormula"] = f"8 Human + 3×({class_hp} Cl. + {con} Con)" + (" + 3 Toughness" if has_tough else "")
 
-    # Exact PF2e Remaster Human base speed: 25 ft
+    # 3. Recalculate Perception & Saves deterministically from Humanized attributes
+    perc_rk = "E" if "+ E +7" in str(b.get("percFormula", "")) else "T"
+    perc_val = wis + PROF_MOD[perc_rk]
+    has_ii = "Incr. Init." in str(b.get("percFormula", ""))
+    b["perc"] = fmt_mod(perc_val)
+    b["percFormula"] = f"Wis {fmt_mod(wis)} + {perc_rk} +{PROF_MOD[perc_rk]}" + (f" (Init {fmt_mod(perc_val + 2)} w/ Incr. Init.)" if has_ii else "")
+    b["_percFormulaFr"] = f"Sag {fmt_mod(wis)} + {'E' if perc_rk == 'E' else 'Q'} +{PROF_MOD[perc_rk]}" + (f" (Init {fmt_mod(perc_val + 2)} avec Init. inc.)" if has_ii else "")
+
+    sv_notes_en = []
+    sv_notes_fr = []
+    for svk, atk, fr_sv, fr_at in [("Fort", "Con", "Vig", "Con"), ("Ref", "Dex", "Réf", "Dex"), ("Will", "Wis", "Vol", "Sag")]:
+        rk = b["saves"][svk]["rank"]
+        val_sv = attrs[atk] + PROF_MOD[rk]
+        b["saves"][svk] = {"val": fmt_mod(val_sv), "rank": rk}
+        sv_notes_en.append(f"{svk} ({atk} {fmt_mod(attrs[atk])} + {rk} +{PROF_MOD[rk]})")
+        sv_notes_fr.append(f"{fr_sv} ({fr_at} {fmt_mod(attrs[atk])} + {'E' if rk == 'E' else 'Q'} +{PROF_MOD[rk]})")
+    b["savesNote"] = ", ".join(sv_notes_en)
+    b["_savesNoteFr"] = ", ".join(sv_notes_fr)
+
+    # 4. Recalculate Skills from Humanized attributes (0 illegal item bonuses)
+    for sk in b.get("skills", []):
+        base_sn = sk["name"].split(" (")[0]
+        sk["item"] = 0
+        if base_sn in SKILL_ATTR_MAP:
+            sk["mod"] = fmt_mod(attrs[SKILL_ATTR_MAP[base_sn]] + PROF_MOD[sk["rank"]])
+
+    # 5. Fix Whip / melee damage if Str changed from -1 to +0
+    if attrs["Str"] >= 0:
+        for a in b.get("attacks", []):
+            a["dmg"] = str(a["dmg"]).replace("1d4-1", "1d4").replace("1d4−1", "1d4")
+
+    # 6. Exact PF2e Remaster Human base speed: 25 ft
     old_spd = str(b.get("speed", "25 ft"))
     if "panache" in old_spd.lower():
         b["speed"] = "25 ft (+10 ft Panache = 35 ft)"
@@ -181,7 +248,7 @@ def humanize_build(raw_b, class_hp):
     b["bg"] = "—"
     b["bio"] = CLASS_DESC_FR.get(cn, "")
     b["bioEn"] = CLASS_DESC_EN.get(cn, "")
-    b["attrNote"] = f"9 boosts (Human + Background + {cn} + 4 Free)"
+    b["attrNote"] = f"9 boosts, 0 flaws (Human + Background + {cn} + 4 Free)"
 
     # Fix Ancestry source link -> Human (AoN Remaster ID=64)
     new_sources = []
@@ -192,7 +259,7 @@ def humanize_build(raw_b, class_hp):
             new_sources.append(src)
     b["sources"] = new_sources
 
-    # Replace any non-human ancestry feat with clean Human ancestry feat & enrich every feat with FR/EN descriptions
+    # Replace any non-human ancestry feat with concrete Human ancestry feat & enrich every feat
     new_feats = []
     for f in b.get("feats", []):
         if isinstance(f, dict):
@@ -200,23 +267,18 @@ def humanize_build(raw_b, class_hp):
             fcat = str(f.get("cat", "") or f.get("type", "")).lower()
             if "ancestry" in fcat or any(kw in fn.lower() for kw in NON_HUMAN_KEYWORDS):
                 entry = {
-                    "label": "Natural Ambition / General Training (Human)",
+                    "label": "Natural Ambition (Human)",
+                    "cat": "ancestry",
                     "url": "https://2e.aonprd.com/Feats.aspx?ID=4478"
                 }
             else:
                 entry = dict(f)
                 entry["label"] = fn
         else:
-            lbl = "Natural Ambition / General Training (Human)" if any(kw in str(f).lower() for kw in NON_HUMAN_KEYWORDS) else str(f)
+            lbl = "Natural Ambition (Human)" if any(kw in str(f).lower() for kw in NON_HUMAN_KEYWORDS) else str(f)
             entry = {"label": lbl, "url": "https://2e.aonprd.com/Search.aspx?q=" + lbl.replace(" ", "+")}
-        meta = FEATS_I18N.get(entry["label"])
-        if meta:
-            entry["labelFr"] = meta["fr"]
-            entry["act"] = meta["act"]
-            entry["descFr"] = meta["descFr"]
-            entry["descEn"] = meta["descEn"]
         new_feats.append(entry)
-    b["feats"] = new_feats
+    b["feats"] = enrich_feats(new_feats)
     return b
 
 
@@ -389,6 +451,7 @@ footer a:hover{text-decoration:underline}
           <div class="top-actions">
             <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
             <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <a class="btn btn-gold" href="../guide_des_pf2e.html">${en ? "🎲 Dice &amp; Rolls Guide" : "🎲 Guide des Dés"}</a>
             <a class="btn btn-gold" href="../fiches/fiche-type-expliquee.html">${en ? "ⓘ How to Read a Sheet" : "ⓘ Lire une Fiche"}</a>
           </div>
         </div>
@@ -491,8 +554,14 @@ def main():
             fr_entry["ancestry"] = "Humain (Polyvalent)"
             fr_entry["bg"] = "—"
             fr_entry["bio"] = CLASS_DESC_FR.get(cn, "")
-            fr_entry["attrNote"] = f"9 améliorations (Humain + Historique + {cls_fr} + 4 Libres)"
+            fr_entry["attrNote"] = f"9 améliorations, 0 défaut (Humain + Historique + {cls_fr} + 4 Libres)"
             fr_entry["hpFormula"] = hb["hpFormula"].replace("Human", "Humain").replace("Toughness", "Robustesse")
+            fr_entry["percFormula"] = hb.pop("_percFormulaFr", fr_entry.get("percFormula", ""))
+            fr_entry["savesNote"] = hb.pop("_savesNoteFr", fr_entry.get("savesNote", ""))
+            if parse_mod(hb["attrs"]["Str"]) >= 0 and isinstance(fr_entry.get("attacks"), list):
+                for fa in fr_entry["attacks"]:
+                    if isinstance(fa, dict) and "dmg" in fa:
+                        fa["dmg"] = str(fa["dmg"]).replace("1d4-1", "1d4").replace("1d4−1", "1d4")
             hb["fr"] = fr_entry
             fname = f"{idx:02d}-{CLASS_SLUG.get(cn, cn.lower())}.html"
             hb["file"] = fname
@@ -500,8 +569,9 @@ def main():
             hb["clsFr"] = cls_fr
             hb["roleFr"] = ROLE_FR.get(hb["role"], hb["role"])
             hb["roleEn"] = ROLE_EN.get(hb["role"], hb["role"])
-            hb["tradFr"] = TRADITION_FR.get(hb.get("tradition", ""), hb.get("tradition", ""))
+            hb["traditionFr"] = TRADITION_FR.get(hb.get("tradition", ""), hb.get("tradition", "Non-magique"))
             hb["resources"] = infer_resources(hb)
+            hb["spellbook"] = build_spellbook_for(hb)
             human_builds.append(hb)
             members_meta.append({
                 "file": fname,

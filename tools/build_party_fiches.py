@@ -22,6 +22,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pf2e_ref_fr import REF_DATA, REF_MODAL_CSS, build_ref_modal_js
+from pf2e_spells_lv3 import build_spellbook_for
+from oneshot_abilities_i18n import FEATS_I18N, SKILL_FR_RICH, SKILL_EN_RICH
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FICHES_DIR = os.path.join(BASE, "fiches")
@@ -39,24 +41,24 @@ CLASS_FR = {
 }
 
 ROLE_FR = {
-    "Striker": "Striker (Dégâts)",
-    "Tank": "Tank / Défenseur",
-    "Defender": "Défenseur / Tank",
-    "Support": "Soutien / Soins",
-    "Controller": "Contrôleur",
-    "Utility": "Utilitaire / Compétences",
-    "Skill Monkey": "Expert Compétences / Utilitaire",
-    "Hybrid": "Hybride Polyvalent"
+    "Striker": "Combattant offensif",
+    "Tank": "Protecteur / Tank",
+    "Defender": "Protecteur / Tank",
+    "Support": "Soutien & Soins",
+    "Controller": "Contrôle du terrain",
+    "Utility": "Expert compétences",
+    "Skill Monkey": "Expert compétences",
+    "Hybrid": "Polyvalent"
 }
 
 ROLE_EN = {
-    "Striker": "Striker (Damage)",
-    "Tank": "Tank / Defender",
+    "Striker": "Offensive Striker",
+    "Tank": "Defender / Tank",
     "Defender": "Defender / Tank",
-    "Support": "Support / Healing",
-    "Controller": "Controller",
-    "Utility": "Utility / Skills",
-    "Skill Monkey": "Skill Specialist / Utility",
+    "Support": "Support & Healing",
+    "Controller": "Battlefield Controller",
+    "Utility": "Skill Specialist",
+    "Skill Monkey": "Skill Specialist",
     "Hybrid": "Versatile Hybrid"
 }
 
@@ -443,46 +445,97 @@ def strip_html(text):
     return re.sub(r"<[^>]+>", "", str(text or "")).strip()
 
 
+def categorize_feat(label):
+    """Classify a feat/ability into feature / ancestry / class / skill / general."""
+    low = str(label or "").lower()
+    if any(k in low for k in (
+        "natural ambition", "general training", "orc ferocity", "burn it!",
+        "(human)", "(goblin", "(dwarf", "(elf", "(gnome", "(halfling", "(orc"
+    )):
+        return "ancestry"
+    if any(k in low for k in (
+        "toughness", "fleet (", "incredible initiative", "shield block", "armor proficiency"
+    )) or low in ("fleet", "shield block"):
+        return "general"
+    if any(k in low for k in (
+        "battle medicine", "bon mot", "intimidating glare", "titan wrestler",
+        "continual recovery", "ward medic", "quick identification", "quick repair",
+        "alchemical crafting", "assured knowledge", "assurance", "treat wounds"
+    )):
+        return "skill"
+    if any(k in low for k in (
+        "bravery", "reactive strike", "spellstrike", "act together", "unleash psyche",
+        "hunt prey", "deny advantage", "mystic strikes", "root epithet", "blessed shield",
+        "blessed armament", "vivacious speed", "opportune riposte", "shared vigilance",
+        "drain bonded item", "spell substitution", "sorcerous potency", "signature spells",
+        "conservation of energy", "ongoing misery", "explode", "drink from the chalice",
+        "amulet's abeyance", "mirror's reflection", "liberating step", "destructive vengeance",
+        "covered reload", "reloading strike", "raconteur's reload", "gymnast",
+        "circle of spirits", "starshot", "mirrored aegis", "victor's wreath",
+        "fire impulse junction", "muscular exoskeleton", "quick tincture", "lay on hands",
+        "incendiary aura", "spray of stars", "life link", "angelic halo", "boost eidolon",
+        "protect companion", "shielding strike", "cornucopia", "untamed form", "tempest surge",
+        "hardwood armor", "fresh produce", "hail of splinters", "four winds", "ocean's balm",
+        "flying flame", "burning jet", "aerial boomerang"
+    )):
+        return "feature"
+    return "class"
+
+
+def enrich_feats(feats):
+    """Attach FR/EN descriptions, actions, and clean category tags to all feats/abilities."""
+    out = []
+    for f in (feats or []):
+        entry = dict(f) if isinstance(f, dict) else {
+            "label": str(f),
+            "url": "https://2e.aonprd.com/Search.aspx?q=" + str(f).replace(" ", "+")
+        }
+        lbl = entry.get("label", "") or entry.get("name", "")
+        entry["label"] = lbl
+        meta = FEATS_I18N.get(lbl)
+        if meta:
+            entry.setdefault("labelFr", meta["fr"])
+            entry.setdefault("act", meta["act"])
+            entry.setdefault("descFr", meta["descFr"])
+            entry.setdefault("descEn", meta["descEn"])
+        entry["cat"] = entry.get("cat") or categorize_feat(lbl)
+        out.append(entry)
+    return out
+
+
 def infer_resources(b):
-    """Give each character helpful default daily/focus resource trackers (bilingual)."""
+    """Non-spell class resources (spell slots & focus points live in B.spellbook)."""
     cls = b["className"]
-    if cls == "Cleric":
-        return {
-            "focus": 1, "r1": 3, "r2": 2,
-            "extraLabel": "Font Divine (Heal/Harm Rang 2 gratuits)",
-            "extraLabelEn": "Divine Font (Free Rank 2 Heal/Harm)",
-            "extraCount": 4,
-        }
-    if cls in ("Bard", "Sorcerer", "Oracle"):
-        return {"focus": 1, "r1": 3 if cls != "Oracle" else 4, "r2": 2 if cls != "Oracle" else 3}
-    if cls in ("Wizard", "Druid", "Witch", "Animist"):
-        return {"focus": 1, "r1": 3, "r2": 2}
-    if cls == "Psychic":
-        return {
-            "focus": 2, "r1": 2, "r2": 2,
-            "extraLabel": "Unleash Psyche (tours actifs)",
-            "extraLabelEn": "Unleash Psyche (active rounds)",
-            "extraCount": 2,
-        }
-    if cls in ("Magus", "Summoner"):
-        return {"focus": 1, "r1": 2, "r2": 2}
+    attrs = b.get("attrs", {})
+    int_mod = int(str(attrs.get("Int", "+0")).replace("+", "").replace("−", "-").strip())
     if cls == "Alchemist":
         return {
-            "focus": 0, "r1": 0, "r2": 0,
-            "extraLabel": "Fioles polyvalentes (Versatile Vials)",
-            "extraLabelEn": "Versatile Vials",
-            "extraCount": 6,
+            "extraLabel": f"Fioles polyvalentes (max {2 + int_mod} • +2 / 10 min)",
+            "extraLabelEn": f"Versatile Vials (max {2 + int_mod} • +2 / 10 min)",
+            "extraCount": 2 + int_mod,
+            "extra2Label": f"Alchimie avancée quotidienne ({4 + int_mod} objets niv. ≤ 3)",
+            "extra2LabelEn": f"Daily Advanced Alchemy ({4 + int_mod} items lv ≤ 3)",
+            "extra2Count": 4 + int_mod,
         }
-    if cls in ("Champion", "Monk", "Ranger"):
-        return {"focus": 1, "r1": 0, "r2": 0}
+    if cls == "Psychic":
+        return {
+            "extraLabel": "Psyché libérée — tours actifs (+4 dégâts de sort !)",
+            "extraLabelEn": "Unleash Psyche — active rounds (+4 spell damage!)",
+            "extraCount": 2,
+        }
     if cls == "Inventor":
         return {
-            "focus": 0, "r1": 0, "r2": 0,
-            "extraLabel": "Action Unstable utilisée",
-            "extraLabelEn": "Unstable Action used",
+            "extraLabel": "Action Instable utilisée (test nu DD 15 ; 10 min recharge)",
+            "extraLabelEn": "Unstable Action used (DC 15 flat check; 10 min recharge)",
             "extraCount": 1,
         }
-    return {"focus": 0, "r1": 0, "r2": 0}
+    if cls == "Investigator" and "Alchemical" in str(b.get("subclass", "")):
+        return {
+            "extraLabel": "Teintures rapides quotidiennes (élixir/outil)",
+            "extraLabelEn": "Daily Quick Tinctures (elixirs/tools)",
+            "extraCount": 4,
+        }
+    return {}
 
 
 SHEET_TEMPLATE = r"""<!DOCTYPE html>
@@ -911,10 +964,10 @@ __REF_MODAL_JS__
 
     return `
       <div class="card">
-        <h2 class="sec-title"><span>${L("⚔ Attaques &amp; Actions offensives", "⚔ Attacks &amp; Offensive Actions")}</span><span class="stat-sub">${TL("Bonus &amp; Malus d'attaques multiples inclus", "Bonus &amp; MAP inclus", "Bonuses &amp; Multiple Attack Penalty included", "Bonuses &amp; MAP included")}</span></h2>
+        <h2 class="sec-title"><span>${L("⚔ Attaques &amp; Actions de combat", "⚔ Attacks &amp; Combat Actions")}</span><span class="stat-sub">${TL("Bonus &amp; Malus d'attaques multiples inclus", "Bonus &amp; PAM inclus", "Bonuses &amp; Multiple Attack Penalty included", "Bonuses &amp; MAP included")}</span></h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>${L("Attaque / Sort &amp; Traits", "Attack / Spell &amp; Traits")}</th><th class="num">${TL("Bonus / Degré de difficulté", "Bonus / DD", "Bonus / Difficulty Class", "Bonus / DC")}</th><th>${L("Dégâts &amp; Effets", "Damage &amp; Effects")}</th></tr></thead>
+            <thead><tr><th>${L("Arme / Action &amp; Traits", "Weapon / Action &amp; Traits")}</th><th class="num">${TL("Bonus / DD", "Bonus / DD", "Bonus / DC", "Bonus / DC")}</th><th>${L("Dégâts &amp; Effets", "Damage &amp; Effects")}</th></tr></thead>
             <tbody>${atkRows}</tbody>
           </table>
         </div>
@@ -957,10 +1010,168 @@ __REF_MODAL_JS__
           <p class="entry-desc">${esc(BF("strengths"))}</p>
         </div>
         <div class="card">
-          <h2 class="sec-title"><span>${L("⚠ Points de vigilance", "⚠ Watch-Outs &amp; Weaknesses")}</span></h2>
+          <h2 class="sec-title"><span>${L("⚠ Points faibles", "⚠ Weaknesses &amp; Watch-Outs")}</span></h2>
           <p class="entry-desc">${esc(BF("weaknesses"))}</p>
         </div>
       </div>`;
+  }
+
+  function renderSpellCard(sp) {
+    const title = L(sp.nameFr || sp.nameEn, sp.nameEn);
+    const desc = L(sp.descFr || sp.descEn, sp.descEn || sp.descFr);
+    const def = L(sp.defenseFr || "", sp.defenseEn || "");
+    const rng = isEn() ? (sp.range || "") : String(sp.range || "").replace(/\bft\b/g, "pi");
+    return `
+      <article class="entry-card">
+        <div class="entry-head">
+          <span class="entry-title">${sp.act ? `<span class="pf-act">${esc(sp.act)}</span> ` : ""}${esc(title)}</span>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+            ${def ? `<span class="pill">${esc(def)}</span>` : ""}
+            ${sp.url ? `<a class="aon-link" href="${esc(sp.url)}" target="_blank" rel="noopener">${T("Archives of Nethys", "AoN")} ↗</a>` : ""}
+          </div>
+        </div>
+        ${rng ? `<div class="stat-sub"><strong>${L("Portée / Zone :", "Range / Area:")}</strong> ${esc(rng)}</div>` : ""}
+        <p class="entry-desc">${esc(desc)}</p>
+      </article>`;
+  }
+
+  function renderSpellsTab() {
+    const sb = B.spellbook;
+    if (!sb) return "";
+    const TRAD_FR = { Divine:"Divine", Occult:"Occulte", Primal:"Primale", Arcane:"Arcanique" };
+    const TYPE_FR = {
+      prepared: "Incantation préparée",
+      spontaneous: "Incantation spontanée",
+      dual: "Préparé divin + Apparitions spontanées",
+      focus_only: "Sort focalisé uniquement"
+    };
+    const TYPE_EN = {
+      prepared: "Prepared Spellcasting",
+      spontaneous: "Spontaneous Spellcasting",
+      dual: "Prepared Divine + Spontaneous Apparitions",
+      focus_only: "Focus Spell Only"
+    };
+    const tradLbl = L(TRAD_FR[sb.trad] || sb.trad, sb.trad);
+    const typeLbl = L(TYPE_FR[sb.type] || sb.type, TYPE_EN[sb.type] || sb.type);
+
+    const blocks = [];
+
+    // Header summary
+    blocks.push(`
+      <div class="card">
+        <h2 class="sec-title">
+          <span>✨ ${L("Magie &amp; Incantation", "Magic &amp; Spellcasting")} — ${esc(tradLbl)}</span>
+          <span class="pill pill-gold">${esc(typeLbl)}</span>
+        </h2>
+        <div class="grid-3">
+          <div class="mini-box">
+            <div class="k">${L("Tradition", "Tradition")}</div>
+            <div class="v" style="font-size:1.1rem">${esc(tradLbl)}</div>
+            <div class="s">${L("Caractéristique :", "Key:")} ${esc(sb.keyAttr)}</div>
+          </div>
+          <div class="mini-box">
+            <div class="k">${L("Attaque de sort", "Spell Attack")}</div>
+            <div class="v">${esc(sb.atk)}</div>
+            <div class="s">${L("Qualifié (+5) + Caract.", "Trained (+5) + Attr.")}</div>
+          </div>
+          <div class="mini-box">
+            <div class="k">${L("DD des sorts", "Spell DC")}</div>
+            <div class="v">${L("DD", "DC")} ${esc(sb.dc)}</div>
+            <div class="s">10 + ${esc(sb.atk)}</div>
+          </div>
+        </div>
+        ${sb.sigFr ? `<div class="note-banner">⭐ ${esc(L(sb.sigFr, sb.sigEn || sb.sigFr))}</div>` : ""}
+        ${sb.noteFr ? `<div class="note-banner">📖 ${esc(L(sb.noteFr, sb.noteEn || sb.noteFr))}</div>` : ""}
+      </div>`);
+
+    // Focus Spells / Psi / Vessel / Compositions
+    if ((sb.focusPts > 0) || (sb.focus && sb.focus.length)) {
+      const fChks = sb.focusPts > 0
+        ? `<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Points de focalisation (${sb.focusPts} max — 10 min Refocaliser) :`, `Focus Points (${sb.focusPts} max — 10 min Refocus):`)}</span>` +
+          Array.from({length: sb.focusPts}, (_, i) => {
+            const k = "res_focus_" + i;
+            return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Point #${i+1}`, `Point #${i+1}`)}</label>`;
+          }).join("") + `</div>`
+        : "";
+      blocks.push(`
+        <div class="card">
+          <h2 class="sec-title"><span>🔮 ${L("Sorts focalisés &amp; Capacités de focalisation (Rang 2)", "Focus Spells &amp; Focus Abilities (Rank 2)")}</span></h2>
+          ${fChks}
+          <div class="grid-2">${(sb.focus || []).map(renderSpellCard).join("")}</div>
+        </div>`);
+    }
+
+    // Cantrips
+    if (sb.cantrips && sb.cantrips.length) {
+      blocks.push(`
+        <div class="card">
+          <h2 class="sec-title">
+            <span>🌟 ${L(`Tours de magie (${sb.cantrips.length} — à volonté, auto-intensifiés Rang 2)`, `Cantrips (${sb.cantrips.length} — At-Will, Heightened Rank 2)`)}</span>
+            <span class="stat-sub">${L("Ne dépensent aucun emplacement", "Use no spell slots")}</span>
+          </h2>
+          <div class="grid-2">${sb.cantrips.map(renderSpellCard).join("")}</div>
+        </div>`);
+    }
+
+    // Rank 1 Spells
+    if (sb.r1Slots > 0 || (sb.r1 && sb.r1.length)) {
+      const r1Chks = sb.r1Slots > 0
+        ? `<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Emplacements Rang 1 (${sb.r1Slots} / jour) :`, `Rank 1 Slots (${sb.r1Slots} / day):`)}</span>` +
+          Array.from({length: sb.r1Slots}, (_, i) => {
+            const k = "res_r1_" + i;
+            return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> #${i+1}</label>`;
+          }).join("") + `</div>`
+        : "";
+      blocks.push(`
+        <div class="card">
+          <h2 class="sec-title">
+            <span>📘 ${L(`Sorts de Rang 1 (${sb.r1Slots} emplacements / jour)`, `Rank 1 Spells (${sb.r1Slots} slots / day)`)}</span>
+            <span class="stat-sub">${L(sb.type === "spontaneous" ? "Répertoire connu" : "Préparés du matin", sb.type === "spontaneous" ? "Known Repertoire" : "Prepared Spells")}</span>
+          </h2>
+          ${r1Chks}
+          <div class="grid-2">${(sb.r1 || []).map(renderSpellCard).join("")}</div>
+        </div>`);
+    }
+
+    // Rank 2 Spells
+    if (sb.r2Slots > 0 || (sb.r2 && sb.r2.length)) {
+      const r2Chks = sb.r2Slots > 0
+        ? `<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Emplacements Rang 2 (${sb.r2Slots} / jour) :`, `Rank 2 Slots (${sb.r2Slots} / day):`)}</span>` +
+          Array.from({length: sb.r2Slots}, (_, i) => {
+            const k = "res_r2_" + i;
+            return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> #${i+1}</label>`;
+          }).join("") + `</div>`
+        : "";
+      blocks.push(`
+        <div class="card">
+          <h2 class="sec-title">
+            <span>📙 ${L(`Sorts de Rang 2 (${sb.r2Slots} emplacements / jour)`, `Rank 2 Spells (${sb.r2Slots} slots / day)`)}</span>
+            <span class="stat-sub">${L(sb.type === "spontaneous" ? "Répertoire connu" : "Préparés du matin", sb.type === "spontaneous" ? "Known Repertoire" : "Prepared Spells")}</span>
+          </h2>
+          ${r2Chks}
+          <div class="grid-2">${(sb.r2 || []).map(renderSpellCard).join("")}</div>
+        </div>`);
+    }
+
+    // Extra special slots (Cleric Healing Font, Animist Apparition Slots, Wizard Drain Bonded Item)
+    if (sb.extra) {
+      const ex = sb.extra;
+      const exChks = ex.count > 0
+        ? `<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${esc(L(ex.labelFr, ex.labelEn))}${L(" :", ":")}</span>` +
+          Array.from({length: ex.count}, (_, i) => {
+            const k = "res_sp_ex_" + i;
+            return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> #${i+1}</label>`;
+          }).join("") + `</div>`
+        : "";
+      blocks.push(`
+        <div class="card">
+          <h2 class="sec-title"><span>✨ ${esc(L(ex.labelFr, ex.labelEn))}</span></h2>
+          ${exChks}
+          ${(ex.spells && ex.spells.length) ? `<div class="grid-2">${ex.spells.map(renderSpellCard).join("")}</div>` : ""}
+        </div>`);
+    }
+
+    return blocks.join("");
   }
 
   function renderSkillsTab() {
@@ -1010,32 +1221,47 @@ __REF_MODAL_JS__
 
   function renderFeatsTab() {
     const en = isEn();
+    const CAT_LBL = {
+      feature: ["Capacité de classe", "Class Feature"],
+      ancestry: ["Don d'ascendance", "Ancestry Feat"],
+      class: ["Don de classe", "Class Feat"],
+      skill: ["Don de compétence", "Skill Feat"],
+      general: ["Don général", "General Feat"]
+    };
+    const allFeats = B.feats || [];
+    const features = allFeats.filter(f => f.cat === "feature");
+    const chosenFeats = allFeats.filter(f => f.cat !== "feature");
+
+    const renderFeatCard = f => {
+      const fTitle = L(f.labelFr || f.label, f.label);
+      const fDesc = L(f.descFr || f.desc || "", f.descEn || f.desc || "");
+      const fAct = f.act ? (f.act === "Passif" ? L("Passif", "Passive") : f.act) : "";
+      const catMeta = CAT_LBL[f.cat] || CAT_LBL.class;
+      const catLbl = L(catMeta[0], catMeta[1]);
+      return `
+        <article class="entry-card">
+          <div class="entry-head">
+            <span class="entry-title">${fAct && fAct.startsWith("[") ? `<span class="pf-act">${esc(fAct)}</span> ` : ""}${esc(fTitle)}</span>
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+              <span class="pill pill-gold">${esc(catLbl)}</span>
+              ${fAct && !fAct.startsWith("[") ? `<span class="pill">${esc(fAct)}</span>` : ""}
+              <a class="aon-link" href="${esc(f.url)}" target="_blank" rel="noopener">${T("Archives of Nethys", "AoN")} ↗</a>
+            </div>
+          </div>
+          ${fDesc ? `<p class="entry-desc">${esc(fDesc)}</p>` : ""}
+        </article>`;
+    };
+
     return `
-      <div class="card">
-        <h2 class="sec-title"><span>${L("📜 Dons &amp; Capacités clés", "📜 Key Feats &amp; Abilities")}</span><span class="stat-sub">${L("Liens Archives of Nethys", "Archives of Nethys links")}</span></h2>
-        <div class="grid-2">
-          ${(B.feats || []).map(f => {
-            const fTitle = L(f.labelFr || f.label, f.label);
-            const fDesc = L(f.descFr || f.desc || "", f.descEn || f.desc || "");
-            const fAct = f.act ? (f.act === "Passif" ? L("Passif", "Passive") : f.act) : "";
-            return `
-            <article class="entry-card">
-              <div class="entry-head">
-                <span class="entry-title">${fAct && fAct.startsWith("[") ? `<span class="pf-act">${esc(fAct)}</span> ` : ""}${esc(fTitle)}</span>
-                <div style="display:flex;gap:5px;align-items:center">
-                  ${fAct && !fAct.startsWith("[") ? `<span class="pill">${esc(fAct)}</span>` : ""}
-                  <a class="aon-link" href="${esc(f.url)}" target="_blank" rel="noopener">${T("Archives of Nethys", "AoN")} ↗</a>
-                </div>
-              </div>
-              ${fDesc ? `<p class="entry-desc">${esc(fDesc)}</p>` : ""}
-            </article>`;
-          }).join("")}
-        </div>
-      </div>
+      ${features.length ? `
+        <div class="card">
+          <h2 class="sec-title"><span>⚡ ${L(`Capacités de classe (${features.length})`, `Class Features (${features.length})`)}</span><span class="stat-sub">${L("Règles Archives of Nethys", "Archives of Nethys rules")}</span></h2>
+          <div class="grid-2">${features.map(renderFeatCard).join("")}</div>
+        </div>` : ""}
 
       <div class="card">
-        <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level})`, `🎒 Starting Gear (Level ${B.level})`)}</span></h2>
-        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
+        <h2 class="sec-title"><span>📜 ${L(`Dons (${chosenFeats.length})`, `Feats (${chosenFeats.length})`)}</span><span class="stat-sub">${L("Ascendance • Classe • Compétence • Général", "Ancestry • Class • Skill • General")}</span></h2>
+        <div class="grid-2">${chosenFeats.map(renderFeatCard).join("")}</div>
       </div>
 
       <div class="grid-2">
@@ -1044,7 +1270,7 @@ __REF_MODAL_JS__
           <p class="entry-desc">${esc(BF("progression"))}</p>
         </div>
         <div class="card">
-          <h2 class="sec-title"><span>${L("📚 Références officielles", "📚 Official References")}</span></h2>
+          <h2 class="sec-title"><span>${L("📚 Références Archives of Nethys", "📚 Official AoN References")}</span></h2>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
             ${(B.sources || []).map(s => `<a class="btn btn-xs" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}
           </div>
@@ -1059,27 +1285,6 @@ __REF_MODAL_JS__
     const res = B.resources || {};
     let trackersHtml = "";
     const blocks = [];
-    if (res.focus > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Points de focalisation (${res.focus}) :`, `Focus Points (${res.focus}):`)}</span>` +
-        Array.from({length: res.focus}, (_, i) => {
-          const k = "res_focus_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Point #${i+1}`, `Point #${i+1}`)}</label>`;
-        }).join("") + `</div>`);
-    }
-    if (res.r1 > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Sorts de Rang 1 (${res.r1} par jour) :`, `Rank 1 Spells (${res.r1}/day):`)}</span>` +
-        Array.from({length: res.r1}, (_, i) => {
-          const k = "res_r1_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Emplacement #${i+1}`, `Slot #${i+1}`)}</label>`;
-        }).join("") + `</div>`);
-    }
-    if (res.r2 > 0) {
-      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${L(`Sorts de Rang 2 (${res.r2} par jour) :`, `Rank 2 Spells (${res.r2}/day):`)}</span>` +
-        Array.from({length: res.r2}, (_, i) => {
-          const k = "res_r2_" + i;
-          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> ${L(`Emplacement #${i+1}`, `Slot #${i+1}`)}</label>`;
-        }).join("") + `</div>`);
-    }
     if (res.extraCount > 0) {
       blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${esc(L(res.extraLabel, res.extraLabelEn || res.extraLabel))}${L(" :", ":")}</span>` +
         Array.from({length: res.extraCount}, (_, i) => {
@@ -1087,8 +1292,15 @@ __REF_MODAL_JS__
           return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> #${i+1}</label>`;
         }).join("") + `</div>`);
     }
+    if (res.extra2Count > 0) {
+      blocks.push(`<div class="slot-row"><span class="stat-lbl" style="margin-right:4px">${esc(L(res.extra2Label, res.extra2LabelEn || res.extra2Label))}${L(" :", ":")}</span>` +
+        Array.from({length: res.extra2Count}, (_, i) => {
+          const k = "res_ex2_" + i;
+          return `<label class="slot-chk"><input type="checkbox" data-k="${k}" ${val(k, false) ? "checked" : ""}> #${i+1}</label>`;
+        }).join("") + `</div>`);
+    }
     if (blocks.length) {
-      trackersHtml = `<div class="card"><h2 class="sec-title"><span>${L("✨ Suivi des emplacements &amp; ressources", "✨ Spell Slots &amp; Resource Tracker")}</span></h2>${blocks.join("")}</div>`;
+      trackersHtml = `<div class="card"><h2 class="sec-title"><span>${L("⚗ Ressources de classe", "⚗ Class Resources")}</span></h2>${blocks.join("")}</div>`;
     }
 
     const coins = [
@@ -1099,7 +1311,13 @@ __REF_MODAL_JS__
     ];
 
     return `
+      <div class="card">
+        <h2 class="sec-title"><span>${L(`🎒 Équipement de départ (Niveau ${B.level} — Richesse AoN)`, `🎒 Starting Gear (Level ${B.level} — AoN Wealth)`)}</span></h2>
+        <p class="entry-desc" style="font-size:13.5px">${BF("gear")}</p>
+      </div>
+
       ${trackersHtml}
+
       <div class="card">
         <h2 class="sec-title"><span>${L("💰 Bourse", "💰 Coin Purse")}</span><span class="stat-sub">${L("Sauvegardée automatiquement", "Auto-saved")}</span></h2>
         <div class="money-grid">
@@ -1112,15 +1330,15 @@ __REF_MODAL_JS__
       </div>
 
       <div class="card">
-        <h2 class="sec-title"><span>${L("📝 Conditions libres &amp; Notes de partie", "📝 Custom Conditions &amp; Session Notes")}</span></h2>
+        <h2 class="sec-title"><span>${L("📝 États actifs &amp; Notes de session", "📝 Active Conditions &amp; Session Notes")}</span></h2>
         <div class="grid-2">
           <div>
-            <label class="stat-lbl" style="display:block;margin-bottom:5px">${L("Conditions / sorts actifs", "Active conditions / spells")}</label>
+            <label class="stat-lbl" style="display:block;margin-bottom:5px">${L("États / bonus actifs", "Active conditions / buffs")}</label>
             <textarea data-k="cond" placeholder="${L("Ex: Bénédiction (+1 att.), Hymne de courage...", "e.g. Bless (+1 atk), Courageous Anthem...")}">${esc(val("cond", ""))}</textarea>
           </div>
           <div>
-            <label class="stat-lbl" style="display:block;margin-bottom:5px">${L("Notes de session, loot &amp; sorts préparés", "Session notes, loot &amp; prepared spells")}</label>
-            <textarea data-k="notes" placeholder="${L("Sorts du matin, indices, loot, PNJ...", "Daily spells, clues, loot, NPCs...")}">${esc(val("notes", ""))}</textarea>
+            <label class="stat-lbl" style="display:block;margin-bottom:5px">${L("Notes de partie, indices &amp; butin", "Session notes, clues &amp; loot")}</label>
+            <textarea data-k="notes" placeholder="${L("Indices, butin, PNJ rencontrés...", "Clues, loot, NPCs met...")}">${esc(val("notes", ""))}</textarea>
           </div>
         </div>
         <div style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px" class="no-print">
@@ -1178,8 +1396,8 @@ __REF_MODAL_JS__
     const hpPct = Math.max(0, Math.min(100, Math.round((curHp / hpMax) * 100)));
     const hpColor = hpPct > 55 ? "var(--ok)" : (hpPct > 25 ? "var(--warn)" : "var(--danger)");
     const activeConds = Array.isArray(val("quick_conds", [])) ? val("quick_conds", []) : [];
-    const res = B.resources || {};
-    const hasSpellRes = (res.r1 > 0 || res.r2 > 0 || res.focus > 0 || res.extraCount > 0);
+    const hasSpellbook = Boolean(B.spellbook);
+    const isFocusOnly = hasSpellbook && B.spellbook.type === "focus_only";
     const customName = String(val("customName", "") || "");
     const displayName = customName.trim() || B.clsFr;
 
@@ -1188,11 +1406,12 @@ __REF_MODAL_JS__
       : `${displayName} — ${B.clsFr} Niv. ${B.level} (${PARTY.title})`;
 
     const tabs = [
-      { id: "combat", label: L("⚔ Combat & Statistiques", "⚔ Combat & Stats") },
-      { id: "skills", label: L("🎯 Compétences", "🎯 Skills") },
-      { id: "feats", label: L("📜 Dons & Équipement", "📜 Feats & Gear") },
-      { id: "notes", label: L("🎒 Ressources & Notes", hasSpellRes ? "✨ Spells, Resources & Notes" : "🎒 Notes & Purse") },
-      { id: "tactics", label: tacticsOpen ? L("🧭 Boucle de tour", "🧭 Turn Loop") : L("🔒 Boucle de tour", "🔒 Turn Loop") }
+      { id: "combat", label: L("⚔ Combat & Défenses", "⚔ Combat & Defenses") },
+      ...(hasSpellbook ? [{ id: "spells", label: isFocusOnly ? L("🔮 Sort focalisé", "🔮 Focus Spell") : L("✨ Sorts & Focalisation", "✨ Spells & Focus") }] : []),
+      { id: "skills", label: L("🎯 Compétences & Exploration", "🎯 Skills & Exploration") },
+      { id: "feats", label: L("📜 Dons & Capacités", "📜 Feats & Abilities") },
+      { id: "notes", label: L("🎒 Équipement & Notes", "🎒 Gear & Notes") },
+      { id: "tactics", label: tacticsOpen ? L("🧭 Aide tactique", "🧭 Tactical Guide") : L("🔒 Aide tactique", "🔒 Tactical Guide") }
     ];
     if (!tabs.some(t => t.id === activeTab)) activeTab = "combat";
     document.body.classList.toggle("show-all", showAll);
@@ -1200,9 +1419,10 @@ __REF_MODAL_JS__
     const speedDisplay = en
       ? T(String(B.speed || "25 ft").replace(/\bft\b/g, "feet"), String(B.speed || "25 ft"))
       : T(String(B.speed || "25 ft").replace(/\bft\b/g, "pieds"), String(B.speed || "25 ft"));
-    const dcDisplay = en
-      ? T(String(B.dc || "").replace(/\bDC\b/g, "Difficulty Class"), String(B.dc || ""))
-      : T(String(B.dc || "").replace(/\bDC\b/g, "Difficulté"), String(B.dc || "").replace(/\bDC\b/g, "DD"));
+    const dcKind = (hasSpellbook && !isFocusOnly) ? L(" (Sorts)", " (Spells)") : L(" (Classe)", " (Class)");
+    const dcDisplay = (en
+      ? String(B.dc || "")
+      : String(B.dc || "").replace(/\bDC\b/g, "DD")) + dcKind;
 
     const themeLabel = en
       ? (theme === "dark" ? "☀ Parchment" : "🌙 Slate")
@@ -1295,7 +1515,7 @@ __REF_MODAL_JS__
           </div>
 
           <div class="stat-card span-2">
-            <span class="stat-lbl">${TL("Vitesse &amp; Difficulté", "Vitesse &amp; DD", "Speed &amp; Difficulty Class", "Speed &amp; DC")}</span>
+            <span class="stat-lbl">${TL("Vitesse &amp; DD", "Vitesse &amp; DD", "Speed &amp; DC", "Speed &amp; DC")}</span>
             <div class="stat-val">${esc(speedDisplay)}</div>
             <div class="stat-sub">${speedMeters(B.speed, en ? "en" : "fr")} • ${esc(dcDisplay)}</div>
           </div>
@@ -1319,6 +1539,7 @@ __REF_MODAL_JS__
         </nav>
 
         <section class="tab-panel ${activeTab === "combat" ? "active" : ""}" data-panel="combat">${renderCombatTab()}</section>
+        ${hasSpellbook ? `<section class="tab-panel ${activeTab === "spells" ? "active" : ""}" data-panel="spells">${renderSpellsTab()}</section>` : ""}
         <section class="tab-panel ${activeTab === "skills" ? "active" : ""}" data-panel="skills">${renderSkillsTab()}</section>
         <section class="tab-panel ${activeTab === "feats" ? "active" : ""}" data-panel="feats">${renderFeatsTab()}</section>
         <section class="tab-panel ${activeTab === "notes" ? "active" : ""}" data-panel="notes">${renderResourcesTab()}</section>
@@ -1917,7 +2138,9 @@ def build_all():
             b["traditionFr"] = TRADITION_FR.get(b.get("tradition", ""), b.get("tradition", "Non-magique"))
             b["file"] = m_info["file"]
             b["optional"] = m_info["optional"]
+            b["feats"] = enrich_feats(b.get("feats"))
             b["resources"] = infer_resources(b)
+            b["spellbook"] = build_spellbook_for(b)
             accent, accent_soft, accent_border = CLASS_ACCENTS.get(
                 b["className"], ("#8c2323", "rgba(140,35,35,0.14)", "rgba(140,35,35,0.48)")
             )
@@ -1929,8 +2152,8 @@ def build_all():
                 .replace("__ACCENT_BORDER__", accent_border)
                 .replace("__BUILD_JSON__", json.dumps(b, ensure_ascii=False))
                 .replace("__PARTY_JSON__", json.dumps(party_meta, ensure_ascii=False))
-                .replace("__SKILL_FR_JSON__", json.dumps(SKILL_FR, ensure_ascii=False))
-                .replace("__SKILL_EN_JSON__", json.dumps(SKILL_EN, ensure_ascii=False))
+                .replace("__SKILL_FR_JSON__", json.dumps(SKILL_FR_RICH, ensure_ascii=False))
+                .replace("__SKILL_EN_JSON__", json.dumps(SKILL_EN_RICH, ensure_ascii=False))
                 .replace("__REF_JSON__", json.dumps(REF_DATA, ensure_ascii=False))
                 .replace("__REF_MODAL_CSS__", REF_MODAL_CSS)
                 .replace("__REF_MODAL_JS__", build_ref_modal_js("../../../"))

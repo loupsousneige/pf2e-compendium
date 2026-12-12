@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide des Dés &amp; Jets — Pathfinder 2e Remaster</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --ok:#047857; --ok-soft:rgba(4,120,87,.10); --ok-bd:rgba(4,120,87,.38);
+  --warn:#b45309; --warn-soft:rgba(180,83,9,.11); --warn-bd:rgba(180,83,9,.40);
+  --danger:#b91c1c; --danger-soft:rgba(185,28,28,.10); --danger-bd:rgba(185,28,28,.40);
+  --info:#0369a1; --info-soft:rgba(3,105,161,.10); --info-bd:rgba(3,105,161,.38);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --warn:#fbbf24; --warn-soft:rgba(251,191,36,.13); --warn-bd:rgba(251,191,36,.42);
+  --danger:#f87171; --danger-soft:rgba(248,113,113,.13); --danger-bd:rgba(248,113,113,.42);
+  --info:#38bdf8; --info-soft:rgba(56,189,248,.13); --info-bd:rgba(56,189,248,.40);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; font-weight:700;
+  background:var(--bg-deep); border:1px solid var(--border); padding:1px 6px; border-radius:5px; color:var(--ink-strong);
+}
+.pf-act{
+  display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px; font-weight:800; padding:1px 6px; border-radius:5px;
+  color:var(--gold-bright); background:var(--gold-soft); border:1px solid var(--gold-border);
+  white-space:nowrap;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1060px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15px; text-decoration:none}
+.brand:hover{color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+
+main{max-width:1060px; margin:0 auto; padding:20px 16px 64px}
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 62%, var(--gold-soft) 100%);
+  border:1px solid var(--gold-border); border-radius:16px;
+  padding:20px 22px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.5rem,3.3vw,2.15rem); color:var(--ink-strong)}
+.hero p{margin:8px 0 0; color:var(--ink-soft); font-size:14px; max-width:860px}
+
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:17px 19px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.12rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 12px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.grid-6{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px}
+@media (max-width:860px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.grid-6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.box{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px;
+  padding:12px 13px; display:flex; flex-direction:column; gap:5px;
+}
+.box.ok{border-color:var(--ok-bd); background:var(--ok-soft)}
+.box.warn{border-color:var(--warn-bd); background:var(--warn-soft)}
+.box.danger{border-color:var(--danger-bd); background:var(--danger-soft)}
+.box.info{border-color:var(--info-bd); background:var(--info-soft)}
+.box-title{font-weight:800; color:var(--ink-strong); font-size:14px}
+.box-txt{font-size:13px; color:var(--ink-soft); margin:0; line-height:1.5}
+
+.die-card{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px;
+  padding:11px 10px; text-align:center; display:flex; flex-direction:column; gap:4px;
+}
+.die-card.star{border-color:var(--gold-border); background:var(--gold-soft)}
+.die-num{font-family:Cinzel,Georgia,serif; font-size:1.35rem; font-weight:800; color:var(--ink-strong)}
+.die-sub{font-size:11.5px; color:var(--mute); line-height:1.35}
+
+.formula-banner{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px;
+  background:var(--card-alt); border:1px solid var(--gold-border); border-radius:12px;
+  padding:14px 16px; margin-bottom:12px; text-align:center;
+}
+.f-part{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:8px 12px; border-radius:9px; background:var(--card); border:1px solid var(--border);
+}
+.f-big{font-family:Cinzel,Georgia,serif; font-size:1.45rem; font-weight:800; color:var(--gold-bright)}
+.f-lbl{font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:.04em}
+
+table{width:100%; border-collapse:collapse; font-size:13.5px}
+th{
+  text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--mute); padding:8px 10px; border-bottom:1px solid var(--border); background:var(--bg-deep);
+}
+td{padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top}
+tr:last-child td{border-bottom:none}
+
+.sim-row{display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; margin-top:8px}
+.sim-field{display:flex; flex-direction:column; gap:4px; font-size:11.5px; font-weight:700; color:var(--mute); text-transform:uppercase}
+input[type=number]{
+  font:700 15px/1.2 inherit; color:var(--ink-strong); background:var(--card);
+  border:1px solid var(--border); border-radius:8px; padding:7px 8px; width:82px; text-align:center;
+}
+.sim-out{
+  margin-top:10px; padding:11px 14px; border-radius:10px; border:1px solid var(--border);
+  background:var(--card-alt); font-size:13.5px; font-weight:600;
+}
+.step-list{display:flex; flex-direction:column; gap:9px}
+.step{
+  display:grid; grid-template-columns:auto 1fr; gap:11px; align-items:start;
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px; padding:11px 13px;
+}
+.step-badge{
+  font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13px;
+  padding:4px 9px; border-radius:8px; background:var(--gold-soft); border:1px solid var(--gold-border); color:var(--gold-bright);
+  white-space:nowrap;
+}
+.roller-bar{display:flex; flex-wrap:wrap; gap:7px; align-items:center}
+.roller-out{
+  margin-top:10px; padding:10px 13px; border-radius:10px; background:var(--card-alt);
+  border:1px solid var(--border); font-size:13.5px; min-height:42px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.pill{
+  display:inline-flex; align-items:center; font-size:11px; font-weight:700;
+  padding:2px 8px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
+}
+.pill-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+
+footer{
+  margin-top:24px; padding-top:14px; border-top:1px solid var(--border);
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--mute);
+}
+footer a{color:var(--gold-bright); text-decoration:none; font-weight:600}
+footer a:hover{text-decoration:underline}
+
+@media print{
+  @page{margin:11mm; size:A4}
+  body{background:#fff !important; color:#111 !important; font-size:10pt}
+  .topbar,.no-print{display:none !important}
+  main{max-width:100%; padding:0}
+  .hero,.card,.box,.die-card,.step{background:#fff !important; color:#111 !important; border:1px solid #bbb !important; box-shadow:none !important; break-inside:avoid}
+  h1,.box-title,.die-num,.f-big{color:#000 !important}
+  .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
+  th{background:#f3f3f3 !important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "dark";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(getTheme());
+
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const applyLang = mode => {
+    const clean = mode === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(getLang());
+
+  let simD20 = 12, simBonus = 10, simDC = 18;
+  let lastRoll = "";
+
+  function calcDegree(d20, bonus, dc, en) {
+    const total = d20 + bonus;
+    // 0 = Crit Fail, 1 = Fail, 2 = Success, 3 = Crit Success
+    let deg = total >= dc + 10 ? 3 : total >= dc ? 2 : total <= dc - 10 ? 0 : 1;
+    let natNote = "";
+    if (d20 === 20 && deg < 3) {
+      deg += 1;
+      natNote = en ? " (Natural 20 upgrades the result by 1 step!)" : " (Le 20 naturel améliore le résultat d'un cran !)";
+    } else if (d20 === 1 && deg > 0) {
+      deg -= 1;
+      natNote = en ? " (Natural 1 downgrades the result by 1 step!)" : " (Le 1 naturel dégrade le résultat d'un cran !)";
+    }
+    const labelsFr = [
+      ["💥 Échec critique", "danger", "Effet négatif majeur (ou double dégâts sur une sauvegarde basique)."],
+      ["✖ Échec", "warn", "L'attaque rate ou la manœuvre échoue (pleins dégâts sur une sauvegarde basique)."],
+      ["✓ Succès", "ok", "L'attaque touche → lance les dégâts ! (Moitié des dégâts sur une sauvegarde basique)."],
+      ["🌟 Succès critique !", "info", "Coup critique : lance les dégâts et MULTIPLIE TOUT PAR 2 ! (0 dégât sur une sauvegarde basique)."]
+    ];
+    const labelsEn = [
+      ["💥 Critical Failure", "danger", "Major setback (or double damage on a basic saving throw)."],
+      ["✖ Failure", "warn", "Strike misses or check fails (full damage on a basic saving throw)."],
+      ["✓ Success", "ok", "Strike hits → roll damage! (Half damage on a basic saving throw)."],
+      ["🌟 Critical Success!", "info", "Critical Hit: roll damage and DOUBLE EVERYTHING! (0 damage on a basic saving throw)."]
+    ];
+    const [lbl, cls, tip] = (en ? labelsEn : labelsFr)[deg];
+    return { total, lbl, cls, tip, natNote };
+  }
+
+  function render() {
+    const en = getLang() === "en";
+    const isDark = getTheme() === "dark";
+    const L = (fr, e) => (en ? e : fr);
+    document.title = L("Guide des Dés & Jets — Pathfinder 2e Remaster", "Dice & Rolls Guide — Pathfinder 2e Remaster");
+    const themeLabel = en ? (isDark ? "☀ Parchment" : "🌙 Slate") : (isDark ? "☀ Parchemin" : "🌙 Ardoise");
+    const deg = calcDegree(simD20, simBonus, simDC, en);
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <a class="brand" href="./index.html" title="${L("Retour à l'accueil", "Back to Home")}">
+            <span class="logo-p2">P2</span>
+            <span>🎲 ${L("Guide des Dés & Jets (PF2e Remaster)", "Dice & Rolls Guide (PF2e Remaster)")}</span>
+          </a>
+          <div class="top-actions">
+            <a class="btn" href="./oneshot_noble_disparu/memo_tour_mj.html">${L("🧭 Mémo Tour MJ", "🧭 GM Turn Memo")}</a>
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <button type="button" class="btn btn-gold" id="printBtn">🖨 ${L("Imprimer A4", "Print A4")}</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <h1>🎲 ${L("Comprendre les Dés dans Pathfinder 2e", "Understanding Dice in Pathfinder 2e")}</h1>
+          <p>${L(
+            "Tout le système de jets de Pathfinder 2e Remaster résumé sur une seule page claire : quel dé lancer, quand ajouter un bonus, comment lire <code>+10 (+5 / +0)</code> ou <code>2d8+16</code>, comment fonctionnent les critiques, les sorts et les jets nus (règles officielles <em>Player Core</em> / Archives of Nethys).",
+            "The entire Pathfinder 2e Remaster rolling system on one clear page: which die to roll, when to add bonuses, how to read <code>+10 (+5 / +0)</code> or <code>2d8+16</code>, critical hits, spells, and flat checks (official <em>Player Core</em> / Archives of Nethys rules)."
+          )}</p>
+        </section>
+
+        <!-- SECTION 1: THE 6 MAIN DICE -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>1. ${L("Les 6 dés à connaître (et à quoi chacun sert)", "The 6 Dice to Know (and What Each Does)")}</span>
+            <span class="pill pill-gold">${L("Règle d'or : d20 = réussir • autres dés = dégâts / soins", "Golden rule: d20 = succeed • other dice = damage / healing")}</span>
+          </h2>
+          <div class="grid-6">
+            <div class="die-card star">
+              <div class="die-num">d20</div>
+              <div class="die-sub"><strong>${L("LE dé principal", "THE main die")}</strong><br>${L("Attaques, compétences, sauvegardes, initiative, jets nus", "Attacks, skills, saves, initiative, flat checks")}</div>
+            </div>
+            <div class="die-card">
+              <div class="die-num">d4</div>
+              <div class="die-sub">${L("Petits dégâts", "Light damage")}<br>${L("Dague, Fouet, Arc électrique (3d4)", "Dagger, Whip, Electric Arc (3d4)")}</div>
+            </div>
+            <div class="die-card">
+              <div class="die-num">d6</div>
+              <div class="die-sub">${L("Dégâts courants", "Standard damage")}<br>${L("Épée courte, Rapière, Griffes, Attaque sournoise", "Shortsword, Rapier, Claws, Sneak Attack")}</div>
+            </div>
+            <div class="die-card">
+              <div class="die-num">d8</div>
+              <div class="die-sub">${L("Armes &amp; Soins", "Weapons &amp; Heals")}<br>${L("Épée longue, Hache, Arc long, Guérison (2d8+16)", "Longsword, Battle Axe, Longbow, Heal (2d8+16)")}</div>
+            </div>
+            <div class="die-card">
+              <div class="die-num">d10</div>
+              <div class="die-sub">${L("Gros impacts", "Heavy hits")}<br>${L("Mâchoires d'ours, Guisarme, Apaisement (2d10+8)", "Bear Jaws, Guisarme, Soothe (2d10+8)")}</div>
+            </div>
+            <div class="die-card">
+              <div class="die-num">d12</div>
+              <div class="die-sub">${L("Très lourds", "Massive hits")}<br>${L("Épée à 2 mains, Grande hache, Coup de tonnerre", "Greatsword, Greataxe, Thunderstrike")}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: HOW TO READ XdY + Z -->
+        <section class="card">
+          <h2 class="sec-title"><span>2. ${L("Comment lire une formule comme <code>2d8 + 16</code> ou <code>1d10 + 4 + 2</code>", "How to Read a Formula Like <code>2d8 + 16</code> or <code>1d10 + 4 + 2</code>")}</span></h2>
+          <div class="formula-banner">
+            <div class="f-part"><span class="f-big">2</span><span class="f-lbl">${L("Combien de dés", "How many dice")}</span></div>
+            <div class="f-part"><span class="f-big">d8</span><span class="f-lbl">${L("Nombre de faces", "Die size (faces)")}</span></div>
+            <div class="f-part"><span class="f-big">+ 16</span><span class="f-lbl">${L("Bonus fixe ajouté", "Flat bonus added")}</span></div>
+            <div class="f-part" style="border-color:var(--ok-bd);background:var(--ok-soft)">
+              <span class="f-big" style="color:var(--ok)">3 + 6 + 16 = 25</span>
+              <span class="f-lbl">${L("Exemple concret", "Real example")}</span>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="box">
+              <div class="box-title">🐻 ${L("Mâchoires d'ours : <code>1d10+4 + 2 rage</code>", "Bear Jaws: <code>1d10+4 + 2 rage</code>")}</div>
+              <p class="box-txt">${L("Lance <strong>1 dé à 10 faces</strong> et ajoute <strong>6</strong> (4 Force + 2 Rage). Si le dé fait 7 → <strong>13 dégâts</strong>.", "Roll <strong>1 ten-sided die</strong> and add <strong>6</strong> (4 Str + 2 Rage). Roll 7 → <strong>13 damage</strong>.")}</p>
+            </div>
+            <div class="box">
+              <div class="box-title">⚡ ${L("Arc électrique (Rang 2) : <code>3d4</code>", "Electric Arc (Rank 2): <code>3d4</code>")}</div>
+              <p class="box-txt">${L("Lance <strong>3 dés à 4 faces</strong> et additionne-les. Ex : 2 + 4 + 3 = <strong>9 dégâts d'électricité</strong>.", "Roll <strong>3 four-sided dice</strong> and add them. E.g. 2 + 4 + 3 = <strong>9 electricity damage</strong>.")}</p>
+            </div>
+            <div class="box">
+              <div class="box-title">🗡 ${L("Rapière + Sournoise : <code>1d6+4 + 1d6</code>", "Rapier + Sneak: <code>1d6+4 + 1d6</code>")}</div>
+              <p class="box-txt">${L("Lance <strong>1d6</strong> (arme) + <strong>1d6</strong> (précision si cible Prise par surprise) + <strong>4</strong>. Ex : 3 + 5 + 4 = <strong>12 dégâts</strong>.", "Roll <strong>1d6</strong> (weapon) + <strong>1d6</strong> (precision if Off-Guard) + <strong>4</strong>. E.g. 3 + 5 + 4 = <strong>12 damage</strong>.")}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: DEGREES OF SUCCESS + INTERACTIVE SIMULATOR -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>3. ${L("Les 4 degrés de réussite (toujours <code>1d20 + bonus</code> vs DD / CA)", "The 4 Degrees of Success (Always <code>1d20 + bonus</code> vs DC / AC)")}</span>
+            <span class="pill">Player Core p. 402</span>
+          </h2>
+          <div class="grid-4">
+            <div class="box info">
+              <div class="box-title">🌟 ${L("Succès critique", "Critical Success")}</div>
+              <p class="box-txt">${L("Total <strong>≥ DD + 10</strong><br><em>(ou 20 naturel : monte le résultat d'1 cran)</em>", "Total <strong>≥ DC + 10</strong><br><em>(or Nat 20: upgrades result by 1 step)</em>")}</p>
+            </div>
+            <div class="box ok">
+              <div class="box-title">✓ ${L("Succès", "Success")}</div>
+              <p class="box-txt">${L("Total <strong>≥ DD</strong> (et &lt; DD + 10)<br>L'attaque touche ou le test réussit.", "Total <strong>≥ DC</strong> (and &lt; DC + 10)<br>Attack hits or check succeeds.")}</p>
+            </div>
+            <div class="box warn">
+              <div class="box-title">✖ ${L("Échec", "Failure")}</div>
+              <p class="box-txt">${L("Total <strong>&lt; DD</strong> (et &gt; DD − 10)<br>L'attaque rate ou le test échoue.", "Total <strong>&lt; DC</strong> (and &gt; DC − 10)<br>Attack misses or check fails.")}</p>
+            </div>
+            <div class="box danger">
+              <div class="box-title">💥 ${L("Échec critique", "Critical Failure")}</div>
+              <p class="box-txt">${L("Total <strong>≤ DD − 10</strong><br><em>(ou 1 naturel : baisse le résultat d'1 cran)</em>", "Total <strong>≤ DC − 10</strong><br><em>(or Nat 1: downgrades result by 1 step)</em>")}</p>
+            </div>
+          </div>
+
+          <div class="no-print" style="margin-top:13px;padding-top:12px;border-top:1px dashed var(--border)">
+            <div class="box-title" style="margin-bottom:4px">🧮 ${L("Testeur instantané de résultat (pour vérifier un jet en partie)", "Instant Roll Checker (Check Any Roll Live)")}</div>
+            <div class="sim-row">
+              <label class="sim-field"><span>${L("Dé (1–20)", "d20 Roll")}</span><input type="number" id="simD20" min="1" max="20" value="${simD20}"></label>
+              <label class="sim-field"><span>${L("Bonus", "Bonus")}</span><input type="number" id="simBonus" min="-5" max="40" value="${simBonus}"></label>
+              <label class="sim-field"><span>${L("CA ou DD", "AC or DC")}</span><input type="number" id="simDC" min="1" max="50" value="${simDC}"></label>
+              <button type="button" class="btn btn-gold" id="rollSimBtn">🎲 ${L("Lancer 1d20", "Roll 1d20")}</button>
+            </div>
+            <div class="sim-out box ${deg.cls}">
+              <div><strong>${simD20} + ${simBonus} = ${deg.total}</strong> ${L("contre", "vs.")} <strong>${simDC}</strong> → <strong>${deg.lbl}</strong>${deg.natNote}</div>
+              <div style="font-size:12.5px;font-weight:500">${deg.tip}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: MAP + CRITICAL HITS (DEADLY & FATAL) -->
+        <div class="grid-2">
+          <section class="card" style="margin-bottom:0">
+            <h2 class="sec-title"><span>4. ${L("Lire <code>+10 (+5 / +0)</code> — Malus d'attaques (PAM)", "Reading <code>+10 (+5 / +0)</code> — MAP")}</span></h2>
+            <p class="box-txt" style="margin-bottom:9px">${L(
+              "Plus tu attaques dans le <strong>même tour</strong>, plus c'est dur de toucher. Les 3 chiffres sur la fiche sont déjà pré-calculés pour toi :",
+              "The more you attack in the <strong>same turn</strong>, the harder it is to hit. All 3 numbers on the sheet are pre-calculated for you:"
+            )}</p>
+            <table>
+              <thead><tr><th>${L("Attaque du tour", "Attack in Turn")}</th><th>${L("Arme normale", "Normal Weapon")}</th><th>${L("Arme Agile", "Agile Weapon")}</th></tr></thead>
+              <tbody>
+                <tr><td><strong>${L("1re attaque", "1st attack")}</strong></td><td><code>+10</code> (0)</td><td><code>+10</code> (0)</td></tr>
+                <tr><td><strong>${L("2e attaque", "2nd attack")}</strong></td><td><code>+5</code> (−5)</td><td><code>+6</code> (−4)</td></tr>
+                <tr><td><strong>${L("3e attaque", "3rd attack")}</strong></td><td><code>+0</code> (−10)</td><td><code>+2</code> (−8)</td></tr>
+              </tbody>
+            </table>
+            <div class="box warn" style="margin-top:10px">
+              <div class="box-title">⚠ ${L("Piège classique au niveau 1–3", "Classic Beginner Trap")}</div>
+              <p class="box-txt">${L("<strong>Empoigner, Croc-en-jambe, Pousser et Désarmer</strong> ont le trait <em>Attaque</em> : ils comptent dans le PAM ! Faire Empoigner puis Griffes = les Griffes sont ta <strong>2e attaque</strong> (<code>+6</code>).", "<strong>Grapple, Trip, Shove, and Disarm</strong> have the <em>Attack</em> trait: they count toward MAP! Grapple then Claws = Claws are your <strong>2nd attack</strong> (<code>+6</code>).")}</p>
+            </div>
+          </section>
+
+          <section class="card" style="margin-bottom:0">
+            <h2 class="sec-title"><span>5. ${L("Coups critiques, Mortelle &amp; Fatale", "Critical Hits, Deadly &amp; Fatal")}</span></h2>
+            <div class="step-list">
+              <div class="box ok">
+                <div class="box-title">💥 ${L("Critique normal (règle générale)", "Standard Critical Hit")}</div>
+                <p class="box-txt">${L("Lance tes dés de dégâts + bonus fixes, puis <strong>multiplie TOUT par 2</strong>.<br>Ex : <code>1d8+4</code> → tu fais <code>5</code> → <code>(5 + 4) × 2 = 18 dégâts</code>.", "Roll damage dice + flat bonuses, then <strong>DOUBLE EVERYTHING</strong>.<br>E.g. <code>1d8+4</code> → roll <code>5</code> → <code>(5 + 4) × 2 = 18 damage</code>.")}</p>
+              </div>
+              <div class="box">
+                <div class="box-title">🗡 ${L("Trait <em>Mortelle d8</em> (Deadly — ex. Rapière, Arc)", "Trait <em>Deadly d8</em> (e.g., Rapier, Bow)")}</div>
+                <p class="box-txt">${L("Double d'abord les dégâts normaux, puis <strong>ajoute 1d8 SANS le doubler</strong>.<br>Ex. Rapière : <code>(1d6+4) × 2 + 1d8</code>.", "First double normal damage, then <strong>add 1d8 NOT doubled</strong>.<br>E.g. Rapier: <code>(1d6+4) × 2 + 1d8</code>.")}</p>
+              </div>
+              <div class="box">
+                <div class="box-title">🔫 ${L("Trait <em>Fatale d12</em> (Fatal — ex. Arquebuse, Pic)", "Trait <em>Fatal d12</em> (e.g., Arquebus, Pick)")}</div>
+                <p class="box-txt">${L("Remplace le dé normal par un <strong>d12</strong>, double le tout, puis <strong>ajoute 1d12 supplémentaire non doublé</strong> !<br>Ex. Arquebuse : <code>(1d12+2) × 2 + 1d12</code>.", "Upgrade weapon die to <strong>d12</strong>, double total, then <strong>add 1 extra un-doubled d12</strong>!<br>E.g. Arquebus: <code>(1d12+2) × 2 + 1d12</code>.")}</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SECTION 6: SPELLS & BASIC SAVES -->
+        <section class="card" style="margin-top:16px">
+          <h2 class="sec-title"><span>6. ${L("Les Sorts : qui lance le <code>d20</code> ?", "Spells: Who Rolls the <code>d20</code>?")}</span></h2>
+          <div class="grid-3">
+            <div class="box info">
+              <div class="box-title">🎯 ${L("A) Sort avec « Attaque de sort »", "A) Spell with \"Spell Attack\"")}</div>
+              <p class="box-txt">${L("Ex : <em>Lance divine</em>, <em>Projectile télékinétique</em>.<br><strong>Le joueur</strong> lance <code>1d20 + Attaque de sort (+9)</code> contre la <strong>CA</strong> du monstre. S'il touche, il lance les dégâts (×2 sur critique).", "E.g. <em>Divine Lance</em>, <em>Telekinetic Projectile</em>.<br><strong>The player</strong> rolls <code>1d20 + Spell Attack (+9)</code> vs. monster <strong>AC</strong>. If it hits, roll damage (×2 on crit).")}</p>
+            </div>
+            <div class="box warn">
+              <div class="box-title">🛡 ${L("B) Sort avec « Sauvegarde basique DD 19 »", "B) Spell with \"Basic Save DC 19\"")}</div>
+              <p class="box-txt">${L("Ex : <em>Arc électrique</em>, <em>Souffle de feu</em>.<br><strong>Le MJ</strong> lance <code>1d20 + sauvegarde du monstre</code> contre le <strong>DD (19)</strong>, et le joueur lance les dés de dégâts :<br>• Succès crit. → <strong>0 dégât</strong><br>• Succès → <strong>moitié</strong> (arrondi inf.)<br>• Échec → <strong>pleins dégâts</strong><br>• Échec crit. → <strong>double dégâts</strong>", "E.g. <em>Electric Arc</em>, <em>Breathe Fire</em>.<br><strong>The GM</strong> rolls <code>1d20 + monster save</code> vs. <strong>Spell DC (19)</strong>, and the player rolls damage dice:<br>• Crit Success → <strong>0 damage</strong><br>• Success → <strong>half</strong> (rounded down)<br>• Failure → <strong>full damage</strong><br>• Crit Failure → <strong>double damage</strong>")}</p>
+            </div>
+            <div class="box ok">
+              <div class="box-title">✨ ${L("C) Sort automatique / Soin", "C) Auto-Hit / Healing Spell")}</div>
+              <p class="box-txt">${L("Ex : <em>Guérison</em> (<code>2d8+16</code>), <em>Barrage de force</em> (<code>3d4+3</code>), <em>Bénédiction</em>.<br><strong>Aucun <code>d20</code> !</strong> On applique directement l'effet ou on lance directement les dés de soin/dégâts.", "E.g. <em>Heal</em> (<code>2d8+16</code>), <em>Force Barrage</em> (<code>3d4+3</code>), <em>Bless</em>.<br><strong>No <code>d20</code>!</strong> Just apply the effect or roll healing/damage dice directly.")}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: FLAT CHECKS, PERSISTENT DAMAGE, SHIELD BLOCK & HERO POINTS -->
+        <div class="grid-2">
+          <section class="card" style="margin-bottom:0">
+            <h2 class="sec-title"><span>7. ${L("Jets nus (Flat Checks) &amp; Dégâts persistants", "Flat Checks &amp; Persistent Damage")}</span></h2>
+            <p class="box-txt" style="margin-bottom:8px">${L("Un <strong>jet nu</strong> = lancer <code>1d20</code> <strong>tout seul, SANS aucun bonus ni malus</strong> :", "A <strong>flat check</strong> = roll <code>1d20</code> <strong>plain, with NO bonuses or penalties</strong>:")}</p>
+            <table>
+              <thead><tr><th>${L("DD du jet nu", "Flat Check DC")}</th><th>${L("Quand le lancer ?", "When to Roll?")}</th></tr></thead>
+              <tbody>
+                <tr><td><code>DD 5</code> (5+)</td><td>${L("Cible <strong>Masquée</strong> (<em>Brume</em>, <em>Flou</em>) ou action <em>Manipulation</em> en étant <strong>Empoigné</strong>.", "Target is <strong>Concealed</strong> (<em>Mist</em>, <em>Blur</em>) or <em>Manipulate</em> action while <strong>Grabbed</strong>.")}</td></tr>
+                <tr><td><code>DD 11</code> (11+)</td><td>${L("Cible <strong>Cachée</strong> (ex. <em>Invisible</em> ou dans le noir total).", "Target is <strong>Hidden</strong> (e.g., <em>Invisible</em> or total darkness).")}</td></tr>
+                <tr><td><code>DD 15</code> (15+)</td><td>${L("<strong>Dégâts persistants</strong> (feu, saignement, acide) : on subit les dégâts en <strong>fin de tour</strong>, puis jet nu <strong>DD 15</strong> pour arrêter (<strong>DD 10</strong> si un allié aide !).", "<strong>Persistent Damage</strong> (fire, bleed, acid): take damage at <strong>end of turn</strong>, then roll <strong>DC 15</strong> flat check to end it (<strong>DC 10</strong> with assisted recovery!).")}</td></tr>
+                <tr><td><code>DD 10 + Mourant</code></td><td>${L("<strong>Test de récupération</strong> à 0 PV au début du tour (ex. Mourant 1 → DD 11).", "<strong>Recovery check</strong> at 0 HP at start of turn (e.g., Dying 1 → DC 11).")}</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="card" style="margin-bottom:0">
+            <h2 class="sec-title"><span>8. ${L("Blocage au bouclier &amp; Points d'Héroïsme", "Shield Block &amp; Hero Points")}</span></h2>
+            <div class="step-list">
+              <div class="box">
+                <div class="box-title">🛡 ${L("Blocage au bouclier <code>[R]</code> (si bouclier Levé)", "Shield Block <code>[R]</code> (if Shield is Raised)")}</div>
+                <p class="box-txt">${L("1. Soustrais la <strong>Solidité</strong> du bouclier aux dégâts (Bouclier en acier = <strong>5</strong>).<br>2. Le <strong>reste</strong> est infligé <strong>au personnage ET au bouclier</strong>.<br><em>Ex : coup à 12 dégâts → 12 − 5 = 7 → le bouclier perd 7 PV (sur 20) et le PJ perd 7 PV (d'abord dans ses PV temporaires !).</em>", "1. Subtract the shield's <strong>Hardness</strong> from damage (Steel Shield = <strong>5</strong>).<br>2. The <strong>remainder</strong> applies to <strong>BOTH the character AND the shield</strong>.<br><em>E.g., 12 dmg hit → 12 − 5 = 7 → shield loses 7 HP (of 20) and PC loses 7 HP (Temp HP first!).</em>")}</p>
+              </div>
+              <div class="box ok">
+                <div class="box-title">★ ${L("Points d'Héroïsme (1 au début de session, max 3)", "Hero Points (1 at Session Start, Max 3)")}</div>
+                <p class="box-txt">${L("• <strong>1 Point</strong> : relance n'importe quel <code>1d20</code> raté (tu dois garder le 2e jet).<br>• <strong>Tous tes points restants</strong> : quand tu devrais mourir (Mourant 4), tu te stabilises immédiatement à 0 PV sans mourir !", "• <strong>1 Point</strong>: reroll any failed <code>1d20</code> check (must keep the 2nd roll).<br>• <strong>All remaining points</strong>: when your Dying value would increase, immediately stabilize at 0 HP instead!")}</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SECTION 9: COMPLETE PLAYED TURN EXAMPLE -->
+        <section class="card" style="margin-top:16px">
+          <h2 class="sec-title"><span>9. ${L("Exemple complet d'un tour joué aux dés (Barbare Ours vs Monstre CA 18 / DD Vigueur 19)", "Full Worked Turn Example (Bear Barbarian vs. Monster AC 18 / Fort DC 19)")}</span></h2>
+          <div class="step-list">
+            <div class="step">
+              <span class="step-badge">${L("Initiative", "Initiative")}</span>
+              <div class="box-txt">${L("Le joueur lance <code>1d20 + 8</code> (Perception) et active gratuitement sa <strong>Rage</strong> (<em>Impulsif</em>) → gagne <strong>+6 PV temporaires</strong>, CA reste <strong>20</strong>.", "Player rolls <code>1d20 + 8</code> (Perception) and enters <strong>Rage</strong> for free (<em>Quick-Tempered</em>) → gains <strong>+6 Temp HP</strong>, AC stays <strong>20</strong>.")}</div>
+            </div>
+            <div class="step">
+              <span class="step-badge"><span class="pf-act">[1]</span> ${L("Empoigner", "Grapple")}</span>
+              <div class="box-txt">${L("Le joueur lance <code>1d20</code> → fait <strong>10</strong> + 11 (Athlétisme) = <strong>21</strong> contre DD Vigueur <strong>19</strong> → <strong>Succès !</strong> Le monstre est <strong>Empoigné</strong> (sa CA passe de 18 à <strong>16</strong> car Pris par surprise −2). <em>Pas de dégâts.</em>", "Player rolls <code>1d20</code> → rolls <strong>10</strong> + 11 (Athletics) = <strong>21</strong> vs. Fort DC <strong>19</strong> → <strong>Success!</strong> Monster is <strong>Grabbed</strong> (AC drops from 18 to <strong>16</strong> due to Off-Guard −2). <em>No damage roll.</em>")}</div>
+            </div>
+            <div class="step">
+              <span class="step-badge"><span class="pf-act">[1]</span> ${L("Griffes d'ours", "Bear Claws")}</span>
+              <div class="box-txt">${L("2e attaque du tour (Agile → <code>+6</code>). Le joueur lance <code>1d20</code> → fait <strong>12</strong> + 6 = <strong>18</strong> contre CA <strong>16</strong> → <strong>Touche !</strong> Il lance alors les dégâts : <code>1d6</code> → fait <strong>4</strong> + 4 (For) + 1 (Rage Agile) = <strong>9 dégâts tranchants</strong> !", "2nd attack this turn (Agile → <code>+6</code>). Player rolls <code>1d20</code> → rolls <strong>12</strong> + 6 = <strong>18</strong> vs. AC <strong>16</strong> → <strong>Hit!</strong> Now roll damage: <code>1d6</code> → rolls <strong>4</strong> + 4 (Str) + 1 (Agile Rage) = <strong>9 slashing damage</strong>!")}</div>
+            </div>
+            <div class="step">
+              <span class="step-badge"><span class="pf-act">[1]</span> ${L("Bouclier", "Raise Shield")}</span>
+              <div class="box-txt">${L("<strong>Aucun dé</strong> : il lève son bouclier → sa CA passe de 20 à <strong>22</strong> jusqu'au début de son prochain tour (prêt pour <em>Blocage au bouclier</em> <code>[R]</code>).", "<strong>No die roll</strong>: raises shield → AC rises from 20 to <strong>22</strong> until next turn (ready for <em>Shield Block</em> <code>[R]</code>).")}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 10: QUICK PRACTICE ROLLER -->
+        <section class="card no-print">
+          <h2 class="sec-title"><span>🎲 ${L("Mini lanceur de dés (pour tester en 1 clic)", "Quick Practice Dice Roller")}</span></h2>
+          <div class="roller-bar">
+            ${[20,4,6,8,10,12].map(n => `<button type="button" class="btn ${n===20 ? "btn-gold" : ""}" data-die="${n}">🎲 1d${n}</button>`).join("")}
+            <button type="button" class="btn" data-combo="2d8+16">✨ ${L("Guérison (2d8+16)", "Heal (2d8+16)")}</button>
+            <button type="button" class="btn" data-combo="1d10+6">🐻 ${L("Mâchoires (1d10+6)", "Jaws (1d10+6)")}</button>
+            <button type="button" class="btn" data-combo="3d4">⚡ ${L("Arc élec. (3d4)", "Electric Arc (3d4)")}</button>
+          </div>
+          <div class="roller-out" id="rollerOut">${lastRoll || `<span style="color:var(--mute)">${L("Clique sur un dé ci-dessus pour voir un exemple de lancer décomposé.", "Click any die above to see a broken-down roll example.")}</span>`}</div>
+        </section>
+
+        <footer>
+          <span>${L("Règles vérifiées Pathfinder 2e Remaster (Player Core / Archives of Nethys) • 100 % hors ligne &amp; imprimable A4", "Verified Pathfinder 2e Remaster rules (Player Core / Archives of Nethys) • 100% offline &amp; A4 printable")}</span>
+          <a href="./index.html">${L("← Retour au Compendium", "← Back to Compendium")}</a>
+        </footer>
+      </main>
+    `;
+
+    document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(isDark ? "light" : "dark"); render(); });
+    document.getElementById("langBtn").addEventListener("click", () => { applyLang(en ? "fr" : "en"); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    const bindNum = (id, setter) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", e => { setter(Number(e.target.value) || 0); render(); });
+    };
+    bindNum("simD20", v => { simD20 = Math.max(1, Math.min(20, v)); });
+    bindNum("simBonus", v => { simBonus = v; });
+    bindNum("simDC", v => { simDC = v; });
+
+    const rollSimBtn = document.getElementById("rollSimBtn");
+    if (rollSimBtn) rollSimBtn.addEventListener("click", () => {
+      simD20 = Math.floor(Math.random() * 20) + 1;
+      render();
+    });
+
+    document.querySelectorAll("[data-die]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const faces = Number(btn.getAttribute("data-die"));
+        const r = Math.floor(Math.random() * faces) + 1;
+        lastRoll = `<strong>1d${faces}</strong> → <code>${r}</code>` +
+          (faces === 20 && r === 20 ? ` <span class="pill pill-gold">${L("🌟 20 naturel !", "🌟 Natural 20!")}</span>` : "") +
+          (faces === 20 && r === 1 ? ` <span class="pill">${L("💥 1 naturel !", "💥 Natural 1!")}</span>` : "");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-combo]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const expr = btn.getAttribute("data-combo");
+        const m = expr.match(/^(\d+)d(\d+)(?:\+(\d+))?$/);
+        if (!m) return;
+        const cnt = Number(m[1]), faces = Number(m[2]), flat = Number(m[3] || 0);
+        const rolls = Array.from({length: cnt}, () => Math.floor(Math.random() * faces) + 1);
+        const total = rolls.reduce((a, b) => a + b, 0) + flat;
+        const sumTxt = rolls.join(" + ") + (flat ? ` + ${flat}` : "");
+        lastRoll = `<strong>${expr}</strong> → (${sumTxt}) = <code style="font-size:1.1em">${total}</code>`;
+        render();
+      });
+    });
+  }
+
+  window.addEventListener("storage", e => {
+    if (e.key === THEME_KEY) { applyTheme(getTheme()); render(); }
+    else if (e.key === LANG_KEY) { applyLang(getLang()); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

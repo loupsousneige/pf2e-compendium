@@ -215,11 +215,17 @@ FEATS_I18N = {
         "descFr": "Tu débloques une seconde Muse de Barde (ex. Énigme ou Guerrier) ainsi que son don de niveau 1, cumulant deux styles bardiques sur un seul personnage.",
         "descEn": "Unlocks a second Bard Muse (such as Enigma or Warrior) along with its 1st-level feat, combining two bardic playstyles on one character."
     },
-    "Natural Ambition / General Training (Human)": {
-        "fr": "Ambition naturelle / Formation générale (Humain)",
+    "Natural Ambition (Human)": {
+        "fr": "Ambition naturelle (Humain)",
         "act": "Passif",
-        "descFr": "Polyvalence humaine : tu gagnes un don de classe de niveau 1 supplémentaire OU un don général de niveau 1 (comme Vif, Robustesse ou Maîtrise des boucliers).",
-        "descEn": "Human versatility: gain an extra 1st-level class feat OR a 1st-level general feat (such as Fleet, Toughness, or Shield Block)."
+        "descFr": "Don d'ascendance humain (niv. 1) : tu gagnes un don de classe de niveau 1 supplémentaire de ta classe (en plus de ton héritage Humain polyvalent qui t'offre un don général de niveau 1).",
+        "descEn": "Human Ancestry Feat (Lv 1): you gain an additional 1st-level class feat from your class (on top of your Versatile Human heritage granting a 1st-level general feat)."
+    },
+    "Natural Ambition / General Training (Human)": {
+        "fr": "Ambition naturelle (Humain)",
+        "act": "Passif",
+        "descFr": "Don d'ascendance humain (niv. 1) : tu gagnes un don de classe de niveau 1 supplémentaire de ta classe.",
+        "descEn": "Human Ancestry Feat (Lv 1): you gain an additional 1st-level class feat from your class."
     },
     "Opportune Riposte [R] (Lv 3!)": {
         "fr": "Riposte opportune [R] (Niv. 3 !)",
