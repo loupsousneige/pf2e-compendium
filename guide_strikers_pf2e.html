@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide des Strikers — Guerrier, Barbare, Roublard, Moine (PF2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --ok:#047857; --ok-soft:rgba(4,120,87,.10); --ok-bd:rgba(4,120,87,.38);
+  --warn:#b45309; --warn-soft:rgba(180,83,9,.11); --warn-bd:rgba(180,83,9,.40);
+  --danger:#b91c1c; --danger-soft:rgba(185,28,28,.10); --danger-bd:rgba(185,28,28,.40);
+  --info:#0369a1; --info-soft:rgba(3,105,161,.10); --info-bd:rgba(3,105,161,.38);
+  --purple:#6d28d9; --purple-soft:rgba(109,40,217,.10); --purple-bd:rgba(109,40,217,.38);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --warn:#fbbf24; --warn-soft:rgba(251,191,36,.13); --warn-bd:rgba(251,191,36,.42);
+  --danger:#f87171; --danger-soft:rgba(248,113,113,.13); --danger-bd:rgba(248,113,113,.42);
+  --info:#38bdf8; --info-soft:rgba(56,189,248,.13); --info-bd:rgba(56,189,248,.40);
+  --purple:#c084fc; --purple-soft:rgba(192,132,252,.13); --purple-bd:rgba(192,132,252,.40);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; font-weight:700;
+  background:var(--bg-deep); border:1px solid var(--border); padding:1px 6px; border-radius:5px; color:var(--ink-strong);
+}
+.pf-act{
+  display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px; font-weight:800; padding:1px 6px; border-radius:5px;
+  color:var(--gold-bright); background:var(--gold-soft); border:1px solid var(--gold-border);
+  white-space:nowrap;
+}
+.pf-act.react{color:var(--info); background:var(--info-soft); border-color:var(--info-bd)}
+.pf-act.free{color:var(--ok); background:var(--ok-soft); border-color:var(--ok-bd)}
+
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1120px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15px; text-decoration:none}
+.brand:hover{color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn.active, .btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+
+main{max-width:1120px; margin:0 auto; padding:20px 16px 68px}
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 62%, var(--gold-soft) 100%);
+  border:1px solid var(--gold-border); border-radius:16px;
+  padding:20px 22px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.45rem,3.2vw,2.1rem); color:var(--ink-strong)}
+.hero p{margin:8px 0 0; color:var(--ink-soft); font-size:14px; max-width:900px}
+
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:17px 19px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.12rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 12px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+@media (max-width:920px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+.box{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px;
+  padding:12px 13px; display:flex; flex-direction:column; gap:6px;
+}
+.box.ok{border-color:var(--ok-bd); background:var(--ok-soft)}
+.box.warn{border-color:var(--warn-bd); background:var(--warn-soft)}
+.box.danger{border-color:var(--danger-bd); background:var(--danger-soft)}
+.box.info{border-color:var(--info-bd); background:var(--info-soft)}
+.box.purple{border-color:var(--purple-bd); background:var(--purple-soft)}
+.box-title{font-weight:800; color:var(--ink-strong); font-size:14px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+.box-txt{font-size:13px; color:var(--ink-soft); margin:0; line-height:1.52}
+
+.pill{
+  display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700;
+  padding:2px 8px; border-radius:999px; border:1px solid var(--border);
+  background:var(--bg-deep); color:var(--ink-soft); white-space:nowrap;
+}
+.pill-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+.pill-ok{background:var(--ok-soft); border-color:var(--ok-bd); color:var(--ok)}
+.pill-info{background:var(--info-soft); border-color:var(--info-bd); color:var(--info)}
+.pill-warn{background:var(--warn-soft); border-color:var(--warn-bd); color:var(--warn)}
+.pill-danger{background:var(--danger-soft); border-color:var(--danger-bd); color:var(--danger)}
+.pill-purple{background:var(--purple-soft); border-color:var(--purple-bd); color:var(--purple)}
+
+.tbl-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th,td{padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top}
+th{font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); background:var(--card-alt)}
+tr:last-child td{border-bottom:0}
+
+/* Class Selector & X-Ray Cards */
+.cls-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center; justify-content:space-between}
+.cls-tab-group{display:flex; flex-wrap:wrap; gap:6px}
+.cls-tab{
+  font:700 13px/1.2 inherit; padding:8px 13px; border-radius:10px; cursor:pointer;
+  background:var(--card-alt); border:1.5px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:6px;
+}
+.cls-tab:hover{border-color:var(--gold)}
+.cls-tab.active{background:var(--gold-soft); border-color:var(--gold); color:var(--gold-bright)}
+
+.cls-banner{
+  border-radius:13px; padding:15px 17px; border:1.5px solid var(--border);
+  background:linear-gradient(135deg, var(--card-alt) 0%, var(--card) 70%, var(--gold-soft) 100%);
+  margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+}
+.cls-banner.fighter{border-color:var(--info-bd); background:linear-gradient(135deg, var(--card-alt) 0%, var(--card) 68%, var(--info-soft) 100%)}
+.cls-banner.barbarian{border-color:var(--danger-bd); background:linear-gradient(135deg, var(--card-alt) 0%, var(--card) 68%, var(--danger-soft) 100%)}
+.cls-banner.rogue{border-color:var(--purple-bd); background:linear-gradient(135deg, var(--card-alt) 0%, var(--card) 68%, var(--purple-soft) 100%)}
+.cls-banner.monk{border-color:var(--ok-bd); background:linear-gradient(135deg, var(--card-alt) 0%, var(--card) 68%, var(--ok-soft) 100%)}
+
+.cls-name{font-family:Cinzel,Georgia,serif; font-size:1.35rem; font-weight:800; color:var(--ink-strong); margin:0}
+.cls-sub{font-size:13px; color:var(--ink-soft); margin:3px 0 0}
+.stat-strip{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+
+.feat-list{margin:4px 0 0; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:7px}
+.feat-item{
+  background:var(--card); border:1px solid var(--border); border-radius:9px;
+  padding:8px 10px; font-size:12.8px; line-height:1.45;
+}
+.feat-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; margin-bottom:2px}
+.feat-name{font-weight:800; color:var(--ink-strong)}
+
+/* Turn Visualizer */
+.turn-bar{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.05fr); gap:10px; margin-top:10px;
+}
+@media (max-width:860px){.turn-bar{grid-template-columns:1fr}}
+.act-slot{
+  border-radius:11px; padding:11px 12px; border:1.5px solid var(--border);
+  background:var(--card-alt); display:flex; flex-direction:column; gap:5px;
+}
+.act-slot.span2{grid-column:span 2; border-color:var(--gold-border); background:var(--gold-soft)}
+.act-slot.react-slot{border-color:var(--info-bd); background:var(--info-soft)}
+.act-slot.free-note{grid-column:1 / -1; border-color:var(--ok-bd); background:var(--ok-soft); padding:9px 12px; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px}
+@media (max-width:860px){.act-slot.span2{grid-column:span 1}}
+.act-kicker{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); display:flex; align-items:center; justify-content:space-between; gap:6px}
+.act-main{font-weight:800; font-size:14px; color:var(--ink-strong)}
+.act-desc{font-size:12.5px; color:var(--ink-soft); margin:0; line-height:1.45}
+
+.sheet-links{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border)}
+.sheet-links-lbl{font-size:12px; font-weight:700; color:var(--mute)}
+
+/* Side-by-side compact cards */
+.cmp-card{
+  background:var(--card-alt); border:1.5px solid var(--border); border-radius:12px;
+  padding:13px 14px; display:flex; flex-direction:column; gap:9px;
+}
+.cmp-card.fighter{border-top:4px solid var(--info)}
+.cmp-card.barbarian{border-top:4px solid var(--danger)}
+.cmp-card.rogue{border-top:4px solid var(--purple)}
+.cmp-card.monk{border-top:4px solid var(--ok)}
+.cmp-block{background:var(--card); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:12.5px; line-height:1.45}
+.cmp-lbl{font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--gold); margin-bottom:3px}
+
+footer{
+  margin-top:26px; text-align:center; font-size:12px; color:var(--mute);
+  border-top:1px solid var(--border); padding-top:14px;
+}
+
+@media print{
+  .no-print{display:none!important}
+  body{background:#fff; color:#111; font-size:12px}
+  .card,.hero,.box,.cmp-card,.act-slot{box-shadow:none; break-inside:avoid}
+  main{max-width:100%; padding:0}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "dark";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(getTheme());
+
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const applyLang = mode => {
+    const clean = mode === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(getLang());
+
+  let selectedClass = "fighter";
+  let viewMode = "detail"; // "detail" | "compare"
+  let turnScenario = "open"; // "open" | "melee" | "boss"
+
+  const CLASSES = [
+    {
+      id: "fighter",
+      icon: "⚔",
+      accent: "info",
+      source: "Player Core",
+      nameFr: "Guerrier", nameEn: "Fighter",
+      roleFr: "Le Chirurgien des Critiques & Maître du Terrain",
+      roleEn: "The Critical-Hit Surgeon & Zone Master",
+      hp: "10 + Con",
+      keyFr: "Force ou Dextérité", keyEn: "Strength or Dexterity",
+      weaponFr: "Expert dès le niv. 1 (simples, guerre, mains nues)",
+      weaponEn: "Expert at Lv 1 (simple, martial, unarmed)",
+      armorFr: "Qualifié toutes armures (légères, interm., lourdes)",
+      armorEn: "Trained in all armor (light, medium, heavy)",
+      savesFr: "Vig E • Réf E • Vol Q | Perc E",
+      savesEn: "Fort E • Ref E • Will T | Perc E",
+      engineFr: "<strong>Précision Expert (+2 permanent)</strong> : grâce à la règle du ±10, ce +2 donne +10 % de toucher <em>et</em> +10 % de coups critiques par rapport aux autres classes. En plus, tu commences dès le niveau 1 avec <strong>Frappe réactive</strong> <span class='pf-act react'>[R]</span> gratuitement !",
+      engineEn: "<strong>Expert Accuracy (+2 permanent)</strong>: under the ±10 rule, this +2 gives +10% hit chance <em>and</em> +10% crit chance over other classes. Plus you start at Level 1 with <strong>Reactive Strike</strong> <span class='pf-act react'>[R]</span> for free!",
+      feats: [
+        {
+          nameFr: "Coup vicieux", nameEn: "Vicious Swing", act: "[2]", lvl: 1, tag: "Burst",
+          descFr: "Frappe lourde (<em>Fioriture</em>) : ajoute +1 dé de dégâts (puis +2 au niv. 10). Compte comme 2 attaques pour le MAP. Idéal contre une forte résistance.",
+          descEn: "Heavy Strike (<em>Flourish</em>): adds +1 weapon damage die (+2 at Lv 10). Counts as 2 attacks for MAP. Ideal to punch through high Resistance."
+        },
+        {
+          nameFr: "Charge soudaine", nameEn: "Sudden Charge", act: "[2]", lvl: 1, tag: "Compression",
+          descFr: "Marche rapidement <strong>2 fois</strong> puis fais 1 Frappe au corps à corps (<em>Fioriture</em>). Compresse 3 actions en 2 dès le tour 1.",
+          descEn: "Stride <strong>twice</strong> then make 1 melee Strike (<em>Flourish</em>). Compresses 3 actions into 2 on Turn 1."
+        },
+        {
+          nameFr: "Double entaille", nameEn: "Double Slice", act: "[2]", lvl: 1, tag: "2 armes",
+          descFr: "Avec 2 armes : fais 2 Frappes simultanées <strong>sans MAP sur la 2e</strong> (-2 seulement si l’arme secondaire n’est pas Agile). Dégâts combinés contre les résistances.",
+          descEn: "With two weapons: make 2 Strikes <strong>with no MAP on the 2nd</strong> (-2 only if off-hand isn't Agile). Combines damage for resistances."
+        },
+        {
+          nameFr: "Frappe entravante", nameEn: "Snagging Strike", act: "[1]", lvl: 1, tag: "Débuff",
+          descFr: "Requiert 1 main libre : si ta Frappe touche, la cible devient <strong>Prise au dépourvu (-2 CA)</strong> jusqu’au début de ton prochain tour.",
+          descEn: "Requires 1 free hand: on a hit, the target becomes <strong>off-guard (-2 AC)</strong> until the start of your next turn."
+        },
+        {
+          nameFr: "Écraser au sol", nameEn: "Slam Down", act: "[2]", lvl: 4, tag: "Contrôle",
+          descFr: "Frappe au corps à corps ; si tu infliges des dégâts, tente immédiatement un <strong>Croc-en-jambe</strong> (Athlétisme) sans dépenser d’action supplémentaire.",
+          descEn: "Melee Strike; if it deals damage, immediately attempt an Athletics <strong>Trip</strong> without spending another action."
+        }
+      ],
+      reactFr: "<strong>Frappe réactive</strong> <span class='pf-act react'>[R]</span> (Capacité Niv. 1) : attaque gratuite à <strong>MAP 0</strong> dès qu’un ennemi à portée manipule, lance un sort, tire ou se déplace. Interrompt une action <em>Manipulation</em> sur coup critique !",
+      reactEn: "<strong>Reactive Strike</strong> <span class='pf-act react'>[R]</span> (Lv 1 Feature): free <strong>MAP 0</strong> Strike when a foe in reach uses manipulate/move/ranged actions. Disrupts <em>Manipulate</em> on a critical hit!",
+      traitsFr: "<strong>Mortel / Fatal</strong> (rentabilise les crits fréquents), <strong>Allonge</strong> (déclenche Frappe réactive dès qu’un ennemi approche), <strong>Croc-en-jambe / Empoignade</strong>.",
+      traitsEn: "<strong>Deadly / Fatal</strong> (amplifies frequent crits), <strong>Reach</strong> (triggers Reactive Strike when foes close in), <strong>Trip / Grapple</strong>.",
+      cantripFr: "<strong>Lever un bouclier</strong> <span class='pf-act'>[1]</span> (+2 CA), <strong>Démoraliser</strong> <span class='pf-act'>[1]</span> (Intimidation), <strong>Se placer en tenaille</strong> ou <strong>Faire un pas</strong> pour forcer l’ennemi à bouger dans ton allonge.",
+      cantripEn: "<strong>Raise a Shield</strong> <span class='pf-act'>[1]</span> (+2 AC), <strong>Demoralize</strong> <span class='pf-act'>[1]</span> (Intimidation), <strong>Flanking</strong>, or <strong>Step</strong> to force foes to move through your reach.",
+      watchFr: "Volonté seulement Qualifiée au niv. 1 : méfie-toi des effets mentaux/peur. Ne reste pas statique à faire 3 Frappes : joue sur ta <strong>Frappe réactive</strong>.",
+      watchEn: "Only Trained in Will at Lv 1: watch out for mental/fear effects. Don't stand still making 3 Strikes—play around your <strong>Reactive Strike</strong>.",
+      turns: {
+        open: {
+          freeFr: null, freeEn: null,
+          slots: [
+            { span: 2, act: "[2]", titleFr: "Charge soudaine", titleEn: "Sudden Charge", descFr: "Double déplacement pour engager la cible prioritaire + 1 Frappe précise (Expert !).", descEn: "Double Stride to lock onto the priority target + 1 Expert-accuracy Strike." },
+            { span: 1, act: "[1]", titleFr: "Lever bouclier / Démoraliser", titleEn: "Raise Shield / Demoralize", descFr: "+2 CA immédiat (ou -1/-2 à l’ennemi via Intimidation) au lieu d’une 2e attaque risquée.", descEn: "Immediate +2 AC (or -1/-2 debuff via Intimidation) instead of a risky 2nd swing." }
+          ],
+          reactTitleFr: "Frappe réactive", reactTitleEn: "Reactive Strike",
+          reactDescFr: "Si l’ennemi bouge, tire ou incante à ta portée → Frappe gratuite à MAP 0 !",
+          reactDescEn: "If the foe moves, shoots, or casts in reach → free Strike at MAP 0!"
+        },
+        melee: {
+          freeFr: null, freeEn: null,
+          slots: [
+            { span: 2, act: "[2]", titleFr: "Écraser au sol (ou Frappe + Frappe)", titleEn: "Slam Down (or Strike + Strike)", descFr: "Tu frappes ET tu fais tomber l’ennemi au sol (Pris au dépourvu + forcé de dépenser [1] pour se relever).", descEn: "Strike AND knock the foe prone (off-guard + forced to spend [1] to Stand)." },
+            { span: 1, act: "[1]", titleFr: "Faire un pas / Lever bouclier", titleEn: "Step / Raise Shield", descFr: "Tu verrouilles ta défense ou tu recules d’un pas avec une arme à Allonge.", descEn: "Lock down your defense or Step back with a Reach weapon." }
+          ],
+          reactTitleFr: "Frappe réactive sur « Se lever » !", reactTitleEn: "Reactive Strike on 'Stand'!",
+          reactDescFr: "Se relever a le trait Mouvement → tu punis l’ennemi à terre avec une Frappe MAP 0 !",
+          reactDescEn: "Standing up has the Move trait → punish the prone enemy with a MAP 0 Strike!"
+        },
+        boss: {
+          freeFr: null, freeEn: null,
+          slots: [
+            { span: 1, act: "[1]", titleFr: "Démoraliser / Tenaille", titleEn: "Demoralize / Flank", descFr: "Tu abaisses la CA du boss de 1 à 3 points avant ton gros coup.", descEn: "Drop the boss's AC by 1 to 3 points before unloading your heavy hit." },
+            { span: 2, act: "[2]", titleFr: "Coup vicieux (Vicious Swing)", titleEn: "Vicious Swing", descFr: "Un seul gros coup (+1 dé de dégâts) à MAP 0 pour percer la résistance physique du boss.", descEn: "One massive Strike (+1 damage die) at MAP 0 to punch through boss resistance." }
+          ],
+          reactTitleFr: "Frappe réactive", reactTitleEn: "Reactive Strike",
+          reactDescFr: "Garde ta réaction prête : chaque critique sur une Manipulation coupe le sort/objet du boss.",
+          reactDescEn: "Hold your reaction: a crit on a Manipulate trigger disrupts the boss's spell/item."
+        }
+      },
+      sheets: [
+        { labelFr: "Croqueacier (Gobelin Niv. 3)", labelEn: "Croqueacier (Goblin Lv 3)", href: "./fiches/fiche-croqueacier.html" },
+        { labelFr: "Thrain Iron-Breaker (Niv. 3)", labelEn: "Thrain Iron-Breaker (Lv 3)", href: "./fiches/groupes/groupe-01-classique/01-guerrier-thrain-iron-breaker.html" }
+      ]
+    },
+    {
+      id: "barbarian",
+      icon: "🪓",
+      accent: "danger",
+      source: "Player Core 2",
+      nameFr: "Barbare", nameEn: "Barbarian",
+      roleFr: "Le Rouleau Compresseur & Colosse à PV",
+      roleEn: "The Juggernaut & Massive-HP Bruiser",
+      hp: "12 + Con",
+      keyFr: "Force", keyEn: "Strength",
+      weaponFr: "Qualifié (simples, guerre, mains nues)",
+      weaponEn: "Trained (simple, martial, unarmed)",
+      armorFr: "Qualifié légères, intermédiaires, sans armure",
+      armorEn: "Trained in light, medium, unarmored",
+      savesFr: "Vig E • Réf Q • Vol E | Perc E",
+      savesEn: "Fort E • Ref T • Will E | Perc E",
+      engineFr: "<strong>Rage (Remaster : aucun malus de CA !)</strong> + <strong>Sang chaud</strong> <span class='pf-act free'>[F]</span> (niv. 1) : dès le jet d’Initiative, tu entres en Rage gratuitement (si non encombré et sans armure lourde), gagnant des <strong>PV temporaires</strong> et un gros <strong>bonus fixe de dégâts</strong> sur chaque Frappe (encore amplifié par ton Instinct).",
+      engineEn: "<strong>Rage (Remaster: no AC penalty!)</strong> + <strong>Quick-Tempered</strong> <span class='pf-act free'>[F]</span> (Lv 1): on Initiative, enter Rage for free (if unencumbered & no heavy armor), gaining <strong>temp HP</strong> and big <strong>flat bonus damage</strong> on every Strike (amplified by your Instinct).",
+      feats: [
+        {
+          nameFr: "Charge soudaine", nameEn: "Sudden Charge", act: "[2]", lvl: 1, tag: "Compression",
+          descFr: "2 déplacements + 1 Frappe au contact (<em>Fioriture</em>). Avec <em>Sang chaud</em> gratuit, tu es en mêlée et en Rage dès ta toute première action !",
+          descEn: "2 Strides + 1 melee Strike (<em>Flourish</em>). Paired with free <em>Quick-Tempered</em>, you're raging in melee on your very first action!"
+        },
+        {
+          nameFr: "Intimidation furieuse", nameEn: "Raging Intimidation", act: "Passif", lvl: 1, tag: "Débuff",
+          descFr: "Ajoute le trait <em>Rage</em> à <strong>Démoraliser</strong> (sinon bloqué par <em>Concentration</em> en Rage !) et offre <em>Regard intimidant</em> gratuitement.",
+          descEn: "Gives <strong>Demoralize</strong> the <em>Rage</em> trait (otherwise blocked by <em>Concentrate</em> while raging!) and grants <em>Intimidating Glare</em> free."
+        },
+        {
+          nameFr: "Aucune échappatoire", nameEn: "No Escape", act: "[R]", lvl: 2, tag: "Réaction",
+          descFr: "Quand un ennemi adjacent s’éloigne, tu marches à sa vitesse pour lui rester collé pendant tout son déplacement.",
+          descEn: "When an adjacent foe moves away, Stride up to your Speed to stay right on top of them throughout their movement."
+        },
+        {
+          nameFr: "Balayage", nameEn: "Swipe", act: "[2]", lvl: 4, tag: "Zone (2 cibles)",
+          descFr: "1 seul jet de Frappe comparé à la CA de <strong>2 ennemis adjacents</strong> à portée (<em>Fioriture</em>, compte pour 2 attaques au MAP). Dévastateur avec les dégâts de Rage !",
+          descEn: "1 single attack roll compared against the AC of <strong>2 adjacent foes</strong> in reach (<em>Flourish</em>, counts as 2 attacks for MAP). Devastating with Rage damage!"
+        },
+        {
+          nameFr: "Brute impitoyable", nameEn: "Brutal Bully", act: "Passif", lvl: 6, tag: "Contrôle + Dégâts",
+          descFr: "En Rage, chaque <strong>Empoignade, Croc-en-jambe, Bousculade, Désarmement ou Repositionnement</strong> réussi inflige en plus des dégâts contondants égaux à ta Force.",
+          descEn: "While raging, every successful <strong>Grapple, Trip, Shove, Disarm, or Reposition</strong> also deals bludgeoning damage equal to your Strength mod."
+        }
+      ],
+      reactFr: "<strong>Aucune échappatoire</strong> <span class='pf-act react'>[R]</span> (Niv. 2) pour coller les fuyards, puis accès à <strong>Frappe réactive</strong> <span class='pf-act react'>[R]</span> dès le niveau 6.",
+      reactEn: "<strong>No Escape</strong> <span class='pf-act react'>[R]</span> (Lv 2) to stick to fleeing foes, then access to <strong>Reactive Strike</strong> <span class='pf-act react'>[R]</span> at Level 6.",
+      traitsFr: "<strong>Gros dés (d10/d12)</strong>, <strong>Allonge</strong>, <strong>Balayage</strong>. <em>Attention sur la fiche :</em> les armes <strong>Agiles divisent par 2 les dégâts bonus de Rage</strong> !",
+      traitsEn: "<strong>Big dice (d10/d12)</strong>, <strong>Reach</strong>, <strong>Sweep</strong>. <em>Sheet watch-out:</em> <strong>Agile weapons halve your additional Rage damage</strong>!",
+      cantripFr: "<strong>Athlétisme</strong> (Empoigner / Croc-en-jambe / Bousculer — aucun trait <em>Concentration</em> !), <strong>Démoraliser</strong> (uniquement avec <em>Intimidation furieuse</em>), ou <strong>Se repositionner</strong>.",
+      cantripEn: "<strong>Athletics</strong> (Grapple / Trip / Shove — no <em>Concentrate</em> trait!), <strong>Demoralize</strong> (only with <em>Raging Intimidation</em>), or <strong>Repositioning</strong>.",
+      watchFr: "En Rage, impossible d’utiliser une action avec le trait <strong>Concentration</strong> (sorts, Rappel de connaissances, Démoraliser sans don dédié). Vérifie aussi si tu portes une armure lourde (bloque <em>Sang chaud</em>).",
+      watchEn: "While raging, you can't use <strong>Concentrate</strong> actions (spells, Recall Knowledge, Demoralize without the feat). Also check heavy armor (blocks <em>Quick-Tempered</em>).",
+      turns: {
+        open: {
+          freeFr: "⚡ Initiative : Sang chaud [F] → Tu entres en Rage GRATUITEMENT (+PV temp, +dégâts fixes) !",
+          freeEn: "⚡ Initiative: Quick-Tempered [F] → Enter Rage FOR FREE (+temp HP, +flat damage)!",
+          slots: [
+            { span: 2, act: "[2]", titleFr: "Charge soudaine", titleEn: "Sudden Charge", descFr: "Tu traverses le champ de bataille (2 déplacements) et tu places ta 1re grosse Frappe boostée par la Rage.", descEn: "Cross the battlefield (2 Strides) and land your first massive Rage-boosted Strike." },
+            { span: 1, act: "[1]", titleFr: "Empoigner / Croc-en-jambe", titleEn: "Grapple / Trip", descFr: "Ou 2e Frappe si cible faible. Athlétisme fonctionne pleinement en Rage et fixe l’ennemi devant toi.", descEn: "Or 2nd Strike vs a low-AC target. Athletics works seamlessly in Rage and locks the foe down." }
+          ],
+          reactTitleFr: "Aucune échappatoire", reactTitleEn: "No Escape",
+          reactDescFr: "Si ta cible tente de fuir, tu la suis gratuitement à sa vitesse — elle gaspille son action !",
+          reactDescEn: "If your target flees, you follow them for free up to your Speed — wasting their action!"
+        },
+        melee: {
+          freeFr: "🔥 Rage active : +dégâts fixes sur chaque Frappe (aucun malus CA en Remaster).",
+          freeEn: "🔥 Rage active: +flat damage on every Strike (no AC penalty in Remaster).",
+          slots: [
+            { span: 2, act: "[2]", titleFr: "Balayage (2 ennemis) ou 2 Frappes", titleEn: "Swipe (2 foes) or 2 Strikes", descFr: "Un seul jet de d20 à MAP 0 contre 2 ennemis adjacents, tous deux prenant ton bonus de Rage complet !", descEn: "One MAP 0 attack roll against 2 adjacent foes — both eat your full Rage damage bonus!" },
+            { span: 1, act: "[1]", titleFr: "Intimidation furieuse / Déplacement", titleEn: "Raging Intimidation / Stride", descFr: "Démoraliser (avec le don) ou te replacer pour bloquer l’accès aux alliés fragiles.", descEn: "Demoralize (with the feat) or reposition to body-block for squishy allies." }
+          ],
+          reactTitleFr: "Aucune échappatoire / Frappe réactive", reactTitleEn: "No Escape / Reactive Strike",
+          reactDescFr: "Empêche les ennemis de te contourner ou punit toute tentative de repli.",
+          reactDescEn: "Stops foes from kiting you or punishes any retreat."
+        },
+        boss: {
+          freeFr: "🔥 Rage active : tes PV temporaires + 12 PV/niv encaissent les coups du boss.",
+          freeEn: "🔥 Rage active: temp HP + 12 HP/lv soak the boss's heavy hits.",
+          slots: [
+            { span: 1, act: "[1]", titleFr: "Croc-en-jambe / Empoigner (Athlétisme)", titleEn: "Trip / Grapple (Athletics)", descFr: "Rends le boss Pris au dépourvu (-2 CA) pour toute l’équipe et brûle ses actions.", descEn: "Make the boss off-guard (-2 AC) for the whole party and burn its actions." },
+            { span: 1, act: "[1]", titleFr: "Frappe lourde en Rage", titleEn: "Heavy Raging Strike", descFr: "Gros dégâts fixes qui percent naturellement les résistances du boss.", descEn: "Huge flat damage naturally punches through boss resistances." },
+            { span: 1, act: "[1]", titleFr: "Reculer d’un Pas / Finition furieuse", titleEn: "Step / Furious Finish", descFr: "Si le boss est presque KO, Finition furieuse ajoute tes rounds de Rage restants en dégâts !", descEn: "If the boss is nearly down, Furious Finish converts remaining Rage rounds into burst damage!" }
+          ],
+          reactTitleFr: "Aucune échappatoire", reactTitleEn: "No Escape",
+          reactDescFr: "Si le boss tente d’aller tuer ton soigneur, tu restes collé à ses bottes.",
+          reactDescEn: "If the boss tries to rush your healer, you stick right on its heels."
+        }
+      },
+      sheets: [
+        { labelFr: "Berserker (Gobelin Niv. 3)", labelEn: "Berserker (Goblin Lv 3)", href: "./fiches/fiche-berserker.html" },
+        { labelFr: "Rorek Steel-Fangs (Niv. 3)", labelEn: "Rorek Steel-Fangs (Lv 3)", href: "./fiches/groupes/groupe-01-classique/02-barbare-rorek-steel-fangs.html" }
+      ]
+    },
+    {
+      id: "rogue",
+      icon: "🗡",
+      accent: "purple",
+      source: "Player Core",
+      nameFr: "Roublard", nameEn: "Rogue",
+      roleFr: "L’Opportuniste Chirurgical & Roi des Compétences",
+      roleEn: "The Precision Opportunist & Skill Sovereign",
+      hp: "8 + Con",
+      keyFr: "Dextérité (ou For/Cha/Int selon Spécialité)", keyEn: "Dexterity (or Str/Cha/Int via Racket)",
+      weaponFr: "Qualifié simples + martiales + mains nues (Remaster !)",
+      weaponEn: "Trained simple + martial + unarmed (Remaster!)",
+      armorFr: "Qualifié légères & sans armure (+ interm. Malfrat)",
+      armorEn: "Trained light & unarmored (+ medium for Ruffian)",
+      savesFr: "Vig Q • Réf E • Vol E | Perc E • 7+Int Comp.",
+      savesEn: "Fort T • Ref E • Will E | Perc E • 7+Int Skills",
+      engineFr: "<strong>Attaque sournoise</strong> (+1d6 niv. 1 → +4d6 niv. 17) sur toute cible <strong>Prise au dépourvu (-2 CA)</strong> avec arme <em>Finesse/Agile</em> (ou à distance ≤ 30 pi) + <strong>Attaque surprise</strong> (Initiative Discrétion/Duperie = cibles pas encore jouées déjà <em>Off-Guard</em> !) + <strong>1 augmentation de compétence à chaque niveau</strong>.",
+      engineEn: "<strong>Sneak Attack</strong> (+1d6 Lv 1 → +4d6 Lv 17) vs any <strong>off-guard (-2 AC)</strong> target with <em>Finesse/Agile</em> weapons (or ranged ≤ 30 ft) + <strong>Surprise Attack</strong> (Stealth/Deception Init = unacted foes start <em>off-guard</em>!) + <strong>skill increase every single level</strong>.",
+      feats: [
+        {
+          nameFr: "Esquive agile", nameEn: "Nimble Dodge", act: "[R]", lvl: 1, tag: "Défense",
+          descFr: "Réaction quand une attaque visible te vise : <strong>+2 circonstances à ta CA</strong> contre cette attaque (sauve souvent d’un coup critique !).",
+          descEn: "Reaction when a visible attack targets you: <strong>+2 circumstance bonus to AC</strong> vs that attack (often turns a crit into a normal hit!)."
+        },
+        {
+          nameFr: "Feinte double", nameEn: "Twin Feint", act: "[2]", lvl: 1, tag: "Auto Off-Guard",
+          descFr: "Avec 2 armes : la 1re Frappe distrait ta cible, la rendant <strong>automatiquement Prise au dépourvu</strong> contre ta 2e Frappe (déclenche Attaque sournoise sans allié !).",
+          descEn: "With 2 weapons: your 1st Strike distracts the foe, making them <strong>automatically off-guard</strong> to your 2nd Strike (triggers Sneak Attack solo!)."
+        },
+        {
+          nameFr: "Mobilité", nameEn: "Mobility", act: "Passif", lvl: 2, tag: "Escarmouche",
+          descFr: "Quand tu fais un déplacement ≤ moitié de ta Vitesse, tu ne déclenches <strong>aucune réaction</strong> (idéal pour glisser en tenaille autour d’un boss).",
+          descEn: "When you Stride ≤ half your Speed, you trigger <strong>no reactions</strong> (perfect for slipping into flanking around a boss)."
+        },
+        {
+          nameFr: "Tous ensemble", nameEn: "Gang Up", act: "Passif", lvl: 6, tag: "Synergie",
+          descFr: "Un ennemi à portée de mêlée de toi <strong>et</strong> d’un allié est <strong>pris en tenaille automatiquement</strong>, sans avoir besoin d’être de l’autre côté !",
+          descEn: "Any foe within melee reach of both you <strong>and</strong> an ally is <strong>automatically flanked</strong> — no need to stand on opposite sides!"
+        },
+        {
+          nameFr: "Coup bas opportuniste", nameEn: "Opportune Backstab", act: "[R]", lvl: 8, tag: "Dégâts hors tour",
+          descFr: "Réaction quand un allié touche en mêlée un ennemi à ta portée : tu fais aussitôt une <strong>Frappe à MAP 0</strong> (+ Attaque sournoise si la cible est Off-Guard !).",
+          descEn: "Reaction when an ally hits a foe in your melee reach: immediately make a <strong>MAP 0 Strike</strong> (+ Sneak Attack if off-guard!)."
+        }
+      ],
+      reactFr: "<strong>Esquive agile</strong> <span class='pf-act react'>[R]</span> (Niv. 1) pour survivre avec 8 PV/niv, puis le monstrueux <strong>Coup bas opportuniste</strong> <span class='pf-act react'>[R]</span> au niveau 8 (double presque tes dégâts par round !).",
+      reactEn: "<strong>Nimble Dodge</strong> <span class='pf-act react'>[R]</span> (Lv 1) to stay safe with 8 HP/lv, then the monstrous <strong>Opportune Backstab</strong> <span class='pf-act react'>[R]</span> at Level 8 (nearly doubles DPR!).",
+      traitsFr: "<strong>Finesse + Agile</strong> (obligatoires pour Attaque sournoise en mêlée, sauf Spécialité <em>Malfrat</em> avec armes simples), <strong>Traître</strong> (<em>Backstabber</em>), <strong>Mortel</strong>.",
+      traitsEn: "<strong>Finesse + Agile</strong> (required for melee Sneak Attack, except <em>Ruffian</em> with simple weapons), <strong>Backstabber</strong>, <strong>Deadly</strong>.",
+      cantripFr: "Tout ce qui crée <strong>Pris au dépourvu</strong> : <strong>Tenaille</strong>, <strong>Feinter</strong> (Duperie), <strong>Se cacher / Créer une diversion</strong> (Discrétion), <strong>Passer au travers</strong> (Acrobaties), <strong>Démoraliser</strong>, <strong>Médecine de combat</strong>.",
+      cantripEn: "Everything that creates <strong>off-guard</strong>: <strong>Flanking</strong>, <strong>Feint</strong> (Deception), <strong>Hide / Create a Diversion</strong> (Stealth), <strong>Tumble Through</strong> (Acrobatics), <strong>Demoralize</strong>, <strong>Battle Medicine</strong>.",
+      watchFr: "8 PV/niv et Vigueur Qualifiée : tu n’es pas un tank frontal ! Sur la fiche, repère d’abord <strong>ta Spécialité (Voleur = Dex aux dégâts ; Malfrat = For ; Escroc = Feinte pour toute l’équipe)</strong> et ta source n°1 d’<em>Off-Guard</em>.",
+      watchEn: "8 HP/lv and Trained Fortitude: you're not a face-tank! On the sheet, check <strong>your Racket first (Thief = Dex to damage; Ruffian = Str; Scoundrel = party-wide Feint)</strong> and your #1 source of <em>off-guard</em>.",
+      turns: {
+        open: {
+          freeFr: "⚡ Initiative Discrétion/Duperie : Attaque surprise → tout ennemi qui n’a pas encore agi est DÉJÀ Pris au dépourvu !",
+          freeEn: "⚡ Stealth/Deception Init: Surprise Attack → every unacted foe is ALREADY off-guard to you!",
+          slots: [
+            { span: 1, act: "[1]", titleFr: "Marcher / Se placer", titleEn: "Stride / Position", descFr: "Glisse sur une cible isolée ou un lanceur de sorts ennemi avant qu’il n’agisse.", descEn: "Slip onto an isolated target or enemy caster before they act." },
+            { span: 1, act: "[1]", titleFr: "Frappe + Attaque sournoise", titleEn: "Strike + Sneak Attack", descFr: "Cible Off-Guard (-2 CA) → précision boostée + dés de Sournoise !", descEn: "Target is off-guard (-2 AC) → boosted accuracy + Sneak Attack dice!" },
+            { span: 1, act: "[1]", titleFr: "2e Frappe Agile OU Repli", titleEn: "2nd Agile Strike OR Disengage", descFr: "Frappe à -4 seulement (Agile) avec Sournoise encore une fois, ou repli à couvert !", descEn: "Strike at only -4 (Agile) with Sneak Attack again, or disengage to safety!" }
+          ],
+          reactTitleFr: "Esquive agile", reactTitleEn: "Nimble Dodge",
+          reactDescFr: "+2 CA en réaction contre la contre-attaque ennemie (évite le critique !).",
+          reactDescEn: "+2 AC as a reaction against the enemy counter-attack (dodges crits!)."
+        },
+        melee: {
+          freeFr: "🎯 Objectif n°1 à chaque tour : la cible doit être Prise au dépourvu AVANT ta Frappe.",
+          freeEn: "🎯 #1 goal every turn: target must be off-guard BEFORE your Strike.",
+          slots: [
+            { span: 1, act: "[1]", titleFr: "Tenaille / Feinter / Passer au travers", titleEn: "Flank / Feint / Tumble Through", descFr: "Tu déclenches Pris au dépourvu (ou gratuit si déjà en tenaille avec un allié !).", descEn: "Set up off-guard (or free if you're already flanking with an ally!)." },
+            { span: 1, act: "[1]", titleFr: "Frappe sournoise #1 (MAP 0)", titleEn: "Sneak Attack Strike #1 (MAP 0)", descFr: "Dégâts d’arme + Attaque sournoise (ex. +1d6/+2d6) sur CA réduite de 2.", descEn: "Weapon damage + Sneak Attack (e.g. +1d6/+2d6) vs -2 AC." },
+            { span: 1, act: "[1]", titleFr: "Frappe Agile #2 (-4) ou Se cacher", titleEn: "Agile Strike #2 (-4) or Hide", descFr: "Enchaîne une 2e Sournoise (sans limite par tour en PF2e !) ou protège-toi.", descEn: "Chain a 2nd Sneak Attack (no once-per-turn cap in PF2e!) or protect yourself." }
+          ],
+          reactTitleFr: "Esquive agile / Coup bas opportuniste", reactTitleEn: "Nimble Dodge / Opportune Backstab",
+          reactDescFr: "Défense (+2 CA) à bas niveau ; à partir du niv. 8, une 3e Sournoise gratuite sur le tour de ton allié !",
+          reactDescEn: "Defense (+2 AC) at low levels; from Lv 8, a free 3rd Sneak Attack on your ally's turn!"
+        },
+        boss: {
+          freeFr: "🧠 Contre un boss : tes compétences aident TOUTE l’équipe à faire des critiques.",
+          freeEn: "🧠 Vs a boss: your skills help the ENTIRE party land critical hits.",
+          slots: [
+            { span: 1, act: "[1]", titleFr: "Démoraliser / Feinte d’Escroc", titleEn: "Demoralize / Scoundrel Feint", descFr: "Applique Effrayé (-1/-2) ou Pris au dépourvu pour ton Guerrier/Barbare aussi.", descEn: "Apply Frightened (-1/-2) or off-guard for your Fighter/Barbarian too." },
+            { span: 1, act: "[1]", titleFr: "Frappe sournoise (MAP 0)", titleEn: "Sneak Attack Strike (MAP 0)", descFr: "Une frappe chirurgicale maximisée sur le boss affaibli.", descEn: "One surgical Strike maximized against the debuffed boss." },
+            { span: 1, act: "[1]", titleFr: "Faire un pas hors d’allonge", titleEn: "Step Out of Reach", descFr: "Force le boss à dépenser 1 de ses précieuses actions pour te poursuivre.", descEn: "Force the boss to burn 1 of its precious actions just to chase you." }
+          ],
+          reactTitleFr: "Esquive agile", reactTitleEn: "Nimble Dodge",
+          reactDescFr: "Essentiel contre les +14/+16 d’attaque d’un boss : +2 CA = -10 % de chance de prendre un critique !",
+          reactDescEn: "Crucial vs high boss attack bonuses: +2 AC = -10% chance of eating a critical hit!"
+        }
+      },
+      sheets: [
+        { labelFr: "Kael Shadow-Thread (Niv. 3)", labelEn: "Kael Shadow-Thread (Lv 3)", href: "./fiches/groupes/groupe-03-frontiere/03-roublard-kael-shadow-thread.html" },
+        { labelFr: "Brutus Kneecapper (Malfrat Niv. 3)", labelEn: "Brutus Kneecapper (Ruffian Lv 3)", href: "./fiches/groupes/groupe-04-compagnie-equilibree/02-roublard-brutus-kneecapper.html" }
+      ]
+    },
+    {
+      id: "monk",
+      icon: "🥋",
+      accent: "ok",
+      source: "Player Core 2",
+      nameFr: "Moine", nameEn: "Monk",
+      roleFr: "L’Éclair Tactique & Maître de l’Économie d’Actions",
+      roleEn: "The Tactical Flash & Action-Economy Master",
+      hp: "10 + Con",
+      keyFr: "Force ou Dextérité", keyEn: "Strength or Dexterity",
+      weaponFr: "Qualifié simples & mains nues (Poings 1d6 sans malus)",
+      weaponEn: "Trained simple & unarmed (1d6 Fist, no lethal penalty)",
+      armorFr: "Expert Défense sans armure dès le niv. 1 ! (Non qualifié armures)",
+      armorEn: "Expert Unarmored Defense at Lv 1! (Untrained in armor)",
+      savesFr: "Vig E • Réf E • Vol E (les 3 !) | Perc Q",
+      savesEn: "Fort E • Ref E • Will E (all 3!) | Perc T",
+      engineFr: "<strong>Déluge de coups</strong> <span class='pf-act'>[1]</span> (<em>Fioriture</em>) : <strong>2 Frappes à mains nues pour 1 seule action</strong> (dégâts combinés contre les résistances !) + <strong>Expert en CA sans armure et aux 3 sauvegardes</strong> dès le niv. 1 + <strong>Mouvement incroyable</strong> (+10 pi de Vitesse au niv. 3).",
+      engineEn: "<strong>Flurry of Blows</strong> <span class='pf-act'>[1]</span> (<em>Flourish</em>): <strong>2 unarmed Strikes for 1 single action</strong> (combined damage vs resistances!) + <strong>Expert in Unarmored AC and all 3 saves</strong> at Lv 1 + <strong>Incredible Movement</strong> (+10 ft Speed at Lv 3).",
+      feats: [
+        {
+          nameFr: "Posture du tigre / grue / loup", nameEn: "Tiger / Crane / Wolf Stance", act: "[1]", lvl: 1, tag: "Posture",
+          descFr: "À activer au tour 1 : <strong>Tigre</strong> (1d8 tranchant + Pas de 10 pi), <strong>Grue</strong> (+1 CA + sauts), ou <strong>Loup</strong> (1d8 <em>Traître</em> + trait <em>Croc-en-jambe</em> en tenaille).",
+          descEn: "Activate on Turn 1: <strong>Tiger</strong> (1d8 slashing + 10-ft Step), <strong>Crane</strong> (+1 AC + leaps), or <strong>Wolf</strong> (1d8 <em>Backstabber</em> + <em>Trip</em> trait while flanking)."
+        },
+        {
+          nameFr: "Sorts de Qi (Frappe intérieure…)", nameEn: "Qi Spells (Inner Upheaval…)", act: "[1]", lvl: 1, tag: "Focus (optionnel)",
+          descFr: "Donne de <strong>vrais sorts focalisés</strong> (divins ou occultes, Sag) pour booster ton Déluge ou te soigner en combat (<em>Intégrité corporelle</em>).",
+          descEn: "Grants <strong>real focus spells</strong> (divine or occult, Wis) to supercharge your Flurry or self-heal mid-fight (<em>Wholeness of Body</em>)."
+        },
+        {
+          nameFr: "Coups étourdissants", nameEn: "Stunning Blows", act: "Passif", lvl: 2, tag: "Contrôle",
+          descFr: "À chaque <strong>Déluge de coups</strong> sur une même cible qui inflige des dégâts : jet de Vigueur contre ton DD de classe ou <strong>Étourdi 1</strong> (Étourdi 3 sur échec crit !).",
+          descEn: "Whenever your <strong>Flurry of Blows</strong> hits & damages one target: Fortitude save vs your class DC or <strong>stunned 1</strong> (stunned 3 on crit fail!)."
+        },
+        {
+          nameFr: "Immobilisation", nameEn: "Stand Still", act: "[R]", lvl: 4, tag: "Réaction",
+          descFr: "Réaction quand un ennemi bouge à portée : Frappe à MAP 0 qui <strong>interrompt complètement le déplacement</strong> sur coup critique !",
+          descEn: "Reaction when a foe moves in reach: MAP 0 Strike that <strong>completely disrupts their movement</strong> on a critical hit!"
+        },
+        {
+          nameFr: "Manœuvres de mêlée (mains libres !)", nameEn: "Free-Hand Maneuvers", act: "[1]", lvl: 1, tag: "Polyvalence",
+          descFr: "Tes <strong>2 mains sont toujours libres</strong> : tu peux Empoigner, faire un Croc-en-jambe, porter un bouclier ou boire une potion sans jamais rengainer.",
+          descEn: "Both hands stay <strong>always free</strong>: Grapple, Trip, raise a Shield, or drink potions without ever juggling weapons."
+        }
+      ],
+      reactFr: "Pas de réaction offensive native au niv. 1, mais <strong>Immobilisation</strong> <span class='pf-act react'>[R]</span> (Niv. 4) et <em>Plume de la grue</em> (Niv. 6) deviennent redoutables.",
+      reactEn: "No native attack reaction at Lv 1, but <strong>Stand Still</strong> <span class='pf-act react'>[R]</span> (Lv 4) and <em>Crane Flutter</em> (Lv 6) become formidable.",
+      traitsFr: "Attaques à mains nues <strong>Agile + Finesse + Sans armure</strong> (ex. Griffes du tigre 1d8, Mâchoires du loup 1d8) améliorées par des <strong>Bandes de poings de frappe puissante</strong>.",
+      traitsEn: "Unarmed attacks with <strong>Agile + Finesse + Unarmed</strong> (e.g. Tiger Claw 1d8, Wolf Jaw 1d8) upgraded via <strong>Handwraps of Mighty Blows</strong>.",
+      cantripFr: "Comme <em>Déluge de coups</em> ne coûte que <span class='pf-act'>[1]</span>, tu as <strong>2 actions libres chaque tour</strong> ! Parfait pour <em>Entrer → Déluge → Sortir de l’allonge</em> (escarmouche), <strong>Empoigner / Croc-en-jambe</strong>, <strong>Lever un bouclier</strong> ou lancer un <strong>Sort de Qi</strong>.",
+      cantripEn: "Since <em>Flurry of Blows</em> only costs <span class='pf-act'>[1]</span>, you get <strong>2 free actions every turn</strong>! Perfect for <em>Stride in → Flurry → Step/Stride out</em> (skirmishing), <strong>Grapple / Trip</strong>, <strong>Raise a Shield</strong>, or casting a <strong>Qi Spell</strong>.",
+      watchFr: "Le Moine a moins de dégâts par coup qu’un Barbare : sa force, c’est <strong>l’économie d’actions et la survie</strong> (CA Expert + 3 sauvegardes Expert + Vitesse 35–40 pi). Ne reste pas planté devant une brute : bouge !",
+      watchEn: "Monk deals less per hit than a Barbarian: its superpower is <strong>action economy & durability</strong> (Expert AC + 3 Expert saves + 35–40 ft Speed). Never trade blows standing still—kite and skirmish!",
+      turns: {
+        open: {
+          freeFr: "💨 Vitesse 35–40 pi dès le niv. 3 + CA Expert sans armure + les 3 sauvegardes Expert !",
+          freeEn: "💨 35–40 ft Speed by Lv 3 + Expert unarmored AC + all 3 saves at Expert!",
+          slots: [
+            { span: 1, act: "[1]", titleFr: "Entrer en Posture", titleEn: "Enter Stance", descFr: "Posture du Tigre (1d8 + Pas 10 pi), Grue (+1 CA) ou Loup (1d8 + Croc-en-jambe).", descEn: "Tiger Stance (1d8 + 10-ft Step), Crane (+1 AC), or Wolf (1d8 + Trip)." },
+            { span: 1, act: "[1]", titleFr: "Marcher rapidement (35–40 pi)", titleEn: "Stride (35–40 ft)", descFr: "Tu atteins n’importe quel ennemi (même les archers/mages en fond de ligne).", descEn: "Reach virtually any target on the map, even backline archers or casters." },
+            { span: 1, act: "[1]", titleFr: "Déluge de coups (2 Frappes !)", titleEn: "Flurry of Blows (2 Strikes!)", descFr: "2 attaques Agiles (0 / -4) + dégâts combinés + test d’Étourdi 1 si tu as Coups étourdissants !", descEn: "2 Agile Strikes (0 / -4) + combined damage + Stunned 1 save with Stunning Blows!" }
+          ],
+          reactTitleFr: "Immobilisation (Niv. 4)", reactTitleEn: "Stand Still (Lv 4)",
+          reactDescFr: "Si l’ennemi tente de se dégager, tu le frappes et coupes son mouvement sur critique.",
+          reactDescEn: "If the target tries to move away, Strike and disrupt their movement on a crit."
+        },
+        melee: {
+          freeFr: "🥋 Boucle d’escarmouche signature : tu frappes 2 fois et tu disparais hors d’allonge !",
+          freeEn: "🥋 Signature skirmish loop: hit twice and vanish out of reach!",
+          slots: [
+            { span: 1, act: "[1]", titleFr: "Marcher / Se placer en tenaille", titleEn: "Stride / Flank", descFr: "Tu profites de ta vitesse pour offrir la tenaille à un allié.", descEn: "Use your huge Speed to set up flanking with an ally." },
+            { span: 1, act: "[1]", titleFr: "Déluge de coups + Coups étourdissants", titleEn: "Flurry of Blows + Stunning Blows", descFr: "2 Frappes Agiles pour 1 action + menace d’Étourdi 1 sur jet de Vigueur.", descEn: "2 Agile Strikes for 1 action + Stunned 1 Fortitude save threat." },
+            { span: 1, act: "[1]", titleFr: "Pas de 10 pi (Tigre) / Lever bouclier", titleEn: "10-ft Step (Tiger) / Raise Shield", descFr: "Tu sors de l’allonge ennemie sans provoquer de réaction : l’ennemi perd 1 action à te suivre !", descEn: "Leave enemy reach without triggering reactions: the foe wastes an action chasing you!" }
+          ],
+          reactTitleFr: "Immobilisation (Niv. 4)", reactTitleEn: "Stand Still (Lv 4)",
+          reactDescFr: "Quand l’ennemi dépense une action pour te rattraper, tu le punis en réaction.",
+          reactDescEn: "When the foe spends an action chasing you, punish them with your reaction."
+        },
+        boss: {
+          freeFr: "⚡ Contre un boss : tes 2 mains libres + tes 2 actions libres font de toi un contrôleur d’élite.",
+          freeEn: "⚡ Vs a boss: your 2 free hands + 2 leftover actions make you an elite controller.",
+          slots: [
+            { span: 1, act: "[1]", titleFr: "Croc-en-jambe ou Empoigner (MAP 0)", titleEn: "Trip or Grapple (MAP 0)", descFr: "Grâce aux mains libres, tu fais tomber ou bloques le boss avant même d’attaquer.", descEn: "With free hands, Trip or Grapple the boss before even attacking." },
+            { span: 1, act: "[1]", titleFr: "Déluge de coups (dégâts combinés !)", titleEn: "Flurry of Blows (combined dmg!)", descFr: "Les 2 coups s’additionnent avant d’appliquer la résistance physique du boss !", descEn: "Both hits combine before the boss's physical resistance is subtracted!" },
+            { span: 1, act: "[1]", titleFr: "Repli / Sort de Qi / Bouclier", titleEn: "Disengage / Qi Spell / Shield", descFr: "Tu encaisses ou tu sors de portée pour voler encore une action au boss.", descEn: "Boost your defense or step out of reach to steal another boss action." }
+          ],
+          reactTitleFr: "Immobilisation (Niv. 4)", reactTitleEn: "Stand Still (Lv 4)",
+          reactDescFr: "Un critique quand le boss tente de se relever ou de bouger peut carrément lui faire perdre son tour !",
+          reactDescEn: "A crit when the boss tries to Stand or move can disrupt their action completely!"
+        }
+      },
+      sheets: [
+        { labelFr: "Kaoru Tiger-Claw (Tigre Niv. 3)", labelEn: "Kaoru Tiger-Claw (Tiger Lv 3)", href: "./fiches/groupes/groupe-04-compagnie-equilibree/05-moine-kaoru-tiger-claw.html" },
+        { labelFr: "Tetsuo Unmoving-Rock (Montagne Niv. 3)", labelEn: "Tetsuo Unmoving-Rock (Mountain Lv 3)", href: "./fiches/groupes/groupe-02-mur-acier-foi/03-moine-tetsuo-unmoving-rock.html" }
+      ]
+    }
+  ];
+
+  function renderTurnVisualizer(cls, en) {
+    const L = (fr, e) => (en ? e : fr);
+    const t = cls.turns[turnScenario];
+    return `
+      <div style="margin-top:14px; padding-top:13px; border-top:1px solid var(--border)">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px">
+          <strong style="font-size:13.5px; color:var(--ink-strong)">🎬 ${L("Visualiser un tour concret (3 Actions + Réaction)", "Visualize a Concrete Turn (3 Actions + Reaction)")}</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:5px">
+            <button type="button" class="btn ${turnScenario === "open" ? "active" : ""}" data-scen="open">🚀 ${L("Tour 1 (Ouverture)", "Turn 1 (Opener)")}</button>
+            <button type="button" class="btn ${turnScenario === "melee" ? "active" : ""}" data-scen="melee">⚔ ${L("Mêlée standard", "Standard Melee")}</button>
+            <button type="button" class="btn ${turnScenario === "boss" ? "active" : ""}" data-scen="boss">🐉 ${L("Contre un Boss", "Vs a Boss")}</button>
+          </div>
+        </div>
+        <div class="turn-bar">
+          ${t.freeFr ? `<div class="act-slot free-note"><span style="font-size:12.8px; font-weight:700; color:var(--ink-strong)">${L(t.freeFr, t.freeEn)}</span></div>` : ""}
+          ${t.slots.map((s, idx) => `
+            <div class="act-slot ${s.span === 2 ? "span2" : ""}">
+              <div class="act-kicker">
+                <span>${s.span === 2 ? L("Actions 1–2 (ou 2–3)", "Actions 1–2 (or 2–3)") : L(`Action ${idx + 1}`, `Action ${idx + 1}`)}</span>
+                <span class="pf-act">${s.act}</span>
+              </div>
+              <div class="act-main">${L(s.titleFr, s.titleEn)}</div>
+              <p class="act-desc">${L(s.descFr, s.descEn)}</p>
+            </div>
+          `).join("")}
+          <div class="act-slot react-slot">
+            <div class="act-kicker">
+              <span>${L("Hors de ton tour", "Off-Turn")}</span>
+              <span class="pf-act react">[R]</span>
+            </div>
+            <div class="act-main">${L(t.reactTitleFr, t.reactTitleEn)}</div>
+            <p class="act-desc">${L(t.reactDescFr, t.reactDescEn)}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderDetailView(en) {
+    const L = (fr, e) => (en ? e : fr);
+    const cls = CLASSES.find(c => c.id === selectedClass) || CLASSES[0];
+    return `
+      <div class="cls-banner ${cls.id}">
+        <div>
+          <h3 class="cls-name">${cls.icon} ${L(cls.nameFr, cls.nameEn)} <span class="pill pill-gold" style="vertical-align:middle; margin-left:6px">${cls.source}</span></h3>
+          <p class="cls-sub">${L(cls.roleFr, cls.roleEn)}</p>
+          <div class="stat-strip">
+            <span class="pill pill-danger">❤️ ${cls.hp} ${L("PV/niv", "HP/lv")}</span>
+            <span class="pill pill-gold">⭐ ${L("Clé", "Key")}: ${L(cls.keyFr, cls.keyEn)}</span>
+            <span class="pill pill-info">🛡 ${L(cls.savesFr, cls.savesEn)}</span>
+          </div>
+        </div>
+        <div style="font-size:12.3px; color:var(--ink-soft); max-width:360px">
+          <div><strong>${L("Armes :", "Weapons:")}</strong> ${L(cls.weaponFr, cls.weaponEn)}</div>
+          <div><strong>${L("Armures :", "Armor:")}</strong> ${L(cls.armorFr, cls.armorEn)}</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box ${cls.accent}">
+          <div class="box-title">
+            <span>1️⃣ ${L("Le Moteur (Capacités de classe)", "The Engine (Class Features)")}</span>
+            <span class="pill">${L("Passif / Buff permanent", "Passive / Core Buff")}</span>
+          </div>
+          <p class="box-txt">${L(cls.engineFr, cls.engineEn)}</p>
+        </div>
+        <div class="box info">
+          <div class="box-title">
+            <span>⚡ ${L("La Réaction (Sort gratuit hors tour)", "The Reaction (Free Off-Turn Spell)")}</span>
+            <span class="pf-act react">[R]</span>
+          </div>
+          <p class="box-txt">${L(cls.reactFr, cls.reactEn)}</p>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:12px">
+        <div class="box-title">
+          <span>2️⃣ ${L("Ses « Sorts » martiaux (Dons de classe emblématiques)", "Its Martial 'Spells' (Signature Class Feats)")}</span>
+          <span class="pill pill-gold">${L("Réutilisables à volonté", "At-Will / Infinite Uses")}</span>
+        </div>
+        <ul class="feat-list">
+          ${cls.feats.map(f => `
+            <li class="feat-item">
+              <div class="feat-head">
+                <span class="feat-name">${L(f.nameFr, f.nameEn)} <span style="color:var(--mute); font-weight:600">(${L(f.nameEn, f.nameFr)})</span></span>
+                <span style="display:flex; gap:5px; align-items:center">
+                  <span class="pill">${L("Niv.", "Lv")} ${f.lvl} • ${f.tag}</span>
+                  <span class="pf-act ${f.act === "[R]" ? "react" : ""}">${f.act}</span>
+                </span>
+              </div>
+              <div style="color:var(--ink-soft)">${L(f.descFr, f.descEn)}</div>
+            </li>
+          `).join("")}
+        </ul>
+      </div>
+
+      <div class="grid-3" style="margin-top:12px">
+        <div class="box">
+          <div class="box-title">3️⃣ ${L("Traits d’armes à repérer", "Weapon Traits to Spot")}</div>
+          <p class="box-txt">${L(cls.traitsFr, cls.traitsEn)}</p>
+        </div>
+        <div class="box ok">
+          <div class="box-title">4️⃣ ${L("3e Action (« Tours de magie »)", "3rd Action ('Cantrips')")}</div>
+          <p class="box-txt">${L(cls.cantripFr, cls.cantripEn)}</p>
+        </div>
+        <div class="box warn">
+          <div class="box-title">⚠ ${L("Point de vigilance sur la fiche", "Sheet Watch-Out")}</div>
+          <p class="box-txt">${L(cls.watchFr, cls.watchEn)}</p>
+        </div>
+      </div>
+
+      ${renderTurnVisualizer(cls, en)}
+
+      <div class="sheet-links no-print">
+        <span class="sheet-links-lbl">📄 ${L("Voir une vraie fiche du compendium :", "Open a real compendium sheet:")}</span>
+        ${cls.sheets.map(s => `<a class="btn btn-gold" href="${s.href}">${L(s.labelFr, s.labelEn)} ↗</a>`).join("")}
+      </div>
+    `;
+  }
+
+  function renderCompareView(en) {
+    const L = (fr, e) => (en ? e : fr);
+    return `
+      <div class="grid-4">
+        ${CLASSES.map(c => `
+          <div class="cmp-card ${c.id}">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
+                <strong style="font-family:Cinzel,Georgia,serif; font-size:1.08rem; color:var(--ink-strong)">${c.icon} ${L(c.nameFr, c.nameEn)}</strong>
+                <span class="pill">${c.hp} ${L("PV", "HP")}</span>
+              </div>
+              <div style="font-size:12px; color:var(--mute); margin-top:2px">${L(c.roleFr, c.roleEn)}</div>
+            </div>
+            <div class="cmp-block">
+              <div class="cmp-lbl">1. ${L("Moteur", "Engine")}</div>
+              ${L(c.engineFr, c.engineEn)}
+            </div>
+            <div class="cmp-block">
+              <div class="cmp-lbl">2. ${L("« Sorts » clés", "Key 'Spells'")}</div>
+              ${c.feats.slice(0, 3).map(f => `<div>• <strong>${L(f.nameFr, f.nameEn)}</strong> <span class="pf-act ${f.act === "[R]" ? "react" : ""}">${f.act}</span></div>`).join("")}
+            </div>
+            <div class="cmp-block">
+              <div class="cmp-lbl">3. ${L("Réaction", "Reaction")}</div>
+              ${L(c.reactFr, c.reactEn)}
+            </div>
+            <div class="cmp-block">
+              <div class="cmp-lbl">4. ${L("3e Action", "3rd Action")}</div>
+              ${L(c.cantripFr, c.cantripEn)}
+            </div>
+            <button type="button" class="btn btn-gold no-print" style="margin-top:auto; justify-content:center" data-open-detail="${c.id}">
+              🔍 ${L("Ouvrir la vue détaillée + Tour", "Open Detail + Turn Loop")}
+            </button>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function render() {
+    const en = getLang() === "en";
+    const isDark = getTheme() === "dark";
+    const L = (fr, e) => (en ? e : fr);
+    document.title = L(
+      "Guide des Strikers — Guerrier, Barbare, Roublard, Moine (PF2e Remaster)",
+      "Strikers Guide — Fighter, Barbarian, Rogue, Monk (PF2e Remaster)"
+    );
+    const themeLabel = en ? (isDark ? "☀ Parchment" : "🌙 Slate") : (isDark ? "☀ Parchemin" : "🌙 Ardoise");
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <a class="brand" href="./index.html" title="${L("Retour à l'accueil", "Back to Home")}">
+            <span class="logo-p2">P2</span>
+            <span>⚔ ${L("Guide des Strikers (PF2e Remaster)", "Strikers Guide (PF2e Remaster)")}</span>
+          </a>
+          <div class="top-actions">
+            <a class="btn" href="./fiches/fiche-type-expliquee.html">ⓘ ${L("Fiche Type", "Template Sheet")}</a>
+            <a class="btn" href="./guide_des_pf2e.html">🎲 ${L("Guide des Dés", "Dice Guide")}</a>
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <button type="button" class="btn btn-gold" id="printBtn">🖨 ${L("Imprimer A4", "Print A4")}</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <h1>⚔ ${L("Le « Grimoire » des Strikers : Comprendre & Lire une Fiche Martiale", "The Striker's 'Spellbook': Understanding & Reading Martial Sheets")}</h1>
+          <p>${L(
+            "Un lanceur de sorts gère un grimoire à emplacements limités ; un <strong>Striker</strong> (Guerrier, Barbare, Roublard, Moine…) combine <strong>4 blocs de sa fiche</strong> en une boîte à outils tactique réutilisable à volonté. Ce guide te montre l’équivalent exact des sorts et compare les 4 grands Strikers du <em>Player Core</em> &amp; <em>Player Core 2</em>.",
+            "A spellcaster manages limited daily slots; a <strong>Striker</strong> (Fighter, Barbarian, Rogue, Monk…) combines <strong>4 blocks of their sheet</strong> into an at-will tactical engine. This guide maps spells directly to martial tools and compares the 4 flagship Strikers from <em>Player Core</em> &amp; <em>Player Core 2</em>."
+          )}</p>
+        </section>
+
+        <!-- SECTION 1: SPELL VS STRIKER -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>🔮 ${L("1. Quel est l’équivalent d’un sort pour un Striker ?", "1. What Is the Equivalent of a Spell for a Striker?")}</span>
+            <span class="pill pill-gold">${L("Traduction directe Mage ↔ Martial", "Direct Caster ↔ Martial Translation")}</span>
+          </h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${L("Rôle d’un sort", "Spell Role")}</th>
+                  <th>${L("Équivalent concret chez un Striker", "Concrete Striker Equivalent")}</th>
+                  <th>${L("Exemples PF2e Remaster", "PF2e Remaster Examples")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>${L("Sort offensif principal", "Primary Damage Spell")}</strong> <span class="pf-act">[2]</span></td>
+                  <td><strong>${L("Activités martiales / Dons de classe", "Martial Activities / Class Feats")}</strong><br><span style="color:var(--mute)">${L("Dégâts concentrés ou compression d’actions", "Burst damage or action compression")}</span></td>
+                  <td><em>Coup vicieux</em> <span class="pf-act">[2]</span>, <em>Charge soudaine</em> <span class="pf-act">[2]</span>, <em>Double entaille</em> <span class="pf-act">[2]</span>, <em>Déluge de coups</em> <span class="pf-act">[1]</span>, <em>Feinte double</em> <span class="pf-act">[2]</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>${L("Sort de contrôle / débuff", "Control / Debuff Spell")}</strong><br><span style="color:var(--mute)">${L("(Peur, Graisse, Lenteur)", "(Fear, Grease, Slow)")}</span></td>
+                  <td><strong>${L("Manœuvres d’Athlétisme, Compétences & Dons hybrides", "Athletics Maneuvers, Skills & Hybrid Feats")}</strong></td>
+                  <td><em>Démoraliser</em> (mini-Peur), <em>Croc-en-jambe / Empoigner</em> (vole une action + <em>Off-Guard</em>), <em>Écraser au sol</em> <span class="pf-act">[2]</span>, <em>Coups étourdissants</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>${L("Sort de buff d’ouverture", "Opening Buff Spell")}</strong><br><span style="color:var(--mute)">${L("(Hâte, Bénédiction)", "(Haste, Bless)")}</span></td>
+                  <td><strong>${L("Moteur & Modes de classe", "Class Engine & Modes")}</strong></td>
+                  <td><em>Rage</em> (+ <em>Sang chaud</em> <span class="pf-act free">[F]</span>), <em>Postures</em> de Moine <span class="pf-act">[1]</span>, <em>Attaque surprise</em>, précision <em>Expert</em> du Guerrier.</td>
+                </tr>
+                <tr>
+                  <td><strong>${L("Sort de réaction", "Reaction Spell")}</strong><br><span style="color:var(--mute)">${L("(Bouclier, Contresort)", "(Shield, Counterspell)")}</span></td>
+                  <td><strong>${L("Réactions martiales hors tour", "Off-Turn Martial Reactions")}</strong><br><span style="color:var(--mute)">${L("Frappe gratuite à MAP 0 !", "Free Strike at MAP 0!")}</span></td>
+                  <td><em>Frappe réactive</em> <span class="pf-act react">[R]</span>, <em>Aucune échappatoire</em> <span class="pf-act react">[R]</span>, <em>Esquive agile</em> <span class="pf-act react">[R]</span>, <em>Immobilisation</em> <span class="pf-act react">[R]</span>, <em>Coup bas opportuniste</em> <span class="pf-act react">[R]</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>${L("Emplacements limités / Utilitaires", "Limited Slots / Utility")}</strong><br><span style="color:var(--mute)">${L("(Vol, Invisibilité, Burst)", "(Fly, Invisibility, Burst)")}</span></td>
+                  <td><strong>${L("Runes de propriété, Talismans & Consommables", "Property Runes, Talismans & Consumables")}</strong></td>
+                  <td>Runes <em>Flamboyante / Givrante / Écrasante</em>, <strong>Talismans</strong> à 1 usage sur arme/armure, Potions, Huiles &amp; Mutagènes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2: 4 ZONES OF A MARTIAL SHEET -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>🧭 ${L("2. Comment lire une fiche de Striker en 30 secondes (les 4 zones)", "2. How to Read Any Striker Sheet in 30 Seconds (4 Zones)")}</span>
+          </h2>
+          <div class="grid-4">
+            <div class="box info">
+              <div class="box-title">1️⃣ ${L("Capacités de classe", "Class Features")}</div>
+              <p class="box-txt">${L(
+                "<strong>= Ton Moteur.</strong> Regarde d’abord ce qui gonfle tes chiffres : Expert (+2), Rage, Attaque sournoise ou Déluge de coups.",
+                "<strong>= Your Engine.</strong> Spot what powers your numbers first: Expert (+2), Rage, Sneak Attack, or Flurry of Blows."
+              )}</p>
+            </div>
+            <div class="box" style="border-color:var(--gold-border); background:var(--gold-soft)">
+              <div class="box-title">2️⃣ ${L("Dons [1] [2] [R]", "Feats [1] [2] [R]")}</div>
+              <p class="box-txt">${L(
+                "<strong>= Tes « Sorts ».</strong> Ce sont tes vrais boutons tactiques : compression d’actions, gros coups, contrôle intégré et surtout ta <strong>Réaction</strong>.",
+                "<strong>= Your 'Spells'.</strong> These are your real tactical buttons: action compression, burst hits, built-in control, and your <strong>Reaction</strong>."
+              )}</p>
+            </div>
+            <div class="box warn">
+              <div class="box-title">3️⃣ ${L("Traits de l’arme", "Weapon Traits")}</div>
+              <p class="box-txt">${L(
+                "<strong>= Les règles cachées.</strong> <em>Agile</em> (-4/-8), <em>Allonge</em> (10 pi), <em>Mortel/Fatal</em> (crits), <em>Finesse</em> ou <em>Croc-en-jambe</em> dictent comment tu attaques.",
+                "<strong>= Hidden rules.</strong> <em>Agile</em> (-4/-8), <em>Reach</em> (10 ft), <em>Deadly/Fatal</em> (crits), <em>Finesse</em>, or <em>Trip</em> dictate how you fight."
+              )}</p>
+            </div>
+            <div class="box ok">
+              <div class="box-title">4️⃣ ${L("Compétences", "Trained Skills")}</div>
+              <p class="box-txt">${L(
+                "<strong>= Ta 3e action (« Tour de magie »).</strong> Ne gaspille pas une 3e Frappe à -10 : utilise Athlétisme, Intimidation, Duperie, Acrobaties ou un Bouclier !",
+                "<strong>= Your 3rd Action ('Cantrip').</strong> Never waste a 3rd Strike at -10: use Athletics, Intimidation, Deception, Acrobatics, or a Shield!"
+              )}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE 4-CLASS EXPLORER -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>⚔ ${L("3. Les 4 Grands Strikers à la Loupe", "3. The 4 Flagship Strikers Under the X-Ray")}</span>
+            <div style="display:flex; gap:6px" class="no-print">
+              <button type="button" class="btn ${viewMode === "detail" ? "active" : ""}" id="modeDetailBtn">🔍 ${L("Vue Détaillée + Tour", "Detail + Turn Loop")}</button>
+              <button type="button" class="btn ${viewMode === "compare" ? "active" : ""}" id="modeCompareBtn">📊 ${L("Vue 4 Colonnes", "4-Column Compare")}</button>
+            </div>
+          </h2>
+
+          ${viewMode === "detail" ? `
+            <div class="cls-tabs no-print">
+              <div class="cls-tab-group">
+                ${CLASSES.map(c => `
+                  <button type="button" class="cls-tab ${selectedClass === c.id ? "active" : ""}" data-cls="${c.id}">
+                    ${c.icon} ${L(c.nameFr, c.nameEn)}
+                  </button>
+                `).join("")}
+              </div>
+              <span class="pill pill-gold">${L("Clique une classe pour voir sa fiche « Rayons X »", "Click a class to inspect its X-Ray sheet")}</span>
+            </div>
+            ${renderDetailView(en)}
+          ` : renderCompareView(en)}
+        </section>
+
+        <!-- SECTION 4: QUICK SUMMARY MATRIX -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>📋 ${L("4. Tableau Récapitulatif : Choisir ou Reconnaître un Striker d’un Coup d’Œil", "4. Quick Matrix: Picking or Recognizing a Striker at a Glance")}</span>
+          </h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${L("Classe", "Class")}</th>
+                  <th>${L("PV / Sauvegardes Niv. 1", "HP / Lv 1 Saves")}</th>
+                  <th>${L("Super-pouvoir principal", "Core Superpower")}</th>
+                  <th>${L("Style de boucle de tour", "Turn Loop Feel")}</th>
+                  <th>${L("Idéal si tu aimes…", "Ideal if you like…")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>⚔ ${L("Guerrier", "Fighter")}</strong></td>
+                  <td><code>10+Con</code><br>Vig E • Réf E • Vol Q</td>
+                  <td><strong>${L("+2 permanent en attaque + Frappe réactive", "+2 permanent attack + Reactive Strike")}</strong></td>
+                  <td>${L("Contrôle précis, critiques fréquents et punition hors tour.", "Surgical control, frequent crits, and off-turn punishment.")}</td>
+                  <td>${L("Faire pleuvoir les critiques et dominer le positionnement.", "Raining critical hits and dominating battlefield positioning.")}</td>
+                </tr>
+                <tr>
+                  <td><strong>🪓 ${L("Barbare", "Barbarian")}</strong></td>
+                  <td><code>12+Con</code><br>Vig E • Réf Q • Vol E</td>
+                  <td><strong>${L("Rage gratuite (Sang chaud) + gros dégâts fixes", "Free Rage (Quick-Tempered) + huge flat damage")}</strong></td>
+                  <td>${L("Charge immédiate, gros dégâts bruts et luttes d’Athlétisme.", "Immediate charge, massive raw damage, and Athletics brawling.")}</td>
+                  <td>${L("Encaisser des montagnes de PV et frapper comme un camion.", "Soaking tons of HP and hitting like a freight train.")}</td>
+                </tr>
+                <tr>
+                  <td><strong>🗡 ${L("Roublard", "Rogue")}</strong></td>
+                  <td><code>8+Con</code><br>Vig Q • Réf E • Vol E</td>
+                  <td><strong>${L("Attaque sournoise + 7+Int compétences", "Sneak Attack + 7+Int skills")}</strong></td>
+                  <td>${L("Créer Pris au dépourvu puis enchaîner les Sournoises + esquive.", "Set up off-guard, chain Sneak Attacks, and stay elusive.")}</td>
+                  <td>${L("Réussir tout hors combat et jouer tactique / opportuniste.", "Owning out-of-combat skills and playing tactical / opportunistic.")}</td>
+                </tr>
+                <tr>
+                  <td><strong>🥋 ${L("Moine", "Monk")}</strong></td>
+                  <td><code>10+Con</code><br>Vig E • Réf E • Vol E</td>
+                  <td><strong>${L("Déluge [1] + CA Expert + 3 sauvegardes Expert", "Flurry [1] + Expert AC + 3 Expert saves")}</strong></td>
+                  <td>${L("Entrer vite, frapper 2× pour [1] (+ Étourdi), puis sortir d’allonge.", "Dash in, hit 2× for [1] (+ Stun), then vanish out of reach.")}</td>
+                  <td>${L("La vitesse extrême, l’escarmouche et les mains libres.", "Extreme speed, hit-and-run skirmishing, and free-hand versatility.")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer>
+          ${L(
+            "Règles vérifiées sur Archives of Nethys — Pathfinder 2e Remaster (Player Core & Player Core 2).",
+            "Rules verified against Archives of Nethys — Pathfinder 2e Remaster (Player Core & Player Core 2)."
+          )}
+        </footer>
+      </main>
+    `;
+
+    document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(isDark ? "light" : "dark"); render(); });
+    document.getElementById("langBtn").addEventListener("click", () => { applyLang(en ? "fr" : "en"); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("modeDetailBtn").addEventListener("click", () => { viewMode = "detail"; render(); });
+    document.getElementById("modeCompareBtn").addEventListener("click", () => { viewMode = "compare"; render(); });
+
+    document.querySelectorAll("[data-cls]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedClass = btn.getAttribute("data-cls");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-scen]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        turnScenario = btn.getAttribute("data-scen");
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-open-detail]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedClass = btn.getAttribute("data-open-detail");
+        viewMode = "detail";
+        render();
+      });
+    });
+  }
+
+  window.addEventListener("storage", e => {
+    if (e.key === THEME_KEY) { applyTheme(getTheme()); render(); }
+    else if (e.key === LANG_KEY) { applyLang(getLang()); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

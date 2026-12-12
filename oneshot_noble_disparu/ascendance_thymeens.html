@@ -235,123 +235,103 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
   ];
 
   // =========================================================================
-  // 5 STADES + TRANSITION PJ NOYAU NAISSANT (Niv. 1-4)
+  // STADE 0 (ÉTINCELLE PNJ) + 4 VRAIS STADES (PJ NIV. 1–20, MATHS PF2E)
   // =========================================================================
   const STAGES_BY_LANG = {
     fr: [
       {
-        id: "etincelle", num: 1, segs: 1, name: "Stade 1 — Étincelle", levels: "Niv. -1 à 0",
-        status: "Pas encore un vrai Thyméen", statBonus: "Mineur (+0 permanent)",
-        willDc: "DD 22 (très instable)", defaultLvl: 0, minLvl: -1, maxLvl: 0,
-        desc: "Un brin d'énergie de l'ange déchu s'est logé dans le corps de la créature, souvent à son insu. Elle n'est pas encore un vrai Thyméen : l'étincelle sommeille, provoque des rêves brûlants ou des sursauts émotionnels.",
-        fissures: "Invisibles. N'apparaissent qu'en micro-lueur fugace lors d'un choc vital ou émotionnel extrême.",
+        id: "etincelle", num: 0, segs: 1, name: "Stade 0 — Étincelle", levels: "Niv. -1 à 0",
+        status: "Pré-Stade (pas encore un vrai Thyméen)", statBonus: "Mineur (+0)",
+        willDc: "DD 22 (inconscient)", defaultLvl: 0, minLvl: -1, maxLvl: 0,
+        desc: "Un brin d'énergie de l'ange déchu s'est logé dans le corps d'un mortel ordinaire, souvent à son insu. Ce n'est pas encore un vrai Thyméen : l'étincelle sommeille et provoque rêves brûlants ou sursauts émotionnels.",
+        fissures: "Invisibles. N'apparaissent qu'en micro-lueur fugace lors d'un choc extrême ou face à un Diapason de Faille.",
         body: "Aucun changement physique extérieur.",
-        mech: "Résistance 1 au Feu ou à l'Esprit ; pressentiment émotionnel diffus. (Transition PJ Niv. 1–4 : Noyau Naissant — voir encadré ci-dessous.)"
+        mech: "Résistance 1 au Feu ou à l'Esprit ; pressentiment émotionnel diffus. (Phase PNJ / pré-éveil avant le Niveau 1.)"
       },
       {
-        id: "noyau", num: 2, segs: 2, name: "Stade 2 — Noyau", levels: "Niv. 5 à 8",
-        status: "Vrai Thyméen", statBonus: "+1 statut",
-        willDc: "DD 17", defaultLvl: 6, minLvl: 5, maxLvl: 8,
-        desc: "La créature a senti le brin dans son corps et a réussi à le contrôler pour condenser un noyau plus ou moins complet. Elle devient officiellement un vrai Thyméen, reconnu par la société secrète.",
-        fissures: "Contrôle volontaire : invisibles au repos, révélées à volonté (fierté, salut, défi) ou lors d'une perte de contrôle.",
-        body: "Changements physiques discrets et maîtrisés : iris légèrement métallisés, chaleur ou fraîcheur anormale des mains, posture plus assurée.",
-        mech: "+1 de statut permanent sur la statistique liée à ta Facette ; accès aux dons de Niveau 5 ; contrôle conscient de l'affichage des fissures."
+        id: "noyau", num: 1, segs: 2, name: "Stade 1 — Noyau", levels: "Niv. 1 à 5",
+        status: "Vrai Thyméen (PJ dès Niv. 1)", statBonus: "+1 statut",
+        willDc: "DD 19", defaultLvl: 3, minLvl: 1, maxLvl: 5,
+        desc: "La créature a senti le brin dans son corps et l'a condensé en un noyau fonctionnel. Elle devient officiellement un vrai Thyméen jouable dès le Niveau 1, avec son héritage complet et sa Facette.",
+        fissures: "Contrôle volontaire : invisibles au repos, révélées à volonté (fierté, salut, défi) ou forcées en cas de perte de contrôle / dépistage Sonique.",
+        body: "Signes discrets et maîtrisés : iris légèrement métallisés, mains chaudes ou fraîches, posture assurée.",
+        mech: "+1 de statut sur la statistique de Facette ; Vision nocturne ; Écho Solaire (Rés. Feu/Esprit = moitié niv., min 1) ; dons Niv. 1 et 5."
       },
       {
-        id: "infusion", num: 3, segs: 3, name: "Stade 3 — Infusion", levels: "Niv. 9 à 14",
-        status: "Thyméen Éveillé", statBonus: "+2 statut + 1 Partie",
-        willDc: "DD 14", defaultLvl: 11, minLvl: 9, maxLvl: 14,
-        desc: "Le Thyméen développe son noyau et apprend à infuser son énergie thyméenne de façon durable dans une ou plusieurs parties ciblées de son corps (bras, yeux, jambes, cœur, voix…).",
-        fissures: "Réseau fin et géométrique sur les zones infusées lorsque révélées ; restent invisibles à volonté en public.",
-        body: "Signes extérieurs plus nets mais toujours contenus : reflets dorés dans les yeux, timbre de voix résonnant, micro-étincelles autour de la partie infusée.",
-        mech: "+2 de statut sur la stat de Facette + choix d'1 Partie du corps infusée (2e partie accessible au Niv. 13 via don)."
+        id: "infusion", num: 2, segs: 3, name: "Stade 2 — Infusion", levels: "Niv. 6 à 10",
+        status: "Thyméen Éveillé", statBonus: "+1 statut + 1 Partie",
+        willDc: "DD 16", defaultLvl: 8, minLvl: 6, maxLvl: 10,
+        desc: "Le Noyau se stabilise définitivement (immunisé au dépistage Sonique) et le Thyméen infuse durablement son énergie dans une partie ciblée de son corps (bras, yeux, jambes, cœur, voix…).",
+        fissures: "Réseau fin et géométrique sur la zone infusée lorsque révélées ; restent invisibles à volonté en public.",
+        body: "Signes plus nets mais contenus : reflets dorés dans les yeux, voix résonnante, micro-étincelles autour de la partie infusée.",
+        mech: "+1 de statut de Facette + choix d'1 Partie du corps infusée (2e partie via don Niv. 13) ; immunité au dépistage Sonique ; dons Niv. 9."
       },
       {
-        id: "incarnation", num: 4, segs: 4, name: "Stade 4 — Incarnation", levels: "Niv. 15 à 20",
-        status: "Maître Thyméen", statBonus: "+3 statut",
-        willDc: "DD 10 (Échec → Succès)", defaultLvl: 17, minLvl: 15, maxLvl: 20,
-        desc: "Tout le corps est désormais infusé d'énergie thyméenne. La créature incarne purement son émotion, son péché ou sa vertu ; son contrôle intérieur est si abouti que les pertes de contrôle deviennent extrêmement rares.",
-        fissures: "Majeures et majestueuses lorsqu'elle choisit de les montrer (aura noble de porcelaine et d'or), parfaitement dissimulables le reste du temps.",
-        body: "Changements physiques nobles mais limités : teint légèrement lumineux, aura perceptible par les êtres sensibles, ombre ou souffle subtilement altérés.",
-        mech: "+3 de statut sur la stat de Facette ; pertes de contrôle uniquement sur Échec critique (1 naturel) au jet de Volonté ; accès aux dons Niv. 17."
+        id: "incarnation", num: 3, segs: 4, name: "Stade 3 — Incarnation", levels: "Niv. 11 à 16",
+        status: "Maître Thyméen", statBonus: "+2 statut",
+        willDc: "DD 12 (Échec → Succès)", defaultLvl: 13, minLvl: 11, maxLvl: 16,
+        desc: "Tout le corps est désormais infusé d'énergie thyméenne. La créature incarne purement son émotion, son péché ou sa vertu ; son contrôle intérieur rend les pertes de contrôle extrêmement rares.",
+        fissures: "Majestueuses lorsqu'elle choisit de les montrer (aura noble de porcelaine et d'or), parfaitement dissimulables le reste du temps.",
+        body: "Présence noble et contenue : teint subtilement lumineux, aura perceptible par les êtres sensibles, ombre ou souffle altérés.",
+        mech: "+2 de statut sur la stat de Facette (plafond équilibré PF2e) ; pertes de contrôle uniquement sur Échec critique (1 naturel) ; dons Niv. 13."
       },
       {
-        id: "manifestation", num: 5, segs: 5, name: "Stade 5 — Manifestation", levels: "Niv. 20 à 25",
-        status: "Thyméen Mythique", statBonus: "+4 mythique + Objet/Organe",
-        willDc: "Quasi-immunisé", defaultLvl: 21, minLvl: 20, maxLvl: 25,
-        desc: "Sommet légendaire de l'ascension : l'énergie thyméenne déborde avec une telle précision que la créature façonne un nouvel organe ou un objet permanent (halo, ailes, sceptre, livre, manteau…).",
+        id: "manifestation", num: 4, segs: 5, name: "Stade 4 — Manifestation", levels: "Niv. 17 à 20",
+        status: "Thyméen Mythique", statBonus: "+2 statut + Objet/Organe",
+        willDc: "Quasi-immunisé", defaultLvl: 18, minLvl: 17, maxLvl: 20,
+        desc: "Sommet de l'ascension dans les 20 niveaux de PF2e : l'énergie thyméenne déborde avec une précision absolue pour forger un nouvel organe ou objet permanent (halo, ailes, sceptre, livre, manteau…).",
         fissures: "Couronne de lumière vive parfaitement domptée ; ses fissures servent d'ancrage à sa Manifestation.",
-        body: "Apparence souveraine : présence presque céleste mais toujours digne et contenue (sauf lorsqu'elle déploie sa Manifestation).",
-        mech: "+4 de statut mythique sur la stat de Facette + création d'1 Organe ou Objet permanent (voir les 5 archétypes de Manifestation)."
+        body: "Apparence souveraine : présence quasi céleste mais toujours digne et contenue (sauf lorsqu'elle déploie sa Manifestation).",
+        mech: "+2 de statut sur la stat de Facette + création d'1 Organe ou Objet permanent (5 archétypes de Manifestation) ; dons Niv. 17."
       }
     ],
     en: [
       {
-        id: "etincelle", num: 1, segs: 1, name: "Stage 1 — Spark", levels: "Lv -1 to 0",
-        status: "Not yet a true Thymean", statBonus: "Minor (+0 permanent)",
-        willDc: "DC 22 (very unstable)", defaultLvl: 0, minLvl: -1, maxLvl: 0,
-        desc: "A single strand of the fallen angel's energy has lodged inside the creature's body, often without their knowledge. They are not yet a true Thymean: the spark slumbers, stirring vivid dreams or emotional spikes.",
-        fissures: "Invisible. Only flicker briefly during extreme life-or-death or emotional shock.",
+        id: "etincelle", num: 0, segs: 1, name: "Stage 0 — Spark", levels: "Lv -1 to 0",
+        status: "Pre-Stage (not yet a true Thymean)", statBonus: "Minor (+0)",
+        willDc: "DC 22 (unconscious)", defaultLvl: 0, minLvl: -1, maxLvl: 0,
+        desc: "A strand of fallen angel energy has lodged inside an ordinary mortal, often without their knowledge. Not yet a true Thymean: the spark slumbers, stirring vivid dreams or emotional spikes.",
+        fissures: "Invisible. Only flicker briefly during extreme shock or near a Fracture Tuning Fork.",
         body: "No outward physical changes.",
-        mech: "Resistance 1 to Fire or Spirit; faint emotional intuition. (Playable PC Transition Lv 1–4: Nascent Core — see box below.)"
+        mech: "Resistance 1 to Fire or Spirit; faint emotional intuition. (NPC / pre-awakening phase prior to Level 1.)"
       },
       {
-        id: "noyau", num: 2, segs: 2, name: "Stage 2 — Core", levels: "Lv 5 to 8",
-        status: "True Thymean", statBonus: "+1 status",
-        willDc: "DC 17", defaultLvl: 6, minLvl: 5, maxLvl: 8,
-        desc: "The creature has sensed the strand within their body and mastered it enough to condense a more or less complete Core. They become a true Thymean, recognized by the secret society.",
-        fissures: "Voluntary control: hidden at rest, revealed at will (pride, salute, challenge) or during a loss of control.",
-        body: "Limited, restrained physical tells: faint metallic irises, unusually warm or cool hands, poised bearing.",
-        mech: "Permanent +1 status bonus to your Facet's linked stat; access to Level 5 feats; full conscious control over showing fissures."
+        id: "noyau", num: 1, segs: 2, name: "Stage 1 — Core", levels: "Lv 1 to 5",
+        status: "True Thymean (PC from Lv 1)", statBonus: "+1 status",
+        willDc: "DC 19", defaultLvl: 3, minLvl: 1, maxLvl: 5,
+        desc: "The creature has sensed the strand and condensed it into a working Core. They become a true playable Thymean right from Level 1, with full heritage traits and their chosen Facet.",
+        fissures: "Voluntary control: hidden at rest, revealed at will (pride, salute, challenge) or forced open by loss of control / Sonic screening.",
+        body: "Subtle, restrained tells: faint metallic irises, unusually warm or cool hands, poised bearing.",
+        mech: "+1 status bonus to Facet stat; Low-Light Vision; Solar Echo (Fire/Spirit Res = half level, min 1); Lv 1 & Lv 5 feats."
       },
       {
-        id: "infusion", num: 3, segs: 3, name: "Stage 3 — Infusion", levels: "Lv 9 to 14",
-        status: "Awakened Thymean", statBonus: "+2 status + 1 Body Part",
-        willDc: "DC 14", defaultLvl: 11, minLvl: 9, maxLvl: 14,
-        desc: "The Thymean expands their Core and channels Thymean energy permanently into one or more chosen parts of their body (arms, eyes, legs, heart, voice…).",
-        fissures: "Fine geometric lattice across the infused zones when revealed; still hidden at will in public.",
-        body: "Clearer yet still disciplined tells: golden glints in the eyes, resonant vocal timbre, subtle sparks around the infused body part.",
-        mech: "+2 status bonus to your Facet's stat + choose 1 Infused Body Part (a 2nd part can be gained at Lv 13 via feat)."
+        id: "infusion", num: 2, segs: 3, name: "Stage 2 — Infusion", levels: "Lv 6 to 10",
+        status: "Awakened Thymean", statBonus: "+1 status + 1 Body Part",
+        willDc: "DC 16", defaultLvl: 8, minLvl: 6, maxLvl: 10,
+        desc: "The Core stabilizes permanently (immune to Sonic screening) and the Thymean channels energy sustainably into a chosen body part (arms, eyes, legs, heart, voice…).",
+        fissures: "Fine geometric lattice across the infused zone when revealed; easily concealed in public.",
+        body: "Clearer yet disciplined tells: golden glints in the eyes, resonant vocal timbre, subtle sparks around the infused part.",
+        mech: "+1 status Facet bonus + choose 1 Infused Body Part (2nd part via Lv 13 feat); immune to Sonic screening; Lv 9 feats."
       },
       {
-        id: "incarnation", num: 4, segs: 4, name: "Stage 4 — Incarnation", levels: "Lv 15 to 20",
-        status: "Master Thymean", statBonus: "+3 status",
-        willDc: "DC 10 (Failure → Success)", defaultLvl: 17, minLvl: 15, maxLvl: 20,
-        desc: "The entire body is now infused with Thymean energy. The creature purely embodies their emotion, sin, or virtue; their inner mastery is so complete that losses of control become exceedingly rare.",
+        id: "incarnation", num: 3, segs: 4, name: "Stage 3 — Incarnation", levels: "Lv 11 to 16",
+        status: "Master Thymean", statBonus: "+2 status",
+        willDc: "DC 12 (Failure → Success)", defaultLvl: 13, minLvl: 11, maxLvl: 16,
+        desc: "The entire body is now infused with Thymean energy. The creature purely embodies their emotion, sin, or virtue; inner mastery makes losses of control exceedingly rare.",
         fissures: "Majestic luminous tracery when displayed (cracked porcelain and gold), seamlessly concealed otherwise.",
-        body: "Noble yet restrained physical presence: faint luminous complexion, aura felt by sensitive beings, subtly altered shadow or breath.",
-        mech: "+3 status bonus to your Facet's stat; loss of control occurs only on a Critical Failure (natural 1) on the Will save; access to Lv 17 feats."
+        body: "Noble, restrained presence: subtly luminous complexion, aura felt by sensitive beings, altered shadow or breath.",
+        mech: "+2 status bonus to Facet stat (PF2e-balanced cap); loss of control occurs only on a Critical Failure (natural 1); Lv 13 feats."
       },
       {
-        id: "manifestation", num: 5, segs: 5, name: "Stage 5 — Manifestation", levels: "Lv 20 to 25",
-        status: "Mythic Thymean", statBonus: "+4 mythic + Organ/Object",
-        willDc: "Near-immune", defaultLvl: 21, minLvl: 20, maxLvl: 25,
-        desc: "Legendary pinnacle of ascension: Thymean energy overflows with razor precision to forge a permanent new organ or object (halo, wings, scepter, grimoire, mantle…).",
+        id: "manifestation", num: 4, segs: 5, name: "Stage 4 — Manifestation", levels: "Lv 17 to 20",
+        status: "Mythic Thymean", statBonus: "+2 status + Organ/Object",
+        willDc: "Near-immune", defaultLvl: 18, minLvl: 17, maxLvl: 20,
+        desc: "Pinnacle of ascension within PF2e's 20 levels: Thymean energy overflows with razor precision to forge a permanent new organ or object (halo, wings, scepter, grimoire, mantle…).",
         fissures: "Perfectly mastered crown of living light; fissures serve as the anchor for the Manifestation.",
         body: "Sovereign bearing: near-celestial presence that remains dignified and restrained unless the Manifestation is unfurled.",
-        mech: "+4 mythic status bonus to your Facet's stat + forge 1 permanent Organ or Object (see the 5 Manifestation archetypes)."
+        mech: "+2 status bonus to Facet stat + forge 1 permanent Organ or Object (5 Manifestation archetypes); Lv 17 feats."
       }
     ]
-  };
-
-  // Extra virtual option for the generator: Nascent Core (Lv 1-4 playable PC bridge)
-  const NASCENT_STAGE = {
-    fr: {
-      id: "naissant", num: 1.5, segs: 1, name: "Transition — Noyau Naissant (PJ)", levels: "Niv. 1 à 4",
-      status: "Éveil jouable (pré-Noyau)", statBonus: "+1 ponctuel (Facette)",
-      willDc: "DD 20", defaultLvl: 3, minLvl: 1, maxLvl: 4,
-      fissures: "Invisibles au repos ; le PJ commence à les faire apparaître volontairement, mais elles s'ouvrent encore vite sous le choc.",
-      body: "Quasi identique à l'ascendance d'origine ; très léger reflet dans les yeux ou la voix.",
-      mech: "Héritage de base jouable dès le niveau 1 : Vision nocturne, Écho Solaire (Résistance Feu/Esprit = moitié niv., min 1), 1 Facette (bonus +1 ponctuel via passif/actif)."
-    },
-    en: {
-      id: "naissant", num: 1.5, segs: 1, name: "Bridge — Nascent Core (PC)", levels: "Lv 1 to 4",
-      status: "Playable Awakening (pre-Core)", statBonus: "+1 situational (Facet)",
-      willDc: "DC 20", defaultLvl: 3, minLvl: 1, maxLvl: 4,
-      fissures: "Hidden at rest; the PC is learning to display them at will, though shock still forces them open easily.",
-      body: "Virtually identical to base ancestry; only a subtle glint in the eyes or voice.",
-      mech: "Playable base heritage from 1st level: Low-Light Vision, Solar Echo (Fire/Spirit Resistance = half level, min 1), 1 Facet (+1 situational bonus via passive/active)."
-    }
   };
 
   // =========================================================================
@@ -415,61 +395,61 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
   };
 
   // =========================================================================
-  // STADE 5 : 5 ARCHÉTYPES DE MANIFESTATION (Niv. 20-25)
+  // STADE 4 : 5 ARCHÉTYPES DE MANIFESTATION (Niv. 17-20, équilibrés PF2e)
   // =========================================================================
   const MANIFESTATIONS_BY_LANG = {
     fr: [
       {
         id: "halo", name: "Halo — Couronne d'Énergie", tag: "Aura & Commandement",
         desc: "Un anneau fracturé d'or, de braise ou de lumière froide flotte derrière la tête ou les épaules, rétractable en 1 action.",
-        mech: "<strong>Aura permanente (30 pieds / 9 m) :</strong> au début de ton tour, choisis : tes alliés dans l'aura gagnent <strong>+1 statut</strong> aux sauvegardes contre Émotion/Peur, OU les ennemis subissent <strong>−1 statut en Volonté</strong>. Tu es <strong>immunisé à Aveuglé et Effrayé 1–2</strong> et peux projeter une lumière vive solaire à 60 pieds."
+        mech: "<strong>Aura permanente (30 pieds / 9 m) :</strong> au début de ton tour, choisis : tes alliés dans l'aura gagnent <strong>+1 statut</strong> aux sauvegardes contre Émotion/Peur, OU les ennemis subissent <strong>−1 statut en Volonté</strong>. Tu es <strong>immunisé à Aveuglé et Effrayé 1</strong> et peux projeter une lumière vive solaire à 60 pieds."
       },
       {
         id: "ailes", name: "Ailes — Organe Céleste Fracturé", tag: "Vol & Souveraineté Aérienne",
         desc: "Deux à six ailes faites de plumes d'énergie, d'éclats de verre lumineux ou de flamme solide se déploient depuis les fissures dorsales.",
-        mech: "Tu gagnes une <strong>Vitesse de Vol permanente de 50 pieds</strong> (manœuvrabilité parfaite, vol stationnaire gratuit). <span class='pf-act'>[2]</span> <strong>Rafale de Manifestation (1/minute) :</strong> cône 30 pieds, 10d6 Feu/Esprit (Vigueur basique, DD de classe/sort) + repousse de 15 pieds sur Échec."
+        mech: "Tu gagnes une <strong>Vitesse de Vol permanente égale à ta Vitesse au sol</strong> (min. 40 pieds). <span class='pf-act'>[2]</span> <strong>Rafale de Manifestation (1/heure) :</strong> cône 30 pieds, 8d6 Feu/Esprit (Vigueur basique, DD de classe/sort) + repousse de 10 pieds sur Échec."
       },
       {
         id: "sceptre", name: "Sceptre ou Arme — Lame de Noyau", tag: "Combat & Focaliseur",
         desc: "Une arme, un sceptre ou un bâton d'énergie pure matérialisé à la demande, reflet direct de ta Facette.",
-        mech: "Invoqué/rangé en <span class='pf-act'>[F]</span> (impossible à détruire ou désarmer durablement). Compte comme une arme ou focaliseur <strong>+3 Majeure de frappe</strong> avec trait <strong>Sacré</strong> (ou Esprit/Feu), inflige <strong>+2d6 dégâts de Facette</strong> et ignore 15 points de résistance non-divine."
+        mech: "Invoqué/rangé en <span class='pf-act'>[F]</span> (impossible à détruire ou désarmer durablement). Copie les runes de ton arme principale (ou compte comme arme/focaliseur <strong>+3 Frappe supérieure</strong>), inflige <strong>+1d6 dégâts de Feu/Esprit</strong> et ignore 10 points de résistance non-divine."
       },
       {
         id: "livre", name: "Livre ou Grimoire — Mémoire des Âmes", tag: "Savoir & Magie Innée",
         desc: "Un codex flottant fait de feuilles d'énergie où s'inscrivent les échos émotionnels et les vérités du monde.",
-        mech: "Tu peux lancer <strong>3 sorts innés divins ou occultes par jour</strong> (jusqu'au rang 9, liés à ta Facette). Bonus de statut de <strong>+2 à tous les jets de Se souvenir (Recall Knowledge)</strong> et tu obtiens un indice supplémentaire sur chaque Succès."
+        mech: "Tu peux lancer <strong>2 sorts innés divins ou occultes par jour</strong> (jusqu'au rang 8, liés à ta Facette). Bonus de statut de <strong>+2 à tous les jets de Se souvenir (Recall Knowledge)</strong> et tu obtiens un indice supplémentaire sur chaque Succès."
       },
       {
         id: "manteau", name: "Manteau ou Égide — Armure d'Émotion", tag: "Défense & Riposte",
         desc: "Un manteau d'énergie vivante, un bouclier flottant ou des plaques de lumière fracturée qui enveloppent le Thyméen.",
-        mech: "Tu gagnes <strong>Résistance 15 au Feu, à l'Esprit et au Mental</strong>. <span class='pf-act'>[R]</span> <strong>Miroir du Noyau (1/round) :</strong> quand une créature te touche ou te cible avec un sort, tu réduis les dégâts de 15 et l'attaquant subit <strong>4d6 dégâts d'Esprit/Mental</strong> (Volonté basique)."
+        mech: "Tu gagnes <strong>Résistance 12 au Feu, à l'Esprit et au Mental</strong>. <span class='pf-act'>[R]</span> <strong>Miroir du Noyau (1/minute) :</strong> quand une créature te touche ou te cible avec un sort, tu réduis les dégâts de 12 et l'attaquant subit <strong>3d6 dégâts d'Esprit/Mental</strong> (Volonté basique)."
       }
     ],
     en: [
       {
         id: "halo", name: "Halo — Crown of Energy", tag: "Aura & Command",
         desc: "A fractured ring of gold, embers, or pale light floats behind the head or shoulders, dismissible as 1 action.",
-        mech: "<strong>Permanent Aura (30 feet):</strong> At the start of your turn, choose one: allies in the aura gain a <strong>+1 status bonus</strong> to saves vs. Emotion/Fear, OR enemies take a <strong>−1 status penalty to Will</strong>. You are <strong>immune to Blinded and Frightened 1–2</strong> and can shed bright sunlight out to 60 feet."
+        mech: "<strong>Permanent Aura (30 feet):</strong> At the start of your turn, choose one: allies in the aura gain a <strong>+1 status bonus</strong> to saves vs. Emotion/Fear, OR enemies take a <strong>−1 status penalty to Will</strong>. You are <strong>immune to Blinded and Frightened 1</strong> and can shed bright sunlight out to 60 feet."
       },
       {
         id: "ailes", name: "Wings — Fractured Celestial Organ", tag: "Flight & Air Supremacy",
         desc: "Two to six wings of energy plumes, luminous glass shards, or solid flame unfurl from dorsal fissures.",
-        mech: "You gain a <strong>permanent Fly Speed of 50 feet</strong> (perfect maneuverability, free hover). <span class='pf-act'>[2]</span> <strong>Manifestation Gust (1/minute):</strong> 30-foot cone, 10d6 Fire/Spirit damage (basic Fortitude, class/spell DC) + pushed 15 feet on Failure."
+        mech: "You gain a <strong>permanent Fly Speed equal to your Speed</strong> (min. 40 feet). <span class='pf-act'>[2]</span> <strong>Manifestation Gust (1/hour):</strong> 30-foot cone, 8d6 Fire/Spirit damage (basic Fortitude, class/spell DC) + pushed 10 feet on Failure."
       },
       {
         id: "sceptre", name: "Scepter or Weapon — Core Blade", tag: "Combat & Focus",
         desc: "A weapon, scepter, or staff of pure solidified energy summoned at will, sculpted by your Facet.",
-        mech: "Summoned or dismissed as <span class='pf-act'>[F]</span> (cannot be permanently destroyed or disarmed). Counts as a <strong>+3 Major Striking</strong> weapon or spell focus with the <strong>Holy</strong> (or Spirit/Fire) trait, deals <strong>+2d6 Facet damage</strong>, and ignores 15 points of non-divine resistance."
+        mech: "Summoned or dismissed as <span class='pf-act'>[F]</span> (cannot be permanently destroyed or disarmed). Mirrors your main weapon's runes (or counts as a <strong>+3 Greater Striking</strong> weapon/focus), deals <strong>+1d6 Fire/Spirit damage</strong>, and ignores 10 points of non-divine resistance."
       },
       {
         id: "livre", name: "Book or Grimoire — Soul Codex", tag: "Lore & Innate Magic",
         desc: "A floating tome of luminous pages inscribing emotional echoes and hidden truths of the world.",
-        mech: "You can cast <strong>3 innate divine or occult spells per day</strong> (up to 9th rank, themed to your Facet). <strong>+2 status bonus to all Recall Knowledge checks</strong>, and you learn one extra piece of information on every Success."
+        mech: "You can cast <strong>2 innate divine or occult spells per day</strong> (up to 8th rank, themed to your Facet). <strong>+2 status bonus to all Recall Knowledge checks</strong>, and you learn one extra piece of information on every Success."
       },
       {
         id: "manteau", name: "Mantle or Aegis — Emotion Armor", tag: "Defense & Counter",
         desc: "A living cloak of energy, floating shield, or fractured light plates wrapping the Thymean.",
-        mech: "You gain <strong>Resistance 15 to Fire, Spirit, and Mental</strong>. <span class='pf-act'>[R]</span> <strong>Mirror of the Core (1/round):</strong> When a creature hits you or targets you with a spell, reduce the damage by 15 and the attacker takes <strong>4d6 Spirit/Mental damage</strong> (basic Will save)."
+        mech: "You gain <strong>Resistance 12 to Fire, Spirit, and Mental</strong>. <span class='pf-act'>[R]</span> <strong>Mirror of the Core (1/minute):</strong> When a creature hits you or targets you with a spell, reduce the damage by 12 and the attacker takes <strong>3d6 Spirit/Mental damage</strong> (basic Will save)."
       }
     ]
   };
@@ -836,62 +816,62 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
   const FALLEN_TIERS_BY_LANG = {
     fr: [
       {
-        id: "f1", stage: "Échec Étincelle → Noyau", lvlRange: "Niv. 2 à 5", segs: 1,
+        id: "f1", stage: "Échec Étincelle → Noyau (Stade 1)", lvlRange: "Niv. 1 à 5", segs: 1,
         awareness: "Conscience quasi nulle (Bestial / Frénétique)",
         body: "Fissures béantes en permanence, membres tordus ou calcinés, voix réduite à un grondement ou des sanglots brûlants.",
-        stats: "+15 PV • +2 dégâts Feu/Esprit • −2 CA • −3 Volonté • Aura chaotique 10 pieds (DD Volonté facile ou Effrayé 1 / émotion brute).",
-        tactics: "Attaque aveuglément tout ce qui déclenche son émotion ; incapable de négocier. Les chasseurs de la société secrète l'abattent vite."
+        stats: "+15 PV • +2 dégâts Feu/Esprit • −2 CA • −3 Volonté • Faiblesse Plomb de Cendre 5 • Aura chaotique 10 pieds (DD Volonté facile ou Effrayé 1).",
+        tactics: "Attaque aveuglément tout ce qui déclenche son émotion ; incapable de négocier. Sous menottes en Plomb de Cendre (1–2 objets), son aura s'effondre et les Traqueurs peuvent le capturer ou l'abattre."
       },
       {
-        id: "f2", stage: "Échec Noyau → Infusion", lvlRange: "Niv. 7 à 11", segs: 2,
+        id: "f2", stage: "Échec Noyau → Infusion (Stade 2)", lvlRange: "Niv. 6 à 10", segs: 2,
         awareness: "Conscience fragmentée (Idée fixe obsessionnelle)",
         body: "Mutations asymétriques marquées (un bras démesuré de braise, yeux multiples luisants, peau fendue qui s'effrite en cendre).",
-        stats: "+30 PV • +1 attaque / +4 dégâts • −1 CA • Faiblesse 5 à l'émotion opposée • Perte de contrôle permanente (pic de puissance actif).",
-        tactics: "Parle par bribes répétitives ; traque obsessionnellement une proie ou un objet lié à sa Facette. Utilise son environnement avec une ruse animale."
+        stats: "+30 PV • +1 attaque / +4 dégâts • −1 CA • Faiblesse Plomb de Cendre 9 & Faiblesse 5 émotion opposée • Perte de contrôle permanente.",
+        tactics: "Parle par bribes répétitives ; traque obsessionnellement une proie ou un objet lié à sa Facette. Un contact prolongé au Plomb de Cendre (2–4 objets) réduit son aura de moitié et le calme de force."
       },
       {
-        id: "f3", stage: "Échec Infusion → Incarnation", lvlRange: "Niv. 13 à 17", segs: 3,
+        id: "f3", stage: "Échec Infusion → Incarnation (Stade 3)", lvlRange: "Niv. 11 à 16", segs: 3,
         awareness: "Conscience lucide mais déformée (Stratège tragique)",
         body: "Corps largement remodelé et chaotique, fissures incandescentes impossibles à éteindre, gravité ou température altérée autour de lui.",
-        stats: "+45 PV • +2 attaque / +6 dégâts • Résistance Feu/Esprit 10 • Aura de faille 20 pieds • Faiblesse 10 à l'émotion opposée.",
-        tactics: "Se souvient parfaitement de qui il était et hait la société secrète qui le pourchasse. Peut parler, marchander ou tendre des pièges complexes."
+        stats: "+45 PV • +2 attaque / +6 dégâts • Rés. Feu/Esprit 10 • Faiblesse Plomb de Cendre 14 & Faiblesse 10 émotion opposée • Aura de faille 20 pieds.",
+        tactics: "Se souvient parfaitement de qui il était et hait la société secrète (et son Plomb de Cendre). Peut parler, marchander ou tendre des pièges complexes ; requiert un harnais complet (4–8 objets) pour le confiner."
       },
       {
-        id: "f4", stage: "Échec Incarnation → Manifestation", lvlRange: "Niv. 19 à 23", segs: 4,
+        id: "f4", stage: "Échec Incarnation → Manifestation (Stade 4)", lvlRange: "Niv. 17 à 20", segs: 4,
         awareness: "Pleine conscience de soi (Boss mythique corrompu)",
         body: "Esprit presque intact prisonnier d'une Manifestation monstrueuse et instable (halo brisé en lames, ailes d'incendie noir, sceptre dévorant).",
-        stats: "+70 PV • +2 attaque / +8 dégâts • Aura cataclysmique 30 pieds • Manifestation instable (puissance accrue mais s'inflige 2d6 dégâts/round).",
-        tactics: "Antagoniste majeur de fin de campagne : lucide, éloquent, tragique, convaincu que sa forme brisée est la vraie destinée des Thyméens."
+        stats: "+70 PV • +2 attaque / +8 dégâts • Faiblesse Plomb de Cendre 20 • Aura cataclysmique 30 pieds • Manifestation instable (s'inflige 2d6 dégâts/round).",
+        tactics: "Antagoniste majeur de fin de campagne : lucide, éloquent, tragique. Seuls 8 à 16 sceaux de Plomb de Cendre peuvent contenir son aura cataclysmique."
       }
     ],
     en: [
       {
-        id: "f1", stage: "Failed Spark → Core", lvlRange: "Lv 2 to 5", segs: 1,
+        id: "f1", stage: "Failed Spark → Core (Stage 1)", lvlRange: "Lv 1 to 5", segs: 1,
         awareness: "Near-zero self-awareness (Feral / Frenzied)",
         body: "Permanently gaping fissures, twisted or charred limbs, voice reduced to snarls or scorching sobs.",
-        stats: "+15 HP • +2 Fire/Spirit damage • −2 AC • −3 Will • Chaotic Aura 10 ft (easy Will DC or Frightened 1 / raw emotion).",
-        tactics: "Lashes out blindly at anything triggering their emotion; cannot negotiate. Secret-society hunters put them down swiftly."
+        stats: "+15 HP • +2 Fire/Spirit damage • −2 AC • −3 Will • Weakness Ashlead 5 • Chaotic Aura 10 ft (easy Will DC or Frightened 1).",
+        tactics: "Lashes out blindly at anything triggering their emotion; cannot negotiate. Under Ashlead shackles (1–2 objects), their aura collapses so Veil Stalkers can capture or execute them."
       },
       {
-        id: "f2", stage: "Failed Core → Infusion", lvlRange: "Lv 7 to 11", segs: 2,
+        id: "f2", stage: "Failed Core → Infusion (Stage 2)", lvlRange: "Lv 6 to 10", segs: 2,
         awareness: "Fragmented awareness (Obsessive fixation)",
         body: "Pronounced asymmetrical mutations (oversized ember arm, luminous fractured eyes, cracked skin flaking into ash).",
-        stats: "+30 HP • +1 attack / +4 damage • −1 AC • Weakness 5 to opposing emotion • Permanent Loss of Control (surge always active).",
-        tactics: "Speaks in repetitive fragments; obsessively hunts a target or object tied to their Facet. Uses terrain with feral cunning."
+        stats: "+30 HP • +1 attack / +4 damage • −1 AC • Weakness Ashlead 9 & Weakness 5 opposing emotion • Permanent Loss of Control.",
+        tactics: "Speaks in repetitive fragments; obsessively hunts a target or object tied to their Facet. Sustained Ashlead contact (2–4 objects) halves their aura and forces pacification."
       },
       {
-        id: "f3", stage: "Failed Infusion → Incarnation", lvlRange: "Lv 13 to 17", segs: 3,
+        id: "f3", stage: "Failed Infusion → Incarnation (Stage 3)", lvlRange: "Lv 11 to 16", segs: 3,
         awareness: "Lucid yet warped awareness (Tragic strategist)",
         body: "Heavily reshaped chaotic frame, blazing fissures impossible to dim, ambient heat or gravity subtly warped around them.",
-        stats: "+45 HP • +2 attack / +6 damage • Resistance Fire/Spirit 10 • Fracture Aura 20 ft • Weakness 10 to opposing emotion.",
-        tactics: "Clearly remembers who they were and despises the secret society hunting them. Capable of speech, bargains, and intricate ambushes."
+        stats: "+45 HP • +2 attack / +6 damage • Res. Fire/Spirit 10 • Weakness Ashlead 14 & Weakness 10 opposing emotion • Fracture Aura 20 ft.",
+        tactics: "Remembers who they were and despises the secret society (and its Ashlead). Capable of bargains and ambushes; requires a containment harness (4–8 objects) to hold."
       },
       {
-        id: "f4", stage: "Failed Incarnation → Manifestation", lvlRange: "Lv 19 to 23", segs: 4,
+        id: "f4", stage: "Failed Incarnation → Manifestation (Stage 4)", lvlRange: "Lv 17 to 20", segs: 4,
         awareness: "Full self-awareness (Corrupted mythic boss)",
         body: "Nearly intact mind trapped inside a monstrous unstable Manifestation (shattered blade-halo, black-fire wings, devouring scepter).",
-        stats: "+70 HP • +2 attack / +8 damage • Cataclysmic Aura 30 ft • Unstable Manifestation (heightened output, takes 2d6 self-damage/round).",
-        tactics: "Campaign-climax antagonist: lucid, articulate, tragic, convinced their broken ascension is the true destiny of all Thymeans."
+        stats: "+70 HP • +2 attack / +8 damage • Weakness Ashlead 20 • Cataclysmic Aura 30 ft • Unstable Manifestation (takes 2d6 self-damage/round).",
+        tactics: "Campaign-climax antagonist: lucid, articulate, tragic. Only 8 to 16 Ashlead seals can contain their cataclysmic aura."
       }
     ]
   };
@@ -899,85 +879,85 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
   const NPCS_BY_LANG = {
     fr: [
       {
-        name: "Domestique Thyméen de Mélancolie (Étincelle / Naissant)", lvl: "PNJ Niveau 2", cls: "emo",
-        stats: "CA 15 • 24 PV • Résistance Mental 2 • Compétences : Société +7, Discrétion +7",
-        ability: "<strong>Étincelle silencieuse (Solitaire) :</strong> contaminé indirectement par l'eau du domaine dans <em>Le Noble Disparu</em> ; ignore l'existence de la société secrète. Ses fissures ne luisent qu'en pleurant."
+        name: "Domestique Thyméen de Mélancolie (Stade 1 — Noyau)", lvl: "PNJ Niveau 2", cls: "emo",
+        stats: "CA 15 • 24 PV • Rés. Mental 2 • Faiblesse Plomb de Cendre 2, Feu 1, Sonique 2 (dépistage) • Société +7, Discrétion +7",
+        ability: "<strong>Noyau silencieux (Solitaire) :</strong> contaminé indirectement par l'eau du domaine dans <em>Le Noble Disparu</em> ; ignore l'existence de la société secrète. Ses fissures ne luisent qu'en pleurant — ou face à un <em>Diapason de Faille</em>."
       },
       {
         name: "Zélote Déchu de la Colère (Échec Noyau)", lvl: "Créature 4 • Déchu", cls: "fallen",
-        stats: "CA 19 (21 sans déchéance) • 68 PV • Rés. Feu 4 • Faiblesse Compassion 5 • Griffe de braise +13 (2d6+6 + 1d4 Feu)",
-        ability: "<strong>Fissures Béantes (Conscience quasi nulle) :</strong> aura 10 pieds (Volonté DD 18 ou Effrayé 1). Sous 50 % PV, frappe deux fois avec +2 dégâts mais subit −1 CA."
+        stats: "CA 19 (21 sans déchéance) • 68 PV • Rés. Feu 4 • Faiblesse Plomb de Cendre 5, Froid 1, Compassion 5 • Griffe +13 (2d6+6 + 1d4 Feu)",
+        ability: "<strong>Fissures Béantes (Conscience quasi nulle) :</strong> aura 10 pieds (Volonté DD 18 ou Effrayé 1). Sous 50 % PV, frappe deux fois avec +2 dégâts mais −1 CA. <strong>Confinement :</strong> 1 à 2 objets en Plomb de Cendre coupent son aura et le calment de force."
       },
       {
-        name: "Traqueur du Voile — Chasseur de Déchus (Infusion)", lvl: "PNJ Niveau 10 • Société Secrète", cls: "virtue",
-        stats: "CA 29 • 165 PV • Vitesse 35 pieds (Jambes infusées) • Lame solaire +22 (2d8+10 + 1d4 Esprit) • Discrétion +21",
-        ability: "<strong>Protocole de Confinement (Tempérance) :</strong> maîtrise parfaite de ses fissures ; porte des menottes d'étouffement et une aura d'apaisement pour capturer ou éliminer les Déchus avant que les mortels ne les voient."
+        name: "Traqueur du Voile — Chasseur de Déchus (Stade 2 — Infusion)", lvl: "PNJ Niveau 10 • Société Secrète", cls: "virtue",
+        stats: "CA 29 • 165 PV • Vit. 35 pi • Faiblesse Plomb de Cendre 5, Vide 2 • Lame en Plomb de Cendre +22 (2d8+10 + Étouffé 1) • Discrétion +21",
+        ability: "<strong>Protocole de Confinement (Tempérance) :</strong> maîtrise parfaite de ses fissures ; porte une <strong>Lame en Plomb de Cendre</strong>, <strong>4 entraves en Plomb de Cendre</strong> (jusqu'à Étouffé 3) et un <strong>Diapason de Faille</strong> pour dépister les bas stades."
       },
       {
         name: "Archonte Brisé de l'Orgueil (Échec Incarnation)", lvl: "Boss Créature 16 • Déchu Lucide", cls: "fallen",
-        stats: "CA 37 • 315 PV • Rés. Feu/Esprit 12 • Faiblesse Humilité 10 • Couronne fracturée +32 (3d10+16 + 2d6 Esprit)",
-        ability: "<strong>Souverain Déchu (Lucide) :</strong> ancien haut dignitaire de la société secrète ayant raté son Incarnation. Fissures brûlantes permanentes, Aura de faille 20 pieds (DD 35 Volonté) ; négocie avec éloquence avant d'écraser quiconque le regarde en pitié."
+        stats: "CA 37 • 315 PV • Rés. Feu/Esprit 12 • Faiblesse Plomb de Cendre 14, Froid 4, Humilité 10 • Couronne fracturée +32 (3d10+16 + 2d6 Esprit)",
+        ability: "<strong>Souverain Déchu (Lucide) :</strong> ancien haut dignitaire ayant raté son Incarnation. Fissures brûlantes permanentes, Aura de faille 20 pieds (DD 35 Volonté) ; hait viscéralement le Plomb de Cendre et brise en priorité quiconque en porte."
       }
     ],
     en: [
       {
-        name: "Thymean Servant of Melancholy (Spark / Nascent)", lvl: "NPC Level 2", cls: "emo",
-        stats: "AC 15 • 24 HP • Resistance Mental 2 • Skills: Society +7, Stealth +7",
-        ability: "<strong>Silent Spark (Solitary):</strong> Indirectly tainted by the manor's water in <em>The Missing Noble</em>; unaware of the secret society. Their fissures only shimmer when weeping."
+        name: "Thymean Servant of Melancholy (Stage 1 — Core)", lvl: "NPC Level 2", cls: "emo",
+        stats: "AC 15 • 24 HP • Res. Mental 2 • Weakness Ashlead 2, Fire 1, Sonic 2 (screening) • Society +7, Stealth +7",
+        ability: "<strong>Silent Core (Solitary):</strong> Indirectly tainted by the manor's water in <em>The Missing Noble</em>; unaware of the secret society. Their fissures only shimmer when weeping—or near a <em>Fracture Tuning Fork</em>."
       },
       {
         name: "Fallen Zealot of Wrath (Failed Core)", lvl: "Creature 4 • Fallen", cls: "fallen",
-        stats: "AC 19 (21 unfallen) • 68 HP • Res. Fire 4 • Weakness Compassion 5 • Ember Claw +13 (2d6+6 + 1d4 Fire)",
-        ability: "<strong>Gaping Fissures (Near-zero awareness):</strong> 10-ft aura (DC 18 Will or Frightened 1). Below 50% HP, lashes out with +2 damage at −1 AC."
+        stats: "AC 19 (21 unfallen) • 68 HP • Res. Fire 4 • Weakness Ashlead 5, Cold 1, Compassion 5 • Claw +13 (2d6+6 + 1d4 Fire)",
+        ability: "<strong>Gaping Fissures (Near-zero awareness):</strong> 10-ft aura (DC 18 Will or Frightened 1). Below 50% HP, lashes out with +2 damage at −1 AC. <strong>Containment:</strong> 1–2 Ashlead items suppress their aura and force pacification."
       },
       {
-        name: "Veil Stalker — Fallen Hunter (Infusion)", lvl: "NPC Level 10 • Secret Society", cls: "virtue",
-        stats: "AC 29 • 165 HP • Speed 35 ft (Infused Legs) • Solar Blade +22 (2d8+10 + 1d4 Spirit) • Stealth +21",
-        ability: "<strong>Containment Protocol (Temperance):</strong> Seamless fissure control; carries dampening shackles and a calming aura to capture or eliminate Fallen before mortals witness them."
+        name: "Veil Stalker — Fallen Hunter (Stage 2 — Infusion)", lvl: "NPC Level 10 • Secret Society", cls: "virtue",
+        stats: "AC 29 • 165 HP • Speed 35 ft • Weakness Ashlead 5, Void 2 • Ashlead Blade +22 (2d8+10 + Dampened 1) • Stealth +21",
+        ability: "<strong>Containment Protocol (Temperance):</strong> Seamless fissure control; wields an <strong>Ashlead Blade</strong>, <strong>4 Ashlead shackles</strong> (up to Dampened 3), and a <strong>Fracture Tuning Fork</strong> to screen low-stage Thymeans."
       },
       {
         name: "Shattered Archon of Pride (Failed Incarnation)", lvl: "Boss Creature 16 • Lucid Fallen", cls: "fallen",
-        stats: "AC 37 • 315 HP • Res. Fire/Spirit 12 • Weakness Humility 10 • Fractured Crown +32 (3d10+16 + 2d6 Spirit)",
-        ability: "<strong>Fallen Sovereign (Lucid):</strong> Former high dignitary of the secret society whose Incarnation shattered. Permanent blazing fissures, 20-ft Fracture Aura (DC 35 Will); speaks with icy eloquence before crushing anyone who pities them."
+        stats: "AC 37 • 315 HP • Res. Fire/Spirit 12 • Weakness Ashlead 14, Cold 4, Humility 10 • Fractured Crown +32 (3d10+16 + 2d6 Spirit)",
+        ability: "<strong>Fallen Sovereign (Lucid):</strong> Former high dignitary whose Incarnation shattered. Permanent blazing fissures, 20-ft Fracture Aura (DC 35 Will); loathes Ashlead above all and focuses anyone carrying it."
       }
     ]
   };
 
   // =========================================================================
-  // 14 DONS D'ASCENDANCE ALIGNÉS SUR LES 5 STADES (Niv. 1, 5, 9, 13, 17, 20)
+  // 14 DONS D'ASCENDANCE ALIGNÉS SUR LES PALIERS PF2E (Niv. 1, 5, 9, 13, 17)
   // =========================================================================
   const FEATS_BY_LANG = {
     fr: [
-      { lvl: 1, stage: "Noyau Naissant", name: "Fierté des Fissures", act: "[1]", desc: "Tu révèles volontairement tes fissures dans un éclat maîtrisé : bonus de circonstance de +1 à ton prochain test d'Intimidation ou de Diplomatie face à un autre Thyméen (ou pour signaler ton rang), et tu reconnais instinctivement tout Thyméen à 30 pieds." },
-      { lvl: 1, stage: "Noyau Naissant", name: "Étincelle de la Chute", act: "Passif", desc: "Tu gagnes un tour de magie divin inné lié à ta Facette au choix parmi : Ignition, Hébétement (Daze), Bouclier (Shield), Assistance (Guidance) ou Illuminer." },
-      { lvl: 1, stage: "Noyau Naissant", name: "Cœur Fissuré", act: "Passif", desc: "Ton noyau naissant fortifie ton esprit : +1 circonstance aux sauvegardes contre les effets ayant le trait Émotion (Emotion) et +1 contre les Pertes de contrôle." },
-      { lvl: 5, stage: "Stade 2 — Noyau", name: "Noyau Stabilisé", act: "Passif", desc: "Tu réduis de 2 le DD de tes tests de Volonté contre les Pertes de contrôle. De plus, lorsque tu réussis un jet pour résister à une perte de contrôle, tu peux choisir d'obtenir quand même le pic de puissance pendant 1 round sans subir la contrepartie de −1 CA !" },
-      { lvl: 5, stage: "Stade 2 — Noyau", name: "Résonance Contagieuse", act: "[1]", desc: "1/jour (Émanation 15 pieds, 1 round) : révèle brièvement tes fissures pour projeter ta Facette. Choisis : alliés gagnent +1 statut sur leur prochain jet lié à ta Facette, OU ennemis font un jet de Volonté (DD classe) contre −1 statut pendant 1 round." },
-      { lvl: 5, stage: "Stade 2 — Noyau", name: "Sang d'Or Tenace", act: "Passif", desc: "Ta résistance d'Écho Solaire passe à moitié du niveau + 2 (min. 4), et ton test plat pour éteindre des dégâts de feu persistants est DD 10 au lieu de DD 15." },
-      { lvl: 9, stage: "Stade 3 — Infusion", name: "Surcharge d'Infusion", act: "[1]", desc: "1/heure (1 minute) : concentre ton noyau dans ta Partie du corps infusée. Double le bonus numérique de ton Infusion (ex : +2d4 dégâts pour Bras, +10 pieds Vitesse pour Jambes, +2 Perception pour Yeux). Requiert un test de Volonté (DD 14) à la fin pour éviter une brève ouverture des fissures." },
-      { lvl: 9, stage: "Stade 3 — Infusion", name: "Double Éclat", act: "Passif", desc: "Ton noyau résonne avec une seconde nuance : choisis une 2e Facette (dans le même Pôle ou un autre) et gagne son pouvoir passif." },
-      { lvl: 9, stage: "Stade 3 — Infusion", name: "Chasseur de Déchus", act: "Passif", desc: "Entraînement de la société secrète : +2 circonstance pour Se souvenir sur les Déchus et Fiélons, +1 circonstance aux attaques contre un Déchu, et +2 aux jets pour Échapper à une empoignade." },
-      { lvl: 13, stage: "Stade 3 — Infusion", name: "Double Infusion", act: "Passif", desc: "Ton noyau est assez vaste pour alimenter une seconde zone : choisis une 2e Partie du corps infusée parmi les 5 options de Stade 3 !" },
-      { lvl: 13, stage: "Stade 3 — Infusion", name: "Couronne d'Or Brisée", act: "Passif", desc: "Tu peux utiliser le pouvoir actif 1/jour de ta Facette une fois par heure (1/heure) au lieu d'une fois par jour." },
-      { lvl: 17, stage: "Stade 4 — Incarnation", name: "Incarnation Souveraine", act: "[2]", desc: "1/jour (1 minute) : tout ton corps rayonne d'une grâce maîtrisée. Tu gagnes Vol 30 pieds, Résistance 10 au Feu/Esprit, et tu deviens totalement immunisé aux Pertes de contrôle pendant la durée." },
-      { lvl: 17, stage: "Stade 4 — Incarnation", name: "Apaisement du Maître", act: "[2]", desc: "1/heure : touche un Thyméen en perte de contrôle (ou un Déchu d'Infusion ou supérieur) pour l'ancrer. Annule immédiatement une perte de contrôle, ou impose un jet de Volonté (DD classe) à un Déchu pour le rendre Étourdi 1 et réduire son aura d'un cran pendant 1 minute." },
-      { lvl: 20, stage: "Stade 5 — Manifestation", name: "Éveil de la Manifestation", act: "[2]", desc: "Parachève ton ascension au Stade 5 : tu forges définitivement ton Organe ou Objet de Manifestation (Halo, Ailes, Sceptre, Livre ou Manteau), gagnes le bonus mythique +4 de ta Facette, et peux le déployer ou le masquer en action libre [F]." }
+      { lvl: 1, stage: "Stade 1 — Noyau", name: "Fierté des Fissures", act: "[1]", desc: "Tu révèles volontairement tes fissures dans un éclat maîtrisé : bonus de circonstance de +1 à ton prochain test d'Intimidation ou de Diplomatie face à un autre Thyméen (ou pour signaler ton rang), et tu reconnais instinctivement tout Thyméen à 30 pieds." },
+      { lvl: 1, stage: "Stade 1 — Noyau", name: "Étincelle de la Chute", act: "Passif", desc: "Tu gagnes un tour de magie divin inné lié à ta Facette au choix parmi : Ignition, Hébétement (Daze), Bouclier (Shield), Assistance (Guidance) ou Illuminer." },
+      { lvl: 1, stage: "Stade 1 — Noyau", name: "Cœur Fissuré", act: "Passif", desc: "Ton noyau fortifie ton esprit : +1 circonstance aux sauvegardes contre les effets ayant le trait Émotion (Emotion) et +1 contre les Pertes de contrôle." },
+      { lvl: 5, stage: "Stade 1 → 2 — Noyau", name: "Noyau Stabilisé", act: "Passif", desc: "Tu réduis de 2 le DD de tes tests de Volonté contre les Pertes de contrôle. De plus, lorsque tu réussis un jet pour résister à une perte de contrôle, tu peux choisir d'obtenir quand même le pic de puissance pendant 1 round sans subir la contrepartie de −1 CA !" },
+      { lvl: 5, stage: "Stade 1 → 2 — Noyau", name: "Résonance Contagieuse", act: "[1]", desc: "1/jour (Émanation 15 pieds, 1 round) : révèle brièvement tes fissures pour projeter ta Facette. Choisis : alliés gagnent +1 statut sur leur prochain jet lié à ta Facette, OU ennemis font un jet de Volonté (DD classe) contre −1 statut pendant 1 round." },
+      { lvl: 5, stage: "Stade 1 → 2 — Noyau", name: "Sang d'Or Tenace", act: "Passif", desc: "Ta résistance d'Écho Solaire passe à moitié du niveau + 2 (min. 4), et ton test plat pour éteindre des dégâts de feu persistants est DD 10 au lieu de DD 15." },
+      { lvl: 9, stage: "Stade 2 — Infusion", name: "Surcharge d'Infusion", act: "[1]", desc: "1/heure (1 minute) : concentre ton noyau dans ta Partie du corps infusée. Double le bonus numérique de ton Infusion (ex : +2d4 dégâts pour Bras, +10 pieds Vitesse pour Jambes, +2 Perception pour Yeux). Requiert un test de Volonté (DD 16) à la fin pour éviter une brève ouverture des fissures." },
+      { lvl: 9, stage: "Stade 2 — Infusion", name: "Double Éclat", act: "Passif", desc: "Ton noyau résonne avec une seconde nuance : choisis une 2e Facette (dans le même Pôle ou un autre) et gagne son pouvoir passif." },
+      { lvl: 9, stage: "Stade 2 — Infusion", name: "Chasseur de Déchus", act: "Passif", desc: "Entraînement de la société secrète : +2 circonstance pour Se souvenir sur les Déchus et Fiélons, +1 circonstance aux attaques contre un Déchu, et +2 aux jets pour Échapper à une empoignade (ou des entraves en Plomb de Cendre)." },
+      { lvl: 13, stage: "Stade 3 — Incarnation", name: "Double Infusion", act: "Passif", desc: "Ton noyau est assez vaste pour alimenter une seconde zone : choisis une 2e Partie du corps infusée parmi les 5 options de Stade 2 !" },
+      { lvl: 13, stage: "Stade 3 — Incarnation", name: "Couronne d'Or Brisée", act: "Passif", desc: "Tu peux utiliser le pouvoir actif 1/jour de ta Facette une fois par heure (1/heure) au lieu d'une fois par jour." },
+      { lvl: 13, stage: "Stade 3 — Incarnation", name: "Apaisement du Maître", act: "[2]", desc: "1/heure : touche un Thyméen en perte de contrôle (ou un Déchu) pour l'ancrer. Annule immédiatement une perte de contrôle, ou impose un jet de Volonté (DD classe) à un Déchu pour le rendre Étourdi 1 et réduire son aura d'un cran pendant 1 minute." },
+      { lvl: 17, stage: "Stade 4 — Manifestation", name: "Incarnation Souveraine", act: "[2]", desc: "1/jour (1 minute) : tout ton corps rayonne d'une grâce maîtrisée. Tu gagnes Vol 30 pieds, Résistance 10 au Feu/Esprit, et tu deviens totalement immunisé aux Pertes de contrôle pendant la durée." },
+      { lvl: 17, stage: "Stade 4 — Manifestation", name: "Éveil de la Manifestation", act: "[2]", desc: "Parachève ton ascension au Stade 4 (Niv. 17–20) : tu forges définitivement ton Organe ou Objet de Manifestation (Halo, Ailes, Sceptre, Livre ou Manteau) et peux le déployer ou le masquer en action libre [F]." }
     ],
     en: [
-      { lvl: 1, stage: "Nascent Core", name: "Pride of the Fissures", act: "[1]", desc: "Deliberately flash your fissures in a controlled gleam: +1 circumstance bonus to your next Intimidation or Diplomacy check against another Thymean (or to display rank), and you instinctively recognize any Thymean within 30 feet." },
-      { lvl: 1, stage: "Nascent Core", name: "Spark of the Fall", act: "Passive", desc: "Gain an innate divine cantrip tied to your Facet chosen from: Ignition, Daze, Shield, Guidance, or Light." },
-      { lvl: 1, stage: "Nascent Core", name: "Cracked Heart", act: "Passive", desc: "Your nascent core steadies your mind: +1 circumstance bonus to saves against Emotion effects and +1 against Loss of Control." },
-      { lvl: 5, stage: "Stage 2 — Core", name: "Stabilized Core", act: "Passive", desc: "Reduce the DC of your Loss of Control Will saves by 2. Whenever you succeed on a save to resist Loss of Control, you may still claim the power surge for 1 round without taking the −1 AC drawback!" },
-      { lvl: 5, stage: "Stage 2 — Core", name: "Contagious Resonance", act: "[1]", desc: "1/day (15-ft Emanation, 1 round): Briefly reveal your fissures to project your Facet. Choose one: allies gain +1 status to their next Facet-linked check, OR enemies attempt a Will save (class DC) or take −1 status for 1 round." },
-      { lvl: 5, stage: "Stage 2 — Core", name: "Tenacious Golden Blood", act: "Passive", desc: "Your Solar Echo resistance increases to half your level + 2 (min 4), and your flat check to end persistent fire damage is DC 10 instead of DC 15." },
-      { lvl: 9, stage: "Stage 3 — Infusion", name: "Infusion Overdrive", act: "[1]", desc: "1/hour (1 minute): Surge Core energy into your Infused Body Part. Double your Infusion's numeric bonus (e.g., +2d4 Arms damage, +10 ft Legs Speed, +2 Eyes Perception). Attempt a DC 14 Will save when it ends or your fissures flare briefly." },
-      { lvl: 9, stage: "Stage 3 — Infusion", name: "Dual Shard", act: "Passive", desc: "Your Core resonates with a second hue: choose a 2nd Facet (from the same Pole or another) and gain its passive power." },
-      { lvl: 9, stage: "Stage 3 — Infusion", name: "Fallen Hunter", act: "Passive", desc: "Secret-society training: +2 circumstance to Recall Knowledge on Fallen and Fiends, +1 circumstance to attacks against a Fallen, and +2 to Escape checks." },
-      { lvl: 13, stage: "Stage 3 — Infusion", name: "Dual Infusion", act: "Passive", desc: "Your Core grows broad enough to empower a second region: choose a 2nd Infused Body Part from the 5 Stage 3 options!" },
-      { lvl: 13, stage: "Stage 3 — Infusion", name: "Shattered Crown of Gold", act: "Passive", desc: "You can use your Facet's 1/day active power once per hour (1/hour) instead of once per day." },
-      { lvl: 17, stage: "Stage 4 — Incarnation", name: "Sovereign Incarnation", act: "[2]", desc: "1/day (1 minute): Your entire frame radiates disciplined grace. Gain Fly 30 feet, Resistance 10 to Fire/Spirit, and complete immunity to Loss of Control for the duration." },
-      { lvl: 17, stage: "Stage 4 — Incarnation", name: "Master's Quelling", act: "[2]", desc: "1/hour: Touch a Thymean losing control (or a Stage 3+ Fallen) to anchor them. Instantly ends a Loss of Control, or forces a Fallen to attempt a Will save (class DC) or become Stunned 1 with dampened aura for 1 minute." },
-      { lvl: 20, stage: "Stage 5 — Manifestation", name: "Awakening of Manifestation", act: "[2]", desc: "Complete your Stage 5 ascension: permanently forge your Manifestation Organ or Object (Halo, Wings, Scepter, Grimoire, or Mantle), gain your Facet's +4 mythic bonus, and unfurl or conceal it as a free action [F]." }
+      { lvl: 1, stage: "Stage 1 — Core", name: "Pride of the Fissures", act: "[1]", desc: "Deliberately flash your fissures in a controlled gleam: +1 circumstance bonus to your next Intimidation or Diplomacy check against another Thymean (or to display rank), and you instinctively recognize any Thymean within 30 feet." },
+      { lvl: 1, stage: "Stage 1 — Core", name: "Spark of the Fall", act: "Passive", desc: "Gain an innate divine cantrip tied to your Facet chosen from: Ignition, Daze, Shield, Guidance, or Light." },
+      { lvl: 1, stage: "Stage 1 — Core", name: "Cracked Heart", act: "Passive", desc: "Your Core steadies your mind: +1 circumstance bonus to saves against Emotion effects and +1 against Loss of Control." },
+      { lvl: 5, stage: "Stage 1 → 2 — Core", name: "Stabilized Core", act: "Passive", desc: "Reduce the DC of your Loss of Control Will saves by 2. Whenever you succeed on a save to resist Loss of Control, you may still claim the power surge for 1 round without taking the −1 AC drawback!" },
+      { lvl: 5, stage: "Stage 1 → 2 — Core", name: "Contagious Resonance", act: "[1]", desc: "1/day (15-ft Emanation, 1 round): Briefly reveal your fissures to project your Facet. Choose one: allies gain +1 status to their next Facet-linked check, OR enemies attempt a Will save (class DC) or take −1 status for 1 round." },
+      { lvl: 5, stage: "Stage 1 → 2 — Core", name: "Tenacious Golden Blood", act: "Passive", desc: "Your Solar Echo resistance increases to half your level + 2 (min 4), and your flat check to end persistent fire damage is DC 10 instead of DC 15." },
+      { lvl: 9, stage: "Stage 2 — Infusion", name: "Infusion Overdrive", act: "[1]", desc: "1/hour (1 minute): Surge Core energy into your Infused Body Part. Double your Infusion's numeric bonus (e.g., +2d4 Arms damage, +10 ft Legs Speed, +2 Eyes Perception). Attempt a DC 16 Will save when it ends or your fissures flare briefly." },
+      { lvl: 9, stage: "Stage 2 — Infusion", name: "Dual Shard", act: "Passive", desc: "Your Core resonates with a second hue: choose a 2nd Facet (from the same Pole or another) and gain its passive power." },
+      { lvl: 9, stage: "Stage 2 — Infusion", name: "Fallen Hunter", act: "Passive", desc: "Secret-society training: +2 circumstance to Recall Knowledge on Fallen and Fiends, +1 circumstance to attacks against a Fallen, and +2 to Escape checks (including Ashlead shackles)." },
+      { lvl: 13, stage: "Stage 3 — Incarnation", name: "Dual Infusion", act: "Passive", desc: "Your Core grows broad enough to empower a second region: choose a 2nd Infused Body Part from the 5 Stage 2 options!" },
+      { lvl: 13, stage: "Stage 3 — Incarnation", name: "Shattered Crown of Gold", act: "Passive", desc: "You can use your Facet's 1/day active power once per hour (1/hour) instead of once per day." },
+      { lvl: 13, stage: "Stage 3 — Incarnation", name: "Master's Quelling", act: "[2]", desc: "1/hour: Touch a Thymean losing control (or a Fallen) to anchor them. Instantly ends a Loss of Control, or forces a Fallen to attempt a Will save (class DC) or become Stunned 1 with dampened aura for 1 minute." },
+      { lvl: 17, stage: "Stage 4 — Manifestation", name: "Sovereign Incarnation", act: "[2]", desc: "1/day (1 minute): Your entire frame radiates disciplined grace. Gain Fly 30 feet, Resistance 10 to Fire/Spirit, and complete immunity to Loss of Control for the duration." },
+      { lvl: 17, stage: "Stage 4 — Manifestation", name: "Awakening of Manifestation", act: "[2]", desc: "Complete your Stage 4 ascension (Lv 17–20): permanently forge your Manifestation Organ or Object (Halo, Wings, Scepter, Grimoire, or Mantle) and unfurl or conceal it as a free action [F]." }
     ]
   };
 
@@ -989,7 +969,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
   // Generator state
   let genMode = "pc";       // pc | npc | fallen
   let genAncId = "human";
-  let genStageId = "naissant";
+  let genStageId = "noyau";
   let genLvl = 3;
   let genFacetId = "colere";
   let genInfusionId = "bras";
@@ -998,16 +978,35 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
   function getGenStages(lang) {
-    const s = STAGES_BY_LANG[lang];
-    return [s[0], NASCENT_STAGE[lang], s[1], s[2], s[3], s[4]];
+    return STAGES_BY_LANG[lang];
   }
 
   function getFallenTierForStage(stageId, lang) {
     const tiers = FALLEN_TIERS_BY_LANG[lang];
-    if (stageId === "etincelle" || stageId === "naissant" || stageId === "noyau") return tiers[0];
+    if (stageId === "etincelle" || stageId === "noyau") return tiers[0];
     if (stageId === "infusion") return tiers[1];
     if (stageId === "incarnation") return tiers[2];
     return tiers[3];
+  }
+
+  function getWeaknessProfile(stageId, pole, facetId, isFallen, en) {
+    const ashByStage = { etincelle: 1, noyau: 2, infusion: 5, incarnation: 9, manifestation: 14 };
+    const fallenAshByStage = { etincelle: 5, noyau: 5, infusion: 9, incarnation: 14, manifestation: 20 };
+    const poleValByStage = { etincelle: 0, noyau: 1, infusion: 2, incarnation: 4, manifestation: 6 };
+    const sonicByStage = { etincelle: 1, noyau: 2, infusion: 0, incarnation: 0, manifestation: 0 };
+    const sealObjByStage = { etincelle: 1, noyau: 1, infusion: 2, incarnation: 4, manifestation: 8 };
+
+    const ash = isFallen ? (fallenAshByStage[stageId] || 5) : (ashByStage[stageId] || 2);
+    const poleVal = poleValByStage[stageId] ?? 1;
+    const sonic = sonicByStage[stageId] || 0;
+    const sealObjects = (isFallen && stageId === "manifestation") ? 16 : (sealObjByStage[stageId] || 1);
+
+    let poleType = en ? "Cold" : "Froid";
+    if (pole === "virtue") poleType = en ? "Void" : "Vide";
+    else if (pole === "emo") {
+      poleType = facetId === "melancolie" ? (en ? "Fire" : "Feu") : (en ? "Mental" : "Mental");
+    }
+    return { ash, poleVal, poleType, sonic, sealObjects };
   }
 
   function render() {
@@ -1034,13 +1033,14 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
     const manObj = MANIFS.find(x => x.id === genManifId) || MANIFS[0];
     const fallenTier = getFallenTierForStage(stObj.id, lang);
 
-    const lvlNum = Math.max(-1, Math.min(25, Number.isNaN(Number(genLvl)) ? stObj.defaultLvl : Number(genLvl)));
-    const isInfused = stObj.num >= 3;
-    const isManif = stObj.num >= 5;
+    const lvlNum = Math.max(-1, Math.min(20, Number.isNaN(Number(genLvl)) ? stObj.defaultLvl : Number(genLvl)));
+    const isInfused = stObj.num >= 2;
+    const isManif = stObj.num >= 4;
     const isFallen = genMode === "fallen";
-    const baseRes = Math.max(1, Math.floor(Math.max(1, lvlNum) / 2) + (stObj.num >= 3 ? (genInfusionId === "coeur" ? 3 : 2) : 0));
-    const resVal = isManif && genManifId === "manteau" ? 15 : baseRes;
+    const baseRes = Math.max(1, Math.floor(Math.max(1, lvlNum) / 2) + (stObj.num >= 2 ? (genInfusionId === "coeur" ? 3 : 2) : 0));
+    const resVal = isManif && genManifId === "manteau" ? 12 : baseRes;
     const dcEst = 14 + lvlNum + (lvlNum >= 5 ? 1 : 0) + (lvlNum >= 13 ? 1 : 0);
+    const wk = getWeaknessProfile(stObj.id, fObj.pole, fObj.id, isFallen, en);
 
     const isDark = getTheme() === "dark";
     const themeLabel = en
@@ -1108,6 +1108,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
         <nav class="jump-bar no-print" aria-label="${en ? "Quick sections" : "Accès rapide"}">
           <a class="btn btn-xs" href="#sec-stages">${en ? "⚡ 5 Stages" : "⚡ 5 Stades"}</a>
           <a class="btn btn-xs" href="#sec-control">${en ? "🔥 Fissures & Control" : "🔥 Fissures & Contrôle"}</a>
+          <a class="btn btn-xs" href="#sec-weaknesses">${en ? "⛓ Weaknesses & Ashlead" : "⛓ Faiblesses & Plomb de Cendre"}</a>
           <a class="btn btn-xs" href="#sec-infusion">${en ? "✦ Infusion & Manifestation" : "✦ Infusion & Manifestation"}</a>
           <a class="btn btn-xs" href="#sec-culture">${en ? "🏛 Culture & Heritage" : "🏛 Culture & Héritage"}</a>
           <a class="btn btn-xs" href="#sec-facets">${en ? "💎 21 Facets" : "💎 21 Facettes"}</a>
@@ -1116,19 +1117,19 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
           <a class="btn btn-xs btn-gold" href="#sec-generator">${en ? "🎲 Generator" : "🎲 Générateur"}</a>
         </nav>
 
-        <!-- SECTION 1 : LES 5 STADES D'ASCENSION -->
+        <!-- SECTION 1 : STADE 0 + 4 VRAIS STADES (NIV. 1–20) -->
         <section class="card" id="sec-stages">
           <h2 class="sec-title">
-            <span>${en ? "⚡ The 5 Stages of Ascension (PF2e Remaster Balanced)" : "⚡ Les 5 Stades d'Ascension (Équilibrés PF2e Remaster)"}</span>
-            <span class="stat-sub">${en ? "From a dormant strand (-1/0) to forging an organ or artifact (20–25)" : "D'un brin dormant (-1/0) à la création d'un organe ou objet (20–25)"}</span>
+            <span>${en ? "⚡ Stage 0 (Spark) + 4 True Stages (PF2e Remaster Lv 1–20)" : "⚡ Stade 0 (Étincelle) + 4 Vrais Stades (PF2e Remaster Niv. 1–20)"}</span>
+            <span class="stat-sub">${en ? "Pre-awakening NPC (-1/0) → Full 1–20 PC Progression" : "Pré-éveil PNJ (-1/0) → Progression PJ complète Niv. 1–20"}</span>
           </h2>
           <div class="grid-5">
             ${STAGES.map(st => `
-              <article class="stage-card" style="${st.num >= 4 ? "border-color:var(--solar-bd)" : ""}">
+              <article class="stage-card" style="${st.num >= 3 ? "border-color:var(--solar-bd)" : ""}">
                 <div class="entry-head">
                   <span class="entry-title" style="font-size:13.5px">${esc(st.name)}</span>
                 </div>
-                <div class="crack-bar" aria-label="${en ? "Stage" : "Stade"} ${st.num}/5">
+                <div class="crack-bar" aria-label="${en ? "Stage" : "Stade"} ${st.num}/4">
                   ${[1,2,3,4,5].map(i => `<span class="crack-seg ${i <= st.segs ? "on" : ""}"></span>`).join("")}
                 </div>
                 <div style="display:flex;gap:4px;flex-wrap:wrap">
@@ -1144,9 +1145,9 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
           </div>
           <div class="secret-box">
             ${en
-              ? `<strong>🌱 Playable PC Bridge — Nascent Core (Levels 1–4):</strong> Ordinary creatures with a <em>Spark</em> (Lv -1 to 0) are not true Thymeans yet. To allow a player character to start at <strong>Level 1</strong>, they begin in the <strong>Nascent Core</strong> transition: the strand is condensing, granting the base Versatile Heritage (Low-Light Vision, Solar Echo, 1 Facet with situational +1 bonus, Level 1 feats), before completing their true <strong>Stage 2 Core</strong> ascension at Level 5!<br>
-                 <strong>🔥 How Ascension Works:</strong> Advancing from one Stage to the next requires an <strong>inner ordeal, intense meditation, or decisive emotional breakthrough</strong> at the threshold level. Mastering it stabilizes the new Stage; failing critically shatters the Core and turns the creature into a <strong>Fallen</strong>.`
-              : `<strong>🌱 Transition PJ Jouable — Noyau Naissant (Niveaux 1–4) :</strong> une créature au stade <em>Étincelle</em> (Niv. -1 à 0) n'est pas encore un vrai Thyméen. Pour jouer un PJ dès le <strong>Niveau 1</strong>, il débute en phase de <strong>Noyau Naissant</strong> : le brin commence à se condenser et octroie l'héritage polyvalent de base (Vision nocturne, Écho Solaire, 1 Facette avec bonus +1 ponctuel, dons Niv. 1), avant d'achever sa véritable ascension au <strong>Stade 2 — Noyau</strong> au niveau 5 !<br>
+              ? `<strong>🌱 Clean PF2e 1–20 Scaling (No Gaps, Balanced ±10 Math):</strong> <strong>Stage 0 — Spark</strong> (Lv -1 to 0) represents ordinary mortals carrying a dormant strand who aren't true Thymeans yet. Any <strong>Player Character starts directly at Stage 1 — Core (Lv 1–5)</strong>, ascends to <strong>Infusion (Lv 6–10)</strong>, <strong>Incarnation (Lv 11–16)</strong>, and unlocks their full <strong>Manifestation (Lv 17–20)</strong> within standard PF2e play! Status bonuses cap cleanly at <strong>+1 (Stages 1–2) → +2 (Stages 3–4)</strong> so they never break PF2e's ±10 math.<br>
+                 <strong>🔥 How Ascension Works:</strong> Advancing to the next Stage requires an <strong>inner ordeal, intense meditation, or decisive emotional breakthrough</strong> at the threshold level. Succeeding stabilizes the new Stage; a critical failure shatters the Core and turns the creature into a <strong>Fallen</strong>.`
+              : `<strong>🌱 Progression PF2e 1–20 propre (zéro trou, maths ±10 respectées) :</strong> le <strong>Stade 0 — Étincelle</strong> (Niv. -1 à 0) représente les mortels ordinaires porteurs d'un brin dormant, pas encore de vrais Thyméens. Un <strong>PJ commence directement au Stade 1 — Noyau (Niv. 1–5)</strong>, puis accède à l'<strong>Infusion (Niv. 6–10)</strong>, à l'<strong>Incarnation (Niv. 11–16)</strong> et profite pleinement de sa <strong>Manifestation (Niv. 17–20)</strong> dans les 20 niveaux officiels ! Les bonus de statut sont plafonnés à <strong>+1 (Stades 1–2) → +2 (Stades 3–4)</strong> pour respecter la règle du ±10.<br>
                  <strong>🔥 Déroulement d'une Ascension :</strong> passer au stade supérieur demande une <strong>épreuve intérieure, une méditation intense ou un choc émotionnel décisif</strong>. La réussir stabilise le nouveau stade ; un échec critique brise le noyau et transforme la créature en <strong>Déchu</strong>.`}
           </div>
         </section>
@@ -1196,24 +1197,135 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>${en ? "Stage 1 — Spark (-1 to 0)" : "Stade 1 — Étincelle (-1 à 0)"}</strong></td><td>DD 22</td><td>${en ? "Unconscious; rare micro-flares under extreme shock" : "Inconscient ; rares micro-lueurs sous choc extrême"}</td><td>${en ? "Minor (Res 1)" : "Mineur (Rés. 1)"}</td></tr>
-                <tr><td><strong>${en ? "Nascent Core (PC Lv 1–4)" : "Noyau Naissant (PJ Niv. 1–4)"}</strong></td><td>DD 20</td><td>${en ? "Volatile; frequent surges when provoked or bloodied" : "Volatile ; débordements fréquents si provoqué ou blessé"}</td><td>${en ? "+1 situational (Facet)" : "+1 ponctuel (Facette)"}</td></tr>
-                <tr><td><strong>${en ? "Stage 2 — Core (Lv 5–8)" : "Stade 2 — Noyau (Niv. 5–8)"}</strong></td><td>DD 17</td><td>${en ? "Solid; voluntary display mastered" : "Solide ; affichage volontaire maîtrisé"}</td><td><strong>+1 ${en ? "status" : "statut"}</strong></td></tr>
-                <tr><td><strong>${en ? "Stage 3 — Infusion (Lv 9–14)" : "Stade 3 — Infusion (Niv. 9–14)"}</strong></td><td>DD 14</td><td>${en ? "High mastery; rare surges except heavy trauma" : "Haute maîtrise ; rare sauf traumatisme majeur"}</td><td><strong>+2 ${en ? "status" : "statut"}</strong> + ${en ? "Body Part" : "Partie infusée"}</td></tr>
-                <tr><td><strong>${en ? "Stage 4 — Incarnation (Lv 15–20)" : "Stade 4 — Incarnation (Niv. 15–20)"}</strong></td><td>DD 10 (${en ? "Fail → Success" : "Échec → Succès"})</td><td>${en ? "Extremely rare (only on Critical Failure / nat 1)" : "Extrêmement rare (uniquement sur Échec critique / 1 naturel)"}</td><td><strong>+3 ${en ? "status" : "statut"}</strong></td></tr>
-                <tr><td><strong>${en ? "Stage 5 — Manifestation (Lv 20–25)" : "Stade 5 — Manifestation (Niv. 20–25)"}</strong></td><td>${en ? "Near-immune" : "Quasi-immunisé"}</td><td>${en ? "Only divine cataclysms or rival Stage 5 clashes" : "Uniquement cataclysme divin ou choc contre un autre Stade 5"}</td><td><strong>+4 ${en ? "mythic" : "mythique"}</strong> + ${en ? "Organ/Object" : "Organe/Objet"}</td></tr>
+                <tr><td><strong>${en ? "Stage 0 — Spark (-1 to 0)" : "Stade 0 — Étincelle (-1 à 0)"}</strong></td><td>DD 22</td><td>${en ? "Unconscious; rare micro-flares under extreme shock" : "Inconscient ; rares micro-lueurs sous choc extrême"}</td><td>${en ? "Minor (Res 1)" : "Mineur (Rés. 1)"}</td></tr>
+                <tr><td><strong>${en ? "Stage 1 — Core (Lv 1–5)" : "Stade 1 — Noyau (Niv. 1–5)"}</strong></td><td>DD 19</td><td>${en ? "Volatile at first; voluntary display mastered" : "Encore vif sous choc ; affichage volontaire maîtrisé"}</td><td><strong>+1 ${en ? "status" : "statut"}</strong></td></tr>
+                <tr><td><strong>${en ? "Stage 2 — Infusion (Lv 6–10)" : "Stade 2 — Infusion (Niv. 6–10)"}</strong></td><td>DD 16</td><td>${en ? "Solid mastery; Sonic screening immunity" : "Solide maîtrise ; immunisé au dépistage Sonique"}</td><td><strong>+1 ${en ? "status" : "statut"}</strong> + ${en ? "Body Part" : "Partie infusée"}</td></tr>
+                <tr><td><strong>${en ? "Stage 3 — Incarnation (Lv 11–16)" : "Stade 3 — Incarnation (Niv. 11–16)"}</strong></td><td>DD 12 (${en ? "Fail → Success" : "Échec → Succès"})</td><td>${en ? "Extremely rare (only on Critical Failure / nat 1)" : "Extrêmement rare (uniquement sur Échec critique / 1 naturel)"}</td><td><strong>+2 ${en ? "status" : "statut"}</strong></td></tr>
+                <tr><td><strong>${en ? "Stage 4 — Manifestation (Lv 17–20)" : "Stade 4 — Manifestation (Niv. 17–20)"}</strong></td><td>${en ? "Near-immune" : "Quasi-immunisé"}</td><td>${en ? "Only divine cataclysms or rival Stage 4 clashes" : "Uniquement cataclysme divin ou choc contre un autre Stade 4"}</td><td><strong>+2 ${en ? "status" : "statut"}</strong> + ${en ? "Organ/Object" : "Organe/Objet"}</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- SECTION 3 : INFUSION (STADE 3) & MANIFESTATION (STADE 5) -->
-        <section class="card" id="sec-infusion">
-          <h2 class="sec-title">
-            <span>${en ? "✦ Stage 3 Infusions (Body Parts) &amp; Stage 5 Manifestations (Organs / Objects)" : "✦ Infusions de Stade 3 (Parties du Corps) &amp; Manifestations de Stade 5 (Organes / Objets)"}</span>
+        <!-- SECTION 2B : FAIBLESSES, PLOMB DE CENDRE & DÉPISTAGE -->
+        <section class="card" id="sec-weaknesses" style="border-color:var(--fallen-bd)">
+          <h2 class="sec-title" style="color:var(--fallen)">
+            <span>${en ? "⛓ Weaknesses — Ashlead, Dampening &amp; Low-Stage Screening" : "⛓ Faiblesses — Plomb de Cendre, Étouffement &amp; Dépistage"}</span>
+            <span class="stat-sub">${en ? "Scales with the 5 Stages • Counterweight to Stage Bonuses" : "Grandit avec les 5 Stades • Contre-poids aux bonus de Stade"}</span>
           </h2>
 
-          <h3 style="margin:4px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "A. Stage 3 — Infused Body Parts (Lv 9–14 • Choose 1, +1 via Lv 13 Feat)" : "A. Stade 3 — Parties du Corps Infusées (Niv. 9–14 • 1 au choix, +1 via Don Niv. 13)"}</h3>
+          <div class="grid-2" style="margin-bottom:14px">
+            <article class="entry-card fallen">
+              <div class="entry-head">
+                <span class="entry-title">${en ? "1. Major Weakness: Ashlead (Material)" : "1. Faiblesse Majeure : le Plomb de Cendre"}</span>
+                <span class="pill pill-fallen">${en ? "Core Suppressant" : "Étouffeur de Noyau"}</span>
+              </div>
+              <p class="entry-desc">
+                ${en
+                  ? `<strong>Origin &amp; Craft:</strong> A heavy, matte gray-black alloy forged by melting <strong>lead</strong> with the <strong>ashes of organic matter burned by the fall of a celestial body</strong> (a fallen angel or solar; purer grades often require extra alchemical catalysts). Strictly rationed by the <strong>Secret Society</strong> for its <em>Veil Stalkers</em>.<br><br>
+                     <strong>Combat Hits (Weapons &amp; Ammunition):</strong> Any Ashlead Strike that deals damage triggers the Thymean's <strong>Ashlead Weakness</strong> (scaling by Stage) and inflicts <strong>Dampened 1</strong> for <strong>1 round</strong> (until the end of the Thymean's next turn). <em>Weapon hits never stack above Dampened 1.</em><br><br>
+                     <strong>Sustained Contact (Shackles, Collars, Pins, Harnesses):</strong> While in direct contact with the Thymean, Ashlead objects inflict <strong>Dampened X</strong> for as long as contact remains. Each step of <strong>Dampened</strong> requires <strong>doubling the number of Ashlead objects in contact (×2 per tier: 1 → 2 → 4 → 8 → 16)</strong>!<br><br>
+                     <strong>What Dampened X Does:</strong> Your effective Ascension Stage drops by <strong>X</strong> (losing the corresponding Facet bonus, Stage 2 Infusions, or Stage 4 Manifestation). At effective Stage 0, your fissures go dark and only base ancestry abilities remain.`
+                  : `<strong>Origine &amp; Fabrication :</strong> alliage mat, lourd et gris-noir créé en fondant du <strong>plomb</strong> avec les <strong>cendres d'un matériau organique brûlé par la chute d'un corps céleste</strong> (un ange ou solar tombé ; les grades purs nécessitent souvent d'autres matériaux ou catalyseurs alchimiques). Contrôlé et rationné par la <strong>Société Secrète</strong> pour ses <em>Traqueurs du Voile</em>.<br><br>
+                     <strong>En combat (Armes &amp; Munitions) :</strong> tout coup d'arme en Plomb de Cendre infligeant des dégâts déclenche la <strong>Faiblesse au Plomb de Cendre</strong> (croissante selon le Stade) et applique <strong>Étouffé 1</strong> pendant <strong>1 tour</strong> (jusqu'à la fin du prochain tour du Thyméen). <em>Plusieurs attaques d'armes ne cumulent jamais au-delà d'Étouffé 1.</em><br><br>
+                     <strong>Contact continu (Menottes, Colliers, Clous, Harnais) :</strong> l'état <strong>Étouffé X</strong> dure <strong>tant que les objets restent en contact direct</strong> avec le Thyméen. La valeur d'Étouffé augmente de +1 en <strong>doublant le nombre d'objets en contact à chaque palier (×2 par cran : 1 → 2 → 4 → 8 → 16)</strong> !<br><br>
+                     <strong>Effet d'Étouffé X :</strong> ton Stade effectif baisse de <strong>X</strong> (perte des bonus de Facette, Infusions ou Manifestation des stades perdus). À Stade effectif 0, les fissures s'éteignent et seules les capacités de l'ascendance d'origine subsistent.`}
+              </p>
+            </article>
+
+            <article class="entry-card emo">
+              <div class="entry-head">
+                <span class="entry-title">${en ? "2. Total Sealing &amp; Minor Damage Weaknesses" : "2. Scellement Total &amp; Faiblesses Mineures"}</span>
+                <span class="pill pill-emo">${en ? "Screening + 3 Poles" : "Dépistage + 3 Pôles"}</span>
+              </div>
+              <p class="entry-desc">
+                ${en
+                  ? `<strong>🔒 Total Sealing (Prolonged Exposure):</strong> If a Thymean is held at effective Stage 0 under continuous Ashlead contact for an extended period (e.g., <strong>24 hours</strong> in a containment harness/cell), their Core enters <strong>Total Sealing</strong>. Even after removing the Ashlead, their powers stay locked until either:<br>
+                     • <em>Calm Path:</em> <strong>1 week</strong> of rest &amp; deep meditation (or an unsealing ritual by a peer of equal or higher Stage); OR<br>
+                     • <em>Violent Path:</em> A <strong>major emotional shock</strong> tied to their Facet shatters the seal instantly—<strong>forcing an immediate Loss of Control!</strong><br><br>
+                     <strong>🔊 Low-Stage Screening Weakness — Sonic (Stages 0–1 Only):</strong> Before the Core solidifies at Stage 2 (Infusion), <strong>Sonic</strong> vibrations destabilize it (Weakness 1–2 Sonic + fissures involuntarily flash for 1 round, betraying hidden or unaware Thymeans!). <em>Completely vanishes at Stage 2 (Infusion, Lv 6+).</em><br><br>
+                     <strong>⚡ Pole Minor Weakness (Scales with Stages):</strong><br>
+                     • <strong>🔥 Sins → Cold</strong> (freezes their burning excess)<br>
+                     • <strong>💎 Virtues → Void</strong> (corrodes pure celestial grace)<br>
+                     • <strong>🌊 Raw Emotions → Mental</strong> (jams raw resonance; <em>Melancholy takes Fire instead to avoid conflicting with its Mental resistance</em>).`
+                  : `<strong>🔒 Scellement Total (Exposition prolongée) :</strong> si un Thyméen est maintenu en contact continu au Plomb de Cendre à Stade effectif 0 pendant une longue durée (ex. <strong>24 heures</strong> en cellule ou harnais), son Noyau bascule en <strong>Scellement Total</strong>. Même après retrait du matériau, ses pouvoirs restent verrouillés jusqu'à :<br>
+                     • <em>Voie calme :</em> <strong>1 semaine</strong> de repos et méditation profonde (ou rituel de déscellement d'un pair de Stade ≥ égal) ; OU<br>
+                     • <em>Voie brutale :</em> un <strong>choc émotionnel majeur</strong> lié à sa Facette fait éclater le sceau d'un coup — <strong>mais déclenche immédiatement une Perte de contrôle !</strong><br><br>
+                     <strong>🔊 Faiblesse de Dépistage — Sonique (Stades 0–1 uniquement) :</strong> tant que le Noyau n'est pas solidifié au Stade 2 (Infusion), les ondes <strong>Soniques</strong> le font vibrer (Faiblesse 1–2 Sonique + fissures luisant involontairement 1 round, trahissant les solitaires et infiltrés !). <em>Disparaît totalement au Stade 2 (Infusion, Niv. 6+).</em><br><br>
+                     <strong>⚡ Faiblesse Mineure de Pôle (Grandit avec les Stades) :</strong><br>
+                     • <strong>🔥 Péchés → Froid</strong> (fige leur ardeur brûlante)<br>
+                     • <strong>💎 Vertus → Vide</strong> (corrode la grâce céleste pure)<br>
+                     • <strong>🌊 Émotions brutes → Mental</strong> (parasite la résonance ; <em>Mélancolie prend Feu à la place pour éviter un conflit avec sa résistance au Mental</em>).`}
+              </p>
+            </article>
+          </div>
+
+          <div class="tbl-wrap" style="margin-bottom:14px">
+            <table>
+              <thead>
+                <tr>
+                  <th>${en ? "Stage" : "Stade"}</th>
+                  <th>${en ? "Ashlead Weakness (PC / Fallen)" : "Faiblesse Plomb de Cendre (Normal / Déchu)"}</th>
+                  <th>${en ? "Ashlead Objects for Full Suppression (×2)" : "Objets Plomb de Cendre pour neutraliser (×2)"}</th>
+                  <th>${en ? "Low-Stage Screening (Sonic)" : "Dépistage Bas-Stades (Sonique)"}</th>
+                  <th>${en ? "Pole Weakness (Cold / Void / Mental)" : "Faiblesse de Pôle (Froid / Vide / Mental)"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>${en ? "Stage 0 — Spark (-1 to 0)" : "Stade 0 — Étincelle (-1 à 0)"}</strong></td><td><strong>1</strong> / —</td><td><strong>1 ${en ? "object" : "objet"}</strong> (${en ? "Dampened 1" : "Étouffé 1"})</td><td><strong>1</strong> + ${en ? "micro-flash 1 rd" : "micro-lueur 1 rd"}</td><td>0</td></tr>
+                <tr><td><strong>${en ? "Stage 1 — Core (Lv 1–5)" : "Stade 1 — Noyau (Niv. 1–5)"}</strong></td><td><strong>2</strong> / <strong style="color:var(--fallen)">5</strong></td><td><strong>1 ${en ? "object" : "objet"}</strong> (${en ? "Dampened 1" : "Étouffé 1"})</td><td><strong>2</strong> + ${en ? "fissures forced 1 rd" : "fissures forcées 1 rd"}</td><td><strong>1</strong></td></tr>
+                <tr><td><strong>${en ? "Stage 2 — Infusion (Lv 6–10)" : "Stade 2 — Infusion (Niv. 6–10)"}</strong></td><td><strong>5</strong> / <strong style="color:var(--fallen)">9</strong></td><td><strong>2 ${en ? "objects" : "objets"}</strong> (${en ? "Dampened 2" : "Étouffé 2"})</td><td><em>${en ? "Immune (Stabilized)" : "Immunisé (Stabilisé)"}</em></td><td><strong>2</strong></td></tr>
+                <tr><td><strong>${en ? "Stage 3 — Incarnation (Lv 11–16)" : "Stade 3 — Incarnation (Niv. 11–16)"}</strong></td><td><strong>9</strong> / <strong style="color:var(--fallen)">14</strong></td><td><strong>4 ${en ? "objects" : "objets"}</strong> (${en ? "Dampened 3" : "Étouffé 3"})</td><td><em>${en ? "Immune (Stabilized)" : "Immunisé (Stabilisé)"}</em></td><td><strong>4</strong></td></tr>
+                <tr><td><strong>${en ? "Stage 4 — Manifestation (Lv 17–20)" : "Stade 4 — Manifestation (Niv. 17–20)"}</strong></td><td><strong>14</strong> / <strong style="color:var(--fallen)">20</strong></td><td><strong>8 ${en ? "objects" : "objets"}</strong> (${en ? "Dampened 4; 16 for Fallen Boss" : "Étouffé 4 ; 16 pour Boss Déchu"})</td><td><em>${en ? "Immune (Stabilized)" : "Immunisé (Stabilisé)"}</em></td><td><strong>6</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:6px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "Secret Society Containment Gear (Veil Stalkers — PF2e Remaster)" : "Arsenal de Confinement de la Société Secrète (Traqueurs du Voile — PF2e Remaster)"}</h3>
+          <div class="grid-3">
+            <article class="entry-card">
+              <div class="entry-head">
+                <span class="entry-title">${en ? "Fracture Tuning Fork" : "Diapason de Faille"}</span>
+                <span class="pill pill-emo">${en ? "Item 2 • Uncommon" : "Objet 2 • Peu commun"}</span>
+              </div>
+              <p class="entry-desc">
+                ${en
+                  ? `<span class="pf-act">[1]</span> <strong>Interact (Acoustic, Sonic):</strong> Emits a near-inaudible 30-ft emanation. Mortals hear nothing; any Thymean of <strong>Stage 1 or lower (Spark / Core)</strong> feels a sharp chime (1 nonlethal Sonic damage) and their fissures involuntarily gleam for 1 round. Standard recruitment and screening tool.`
+                  : `<span class="pf-act">[1]</span> <strong>Interagir (Acoustique, Sonique) :</strong> émet une vibration presque inaudible (émanation 30 pi). Les mortels ne sentent rien ; tout Thyméen de <strong>Stade 1 ou inférieur (Étincelle / Noyau)</strong> ressent un pincement (1 dégât Sonique non létal) et ses fissures s'allument 1 round. Outil standard de dépistage.`}
+              </p>
+            </article>
+            <article class="entry-card fallen">
+              <div class="entry-head">
+                <span class="entry-title">${en ? "Ashlead Weapon / Ammo" : "Arme / Munition en Plomb de Cendre"}</span>
+                <span class="pill pill-fallen">${en ? "Material • Lv 4+" : "Matériau • Niv. 4+"}</span>
+              </div>
+              <p class="entry-desc">
+                ${en
+                  ? `Triggers a Thymean's <strong>Ashlead Weakness</strong> on damage and inflicts <strong>Dampened 1</strong> for 1 round (does not stack from repeated weapon Strikes). Against a <strong>Fallen</strong>, deals heightened Weakness damage and briefly dims their Fracture Aura by 5 feet for 1 round.`
+                  : `Déclenche la <strong>Faiblesse au Plomb de Cendre</strong> sur dégâts et applique <strong>Étouffé 1</strong> pendant 1 round (non cumulable par coups d'armes). Contre un <strong>Déchu</strong>, inflige sa Faiblesse majorée et réduit le rayon de son Aura de faille de 5 pieds pendant 1 round.`}
+              </p>
+            </article>
+            <article class="entry-card virtue">
+              <div class="entry-head">
+                <span class="entry-title">${en ? "Ashlead Shackles &amp; Harness" : "Menottes &amp; Harnais en Plomb de Cendre"}</span>
+                <span class="pill pill-virtue">${en ? "Item 5+ • Containment" : "Objet 5+ • Confinement"}</span>
+              </div>
+              <p class="entry-desc">
+                ${en
+                  ? `Each piece kept in direct contact counts toward the <strong>1 → 2 → 4 → 8 → 16</strong> Dampened progression (1 pair of shackles = 1 object; collar = 1; ankle cuffs = 1; spine pin = 1; full harness = 8). On a <strong>Fallen</strong>, halves their chaotic aura and forces eerie pacification—allowing live capture.`
+                  : `Chaque pièce maintenue en contact compte dans la progression <strong>1 → 2 → 4 → 8 → 16</strong> (1 paire de menottes = 1 objet ; collier = 1 ; entraves = 1 ; clou dorsal = 1 ; harnais complet = 8). Sur un <strong>Déchu</strong>, réduit son aura chaotique de moitié et impose un calme forcé permettant la capture vivante.`}
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 3 : INFUSION (STADE 2) & MANIFESTATION (STADE 4) -->
+        <section class="card" id="sec-infusion">
+          <h2 class="sec-title">
+            <span>${en ? "✦ Stage 2 Infusions (Body Parts) &amp; Stage 4 Manifestations (Organs / Objects)" : "✦ Infusions de Stade 2 (Parties du Corps) &amp; Manifestations de Stade 4 (Organes / Objets)"}</span>
+          </h2>
+
+          <h3 style="margin:4px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "A. Stage 2 — Infused Body Parts (Lv 6–10 • Choose 1, +1 via Lv 13 Feat)" : "A. Stade 2 — Parties du Corps Infusées (Niv. 6–10 • 1 au choix, +1 via Don Niv. 13)"}</h3>
           <div class="grid-3" style="margin-bottom:18px">
             ${INFUSIONS.map(inf => `
               <article class="entry-card">
@@ -1226,7 +1338,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
               </article>`).join("")}
           </div>
 
-          <h3 style="margin:6px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "B. Stage 5 — Manifestations (Lv 20–25 • Forged Energy Organ or Object)" : "B. Stade 5 — Manifestations (Niv. 20–25 • Organe ou Objet d'Énergie Créé)"}</h3>
+          <h3 style="margin:6px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "B. Stage 4 — Manifestations (Lv 17–20 • Forged Energy Organ or Object)" : "B. Stade 4 — Manifestations (Niv. 17–20 • Organe ou Objet d'Énergie Créé)"}</h3>
           <div class="grid-3">
             ${MANIFS.map(m => `
               <article class="entry-card" style="border-color:var(--solar-bd)">
@@ -1286,7 +1398,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
             <div class="stat-tile">
               <div class="stat-lbl">${en ? "Solar Echo" : "Écho Solaire"}</div>
               <div class="stat-val">${en ? "Res. Fire or Spirit" : "Rés. Feu ou Esprit"}</div>
-              <div class="stat-sub">${en ? "Half level (min 1) • Scales at Stage 3" : "Moitié du niveau (min 1) • Évolue au Stade 3"}</div>
+              <div class="stat-sub">${en ? "Half level (min 1) • Scales at Stage 2" : "Moitié du niveau (min 1) • Évolue au Stade 2"}</div>
             </div>
             <div class="stat-tile">
               <div class="stat-lbl">${en ? "Soul Core" : "Noyau d'Âme"}</div>
@@ -1359,8 +1471,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
 
           <div class="fallen-box" style="margin-bottom:14px">
             ${en
-              ? `<strong>🎭 Optional GM Rule for a Player Character Failing Ascension:</strong> Rather than instantly retiring a PC who critically fails an ascension, treat them as entering a dramatic <strong>“Fracturing Arc”</strong>: their fissures lock open (−2 Stealth, permanent Surge active with −1 AC) and chaotic signs begin spreading while the party races to find an <em>Elder of Temperance</em>, a celestial relic, or an artifact capable of re-forging the Core before total Fall sets in!`
-              : `<strong>🎭 Option Narrative pour un PJ qui rate son Ascension :</strong> plutôt que de retirer immédiatement un personnage joueur sur un échec critique d'ascension, lance un <strong>« Arc de Fracture »</strong> dramatique : ses fissures restent bloquées ouvertes (−2 Discrétion, Débordement actif à −1 CA) et les mutations commencent à progresser pendant que le groupe part en quête d'un <em>Ancien de Tempérance</em>, d'une relique céleste ou d'un artefact capable de reforger le noyau avant la déchéance totale !`}
+              ? `<strong>⛓ Fallen vs. Ashlead (Live Containment):</strong> Because a Fallen's Core is shattered and exposed with no protective shell, their <strong>Ashlead Weakness is heightened (5 / 9 / 14 / 20)</strong>. Moreover, continuous contact with Ashlead shackles halves the radius and DC of their chaotic aura and forces a stunned, eerie pacification—explaining how <em>Veil Stalkers</em> manage to capture live Fallen instead of executing them on sight!<br><br>
+                 <strong>🎭 Optional GM Rule for a Player Character Failing Ascension:</strong> Rather than instantly retiring a PC who critically fails an ascension, treat them as entering a dramatic <strong>“Fracturing Arc”</strong>: their fissures lock open (−2 Stealth, permanent Surge active with −1 AC) and chaotic signs begin spreading while the party races to find an <em>Elder of Temperance</em>, a celestial relic, or an artifact capable of re-forging the Core before total Fall sets in!`
+              : `<strong>⛓ Déchus &amp; Plomb de Cendre (Confinement vivant) :</strong> comme le Noyau d'un Déchu est brisé et à nu, sa <strong>Faiblesse au Plomb de Cendre est majorée (5 / 9 / 14 / 20)</strong>. De plus, un contact continu avec des menottes ou un harnais en Plomb de Cendre divise par deux le rayon et le DD de son aura chaotique et le plonge dans un apaisement forcé — expliquant comment les <em>Traqueurs du Voile</em> parviennent à en capturer vivants !<br><br>
+                 <strong>🎭 Option Narrative pour un PJ qui rate son Ascension :</strong> plutôt que de retirer immédiatement un personnage joueur sur un échec critique d'ascension, lance un <strong>« Arc de Fracture »</strong> dramatique : ses fissures restent bloquées ouvertes (−2 Discrétion, Débordement actif à −1 CA) et les mutations commencent à progresser pendant que le groupe part en quête d'un <em>Ancien de Tempérance</em>, d'une relique céleste ou d'un artefact capable de reforger le noyau avant la déchéance totale !`}
           </div>
 
           <h3 style="margin:6px 0 10px;font-family:Cinzel,Georgia,serif;font-size:1rem;color:var(--ink-strong)">${en ? "Ready-to-Play NPCs, Secret Society Hunters &amp; Fallen" : "PNJ, Chasseurs de la Société Secrète &amp; Déchus Prêts à Jouer"}</h3>
@@ -1384,7 +1498,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
             <span class="stat-sub">${visibleFeats.length} / ${FEATS.length} ${en ? "feats" : "dons"}</span>
           </h2>
           <div class="filter-row no-print">
-            ${["all","1","5","9","13","17","20"].map(lv => `
+            ${["all","1","5","9","13","17"].map(lv => `
               <button type="button" class="btn filter-btn ${activeFeatLvl === lv ? "active" : ""}" data-flvl="${lv}">${
                 lv === "all" ? (en ? "All levels" : "Tous niveaux") : (en ? `Level ${lv}` : `Niveau ${lv}`)
               }</button>`).join("")}
@@ -1411,7 +1525,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
         <section class="card" id="sec-generator">
           <h2 class="sec-title">
             <span>${en ? "🎲 Quick Thymean &amp; Fallen Generator (PC / NPC / Boss)" : "🎲 Générateur Rapide de Thyméen &amp; Déchu (PJ / PNJ / Boss)"}</span>
-            <span class="stat-sub">${en ? "Combine Mode, Ancestry, Stage (1–5), Facet (21), Infusion &amp; Manifestation" : "Combine Mode, Ascendance, Stade (1–5), Facette (21), Infusion &amp; Manifestation"}</span>
+            <span class="stat-sub">${en ? "Combine Mode, Ancestry, Stage (0–4), Facet (21), Infusion &amp; Manifestation" : "Combine Mode, Ascendance, Stade (0–4), Facette (21), Infusion &amp; Manifestation"}</span>
           </h2>
           <div class="gen-grid no-print">
             <div class="gen-field">
@@ -1435,8 +1549,8 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
               </select>
             </div>
             <div class="gen-field">
-              <label for="genLvl">${en ? "Level (-1 to 25)" : "Niveau (-1 à 25)"}</label>
-              <input id="genLvl" type="number" min="-1" max="25" value="${lvlNum}">
+              <label for="genLvl">${en ? "Level (-1 to 20)" : "Niveau (-1 à 20)"}</label>
+              <input id="genLvl" type="number" min="-1" max="20" value="${lvlNum}">
             </div>
             <div class="gen-field">
               <label for="genFacet">${en ? "Facet (21)" : "Facette (21)"}</label>
@@ -1446,14 +1560,14 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
             </div>
             ${isInfused ? `
               <div class="gen-field">
-                <label for="genInfusion">${en ? "Stage 3 Infused Body Part" : "Partie Infusée (Stade 3+)"}</label>
+                <label for="genInfusion">${en ? "Stage 2 Infused Body Part" : "Partie Infusée (Stade 2+)"}</label>
                 <select id="genInfusion">
                   ${INFUSIONS.map(inf => `<option value="${inf.id}" ${inf.id === genInfusionId ? "selected" : ""}>${esc(inf.name)}</option>`).join("")}
                 </select>
               </div>` : ""}
             ${isManif ? `
               <div class="gen-field">
-                <label for="genManif">${en ? "Stage 5 Manifestation" : "Manifestation (Stade 5)"}</label>
+                <label for="genManif">${en ? "Stage 4 Manifestation" : "Manifestation (Stade 4)"}</label>
                 <select id="genManif">
                   ${MANIFS.map(m => `<option value="${m.id}" ${m.id === genManifId ? "selected" : ""}>${esc(m.name)}</option>`).join("")}
                 </select>
@@ -1495,6 +1609,15 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                 <div class="stat-val" style="font-size:14px">${isFallen ? esc(fallenTier.awareness.split("(")[0].trim()) : esc(stObj.willDc)}</div>
                 <div class="stat-sub">${isFallen ? esc(fallenTier.stage) : (en ? "Will save when triggered" : "Jet de Volonté si déclenché")}</div>
               </div>
+            </div>
+
+            <div class="fallen-box" style="margin-bottom:10px;padding:9px 12px">
+              <strong>⛓ ${en ? "Weaknesses &amp; Containment:" : "Faiblesses &amp; Confinement :"}</strong>
+              ${en
+                ? `<strong>Ashlead ${wk.ash}</strong> (${wk.sealObjects} ${wk.sealObjects > 1 ? "objects" : "object"} in contact for full suppression; weapon hit = Dampened 1 for 1 rd)`
+                : `<strong>Plomb de Cendre ${wk.ash}</strong> (${wk.sealObjects} ${wk.sealObjects > 1 ? "objets" : "objet"} en contact pour neutralisation complète ; coup d'arme = Étouffé 1 pendant 1 rd)`}
+              ${wk.poleVal > 0 ? ` • <strong>${esc(wk.poleType)} ${wk.poleVal}</strong> (${en ? "Pole" : "Pôle"})` : ""}
+              ${wk.sonic > 0 ? ` • <strong>${en ? "Sonic" : "Sonique"} ${wk.sonic}</strong> (${en ? "Low-stage screening: fissures flash 1 rd" : "Dépistage bas-stades : fissures luisent 1 rd"})` : ` • <em>${en ? "Immune to Sonic screening (Stage 2+)" : "Immunisé au dépistage Sonique (Stade 2+)"}</em>`}
             </div>
 
             <p class="entry-desc"><strong>${en ? "Fissures &amp; Appearance:" : "Fissures &amp; Apparence :"}</strong> ${
