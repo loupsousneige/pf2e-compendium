@@ -18001,13 +18001,22 @@ window.PF2E_DATA.GM_TOOLBOX = {
     return null;
   }
 
+  let currentLangMem = null;
+
   function getLang(defaultLang, legacyKey) {
+    if (currentLangMem === "fr" || currentLangMem === "en") return currentLangMem;
     try {
       const saved = global.localStorage ? global.localStorage.getItem(LANG_KEY) : null;
-      if (saved === "fr" || saved === "en") return saved;
+      if (saved === "fr" || saved === "en") {
+        currentLangMem = saved;
+        return saved;
+      }
     } catch (_) { /* ignore */ }
     const legacy = readLegacyLang(legacyKey);
-    if (legacy) return legacy;
+    if (legacy) {
+      currentLangMem = legacy;
+      return legacy;
+    }
     return defaultLang === "en" ? "en" : "fr";
   }
 
@@ -18025,6 +18034,7 @@ window.PF2E_DATA.GM_TOOLBOX = {
 
   function setLang(lang, legacyKey) {
     const clean = lang === "en" ? "en" : "fr";
+    currentLangMem = clean;
     document.documentElement.lang = clean;
     document.documentElement.setAttribute("data-lang", clean);
     try {
@@ -18053,6 +18063,7 @@ window.PF2E_DATA.GM_TOOLBOX = {
     });
     global.addEventListener("storage", (e) => {
       if (e.key === LANG_KEY && (e.newValue === "fr" || e.newValue === "en")) {
+        currentLangMem = e.newValue;
         document.documentElement.lang = e.newValue;
         document.documentElement.setAttribute("data-lang", e.newValue);
         updateLangButtons(e.newValue);
@@ -18087,13 +18098,19 @@ window.PF2E_DATA.GM_TOOLBOX = {
   // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
   // =========================================================================
   const THEME_KEY = "pf2e-theme";
+  let currentThemeMem = null;
 
   function getTheme() {
+    if (currentThemeMem === "dark" || currentThemeMem === "light") return currentThemeMem;
     try {
       const saved = global.localStorage ? global.localStorage.getItem(THEME_KEY) : null;
-      if (saved === "dark" || saved === "light") return saved;
+      if (saved === "dark" || saved === "light") {
+        currentThemeMem = saved;
+        return saved;
+      }
     } catch (_) { /* ignore */ }
-    return "dark";
+    currentThemeMem = "dark";
+    return currentThemeMem;
   }
 
   function updateThemeButtons(mode) {
@@ -18113,6 +18130,7 @@ window.PF2E_DATA.GM_TOOLBOX = {
 
   function setTheme(mode) {
     const clean = mode === "dark" ? "dark" : "light";
+    currentThemeMem = clean;
     document.documentElement.setAttribute("data-theme", clean);
     try {
       if (global.localStorage) global.localStorage.setItem(THEME_KEY, clean);
@@ -18168,6 +18186,7 @@ window.PF2E_DATA.GM_TOOLBOX = {
   global.addEventListener("storage", (e) => {
     if (e.key === THEME_KEY) {
       const mode = e.newValue === "light" ? "light" : "dark";
+      currentThemeMem = mode;
       document.documentElement.setAttribute("data-theme", mode);
       updateThemeButtons(mode);
     }

@@ -158,6 +158,10 @@ footer{
       <div class="nav-head"><span class="nav-title" data-en="⚔ Strikers Guide (Martial 'Spellbook')">⚔ Guide des Strikers (Le « Grimoire » Martial)</span><span class="pill pill-gold" data-en="4 Classes">4 Classes</span></div>
       <p class="nav-desc" data-en="Spell equivalents for martials, 4-zone sheet reading method, and interactive X-Ray + Turn Visualizer for Fighter, Barbarian, Rogue &amp; Monk.">Équivalents des sorts pour les martiaux, lecture d'une fiche en 4 zones, et comparateur interactif + boucle de tour (Guerrier, Barbare, Roublard, Moine).</p>
     </a>
+    <a class="nav-card featured" href="./guide_mj_jets_pf2e.html">
+      <div class="nav-head"><span class="nav-title" data-en="🎲 New GM Guide: Dice Rolls &amp; Adjudication">🎲 Guide Nouveau MJ : Jets de Dés &amp; Arbitrage</span><span class="pill pill-gold" data-en="14 Scenarios • Lv 1–3">14 Situations • Niv. 1–3</span></div>
+      <p class="nav-desc" data-en="Live ±10 &amp; DC Finder tools, Counteract helper, Flat Checks memo, and 14 step-by-step table examples (Combat, Magic, Secret Checks, Aid, Dying).">Résolveur ±10 &amp; Sélecteur de DD live, outil Counteract, mémo Jets nus et 14 situations pas à pas (Combat, Magie, Jets secrets, Aider, Mourant).</p>
+    </a>
     <a class="nav-card" href="./guide_nouveau_mj_pf2e.html">
       <div class="nav-head"><span class="nav-title" data-en="New GM Guide">Guide du Nouveau MJ</span><span class="pill" data-en="5 Pillars">5 Piliers</span></div>
       <p class="nav-desc" data-en="±10, 3 Actions &amp; MAP, XP Budget, Bonuses/Conditions, and Healing/Dying with built-in simulators.">±10, 3 Actions &amp; MAP, Budget XP, Bonus/Conditions et Soins/Dying avec simulateurs intégrés.</p>
@@ -188,9 +192,6 @@ footer{
     </a>
   </div>
 
-  <h2 class="sec-title"><span data-en="🔒 GM Area — One-Shot">🔒 Espace Maître du Jeu — One-Shot</span></h2>
-  <div id="gmArea"></div>
-
   <footer data-en="Pathfinder 2e Remaster Compendium • Mobile tip: open your browser menu → “Add to Home Screen”.">Pathfinder 2e Remaster Compendium • Astuce mobile : ouvre le menu du navigateur → « Ajouter à l'écran d'accueil ».</footer>
 </main>
 
@@ -199,10 +200,11 @@ footer{
   "use strict";
   const THEME_KEY = "pf2e-theme";
   const LANG_KEY = "pf2e-lang";
-  const getTheme = () => {
+  let currentTheme = (() => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
     return "dark";
-  };
+  })();
+  const getTheme = () => currentTheme;
   const getLang = () => {
     try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
     return "fr";
@@ -222,57 +224,11 @@ footer{
   };
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
+    currentTheme = clean;
     document.documentElement.setAttribute("data-theme", clean);
     try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
     updateThemeBtn(clean);
   };
-
-  let gmUnlocked = false;
-  function renderGm() {
-    const el = document.getElementById("gmArea");
-    const en = lang === "en";
-    if (!gmUnlocked) {
-      el.innerHTML = `
-        <div class="gm-gate">
-          <div>
-            <strong style="color:var(--ink-strong)">${en ? "Game Master Only Content (anti-spoiler)" : "Contenu réservé au Maître du Jeu (anti-spoil)"}</strong>
-            <div style="font-size:13px;color:var(--mute)">${en ? "Hidden by default in case your players visit this home page." : "Masqué par défaut si tes joueurs visitent cette page d'accueil."}</div>
-          </div>
-          <button type="button" class="btn btn-gold" id="unlockGmBtn">${en ? "🔒 Open GM Area" : "🔒 Ouvrir l'espace MJ"}</button>
-        </div>`;
-      document.getElementById("unlockGmBtn").addEventListener("click", () => { gmUnlocked = true; renderGm(); });
-      return;
-    }
-    el.innerHTML = `
-      <div class="grid">
-        <a class="nav-card featured" href="./oneshot_noble_disparu/scenario_noble_disparu.html">
-          <div class="nav-head"><span class="nav-title">${en ? "📜 GM Scenario: The Missing Second Prince" : "📜 Scénario MJ : Le Second Prince Disparu"}</span><span class="pill pill-gold">5 Actes</span></div>
-          <p class="nav-desc">${en ? "Full interactive GM dossier: Sorcerer-Monarchs, Palace clues, Empty Village, Great Fallen Chase tracker, Hidden Ritual Timer &amp; Epilogues." : "Dossier MJ complet interactif : Souverains Sorciers, indices, Village vide, Grand Déchu au sac à dos, tracker de Poursuite &amp; Minuteur caché."}</p>
-        </a>
-        <a class="nav-card featured" href="./oneshot_noble_disparu/equipes_joueurs.html">
-          <div class="nav-head"><span class="nav-title">${en ? "🧙 One-Shot Player Parties (Humans • Spoiler-Free)" : "🧙 Équipes Joueurs du One-Shot (Humains • Sans Spoil)"}</span><span class="pill pill-gold">${en ? "5 Parties • 23 Sheets" : "5 Équipes • 23 Fiches"}</span></div>
-          <p class="nav-desc">${en ? "Shareable player selection page (5 Level-3 Human-only parties, class-only descriptions), fillable names &amp; random name generator." : "Page partageable aux joueurs (5 équipes 100 % Humaines Niv. 3, descriptions limitées à la classe), noms remplissables &amp; générateur."}</p>
-        </a>
-        <a class="nav-card featured" href="./oneshot_noble_disparu/fiches_pnj_oneshot.html">
-          <div class="nav-head"><span class="nav-title">${en ? "🎭 One-Shot NPC &amp; Enemy Sheets" : "🎭 Fiches PNJ &amp; Ennemis du One-Shot"}</span><span class="pill pill-gold">4 Fiches</span></div>
-          <p class="nav-desc">${en ? "Interactive sheets with live HP &amp; toggles: Cultists (3 types), Great Fallen of Anguish (Backpack), Lucian Vance (Lv 4/5) &amp; Prince Cassien." : "Fiches interactives avec PV live : Cultistes (3 types), Grand Déchu d'Angoisse (Sac à dos), Lucian Vance (Niv. 4/5) &amp; Prince Cassien."}</p>
-        </a>
-        <a class="nav-card featured" href="./oneshot_noble_disparu/memo_tour_mj.html">
-          <div class="nav-head"><span class="nav-title">${en ? "🎲 GM Turn &amp; Rolls Cheat Sheet" : "🎲 Mémo MJ : Déroulé d'un Tour &amp; Jets"}</span><span class="pill pill-gold">±10</span></div>
-          <p class="nav-desc">${en ? "Step-by-step GM table walkthrough (Attacks, Saves, Maneuvers, Reactions, End of Turn) + instant 2-second ±10 resolver." : "Déroulé pas à pas côté MJ (Attaques, Sauvegardes, Manœuvres, Réactions, Fin de tour) + vérificateur ±10 instantané."}</p>
-        </a>
-        <a class="nav-card featured" href="./oneshot_noble_disparu/boss_solar_agonisant.html">
-          <div class="nav-head"><span class="nav-title">${en ? "☀ Boss: Fallen &amp; Dying Solar" : "☀ Boss : Solar Déchu et Mourant"}</span><span class="pill pill-gold">One-Shot</span></div>
-          <p class="nav-desc">${en ? "Interactive boss sheet (4 calibrations Lv 6–7), 3 Restraints (Wing Chain, Heart Stake, Halo Lock) &amp; Easier Rescue mode." : "Fiche de boss interactive (4 calibrages Niv. 6–7), 3 Entraves (Chaîne des 6 ailes, Pieu du cœur, Verrou du halo) &amp; Sauvetage facilité."}</p>
-        </a>
-        <a class="nav-card featured" href="./oneshot_noble_disparu/ascendance_thymeens.html">
-          <div class="nav-head"><span class="nav-title">${en ? "✦ Ancestry: The Thymeans" : "✦ Ascendance : Les Thyméens"}</span><span class="pill pill-gold">Homebrew</span></div>
-          <p class="nav-desc">${en ? "Versatile heritage, 5 Stages (Spark to Manifestation), 21 Facets, Loss of Control, Fallen template, 14 feats &amp; PC/NPC/Fallen generator." : "Héritage polyvalent, 5 Stades (Étincelle à Manifestation), 21 Facettes, Perte de contrôle, Déchus, 14 dons et générateur PJ/PNJ/Déchu."}</p>
-        </a>
-      </div>
-      <div style="margin-top:10px"><button type="button" class="btn" id="lockGmBtn">${en ? "🙈 Close GM Area" : "🙈 Refermer l'espace MJ"}</button></div>`;
-    document.getElementById("lockGmBtn").addEventListener("click", () => { gmUnlocked = false; renderGm(); });
-  }
 
   function applyLang(next) {
     lang = next === "en" ? "en" : "fr";
@@ -292,7 +248,6 @@ footer{
       el.textContent = lang === "en" ? el.dataset.en : el.dataset.fr;
     });
     updateThemeBtn(getTheme());
-    renderGm();
   }
 
   applyTheme(getTheme());

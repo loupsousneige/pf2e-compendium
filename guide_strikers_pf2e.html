@@ -211,30 +211,34 @@ footer{
   const THEME_KEY = "pf2e-theme";
   const LANG_KEY = "pf2e-lang";
 
-  const getTheme = () => {
+  let currentTheme = (() => {
     try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
     return "dark";
-  };
+  })();
+  const getTheme = () => currentTheme;
   const applyTheme = mode => {
     const clean = mode === "dark" ? "dark" : "light";
+    currentTheme = clean;
     document.documentElement.setAttribute("data-theme", clean);
     try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
     return clean;
   };
-  applyTheme(getTheme());
+  applyTheme(currentTheme);
 
-  const getLang = () => {
+  let currentLang = (() => {
     try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
     return "fr";
-  };
+  })();
+  const getLang = () => currentLang;
   const applyLang = mode => {
     const clean = mode === "en" ? "en" : "fr";
+    currentLang = clean;
     document.documentElement.lang = clean;
     document.documentElement.setAttribute("data-lang", clean);
     try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
     return clean;
   };
-  applyLang(getLang());
+  applyLang(currentLang);
 
   let selectedClass = "fighter";
   let viewMode = "detail"; // "detail" | "compare"
@@ -1011,8 +1015,8 @@ footer{
   }
 
   window.addEventListener("storage", e => {
-    if (e.key === THEME_KEY) { applyTheme(getTheme()); render(); }
-    else if (e.key === LANG_KEY) { applyLang(getLang()); render(); }
+    if (e.key === THEME_KEY && (e.newValue === "light" || e.newValue === "dark")) { applyTheme(e.newValue); render(); }
+    else if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) { applyLang(e.newValue); render(); }
   });
 
   render();

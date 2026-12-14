@@ -30,7 +30,10 @@ from build_party_fiches import (
 )
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ONESHOT_DIR = os.path.join(BASE, "oneshot_noble_disparu")
+ONESHOT_DIR = os.environ.get(
+    "PF2E_ONESHOT_DIR",
+    os.path.normpath(os.path.join(BASE, "..", "pf2e_sessions", "oneshots", "noble_disparu")),
+)
 EQUIPES_DIR = os.path.join(ONESHOT_DIR, "equipes")
 
 CLASS_DESC_FR = {

@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide du Nouveau MJ — Maîtriser les Jets de Dés (Pathfinder 2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --ok:#047857; --ok-soft:rgba(4,120,87,.10); --ok-bd:rgba(4,120,87,.38);
+  --warn:#b45309; --warn-soft:rgba(180,83,9,.11); --warn-bd:rgba(180,83,9,.40);
+  --danger:#b91c1c; --danger-soft:rgba(185,28,28,.10); --danger-bd:rgba(185,28,28,.40);
+  --info:#0369a1; --info-soft:rgba(3,105,161,.10); --info-bd:rgba(3,105,161,.38);
+  --purple:#6d28d9; --purple-soft:rgba(109,40,217,.10); --purple-bd:rgba(109,40,217,.38);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --warn:#fbbf24; --warn-soft:rgba(251,191,36,.13); --warn-bd:rgba(251,191,36,.42);
+  --danger:#f87171; --danger-soft:rgba(248,113,113,.13); --danger-bd:rgba(248,113,113,.42);
+  --info:#38bdf8; --info-soft:rgba(56,189,248,.13); --info-bd:rgba(56,189,248,.40);
+  --purple:#c084fc; --purple-soft:rgba(192,132,252,.13); --purple-bd:rgba(192,132,252,.40);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; font-weight:700;
+  background:var(--bg-deep); border:1px solid var(--border); padding:1px 6px; border-radius:5px; color:var(--ink-strong);
+}
+.pf-act{
+  display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px; font-weight:800; padding:1px 6px; border-radius:5px;
+  color:var(--gold-bright); background:var(--gold-soft); border:1px solid var(--gold-border);
+  white-space:nowrap; vertical-align:baseline;
+}
+.pf-act.react{color:var(--info); background:var(--info-soft); border-color:var(--info-bd)}
+.pf-act.free{color:var(--ok); background:var(--ok-soft); border-color:var(--ok-bd)}
+.pf-act.secret{color:var(--purple); background:var(--purple-soft); border-color:var(--purple-bd)}
+
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1120px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15px; text-decoration:none}
+.brand:hover{color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn.active,.btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.btn-xs{font-size:11.5px; padding:4px 9px; border-radius:7px}
+
+main{max-width:1120px; margin:0 auto; padding:18px 16px 64px}
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 60%, var(--gold-soft) 100%);
+  border:1px solid var(--gold-border); border-radius:16px;
+  padding:20px 22px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.45rem,3.3vw,2.15rem); color:var(--ink-strong)}
+.hero p{margin:8px 0 0; color:var(--ink-soft); font-size:14px; max-width:900px}
+
+.jump-bar{
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;
+}
+
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:17px 19px; box-shadow:var(--shadow); margin-bottom:16px;
+  scroll-margin-top:76px;
+}
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.14rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:7px; margin:0 0 13px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.sub-title{
+  font-family:Cinzel,Georgia,serif; font-size:.98rem; font-weight:700; color:var(--ink-strong);
+  margin:14px 0 8px;
+}
+
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px}
+.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+@media (max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+.box{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px;
+  padding:12px 13px; display:flex; flex-direction:column; gap:5px;
+}
+.box.ok{border-color:var(--ok-bd); background:var(--ok-soft)}
+.box.warn{border-color:var(--warn-bd); background:var(--warn-soft)}
+.box.danger{border-color:var(--danger-bd); background:var(--danger-soft)}
+.box.info{border-color:var(--info-bd); background:var(--info-soft)}
+.box.purple{border-color:var(--purple-bd); background:var(--purple-soft)}
+.box.gold{border-color:var(--gold-border); background:var(--gold-soft)}
+.box-title{font-weight:800; color:var(--ink-strong); font-size:14px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+.box-txt{font-size:13.2px; color:var(--ink-soft); margin:0; line-height:1.54}
+
+.pill{
+  display:inline-flex; align-items:center; font-size:11px; font-weight:700;
+  padding:2px 8px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute); white-space:nowrap;
+}
+.pill-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+.pill-ok{background:var(--ok-soft); border-color:var(--ok-bd); color:var(--ok)}
+.pill-info{background:var(--info-soft); border-color:var(--info-bd); color:var(--info)}
+.pill-warn{background:var(--warn-soft); border-color:var(--warn-bd); color:var(--warn)}
+.pill-danger{background:var(--danger-soft); border-color:var(--danger-bd); color:var(--danger)}
+.pill-purple{background:var(--purple-soft); border-color:var(--purple-bd); color:var(--purple)}
+
+.tbl-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{
+  text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--mute); padding:8px 10px; border-bottom:1px solid var(--border); background:var(--bg-deep);
+}
+td{padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; color:var(--ink-soft)}
+td strong{color:var(--ink-strong)}
+tr:last-child td{border-bottom:none}
+
+/* Interactive Tool Inputs */
+.tool-panel{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:12px; padding:14px 15px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.field-row{display:flex; flex-wrap:wrap; gap:9px; align-items:flex-end}
+.field{display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:.03em}
+input[type=number], select{
+  font:700 14px/1.2 inherit; color:var(--ink-strong); background:var(--card);
+  border:1px solid var(--border); border-radius:8px; padding:7px 9px;
+}
+input[type=number]{width:76px; text-align:center}
+select{min-width:130px; cursor:pointer}
+.toggle-row{display:flex; flex-wrap:wrap; gap:6px}
+.out-box{
+  padding:11px 13px; border-radius:10px; border:1px solid var(--border);
+  background:var(--card); font-size:13.3px; line-height:1.5;
+}
+.out-box.ok{border-color:var(--ok-bd); background:var(--ok-soft)}
+.out-box.warn{border-color:var(--warn-bd); background:var(--warn-soft)}
+.out-box.danger{border-color:var(--danger-bd); background:var(--danger-soft)}
+.out-box.info{border-color:var(--info-bd); background:var(--info-soft)}
+
+/* Scenario Cards */
+.filter-bar{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px; align-items:center}
+.scenario{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:13px;
+  padding:14px 16px; margin-bottom:13px; display:flex; flex-direction:column; gap:9px;
+}
+.scenario:last-child{margin-bottom:0}
+.sc-head{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  border-bottom:1px dashed var(--border); padding-bottom:8px;
+}
+.sc-title{font-family:Cinzel,Georgia,serif; font-weight:800; font-size:1rem; color:var(--ink-strong)}
+.sc-setup{
+  font-size:13.2px; color:var(--ink-soft); margin:0;
+  padding:8px 11px; border-radius:9px; background:var(--card); border:1px solid var(--border);
+}
+.sc-steps{display:flex; flex-direction:column; gap:7px}
+.sc-step{
+  display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start;
+  font-size:13.2px; color:var(--ink-soft); line-height:1.52;
+}
+.step-num{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; font-weight:800;
+  padding:2px 7px; border-radius:6px; background:var(--gold-soft); border:1px solid var(--gold-border); color:var(--gold-bright);
+  white-space:nowrap; margin-top:2px;
+}
+.gm-tip{
+  padding:9px 12px; border-left:4px solid var(--gold); border-radius:0 9px 9px 0;
+  background:var(--gold-soft); font-size:12.8px; color:var(--ink-soft); line-height:1.5;
+}
+.gm-tip strong{color:var(--ink-strong)}
+
+.pitfall{
+  display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  background:var(--card-alt); border:1px solid var(--border); border-radius:11px; padding:11px 13px;
+}
+@media (max-width:720px){.pitfall{grid-template-columns:1fr}}
+.pf-bad{font-size:13px; color:var(--danger); line-height:1.48}
+.pf-good{font-size:13px; color:var(--ok); line-height:1.48}
+
+.reflex-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:14px}
+@media (max-width:860px){.reflex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.reflex-grid{grid-template-columns:1fr}}
+.reflex-step{
+  background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 12px;
+  display:flex; flex-direction:column; gap:4px;
+}
+.reflex-num{font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13px; color:var(--gold-bright)}
+.reflex-txt{font-size:12.6px; color:var(--ink-soft); margin:0; line-height:1.45}
+
+.dc-big{
+  font-family:Cinzel,Georgia,serif; font-size:1.75rem; font-weight:800; color:var(--gold-bright);
+  line-height:1.1;
+}
+
+footer{
+  margin-top:24px; padding-top:14px; border-top:1px solid var(--border);
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--mute);
+}
+footer a{color:var(--gold-bright); text-decoration:none; font-weight:600}
+footer a:hover{text-decoration:underline}
+
+@media print{
+  @page{margin:10mm; size:A4}
+  body{background:#fff !important; color:#111 !important; font-size:9.6pt}
+  .topbar,.no-print{display:none !important}
+  main{max-width:100%; padding:0}
+  .hero,.card,.box,.scenario,.pitfall,.reflex-step,.tool-panel{
+    background:#fff !important; color:#111 !important; border:1px solid #bbb !important; box-shadow:none !important; break-inside:avoid;
+  }
+  .gm-tip{background:#f7f4ee !important; border-left:3px solid #8c2323 !important; color:#222 !important}
+  h1,.sc-title,.box-title,.dc-big{color:#000 !important}
+  .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
+  th{background:#f2f2f2 !important; color:#222 !important}
+  td,.box-txt,.sc-setup,.sc-step,.reflex-txt{color:#222 !important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+
+  let currentTheme = (() => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "dark";
+  })();
+  const getTheme = () => currentTheme;
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    currentTheme = clean;
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(currentTheme);
+
+  let currentLang = (() => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  })();
+  const getLang = () => currentLang;
+  const applyLang = mode => {
+    const clean = mode === "en" ? "en" : "fr";
+    currentLang = clean;
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(currentLang);
+
+  // Verified GM Core (PF2e Remaster) Level-Based & Spell-Rank DCs
+  const LEVEL_DCS = {0:14, 1:15, 2:16, 3:18, 4:19, 5:20, 6:22, 7:23, 8:24, 9:26, 10:27};
+  const SPELL_DCS = {1:15, 2:18, 3:20, 4:23, 5:26, 6:28, 7:31, 8:34, 9:36, 10:39};
+  const SIMPLE_DCS = {untrained:10, trained:15, expert:20, master:30, legendary:40};
+
+  // Interactive state
+  const state = {
+    // Resolver ±10
+    d20: 15,
+    baseMod: 9,
+    circMod: 0,
+    statMod: 0,
+    penMod: 0,
+    dc: 18,
+    offGuard: false,
+    // DC Finder
+    dcMode: "level", // "simple" | "level" | "spell"
+    simpleRank: "trained",
+    objLevel: 2,
+    spellRank: 2,
+    adj: 0,
+    // Counteract helper
+    caMyRank: 2,
+    caTargetRank: 3,
+    caDeg: 2, // 0=CF, 1=F, 2=S, 3=CS
+    // Scenario filter
+    filter: "all" // "all" | "combat" | "magic" | "exploration" | "special"
+  };
+
+  function calcDegree(d20, totalMod, effectiveDC, en) {
+    const total = d20 + totalMod;
+    let deg = total >= effectiveDC + 10 ? 3 : total >= effectiveDC ? 2 : total <= effectiveDC - 10 ? 0 : 1;
+    let natNote = "";
+    if (d20 === 20 && deg < 3) {
+      deg += 1;
+      natNote = en ? "Natural 20 shifts +1 step!" : "20 naturel : +1 cran !";
+    } else if (d20 === 20 && deg === 3) {
+      natNote = en ? "Already Critical Success (20 nat)." : "Déjà Succès critique (20 nat).";
+    } else if (d20 === 1 && deg > 0) {
+      deg -= 1;
+      natNote = en ? "Natural 1 shifts -1 step!" : "1 naturel : -1 cran !";
+    } else if (d20 === 1 && deg === 0) {
+      natNote = en ? "Already Critical Failure (1 nat)." : "Déjà Échec critique (1 nat).";
+    }
+    const metaFr = [
+      ["💥 Échec critique", "danger", "Attaque : raté (effets spéciaux éventuels) • Sauvegarde basique : ×2 dégâts • Compétence : conséquence aggravée / fausse info."],
+      ["✖ Échec", "warn", "Attaque : raté • Sauvegarde basique : pleins dégâts • Compétence : pas d'effet."],
+      ["✓ Succès", "ok", "Attaque : touche (dégâts normaux) • Sauvegarde basique : demi-dégâts • Compétence : effet normal."],
+      ["🌟 Succès critique !", "info", "Attaque : dégâts ×2 (+ dé Mortelle/Fatale non doublé) • Sauvegarde basique : 0 dégât • Compétence : effet majeur !"]
+    ];
+    const metaEn = [
+      ["💥 Critical Failure", "danger", "Strike: miss • Basic Save: double damage • Skill: severe setback / false info."],
+      ["✖ Failure", "warn", "Strike: miss • Basic Save: full damage • Skill: no effect."],
+      ["✓ Success", "ok", "Strike: hit (normal damage) • Basic Save: half damage • Skill: normal effect."],
+      ["🌟 Critical Success!", "info", "Strike: double damage (+ un-doubled Deadly/Fatal die) • Basic Save: 0 damage • Skill: major effect!"]
+    ];
+    const [label, cls, desc] = (en ? metaEn : metaFr)[deg];
+    return { total, deg, label, cls, desc, natNote };
+  }
+
+  function calcCounteract(myRank, targetRank, deg, en) {
+    let ok = false;
+    let maxRank = -1;
+    let rule = "";
+    if (deg === 3) {
+      maxRank = myRank + 3;
+      ok = targetRank <= maxRank;
+      rule = en ? `Critical Success counteracts up to Rank ${maxRank} (yours + 3).` : `Succès critique : contre jusqu'au Rang ${maxRank} (votre rang + 3).`;
+    } else if (deg === 2) {
+      maxRank = myRank + 1;
+      ok = targetRank <= maxRank;
+      rule = en ? `Success counteracts up to Rank ${maxRank} (yours + 1).` : `Succès : contre jusqu'au Rang ${maxRank} (votre rang + 1).`;
+    } else if (deg === 1) {
+      maxRank = myRank - 1;
+      ok = targetRank < myRank;
+      rule = en ? `Failure only counteracts strictly lower ranks (≤ Rank ${Math.max(0, maxRank)}).` : `Échec : contre uniquement un rang strictement inférieur (< Rang ${myRank}).`;
+    } else {
+      ok = false;
+      rule = en ? "Critical Failure never counteracts the target." : "Échec critique : ne contre jamais la cible.";
+    }
+    return { ok, rule };
+  }
+
+  function getScenarios(en) {
+    const L = (fr, e) => (en ? e : fr);
+    return [
+      // === COMBAT (1-4) ===
+      {
+        id: 1, cat: "combat", badge: L("Combat • Corps à corps", "Combat • Melee"), pillCls: "pill-danger",
+        title: L("Situation 1 — Frappe en Tenaille (Flanking) & Pénalité d'Attaques Multiples (MAP)", "Situation 1 — Flanking Strike & Multiple Attack Penalty (MAP)"),
+        setup: L(
+          "<strong>Scène (Niv. 2) :</strong> Un Guerrier Niv. 2 (Épée longue <code>+11</code>, dégâts <code>1d8+4</code>, non agile) et un Roublard encadrent un Soldat hobgobelin (<code>CA 18</code>).",
+          "<strong>Scene (Lv 2):</strong> A Level 2 Fighter (Longsword <code>+11</code>, <code>1d8+4</code> damage, non-agile) and a Rogue flank a Hobgoblin Soldier (<code>AC 18</code>)."
+        ),
+        steps: [
+          [L("Action 1", "Action 1"), L(
+            "<span class='pf-act'>[1]</span> <strong>Frappe en tenaille :</strong> le hobgobelin est <strong>Pris au dépourvu (Off-Guard)</strong> → <code>-2</code> circonstance à sa CA (<code>18 - 2 = 16</code>). Le Guerrier lance <code>d20 = 15</code> → <code>15 + 11 = 26</code>. Comme <code>26 ≥ 16 + 10</code>, c'est un <strong>Succès critique !</strong> Il lance <code>1d8+4</code> (fait <code>6+4 = 10</code>) et double : <strong>20 dégâts</strong>.",
+            "<span class='pf-act'>[1]</span> <strong>Flanking Strike:</strong> the hobgoblin is <strong>Off-Guard</strong> → <code>-2</code> circumstance penalty to AC (<code>18 - 2 = 16</code>). Fighter rolls <code>d20 = 15</code> → <code>15 + 11 = 26</code>. Since <code>26 ≥ 16 + 10</code>, it's a <strong>Critical Success!</strong> Roll <code>1d8+4</code> (<code>6+4 = 10</code>) and double: <strong>20 damage</strong>."
+          )],
+          [L("Action 2", "Action 2"), L(
+            "<span class='pf-act'>[1]</span> <strong>2e Frappe (PAM -5) :</strong> l'épée longue n'est pas agile → malus <code>-5</code> (bonus <code>+6</code>). Jet <code>d20 = 11</code> → <code>11 + 6 = 17 vs CA 16</code> → <strong>Succès !</strong> Dégâts normaux (<code>1d8+4</code>).",
+            "<span class='pf-act'>[1]</span> <strong>2nd Strike (MAP -5):</strong> longsword isn't agile → <code>-5</code> penalty (bonus <code>+6</code>). Roll <code>d20 = 11</code> → <code>11 + 6 = 17 vs AC 16</code> → <strong>Success!</strong> Normal damage (<code>1d8+4</code>)."
+          )],
+          [L("Action 3", "Action 3"), L(
+            "<span class='pf-act'>[1]</span> <strong>Éviter la 3e Frappe (-10) :</strong> avec <code>+1</code> seulement, le PJ ne toucherait que sur 15+. Mieux vaut <strong>Lever un bouclier</strong> (<code>+2 CA</code> circonstance) ou <strong>Reculer d'un pas (Step)</strong>. <em>Rappel : avec une arme <strong>Agile</strong> (épée courte, dague), la PAM passe à <code>-4 / -8</code>.</em>",
+            "<span class='pf-act'>[1]</span> <strong>Skip the 3rd Strike (-10):</strong> at only <code>+1</code>, the PC needs 15+ just to hit. Better to <strong>Raise a Shield</strong> (<code>+2</code> circumstance AC) or <strong>Step</strong> away. <em>Note: with an <strong>Agile</strong> weapon (shortsword, dagger), MAP is <code>-4 / -8</code>.</em>"
+          )]
+        ],
+        tip: L(
+          "<strong>Point clé MJ :</strong> Sans la tenaille (<code>-2</code> CA), <code>26 vs 18</code> n'était qu'un succès normal (<code>26 &lt; 28</code>). Annoncez haut et fort à table : <em>« Grâce à la tenaille du Roublard, ton coup passe critique ! »</em> — ça motive immédiatement le jeu d'équipe.",
+          "<strong>GM Takeaway:</strong> Without flanking (<code>-2</code> AC), <code>26 vs 18</code> was only a normal hit (<code>26 &lt; 28</code>). Call it out loud at the table: <em>'Because of the Rogue's flanking, that just became a crit!'</em> — players immediately love teamwork."
+        )
+      },
+      {
+        id: 2, cat: "combat", badge: L("Combat • Dégâts Critiques", "Combat • Crit Damage"), pillCls: "pill-danger",
+        title: L("Situation 2 — Critiques avec les traits Mortelle (Deadly) & Fatale (Fatal)", "Situation 2 — Critical Hits with Deadly & Fatal Traits"),
+        setup: L(
+          "<strong>Scène (Niv. 2) :</strong> Un Rôdeur critique avec un <strong>Arc long</strong> (<code>1d8</code>, <em>Mortelle d10</em>, Force +1 via <em>Propulsif</em>) et un Guerrier critique avec un <strong>Pic de guerre</strong> (<code>1d6+4</code>, <em>Fatale d10</em>).",
+          "<strong>Scene (Lv 2):</strong> A Ranger crits with a <strong>Longbow</strong> (<code>1d8</code>, <em>Deadly d10</em>, +1 Str via <em>Propulsive</em>) and a Fighter crits with a <strong>Pick</strong> (<code>1d6+4</code>, <em>Fatal d10</em>)."
+        ),
+        steps: [
+          [L("Mortelle", "Deadly"), L(
+            "<strong>Arc long (Mortelle d10 / Deadly d10) :</strong> 1) Lance les dégâts normaux (<code>1d8+1</code> = <code>5+1 = 6</code>). 2) <strong>Double le tout</strong> (<code>6 × 2 = 12</code>). 3) Ajoute <strong>1d10 non doublé</strong> (ex. <code>8</code>) → <strong>20 dégâts</strong>.",
+            "<strong>Longbow (Deadly d10):</strong> 1) Roll normal damage (<code>1d8+1</code> = <code>5+1 = 6</code>). 2) <strong>Double everything</strong> (<code>6 × 2 = 12</code>). 3) Add <strong>1d10 un-doubled</strong> (e.g. <code>8</code>) → <strong>20 damage</strong>."
+          )],
+          [L("Fatale", "Fatal"), L(
+            "<strong>Pic de guerre (Fatale d10 / Fatal d10) :</strong> 1) Le dé d'arme <code>1d6</code> <strong>passe en <code>1d10</code></strong> (<code>1d10+4</code> = <code>7+4 = 11</code>). 2) <strong>Double ce total</strong> (<code>11 × 2 = 22</code>). 3) Ajoute <strong>1d10 supplémentaire non doublé</strong> (ex. <code>6</code>) → <strong>28 dégâts</strong> !",
+            "<strong>Pick (Fatal d10):</strong> 1) The weapon die <code>1d6</code> <strong>upgrades to <code>1d10</code></strong> (<code>1d10+4</code> = <code>7+4 = 11</code>). 2) <strong>Double that total</strong> (<code>11 × 2 = 22</code>). 3) Add <strong>1 extra d10 un-doubled</strong> (e.g. <code>6</code>) → <strong>28 damage</strong>!"
+          )]
+        ],
+        tip: L(
+          "<strong>Règle Player Core (p. 282 & 407) :</strong> On double les dégâts de base + modificateurs (Force, Rage, Attaque sournoise), mais les dés gagnés <em>uniquement parce que c'est un critique</em> (Mortelle, dé bonus Fatale) ne sont <strong>jamais doublés</strong>.",
+          "<strong>Player Core Rule (p. 282 & 407):</strong> Double base dice and modifiers (Str, Rage, Sneak Attack), but dice gained <em>specifically because of a critical hit</em> (Deadly, Fatal's extra die) are <strong>never doubled</strong>."
+        )
+      },
+      {
+        id: 3, cat: "combat", badge: L("Combat • Manœuvres", "Combat • Maneuvers"), pillCls: "pill-danger",
+        title: L("Situation 3 — Croche-pied (Trip), Lutte (Grapple) & Démoraliser (Demoralize)", "Situation 3 — Trip, Grapple & Demoralize (No Opposed Rolls!)"),
+        setup: L(
+          "<strong>Scène (Niv. 2) :</strong> Un Barbare (<code>Athlétisme +8</code>) et un Barde (<code>Intimidation +8</code>) affrontent un Squelette garde (<code>Réflexes +8 → DD 18</code>, <code>Vigueur +5 → DD 15</code>) et un Orc brute (<code>Volonté +5 → DD 15</code>).",
+          "<strong>Scene (Lv 2):</strong> A Barbarian (<code>Athletics +8</code>) and a Bard (<code>Intimidation +8</code>) face a Skeleton Guard (<code>Reflex +8 → DC 18</code>, <code>Fortitude +5 → DC 15</code>) and an Orc Brute (<code>Will +5 → DC 15</code>)."
+        ),
+        steps: [
+          [L("Croche-pied", "Trip"), L(
+            "<span class='pf-act'>[1]</span> <strong>Croche-pied (trait <code>Attaque</code>) :</strong> <code>Athlétisme +8</code> vs <strong>DD de Réflexes 18</strong>. Jet <code>d20 = 12</code> → <code>20 vs 18</code> = <strong>Succès</strong> : le squelette tombe <strong>À terre (Prone)</strong> (Pris au dépourvu, <code>-2</code> aux attaques, devra dépenser <span class='pf-act'>[1]</span> pour se relever). <em>Attention : augmente la PAM de la Frappe suivante (-5) !</em>",
+            "<span class='pf-act'>[1]</span> <strong>Trip (<code>Attack</code> trait):</strong> <code>Athletics +8</code> vs <strong>Reflex DC 18</strong>. Roll <code>d20 = 12</code> → <code>20 vs 18</code> = <strong>Success</strong>: skeleton falls <strong>Prone</strong> (Off-Guard, <code>-2</code> to attacks, must spend <span class='pf-act'>[1]</span> to Stand). <em>Caution: increases MAP for the next Strike (-5)!</em>"
+          )],
+          [L("Lutte", "Grapple"), L(
+            "<span class='pf-act'>[1]</span> <strong>Lutte (trait <code>Attaque</code>) :</strong> <code>Athlétisme +8</code> vs <strong>DD de Vigueur 15</strong>. Succès = <strong>Agrippé (Grabbed)</strong> (Pris au dépourvu + Immobilisé + Jet nu DD 5 pour actions <code>Manipulation</code>). Succès critique = <strong>Entravé (Restrained)</strong>.",
+            "<span class='pf-act'>[1]</span> <strong>Grapple (<code>Attack</code> trait):</strong> <code>Athletics +8</code> vs <strong>Fortitude DC 15</strong>. Success = <strong>Grabbed</strong> (Off-Guard + Immobilized + DC 5 flat check for <code>Manipulate</code> actions). Crit Success = <strong>Restrained</strong>."
+          )],
+          [L("Démoraliser", "Demoralize"), L(
+            "<span class='pf-act'>[1]</span> <strong>Démoraliser (SANS trait <code>Attaque</code>) :</strong> <code>Intimidation +8</code> vs <strong>DD de Volonté 15</strong> (portée 9 m / 30 ft). Jet <code>d20 = 9</code> → <code>17 vs 15</code> = <strong>Succès</strong> : l'orc devient <strong>Effrayé 1 (Frightened 1)</strong> (<code>-1</code> statut à <em>tous</em> ses jets et DD). <strong>Zéro PAM !</strong>",
+            "<span class='pf-act'>[1]</span> <strong>Demoralize (NO <code>Attack</code> trait):</strong> <code>Intimidation +8</code> vs <strong>Will DC 15</strong> (30 ft range). Roll <code>d20 = 9</code> → <code>17 vs 15</code> = <strong>Success</strong>: orc becomes <strong>Frightened 1</strong> (<code>-1</code> status to <em>all</em> checks & DCs). <strong>Zero MAP!</strong>"
+          )]
+        ],
+        tip: L(
+          "<strong>2 réflexes MJ :</strong> 1) Jamais de jet opposé d20 vs d20 : la défense est toujours <code>10 + sauvegarde</code>. 2) Pour <em>Démoraliser</em> : malus <code>-4</code> circonstance si la cible ne comprend pas la langue (sauf don <em>Regard intimidant</em>), et cible temporairement immunisée <strong>10 minutes</strong> après la tentative.",
+          "<strong>2 GM Reflexes:</strong> 1) Never roll opposed d20 vs d20: target defense is always <code>10 + save</code>. 2) For <em>Demoralize</em>: <code>-4</code> circumstance penalty if target doesn't understand the language (unless <em>Intimidating Glare</em>), and target is temporarily immune for <strong>10 minutes</strong>."
+        )
+      },
+      {
+        id: 4, cat: "combat", badge: L("Combat • Bonus & 20/1 Nat", "Combat • Stacking & Nat 20/1"), pillCls: "pill-danger",
+        title: L("Situation 4 — Non-cumul des Bonus & Vraie Règle du 20 / 1 Naturel", "Situation 4 — Bonus Stacking & True Natural 20 / 1 Rule"),
+        setup: L(
+          "<strong>Scène (Niv. 1) :</strong> Un Guerrier Niv. 1 (<code>+9</code> attaque) affronte un Boss (<code>CA 21</code>). Le Barde chante <em>Hymne courageux</em> (<code>+1 statut</code>), le Prêtre lance <em>Bénédiction</em> (<code>+1 statut</code>) et l'allié utilise <em>Aider</em> (<code>+1 circonstance</code>).",
+          "<strong>Scene (Lv 1):</strong> A Level 1 Fighter (<code>+9</code> attack) faces a Boss (<code>AC 21</code>). The Bard casts <em>Courageous Anthem</em> (<code>+1 status</code>), the Cleric casts <em>Bless</em> (<code>+1 status</code>), and an ally uses <em>Aid</em> (<code>+1 circumstance</code>)."
+        ),
+        steps: [
+          [L("Bonus", "Bonuses"), L(
+            "<strong>Règle des 3 types (Circonstance, Statut, Objet) :</strong> <em>Hymne</em> (<code>+1 statut</code>) et <em>Bénédiction</em> (<code>+1 statut</code>) ont le <strong>même type</strong> → ils ne se cumulent pas (on garde <code>+1</code>). Mais <em>Aider</em> (<code>+1 circonstance</code>) se cumule ! Bonus total : <code>+9 + 1 + 1 = +11</code>.",
+            "<strong>3 Bonus Types (Circumstance, Status, Item):</strong> <em>Anthem</em> (<code>+1 status</code>) and <em>Bless</em> (<code>+1 status</code>) share the <strong>same type</strong> → no stacking (keep <code>+1</code>). <em>Aid</em> (<code>+1 circumstance</code>) does stack! Total bonus: <code>+9 + 1 + 1 = +11</code>."
+          )],
+          [L("20 nat (1re)", "Nat 20 (1st)"), L(
+            "<strong>1re attaque avec <code>d20 = 20</code> :</strong> <code>20 + 11 = 31 vs CA 21</code> → déjà <strong>Succès critique</strong> (<code>≥ 31</code>).",
+            "<strong>1st Strike rolls <code>d20 = 20</code>:</strong> <code>20 + 11 = 31 vs AC 21</code> → already a <strong>Critical Success</strong> (<code>≥ 31</code>)."
+          )],
+          [L("20 nat (3e)", "Nat 20 (3rd)"), L(
+            "<strong>3e attaque (PAM -10 → bonus <code>+1</code>) avec <code>d20 = 20</code> :</strong> Total <code>20 + 1 = 21 vs CA 21</code> = Succès simple, puis le <strong>20 naturel monte d'1 cran</strong> → <strong>Succès critique !</strong> Mais si la CA était <code>25</code>, <code>21 vs 25</code> serait un Échec → monté d'1 cran en <strong>Succès simple</strong> (pas un critique automatique !).",
+            "<strong>3rd Strike (MAP -10 → bonus <code>+1</code>) rolls <code>d20 = 20</code>:</strong> Total <code>20 + 1 = 21 vs AC 21</code> = Success, then <strong>Nat 20 shifts +1 step</strong> → <strong>Critical Success!</strong> If AC were <code>25</code>, <code>21 vs 25</code> would be Failure → shifted +1 step to normal <strong>Success</strong> (not an auto-crit!)."
+          )]
+        ],
+        tip: L(
+          "<strong>Miroir du 1 naturel :</strong> Si un Guerrier (<code>+11</code>) attaque un sbire <code>CA 12</code> et fait <code>1</code> : total <code>12 vs 12</code> (Succès), puis le <strong>1 naturel baisse d'1 cran</strong> → <strong>Échec simple</strong> (et non Échec critique !).",
+          "<strong>Natural 1 Mirror:</strong> If a Fighter (<code>+11</code>) strikes a minion with <code>AC 12</code> and rolls <code>1</code>: total <code>12 vs 12</code> (Success), then <strong>Nat 1 shifts -1 step</strong> → normal <strong>Failure</strong> (not Critical Failure!)."
+        )
+      },
+
+      // === MAGIE & SAUVEGARDES (5-7) ===
+      {
+        id: 5, cat: "magic", badge: L("Magie • Sauvegardes", "Magic • Saves"), pillCls: "pill-purple",
+        title: L("Situation 5 — Sauvegarde Basique (Basic Save) vs Attaque de Sort (Spell Attack)", "Situation 5 — Basic Saving Throw vs Spell Attack Roll"),
+        setup: L(
+          "<strong>Scène (Niv. 3) :</strong> Une Magicienne Niv. 3 (<code>Attaque de sort +9</code>, <code>DD des sorts 19</code>) lance <em>Souffle de feu (Breathe Fire)</em> Rang 2 (<span class='pf-act'>[2]</span>, cône 4,5 m, <code>4d6</code> feu, Sauvegarde basique de Réflexes) sur 3 Gobelins (<code>Réflexes +7</code>).",
+          "<strong>Scene (Lv 3):</strong> A Level 3 Wizard (<code>Spell Attack +9</code>, <code>Spell DC 19</code>) casts Rank 2 <em>Breathe Fire</em> (<span class='pf-act'>[2]</span>, 15-ft cone, <code>4d6</code> fire, basic Reflex save) on 3 Goblins (<code>Reflex +7</code>)."
+        ),
+        steps: [
+          [L("Dégâts", "Damage"), L(
+            "<strong>La joueuse lance UNE seule fois les dégâts</strong> pour toute la zone : <code>4d6</code> = <code>3 + 5 + 4 + 2 = 14 dégâts de feu</code>. Puis <strong>le MJ lance 1d20 + 7 par gobelin</strong> contre le <code>DD 19</code>.",
+            "<strong>The player rolls damage ONCE</strong> for the whole area: <code>4d6</code> = <code>3 + 5 + 4 + 2 = 14 fire damage</code>. Then <strong>the GM rolls 1d20 + 7 per goblin</strong> against <code>DC 19</code>."
+          )],
+          [L("3 Jets MJ", "3 GM Rolls"), L(
+            "• <strong>Gobelin A :</strong> <code>14 + 7 = 21 vs 19</code> → <strong>Succès</strong> = demi-dégâts = <strong>7 feu</strong>.<br>• <strong>Gobelin B :</strong> <code>1 + 7 = 8 vs 19</code> (<code>≤ 9</code>, Échec critique) → double dégâts = <strong>28 feu</strong> (carbonisé !).<br>• <strong>Gobelin C :</strong> <code>20 + 7 = 27 vs 19</code> (Succès + 1 cran via 20 nat → <strong>Succès critique</strong>) → <strong>0 dégât</strong> !",
+            "• <strong>Goblin A:</strong> <code>14 + 7 = 21 vs 19</code> → <strong>Success</strong> = half damage = <strong>7 fire</strong>.<br>• <strong>Goblin B:</strong> <code>1 + 7 = 8 vs 19</code> (<code>≤ 9</code>, Crit Fail) → double damage = <strong>28 fire</strong> (incinerated!).<br>• <strong>Goblin C:</strong> <code>20 + 7 = 27 vs 19</code> (Success + 1 step via Nat 20 → <strong>Crit Success</strong>) → <strong>0 damage</strong>!"
+          )],
+          [L("Vs Attaque", "Vs Attack"), L(
+            "<strong>Si elle avait lancé <em>Ignition</em> (<span class='pf-act'>[2]</span>, trait <code>Attaque</code>) :</strong> c'est la joueuse qui lance <code>d20 + 9</code> contre la CA (et le sort subit/augmente la PAM). Un sort à sauvegarde (<em>Arc électrique</em>, <em>Souffle de feu</em>) n'a <strong>pas</strong> le trait <code>Attaque</code> : pas de PAM !",
+            "<strong>If she had cast <em>Ignition</em> (<span class='pf-act'>[2]</span>, <code>Attack</code> trait):</strong> the player rolls <code>d20 + 9</code> vs AC (suffers and increases MAP). Save spells (<em>Electric Arc</em>, <em>Breathe Fire</em>) have <strong>no</strong> <code>Attack</code> trait: zero MAP!"
+          )]
+        ],
+        tip: L(
+          "<strong>Astuce MJ rapide :</strong> Sur une Sauvegarde basique, retenez l'échelle <code>0 → ½ → 1 → ×2</code> (Crit Succès = 0, Succès = moitié arrondie à l'inférieur, Échec = plein, Crit Échec = double). Et un lanceur peut faire <em>Arc électrique</em> <span class='pf-act'>[2]</span> + une Frappe à l'arc <span class='pf-act'>[1]</span> <strong>sans aucune PAM</strong> !",
+          "<strong>Quick GM Tip:</strong> For any Basic Save, remember <code>0 → ½ → 1 → ×2</code> (Crit Success = 0, Success = half rounded down, Failure = full, Crit Failure = double). A caster can cast <em>Electric Arc</em> <span class='pf-act'>[2]</span> + fire a bow <span class='pf-act'>[1]</span> with <strong>zero MAP</strong>!"
+        )
+      },
+      {
+        id: 6, cat: "magic", badge: L("Magie • Dégâts Persistants", "Magic • Persistent Damage"), pillCls: "pill-purple",
+        title: L("Situation 6 — Dégâts Persistants (Feu, Acide, Saignement) & Récupération Assistée", "Situation 6 — Persistent Damage (Fire, Acid, Bleed) & Assisted Recovery"),
+        setup: L(
+          "<strong>Scène (Niv. 2) :</strong> Un piège alchimique touche le Guerrier et lui inflige <code>1d6 dégâts persistants de feu</code>.",
+          "<strong>Scene (Lv 2):</strong> An alchemical trap hits the Fighter and deals <code>1d6 persistent fire damage</code>."
+        ),
+        steps: [
+          [L("Fin de tour", "End of Turn"), L(
+            "<strong>1) Dégâts d'abord :</strong> à la <em>fin</em> du tour du Guerrier, il lance <code>1d6</code> et subit immédiatement les dégâts (ex. <code>4 feu</code>).",
+            "<strong>1) Damage first:</strong> at the <em>end</em> of the Fighter's turn, roll <code>1d6</code> and take the damage immediately (e.g. <code>4 fire</code>)."
+          )],
+          [L("Jet nu DD 15", "DC 15 Flat"), L(
+            "<strong>2) Jet de récupération ensuite :</strong> immédiatement après, il lance un <strong>Jet nu (Flat Check) DD 15</strong> (<code>1d20</code> pur, aucun bonus). <code>15+</code> → le feu s'éteint ! <code>14 ou moins</code> → il brûle toujours au tour suivant.",
+            "<strong>2) Recovery flat check next:</strong> immediately after, roll a <strong>DC 15 Flat Check</strong> (pure <code>1d20</code>, zero modifiers). <code>15+</code> → flames go out! <code>14 or less</code> → still burning next turn."
+          )],
+          [L("Aide DD 10", "Assist DC 10"), L(
+            "<strong>Récupération assistée :</strong> le PJ ou un allié peut dépenser des actions (typiquement <span class='pf-act'>[2]</span> : se rouler au sol, jeter de l'eau) pour tenter un jet nu supplémentaire <strong>immédiatement</strong> (max 1 fois/round) avec un DD abaissé à <strong>DD 10</strong> (voire fin automatique s'il saute dans une rivière).",
+            "<strong>Assisted Recovery:</strong> the PC or an ally can spend actions (typically <span class='pf-act'>[2]</span>: drop & roll, douse with water) to attempt an extra flat check <strong>immediately</strong> (max once/round) at a reduced <strong>DC 10</strong> (or auto-end if jumping in a river)."
+          )]
+        ],
+        tip: L(
+          "<strong>Règle de cumul :</strong> Deux sources de dégâts persistants du <em>même type</em> (ex. <code>1d6 feu</code> + <code>1d4 feu</code>) ne se cumulent pas : on garde la plus forte. Mais deux <em>types différents</em> (<code>1d6 feu</code> + <code>1d4 saignement</code>) se cumulent avec un jet nu DD 15 séparé pour chacun.",
+          "<strong>Stacking Rule:</strong> Two persistent damages of the <em>same type</em> (e.g. <code>1d6 fire</code> + <code>1d4 fire</code>) don't stack — keep the higher one. Two <em>different types</em> (<code>1d6 fire</code> + <code>1d4 bleed</code>) both apply, with a separate DC 15 flat check for each."
+        )
+      },
+      {
+        id: 7, cat: "magic", badge: L("Magie • Counteract", "Magic • Counteract"), pillCls: "pill-purple",
+        title: L("Situation 7 — Dissiper / Contrer un Effet (Counteract) sans se Tromper", "Situation 7 — Dispel & Counteracting Rules Made Simple"),
+        setup: L(
+          "<strong>Scène (Niv. 3) :</strong> Le Prêtre Niv. 3 lance <em>Dissipation de la magie (Dispel Magic)</em> (<strong>Rang 2</strong>, modificateur <code>+9</code>) pour lever un sort de <em>Cécité</em> (<strong>Rang 3</strong>, <code>DD 20</code>) posé sur le Guerrier.",
+          "<strong>Scene (Lv 3):</strong> The Level 3 Cleric casts <em>Dispel Magic</em> (<strong>Rank 2</strong>, modifier <code>+9</code>) to remove a <em>Blindness</em> spell (<strong>Rank 3</strong>, <code>DC 20</code>) on the Fighter."
+        ),
+        steps: [
+          [L("1. Rangs", "1. Ranks"), L(
+            "<strong>Identifier les deux Rangs de contre :</strong> Sort = son Rang de sort (ici <code>2</code> vs <code>3</code>). <em>Pour un objet, un piège ou une maladie/poison : Rang = <code>Niveau ÷ 2</code> arrondi au supérieur (min. 0).</em>",
+            "<strong>Find both Counteract Ranks:</strong> Spell = its Spell Rank (here <code>2</code> vs <code>3</code>). <em>For an item, hazard, or affliction: Rank = <code>Level ÷ 2</code> rounded up (min. 0).</em>"
+          )],
+          [L("2. Le Jet", "2. The Roll"), L(
+            "<strong>Jet de contre :</strong> le Prêtre lance <code>d20 + 9</code> contre le <code>DD 20</code>. Il obtient <code>12 + 9 = 21 vs 20</code> → <strong>Succès</strong>.",
+            "<strong>Counteract Check:</strong> the Cleric rolls <code>d20 + 9</code> vs <code>DC 20</code>. Result: <code>12 + 9 = 21 vs 20</code> → <strong>Success</strong>."
+          )],
+          [L("3. Verdict", "3. Verdict"), L(
+            "<strong>Lire le tableau Counteract :</strong> Un <strong>Succès</strong> contre jusqu'à <code>Votre Rang + 1</code> (= <code>2 + 1 = 3</code>). La <em>Cécité</em> est Rang 3 (<code>3 ≤ 3</code>) → <strong>Sort dissipé !</strong><br><em>Barème officiel : Crit Succès ≤ +3 • Succès ≤ +1 • Échec &lt; votre rang (strictement inférieur) • Crit Échec = rien.</em>",
+            "<strong>Read the Counteract Table:</strong> A <strong>Success</strong> counteracts up to <code>Your Rank + 1</code> (= <code>2 + 1 = 3</code>). <em>Blindness</em> is Rank 3 (<code>3 ≤ 3</code>) → <strong>Dispelled!</strong><br><em>Official scale: Crit Success ≤ +3 • Success ≤ +1 • Failure &lt; your rank (strictly lower) • Crit Failure = nothing.</em>"
+          )]
+        ],
+        tip: L(
+          "<strong>Utilisez le mini-calculateur Counteract</strong> juste au-dessous de cette section pour trancher en 2 secondes dès qu'un PJ lance <em>Dispel Magic</em>, <em>Cleanse Affliction</em> ou <em>Counterspell</em>.",
+          "<strong>Use the mini Counteract calculator</strong> right below this section to resolve <em>Dispel Magic</em>, <em>Cleanse Affliction</em>, or <em>Counterspell</em> in 2 seconds."
+        )
+      },
+
+      // === HORS-COMBAT & ARBITRAGE MJ (8-10) ===
+      {
+        id: 8, cat: "exploration", badge: L("Hors-combat • Choix du DD", "Exploration • Setting DCs"), pillCls: "pill-ok",
+        title: L("Situation 8 — Choisir le Bon DD en 3 Secondes (DD Simple vs DD par Niveau)", "Situation 8 — Picking the Right DC in 3 Seconds (Simple vs Level-Based)"),
+        setup: L(
+          "<strong>Scène (Niv. 3) :</strong> Le groupe doit escalader une muraille de pierre mouillée par la pluie, puis crocheter le coffre verrouillé d'un receleur Niv. 3.",
+          "<strong>Scene (Lv 3):</strong> The party must climb a rain-slicked stone wall, then pick the locked chest of a Level 3 fence."
+        ),
+        steps: [
+          [L("DD Simple", "Simple DC"), L(
+            "<strong>La muraille (pas de niveau propre) → DD Simple :</strong> Mur de pierre standard = rang <em>Qualifié</em> (<code>DD 15</code>). Il pleut dessus → le MJ applique 1 ajustement <em>Difficile</em> (<code>+2</code>) → <strong>DD 17 Athlétisme</strong>. <em>Rappel : si les PJ reviennent au Niv. 10, cette muraille reste DD 17 !</em>",
+            "<strong>The wall (no inherent level) → Simple DC:</strong> Standard stone wall = <em>Trained</em> (<code>DC 15</code>). It's raining → GM applies 1 <em>Hard</em> adjustment (<code>+2</code>) → <strong>DC 17 Athletics</strong>. <em>Reminder: if PCs return at Lv 10, the wall is still DC 17!</em>"
+          )],
+          [L("DD Niveau", "Level DC"), L(
+            "<strong>Le coffre du receleur Niv. 3 → DD par Niveau :</strong> On regarde le niveau de l'obstacle (Niv. 3) dans la table GM Core → <strong>DD 18 Vol (Thievery)</strong>. S'il est protégé par un mécanisme rare ou mal éclairé, le MJ ajoute <code>+2</code> (<code>DD 20</code>).",
+            "<strong>Level 3 fence's chest → Level-Based DC:</strong> Look up the obstacle's level (Lv 3) on the GM Core table → <strong>DC 18 Thievery</strong>. If it's a rare mechanism or dark, GM adds <code>+2</code> (<code>DC 20</code>)."
+          )]
+        ],
+        tip: L(
+          "<strong>Règle d'or GM Core :</strong> Le DD dépend toujours de l'<strong>obstacle ou de son créateur</strong>, jamais du niveau des PJ. Et appliquez <strong>au plus un ajustement</strong> (<code>-5/-2/+2/+5</code>) pour éviter d'empiler des modificateurs arbitraires.",
+          "<strong>GM Core Golden Rule:</strong> The DC always comes from the <strong>obstacle or its creator</strong>, never the PCs' level. Apply <strong>at most one adjustment</strong> (<code>-5/-2/+2/+5</code>) to keep the math clean."
+        )
+      },
+      {
+        id: 9, cat: "exploration", badge: L("Hors-combat • Jet Secret", "Exploration • Secret Check"), pillCls: "pill-ok",
+        title: L("Situation 9 — Jets Secrets : Se Souvenir (Recall Knowledge) & Connaissances (Lore)", "Situation 9 — Secret Checks: Recall Knowledge & Lore Skills"),
+        setup: L(
+          "<strong>Scène (Niv. 2) :</strong> Le groupe croise une <strong>Goule</strong> (Créature Niv. 1, Commune → DD par niveau <code>15</code>). Le Magicien (<code>Religion +5</code>, <code>Connaissance des Morts-vivants +7</code>) dépense <span class='pf-act'>[1]</span> <span class='pf-act secret'>Secret</span> pour identifier ses faiblesses.",
+          "<strong>Scene (Lv 2):</strong> The party spots a <strong>Ghoul</strong> (Level 1 Common creature → Level DC <code>15</code>). The Wizard (<code>Religion +5</code>, <code>Undead Lore +7</code>) spends <span class='pf-act'>[1]</span> <span class='pf-act secret'>Secret</span> to identify its weaknesses."
+        ),
+        steps: [
+          [L("Ajust. Lore", "Lore Adjust"), L(
+            "<strong>Récompenser les Connaissances (Remaster) :</strong> Avec <code>Religion</code>, le DD est <code>15</code>. Avec <code>Connaissance des Morts-vivants</code> (<em>Unspecific Lore</em>), le MJ applique l'ajustement <em>Facile</em> (<code>-2</code>) → <strong>DD 13</strong> ! Avec <code>Connaissance des Goules</code> (<em>Specific Lore</em>), <em>Très facile</em> (<code>-5</code>) → <strong>DD 10</strong> !",
+            "<strong>Rewarding Lore (Remaster):</strong> With <code>Religion</code>, DC is <code>15</code>. With <code>Undead Lore</code> (<em>Unspecific Lore</em>), GM applies <em>Easy</em> (<code>-2</code>) → <strong>DC 13</strong>! With <code>Ghoul Lore</code> (<em>Specific Lore</em>), <em>Very Easy</em> (<code>-5</code>) → <strong>DC 10</strong>!"
+          )],
+          [L("Jet caché", "Hidden Roll"), L(
+            "<strong>Le MJ lance derrière l'écran :</strong> Le joueur donne juste son bonus (<code>+7</code>).<br>• Si MJ obtient <code>13+</code> (Succès) : <em>« Ses griffes paralysent (sauvegarde de Vigueur) et c'est un mort-vivant (vulnérable à la Vitalité). »</em><br>• Si MJ obtient <code>1</code> naturel (<code>1+7 = 8</code>, Échec dégradé en <strong>Échec critique</strong>) : le MJ donne une <strong>fausse piste crédible</strong> (<em>« Elle résiste au feu mais craint le froid »</em>) sans ciller !",
+            "<strong>GM rolls behind the screen:</strong> Player only states their modifier (<code>+7</code>).<br>• If GM rolls <code>13+</code> (Success): <em>'Its claws paralyze (Fortitude save) and it's undead (vulnerable to Vitality).'</em><br>• If GM rolls natural <code>1</code> (<code>1+7 = 8</code>, Failure downgraded to <strong>Crit Fail</strong>): GM delivers a <strong>plausible false fact</strong> (<em>'Resistant to fire, weak to cold'</em>) with a straight face!"
+          )]
+        ],
+        tip: L(
+          "<strong>Les 6 jets secrets les plus fréquents :</strong> <em>Se souvenir (Recall Knowledge)</em>, <em>Chercher (Seek)</em>, <em>Se cacher (Hide)</em>, <em>Se faufiler (Sneak)</em>, <em>Deviner les intentions (Sense Motive)</em>, <em>Identifier la magie (Identify Magic)</em>. Si le joueur tente un 2e <em>Recall Knowledge</em> sur le même sujet, le DD monte d'un cran (<code>+2</code>, puis <code>+5</code>, etc.).",
+          "<strong>Top 6 Secret Checks:</strong> <em>Recall Knowledge</em>, <em>Seek</em>, <em>Hide</em>, <em>Sneak</em>, <em>Sense Motive</em>, <em>Identify Magic</em>. Additional Recall Knowledge attempts on the same subject step up the DC (<code>+2</code>, then <code>+5</code>, etc.)."
+        )
+      },
+      {
+        id: 10, cat: "exploration", badge: L("Hors-combat • Social", "Exploration • Social"), pillCls: "pill-ok",
+        title: L("Situation 10 — Diplomatie en 2 Temps : Faire Bonne Impression puis Solliciter", "Situation 10 — Two-Step Diplomacy: Make an Impression, Then Request"),
+        setup: L(
+          "<strong>Scène (Niv. 2) :</strong> Le Barde (<code>Diplomatie +8</code>) veut convaincre une archiviste <strong>Indifférente</strong> (<code>Volonté +6 → DD de Volonté 16</code>) de lui prêter un registre scellé.",
+          "<strong>Scene (Lv 2):</strong> The Bard (<code>Diplomacy +8</code>) wants an <strong>Indifferent</strong> archivist (<code>Will +6 → Will DC 16</code>) to lend him a sealed ledger."
+        ),
+        steps: [
+          [L("Étape 1", "Step 1"), L(
+            "<strong>Faire bonne impression (Make an Impression, min. 1 minute) :</strong> <code>Diplomatie +8</code> vs <strong>DD de Volonté 16</strong>. Jet <code>d20 = 10</code> → <code>18 vs 16</code> = <strong>Succès</strong> : son attitude monte d'1 cran (<strong>Indifférente → Amicale</strong>). <em>Sur un Crit Succès : +2 crans (Serviable). Sur un Crit Échec : -1 cran (Inamicale).</em>",
+            "<strong>Make an Impression (at least 1 minute):</strong> <code>Diplomacy +8</code> vs <strong>Will DC 16</strong>. Roll <code>d20 = 10</code> → <code>18 vs 16</code> = <strong>Success</strong>: attitude improves 1 step (<strong>Indifferent → Friendly</strong>). <em>Crit Success: +2 steps (Helpful). Crit Failure: -1 step (Unfriendly).</em>"
+          )],
+          [L("Étape 2", "Step 2"), L(
+            "<strong>Solliciter (Request, <span class='pf-act'>[1]</span>) :</strong> Maintenant qu'elle est <strong>Amicale</strong> (prérequis obligatoire !), le MJ fixe le DD selon la difficulté de la faveur (prêter un registre officiel = <code>DD 17</code>). Jet <code>d20 = 11</code> → <code>19 vs 17</code> = <strong>Succès</strong> : elle accepte avec une petite condition (le rendre avant l'aube).",
+            "<strong>Request (<span class='pf-act'>[1]</span>):</strong> Now that she is <strong>Friendly</strong> (required!), the GM sets a DC for the favor (lending an official ledger = <code>DC 17</code>). Roll <code>d20 = 11</code> → <code>19 vs 17</code> = <strong>Success</strong>: she agrees with a minor provision (return it before dawn)."
+          )]
+        ],
+        tip: L(
+          "<strong>Erreur fréquente :</strong> Accepter un jet de <em>Solliciter</em> sur un PNJ encore <em>Indifférent</em> ou <em>Hostile</em>, ou laisser un seul jet de Diplomatie faire de la « télépathie mentale ». En PF2e, un PNJ n'accepte jamais une demande absurde ou suicidaire, même sur un 20 naturel !",
+          "<strong>Common Pitfall:</strong> Allowing <em>Request</em> on an <em>Indifferent</em> or <em>Hostile</em> NPC, or letting Diplomacy act like mind control. In PF2e, NPCs never agree to outrageous or suicidal requests, even on a natural 20!"
+        )
+      },
+
+      // === JETS SPÉCIAUX (11-14) ===
+      {
+        id: 11, cat: "special", badge: L("Spécial • Jets Nus (Flat Checks)", "Special • Flat Checks"), pillCls: "pill-info",
+        title: L("Situation 11 — Jets Nus : Brouillard (DD 5), Invisible (DD 11) & Mourant (DD 10 + X)", "Situation 11 — Flat Checks: Concealed (DC 5), Hidden (DC 11) & Dying (DC 10 + X)"),
+        setup: L(
+          "<strong>Scène (Niv. 2) :</strong> Un Guerrier attaque un Gobelin dans une brume magique (<strong>Masqué / Concealed</strong>), pendant que le Prêtre tombé à 0 PV sur un critique est <strong>Mourant 2 (Dying 2)</strong>.",
+          "<strong>Scene (Lv 2):</strong> A Fighter attacks a Goblin in magical mist (<strong>Concealed</strong>), while the Cleric knocked to 0 HP by a crit is <strong>Dying 2</strong>."
+        ),
+        steps: [
+          [L("Masqué DD 5", "Concealed 5"), L(
+            "<strong>Attaquer une cible Masquée (Concealed) :</strong> <em>Avant</em> le jet d'attaque, le joueur lance <code>1d20</code> pur contre <strong>DD 5</strong>. Il fait <code>3</code> → son coup rate automatiquement dans la brume (l'action est dépensée). <em>Si la cible était <strong>Cachée (Hidden)</strong> — ex. invisible dans une case connue — le Jet nu serait <strong>DD 11</strong>.</em>",
+            "<strong>Targeting a Concealed foe:</strong> <em>Before</em> rolling to hit, roll pure <code>1d20</code> vs <strong>DC 5</strong>. Rolls <code>3</code> → strike misses automatically in the mist (action spent). <em>If target were <strong>Hidden</strong> (e.g. invisible in a known square), the flat check is <strong>DC 11</strong>.</em>"
+          )],
+          [L("Mourant", "Dying Check"), L(
+            "<strong>Jet de récupération (début du tour du Prêtre, Mourant 2) :</strong> Jet nu <strong>DD <code>10 + 2 = 12</code></strong>.<br>• <code>d20 = 14</code> (Succès) → <em>Mourant</em> baisse de 1 (passe à <strong>Mourant 1</strong>).<br>• Tour suivant (DD <code>11</code>), <code>d20 = 20</code> (Crit Succès) → baisse de 2 → <strong>Mourant 0</strong> (stabilisé !) et gagne <strong>Blessé 1 (Wounded 1)</strong>.",
+            "<strong>Recovery Check (start of Cleric's turn, Dying 2):</strong> Flat check <strong>DC <code>10 + 2 = 12</code></strong>.<br>• <code>d20 = 14</code> (Success) → <em>Dying</em> decreases by 1 (now <strong>Dying 1</strong>).<br>• Next turn (DC <code>11</code>), <code>d20 = 20</code> (Crit Success) → decreases by 2 → <strong>Dying 0</strong> (stabilized!) and gains <strong>Wounded 1</strong>."
+          )]
+        ],
+        tip: L(
+          "<strong>Errata Remaster essentiel sur Blessé (Wounded) :</strong> On ajoute la valeur de <em>Blessé</em> à <em>Mourant</em> <strong>uniquement quand on tombe à 0 PV</strong> (ex. Blessé 1 qui tombe à 0 PV passe directement à Mourant 2, ou Mourant 3 sur un critique) — <strong>jamais</strong> en plus lors d'un jet de récupération raté ! À <strong>Mourant 4</strong>, le PJ meurt.",
+          "<strong>Essential Remaster Wounded Errata:</strong> Add your <em>Wounded</em> value to <em>Dying</em> <strong>only when you initially gain Dying</strong> at 0 HP (e.g. Wounded 1 dropping to 0 HP goes straight to Dying 2, or Dying 3 on a crit) — <strong>never</strong> on failed recovery checks! At <strong>Dying 4</strong>, the PC dies."
+        )
+      },
+      {
+        id: 12, cat: "special", badge: L("Spécial • Aider (Remaster)", "Special • Aid (Remaster)"), pillCls: "pill-info",
+        title: L("Situation 12 — Aider (Aid) : Le Nouveau DD 15 du Remaster", "Situation 12 — Aid Reaction: The Remaster DC 15 Buff"),
+        setup: L(
+          "<strong>Scène (Niv. 3) :</strong> Le Barde (<code>Représentation +9</code>) veut aider le Rôdeur à placer une flèche cruciale sur un chef bandit.",
+          "<strong>Scene (Lv 3):</strong> The Bard (<code>Performance +9</code>) wants to help the Ranger land a crucial arrow on a bandit leader."
+        ),
+        steps: [
+          [L("Préparer", "Prepare"), L(
+            "<span class='pf-act'>[1]</span> <strong>À son tour :</strong> le Barde dépense 1 action pour préparer son aide et explique comment (<em>« Je lance un cri strident au moment où il tire pour distraire le chef »</em>). Le MJ valide que c'est plausible.",
+            "<span class='pf-act'>[1]</span> <strong>On their turn:</strong> the Bard spends 1 action to prepare to help and describes how (<em>'I shout to distract the leader as the Ranger shoots'</em>). GM confirms it makes sense."
+          )],
+          [L("Réaction", "Reaction"), L(
+            "<span class='pf-act react'>[R]</span> <strong>Au tour du Rôdeur :</strong> le Barde utilise sa Réaction et lance <code>Représentation +9</code> contre <strong>DD 15</strong> (Remaster <em>Player Core</em> p. 416 !).<br>• <strong>15–24 (Succès) :</strong> <code>+1</code> circonstance au tir du Rôdeur.<br>• <strong>25+ (Crit Succès) :</strong> <code>+2</code> circonstance (<code>+3</code> si Maître, <code>+4</code> si Légendaire).<br>• <strong>≤ 5 (Crit Échec) :</strong> <code>-1</code> circonstance.",
+            "<span class='pf-act react'>[R]</span> <strong>On the Ranger's turn:</strong> the Bard uses their Reaction and rolls <code>Performance +9</code> vs <strong>DC 15</strong> (Remaster <em>Player Core</em> p. 416!).<br>• <strong>15–24 (Success):</strong> <code>+1</code> circumstance to the Ranger's shot.<br>• <strong>25+ (Crit Success):</strong> <code>+2</code> circumstance (<code>+3</code> if Master, <code>+4</code> if Legendary).<br>• <strong>≤ 5 (Crit Failure):</strong> <code>-1</code> circumstance."
+          )]
+        ],
+        tip: L(
+          "<strong>Pourquoi c'est génial dès le Niv. 1–3 :</strong> L'ancien DD 20 rendait <em>Aider</em> risqué à bas niveau ; le nouveau <strong>DD 15</strong> du Remaster en fait l'une des meilleures 3e actions tactiques ! Si le groupe abuse d'<em>Aider</em> sur la même cible chaque tour, le MJ peut monter légèrement le DD.",
+          "<strong>Why it shines at Lv 1–3:</strong> Legacy DC 20 made <em>Aid</em> risky at low levels; the Remaster <strong>DC 15</strong> turns it into a top-tier tactical 3rd action! If players spam the exact same Aid trick on the same foe every turn, the GM can bump the DC slightly."
+        )
+      },
+      {
+        id: 13, cat: "special", badge: L("Spécial • Initiative", "Special • Initiative"), pillCls: "pill-info",
+        title: L("Situation 13 — Initiative Alternative (Discrétion, Duperie & Embuscade)", "Situation 13 — Alternative Initiative (Stealth, Deception & Ambush)"),
+        setup: L(
+          "<strong>Scène (Niv. 2) :</strong> Le groupe ouvre discrètement la porte d'un repaire. Le Roublard utilisait l'activité d'exploration <strong>Éviter d'être repéré (Avoid Notice)</strong> (<code>Discrétion +9</code>). Deux gardes montent la garde (<code>Perception +6 → DD de Perception 16</code>).",
+          "<strong>Scene (Lv 2):</strong> The party quietly opens a hideout door. The Rogue was using the <strong>Avoid Notice</strong> exploration activity (<code>Stealth +9</code>). Two guards keep watch (<code>Perception +6 → Perception DC 16</code>)."
+        ),
+        steps: [
+          [L("Lancer", "Roll Init"), L(
+            "<strong>Chacun sa compétence :</strong> Les guerriers et les gardes lancent <strong>Perception</strong>. Le Roublard, lui, lance <strong>Discrétion (<code>+9</code>)</strong> pour son Initiative ! Il fait <code>11 + 9 = 20</code>.",
+            "<strong>Match the fiction:</strong> The Fighters and guards roll <strong>Perception</strong>. The Rogue rolls <strong>Stealth (<code>+9</code>)</strong> for Initiative! Result: <code>11 + 9 = 20</code>."
+          )],
+          [L("Comparer", "Compare"), L(
+            "<strong>Comparer le résultat au DD de Perception des gardes (<code>16</code>) :</strong> Comme <code>20 ≥ 16</code>, le Roublard commence le combat <strong>Non détecté (Undetected)</strong> ! Les gardes sont donc <strong>Pris au dépourvu (-2 CA)</strong> contre sa première attaque (Attaque sournoise gratuite !). S'il avait fait <code>14</code>, il aurait quand même gardé 14 en Initiative, mais en commençant <strong>Observé</strong>.",
+            "<strong>Compare against guards' Perception DC (<code>16</code>):</strong> Since <code>20 ≥ 16</code>, the Rogue starts combat <strong>Undetected</strong>! The guards are <strong>Off-Guard (-2 AC)</strong> to their first strike (free Sneak Attack!). Had the Rogue rolled <code>14</code>, they'd keep 14 for turn order but start <strong>Observed</strong>."
+          )]
+        ],
+        tip: L(
+          "<strong>Autres Initiatives créatives (Player Core) :</strong> Dégainer par surprise en plein mensonge → <strong>Duperie (Deception)</strong>. Enfoncer une porte à l'épaule → <strong>Athlétisme</strong>. Déclencher un combat en pleine négociation → <strong>Diplomatie</strong> ou <strong>Intimidation</strong>. Les égalités d'Initiative sont toujours gagnées par les <strong>ennemis (PNJ)</strong> !",
+          "<strong>Other Creative Initiatives (Player Core):</strong> Drawing a weapon mid-lie → <strong>Deception</strong>. Kicking down a door → <strong>Athletics</strong>. Starting a brawl during talks → <strong>Diplomacy</strong> or <strong>Intimidation</strong>. Initiative ties always go to <strong>enemies (NPCs)</strong>!"
+        )
+      },
+      {
+        id: 14, cat: "special", badge: L("Spécial • Points d'Héroïsme", "Special • Hero Points"), pillCls: "pill-info",
+        title: L("Situation 14 — Points d'Héroïsme (Hero Points) : Relance & Survie", "Situation 14 — Hero Points: Fortune Reroll & Heroic Recovery"),
+        setup: L(
+          "<strong>Scène (Niv. 3) :</strong> Le Magicien rate gravement une sauvegarde de Vigueur contre un poison (<code>d20 = 2</code>), puis plus tard le Guerrier risque de mourir à <strong>Mourant 3</strong>.",
+          "<strong>Scene (Lv 3):</strong> The Wizard badly fails a Fortitude save against poison (<code>d20 = 2</code>), and later the Fighter is about to die at <strong>Dying 3</strong>."
+        ),
+        steps: [
+          [L("Relance", "Reroll"), L(
+            "<span class='pf-act free'>0 act.</span> <strong>Dépenser 1 Point d'héroïsme (effet <code>Fortune</code>) :</strong> le Magicien relance son <code>d20</code>. <strong>Règle stricte :</strong> il <strong>doit garder le 2e résultat</strong>, même s'il fait <code>1</code> ! On ne peut pas dépenser un 2e Point sur le même jet (un seul effet de <em>Fortune</em> par jet).",
+            "<span class='pf-act free'>0 act.</span> <strong>Spend 1 Hero Point (<code>Fortune</code> effect):</strong> the Wizard rerolls the <code>d20</code>. <strong>Strict rule:</strong> must <strong>use the second result</strong>, even if it's a <code>1</code>! Cannot spend a 2nd Hero Point on the same check (one <em>Fortune</em> effect per check)."
+          )],
+          [L("Survie", "Stabilize"), L(
+            "<span class='pf-act free'>0 act.</span> <strong>Récupération héroïque (tous ses Points, min. 1) :</strong> le Guerrier à <em>Mourant 3</em> rate son jet de récupération (il passerait à Mourant 4 = mort). Il dépense <strong>tous</strong> ses Points d'héroïsme restants : il perd <em>Mourant</em>, se stabilise à <code>0 PV</code> et <strong>n'augmente PAS sa valeur de <em>Blessé</em></strong> !",
+            "<span class='pf-act free'>0 act.</span> <strong>Heroic Recovery (ALL remaining Points, min. 1):</strong> the Fighter at <em>Dying 3</em> fails a recovery check (would hit Dying 4 = death). Spends <strong>all</strong> remaining Hero Points: loses <em>Dying</em>, stabilizes at <code>0 HP</code>, and does <strong>NOT increase <em>Wounded</em></strong>!"
+          )]
+        ],
+        tip: L(
+          "<strong>Cadence MJ recommandée (GM Core) :</strong> Chaque PJ commence la session avec <strong>1 Point d'héroïsme</strong> (max 3). Donnez-en environ <strong>1 par heure de jeu</strong> au groupe pour saluer une bonne idée, du roleplay ou un sauvetage héroïque — les joueurs adorent ça et ça sécurise la courbe de difficulté !",
+          "<strong>Recommended GM Pace (GM Core):</strong> Each PC starts the session with <strong>1 Hero Point</strong> (max 3). Award roughly <strong>1 per hour of play</strong> to the table for great roleplay, teamwork, or clever ideas — players love it and it smooths out swingy dice!"
+        )
+      }
+    ];
+  }
+
+  function getPitfalls(en) {
+    const L = (fr, e) => (en ? e : fr);
+    return [
+      [
+        L("✖ Faire lancer un jet opposé (d20 vs d20) pour Lutte, Discrétion ou Duperie.", "✖ Rolling opposed checks (d20 vs d20) for Grapple, Stealth, or Deception."),
+        L("✓ Toujours <code>1d20 + bonus</code> du personnage actif contre un <strong>DD fixe (<code>10 + mod</code>)</strong> de la cible.", "✓ Always <code>1d20 + bonus</code> from the active creature vs a <strong>static DC (<code>10 + mod</code>)</strong>.")
+      ],
+      [
+        L("✖ Traiter un 20 naturel comme un critique automatique (et un 1 comme un échec critique auto).", "✖ Treating a natural 20 as an automatic crit (and a 1 as an automatic crit fail)."),
+        L("✓ Calculer d'abord le total vs DD (±10), <strong>puis décaler d'un cran</strong> (+1 pour un 20 nat, -1 pour un 1 nat).", "✓ Compare total vs DC (±10) first, <strong>then shift by one step</strong> (+1 for nat 20, -1 for nat 1).")
+      ],
+      [
+        L("✖ Augmenter tous les DD du monde pour suivre le niveau des PJ.", "✖ Scaling every world DC upward just because the PCs leveled up."),
+        L("✓ Les DD Simples (10/15/20/30/40) sont fixes ; les DD par Niveau suivent le <strong>niveau de l'obstacle</strong>.", "✓ Simple DCs (10/15/20/30/40) never scale; Level DCs match the <strong>obstacle's level</strong>.")
+      ],
+      [
+        L("✖ Cumuler deux bonus de même type (ex. deux bonus de statut +1 + +1 = +2).", "✖ Stacking two bonuses of the same type (e.g. two +1 status bonuses = +2)."),
+        L("✓ Seuls <strong>Circonstance + Statut + Objet</strong> se cumulent entre eux (pour un même type, on garde le plus élevé).", "✓ Only <strong>Circumstance + Status + Item</strong> stack with each other (same type = keep highest).")
+      ],
+      [
+        L("✖ Appliquer la PAM (-5/-10) à un sort à sauvegarde ou à Démoraliser.", "✖ Applying MAP (-5/-10) to a save spell or Demoralize."),
+        L("✓ La PAM ne touche que les actions portant explicitement le trait <strong><code>Attaque</code></strong> (Frappe, Trip, Grapple, Spell Attack).", "✓ MAP only affects and increases from actions with the <strong><code>Attack</code></strong> trait (Strike, Trip, Grapple, Spell Attack).")
+      ],
+      [
+        L("✖ Doubler les dés <em>Mortelle (Deadly)</em> ou le dé supplémentaire <em>Fatale (Fatal)</em> sur un critique.", "✖ Doubling <em>Deadly</em> dice or <em>Fatal</em>'s extra die on a critical hit."),
+        L("✓ Doubler d'abord les dégâts de base (avec dé amélioré pour Fatale), puis <strong>ajouter le dé bonus sans le doubler</strong>.", "✓ Double base damage first (using upgraded die for Fatal), then <strong>add the bonus die un-doubled</strong>.")
+      ],
+      [
+        L("✖ Laisser le joueur voir son jet de <em>Se souvenir (Recall Knowledge)</em> ou <em>Chercher (Seek)</em>.", "✖ Letting the player roll <em>Recall Knowledge</em> or <em>Seek</em> in the open."),
+        L("✓ Les actions avec le trait <strong><code>Secret</code></strong> sont lancées par le MJ pour préserver le suspense des fausses pistes.", "✓ Actions with the <strong><code>Secret</code></strong> trait are rolled by the GM so critical failure false info stays believable.")
+      ],
+      [
+        L("✖ Ajouter un bonus (maîtrise, chant, caractéristique) à un <em>Jet nu (Flat Check)</em>.", "✖ Adding any modifier (proficiency, anthem, ability) to a <em>Flat Check</em>."),
+        L("✓ Un Jet nu est un <strong><code>1d20</code> pur sans aucun bonus ni malus</strong> (Masqué 5, Caché 11, Persistant 15/10, Mourant 10+X).", "✓ A Flat Check is a <strong>pure <code>1d20</code> with zero modifiers</strong> (Concealed 5, Hidden 11, Persistent 15/10, Dying 10+X).")
+      ]
+    ];
+  }
+
+  function render() {
+    const en = getLang() === "en";
+    const isDark = getTheme() === "dark";
+    const L = (fr, e) => (en ? e : fr);
+
+    document.title = L(
+      "Guide du Nouveau MJ — Maîtriser les Jets de Dés (Pathfinder 2e Remaster)",
+      "New GM Guide — Mastering Dice Rolls (Pathfinder 2e Remaster)"
+    );
+    const themeLabel = en ? (isDark ? "☀ Parchment" : "🌙 Slate") : (isDark ? "☀ Parchemin" : "🌙 Ardoise");
+
+    // 1. Resolver calculations
+    const effDC = state.dc - (state.offGuard ? 2 : 0);
+    const totalMod = state.baseMod + state.circMod + state.statMod + state.penMod;
+    const deg = calcDegree(state.d20, totalMod, effDC, en);
+
+    // 2. DC Finder calculations
+    let baseDC = 15;
+    let dcExplain = "";
+    if (state.dcMode === "simple") {
+      baseDC = SIMPLE_DCS[state.simpleRank];
+      dcExplain = L("DD Simple (obstacle sans niveau : mur, porte, corde… ne monte pas avec les PJ).", "Simple DC (level-less obstacle: wall, door, rope… doesn't scale with PCs).");
+    } else if (state.dcMode === "level") {
+      baseDC = LEVEL_DCS[state.objLevel];
+      dcExplain = L(`DD par Niveau pour une créature, un piège ou un objet de Niveau ${state.objLevel} (GM Core).`, `Level-Based DC for a Level ${state.objLevel} creature, hazard, or item (GM Core).`);
+    } else {
+      baseDC = SPELL_DCS[state.spellRank];
+      dcExplain = L(`DD par Rang de Sort pour identifier ou gérer un sort de Rang ${state.spellRank} (GM Core).`, `Spell-Rank DC for a Rank ${state.spellRank} spell (GM Core).`);
+    }
+    const finalDC = baseDC + state.adj;
+
+    // 3. Counteract calculations
+    const caRes = calcCounteract(state.caMyRank, state.caTargetRank, state.caDeg, en);
+
+    // 4. Scenarios filtered
+    const allScenarios = getScenarios(en);
+    const visibleScenarios = state.filter === "all" ? allScenarios : allScenarios.filter(s => s.cat === state.filter);
+    const pitfalls = getPitfalls(en);
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <a class="brand" href="./index.html" title="${L("Retour à l'accueil", "Back to Home")}">
+            <span class="logo-p2">P2</span>
+            <span>🎲 ${L("Guide du Nouveau MJ — Jets de Dés", "New GM Guide — Dice Rolls")}</span>
+          </a>
+          <div class="top-actions">
+            <a class="btn" href="./guide_nouveau_mj_pf2e.html">${L("📘 5 Piliers MJ", "📘 5 GM Pillars")}</a>
+            <a class="btn" href="./guide_des_pf2e.html">${L("🎲 Guide Dés Joueur", "🎲 Player Dice Guide")}</a>
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <button type="button" class="btn btn-gold" id="printBtn">🖨 ${L("Imprimer A4", "Print A4")}</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section class="hero">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+            <span class="pill pill-gold">Pathfinder 2e Remaster</span>
+            <span class="pill">Player Core &amp; GM Core</span>
+            <span class="pill pill-ok">${L("Exemples Niveaux 1–3", "Levels 1–3 Examples")}</span>
+            <span class="pill pill-info">${L("14 Situations pas à pas", "14 Step-by-Step Situations")}</span>
+          </div>
+          <h1>🎲 ${L("Guide du Nouveau MJ : Maîtriser Tous les Jets de Dés", "New GM Guide: Mastering Every Dice Roll")}</h1>
+          <p>${L(
+            "Tout ce qu'un Maître du Jeu débutant doit savoir derrière l'écran : quel jet demander, comment fixer un DD en 3 secondes, comment appliquer le ±10, les jets secrets, les jets nus et le contre-sort — illustré par <strong>14 situations complètes de niveau 1 à 3</strong> vérifiées sur Archives of Nethys.",
+            "Everything a new Game Master needs behind the screen: which check to call for, how to pick a DC in 3 seconds, how ±10, secret checks, flat checks, and counteracting work — illustrated with <strong>14 complete Level 1–3 scenarios</strong> verified against Archives of Nethys."
+          )}</p>
+
+          <!-- 4-STEP GM REFLEX -->
+          <div class="reflex-grid">
+            <div class="reflex-step">
+              <div class="reflex-num">1. ${L("Qui lance ?", "Who rolls?")}</div>
+              <p class="reflex-txt">${L("Le <strong>joueur actif</strong> (attaque, compétence), la <strong>cible</strong> (sauvegarde) ou le <strong>MJ en secret</strong> (trait <code>Secret</code>).", "The <strong>active PC</strong> (attack, skill), the <strong>target</strong> (saving throw), or the <strong>GM secretly</strong> (<code>Secret</code> trait).")}</p>
+            </div>
+            <div class="reflex-step">
+              <div class="reflex-num">2. ${L("Quel bonus ?", "Which bonus?")}</div>
+              <p class="reflex-txt">${L("<code>1d20 + bonus</code> (Circonstance + Statut + Objet, sans doublon) — ou <strong>Jet nu</strong> = <code>1d20</code> pur !", "<code>1d20 + bonus</code> (Circumstance + Status + Item, no same-type stacking) — or <strong>Flat Check</strong> = pure <code>1d20</code>!")}</p>
+            </div>
+            <div class="reflex-step">
+              <div class="reflex-num">3. ${L("Contre quel DD ?", "Against what DC?")}</div>
+              <p class="reflex-txt">${L("CA, DD de sauvegarde (<code>10 + mod</code>), DD de Perception, <strong>DD Simple</strong> ou <strong>DD par Niveau</strong> ± 1 ajustement.", "AC, Save DC (<code>10 + mod</code>), Perception DC, <strong>Simple DC</strong>, or <strong>Level DC</strong> ± 1 adjustment.")}</p>
+            </div>
+            <div class="reflex-step">
+              <div class="reflex-num">4. ${L("Lire le ±10", "Read ±10")}</div>
+              <p class="reflex-txt">${L("<code>≥ DD+10</code> Crit • <code>≥ DD</code> Succès • <code>&lt; DD</code> Échec • <code>≤ DD-10</code> Crit Échec. Puis <strong>20 nat (+1 cran) / 1 nat (-1 cran)</strong>.", "<code>≥ DC+10</code> Crit • <code>≥ DC</code> Success • <code>&lt; DC</code> Fail • <code>≤ DC-10</code> Crit Fail. Then <strong>Nat 20 (+1 step) / Nat 1 (-1 step)</strong>.")}</p>
+            </div>
+          </div>
+
+          <div class="jump-bar no-print">
+            <a class="btn btn-xs btn-gold" href="#outils">⚡ ${L("Calculateurs MJ", "GM Calculators")}</a>
+            <a class="btn btn-xs" href="#anatomie">🧭 ${L("Anatomie & Tables DD", "Anatomy & DC Tables")}</a>
+            <a class="btn btn-xs" href="#situations">🎬 ${L("14 Situations Concrètes", "14 Concrete Scenarios")}</a>
+            <a class="btn btn-xs" href="#counteract-tool">✨ ${L("Outil Counteract", "Counteract Helper")}</a>
+            <a class="btn btn-xs" href="#flat-checks">🎯 ${L("Mémo Jets Nus", "Flat Checks Memo")}</a>
+            <a class="btn btn-xs" href="#pieges">⚠ ${L("8 Pièges du Nouveau MJ", "8 New GM Pitfalls")}</a>
+          </div>
+        </section>
+
+        <!-- SECTION 1: INTERACTIVE GM TOOLS -->
+        <section class="card" id="outils">
+          <h2 class="sec-title">
+            <span>1. ${L("Boîte à Outils Live du MJ (Résolveur ±10 & Sélecteur de DD)", "Live GM Toolbox (±10 Resolver & 3-Second DC Finder)")}</span>
+            <span class="pill pill-gold no-print">${L("Interactif", "Interactive")}</span>
+          </h2>
+          <div class="grid-2">
+            <!-- TOOL A: ±10 RESOLVER -->
+            <div class="tool-panel">
+              <div class="box-title">
+                <span>🎯 ${L("Résolveur ±10 Instantané", "Instant ±10 Resolver")}</span>
+                <button type="button" class="btn btn-xs btn-gold no-print" id="rollD20Btn">🎲 ${L("Lancer 1d20", "Roll 1d20")}</button>
+              </div>
+              <div class="field-row">
+                <label class="field">d20<input type="number" id="inD20" min="1" max="20" value="${state.d20}"></label>
+                <label class="field">${L("Bonus base", "Base Mod")}<input type="number" id="inBase" min="-5" max="45" value="${state.baseMod}"></label>
+                <label class="field">${L("Circonst.", "Circum.")}<input type="number" id="inCirc" min="-10" max="10" value="${state.circMod}"></label>
+                <label class="field">${L("Statut", "Status")}<input type="number" id="inStat" min="-10" max="10" value="${state.statMod}"></label>
+                <label class="field">${L("PAM / Malus", "MAP / Pen")}<input type="number" id="inPen" min="-15" max="0" value="${state.penMod}"></label>
+                <label class="field">${L("DD / CA", "DC / AC")}<input type="number" id="inDC" min="1" max="60" value="${state.dc}"></label>
+              </div>
+              <div class="toggle-row no-print">
+                <button type="button" class="btn btn-xs ${state.offGuard ? "active" : ""}" id="btnOffGuard">${L("Pris au dépourvu (-2 CA)", "Off-Guard (-2 AC)")}</button>
+                <button type="button" class="btn btn-xs ${state.penMod === -5 ? "active" : ""}" id="btnMap5">${L("2e Attaque (-5)", "2nd Attack (-5)")}</button>
+                <button type="button" class="btn btn-xs ${state.penMod === -4 ? "active" : ""}" id="btnMap4">${L("2e Agile (-4)", "2nd Agile (-4)")}</button>
+                <button type="button" class="btn btn-xs ${state.circMod === 1 ? "active" : ""}" id="btnAid1">${L("+1 Aider", "+1 Aid")}</button>
+                <button type="button" class="btn btn-xs" id="btnResetRes">${L("Réinit.", "Reset")}</button>
+              </div>
+              <div class="out-box ${deg.cls}">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center">
+                  <strong>${deg.label}</strong>
+                  <span><code>${state.d20}</code> + <code>${totalMod >= 0 ? "+" + totalMod : totalMod}</code> = <strong>${deg.total}</strong> vs ${L("DD", "DC")} <strong>${effDC}</strong>${state.offGuard ? ` (${state.dc}-2)` : ""}</span>
+                </div>
+                ${deg.natNote ? `<div style="margin-top:4px;font-weight:700">✦ ${deg.natNote}</div>` : ""}
+                <div style="margin-top:5px;font-size:12.4px">${deg.desc}</div>
+              </div>
+            </div>
+
+            <!-- TOOL B: 3-SECOND DC FINDER -->
+            <div class="tool-panel">
+              <div class="box-title">
+                <span>📐 ${L("Sélecteur de DD en 3 Secondes (GM Core)", "3-Second DC Finder (GM Core)")}</span>
+                <span class="pill">AoN Remaster</span>
+              </div>
+              <div class="toggle-row no-print">
+                <button type="button" class="btn btn-xs ${state.dcMode === "level" ? "active" : ""}" data-dcmode="level">${L("DD par Niveau (0–10)", "Level DC (0–10)")}</button>
+                <button type="button" class="btn btn-xs ${state.dcMode === "simple" ? "active" : ""}" data-dcmode="simple">${L("DD Simple", "Simple DC")}</button>
+                <button type="button" class="btn btn-xs ${state.dcMode === "spell" ? "active" : ""}" data-dcmode="spell">${L("Rang de Sort (1–10)", "Spell Rank (1–10)")}</button>
+              </div>
+              <div class="field-row">
+                ${state.dcMode === "level" ? `
+                  <label class="field">${L("Niveau obstacle / créature", "Obstacle / Creature Level")}
+                    <select id="selLevel">
+                      ${Object.keys(LEVEL_DCS).map(lv => `<option value="${lv}" ${Number(lv) === state.objLevel ? "selected" : ""}>${L("Niveau", "Level")} ${lv} (${L("base", "base")} ${LEVEL_DCS[lv]})</option>`).join("")}
+                    </select>
+                  </label>` : ""}
+                ${state.dcMode === "simple" ? `
+                  <label class="field">${L("Maîtrise attendue", "Expected Proficiency")}
+                    <select id="selSimple">
+                      <option value="untrained" ${state.simpleRank === "untrained" ? "selected" : ""}>${L("Inexpérimenté (10)", "Untrained (10)")}</option>
+                      <option value="trained" ${state.simpleRank === "trained" ? "selected" : ""}>${L("Qualifié (15)", "Trained (15)")}</option>
+                      <option value="expert" ${state.simpleRank === "expert" ? "selected" : ""}>${L("Expert (20)", "Expert (20)")}</option>
+                      <option value="master" ${state.simpleRank === "master" ? "selected" : ""}>${L("Maître (30)", "Master (30)")}</option>
+                      <option value="legendary" ${state.simpleRank === "legendary" ? "selected" : ""}>${L("Légendaire (40)", "Legendary (40)")}</option>
+                    </select>
+                  </label>` : ""}
+                ${state.dcMode === "spell" ? `
+                  <label class="field">${L("Rang du Sort", "Spell Rank")}
+                    <select id="selSpell">
+                      ${Object.keys(SPELL_DCS).map(rk => `<option value="${rk}" ${Number(rk) === state.spellRank ? "selected" : ""}>${L("Rang", "Rank")} ${rk} (${L("base", "base")} ${SPELL_DCS[rk]})</option>`).join("")}
+                    </select>
+                  </label>` : ""}
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;margin-bottom:5px">${L("Ajustement unique (circonstance / rareté / Lore)", "Single Adjustment (circumstance / rarity / Lore)")}</div>
+                <div class="toggle-row no-print">
+                  ${[
+                    [-10, L("-10 Incr. facile", "-10 Incr. Easy")],
+                    [-5, L("-5 Très facile (Lore précis)", "-5 Very Easy (Spec. Lore)")],
+                    [-2, L("-2 Facile (Lore large)", "-2 Easy (Broad Lore)")],
+                    [0, L("0 Standard", "0 Standard")],
+                    [2, L("+2 Difficile / Peu commun", "+2 Hard / Uncommon")],
+                    [5, L("+5 Très difficile / Rare", "+5 Very Hard / Rare")],
+                    [10, L("+10 Incr. difficile", "+10 Incr. Hard")]
+                  ].map(([val, lbl]) => `<button type="button" class="btn btn-xs ${state.adj === val ? "active" : ""}" data-adj="${val}">${lbl}</button>`).join("")}
+                </div>
+              </div>
+              <div class="out-box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div>
+                  <div style="font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase">${L("DD Final à annoncer", "Final DC to Use")}</div>
+                  <div class="dc-big">${L("DD", "DC")} ${finalDC}</div>
+                  <div style="font-size:12.2px;color:var(--ink-soft);margin-top:2px">${L("Base", "Base")} <code>${baseDC}</code> ${state.adj !== 0 ? (state.adj > 0 ? `+ <code>${state.adj}</code>` : `- <code>${Math.abs(state.adj)}</code>`) : ""}</div>
+                </div>
+                <div style="flex:1;min-width:190px;font-size:12.5px;color:var(--ink-soft)">${dcExplain}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: ANATOMY & OFFICIAL REFERENCE TABLES -->
+        <section class="card" id="anatomie">
+          <h2 class="sec-title">
+            <span>2. ${L("Les 5 Familles de Jets & Tables Officielles des DD (GM Core)", "The 5 Roll Families & Official DC Tables (GM Core)")}</span>
+            <span class="pill">Player Core • GM Core</span>
+          </h2>
+
+          <div class="grid-3" style="margin-bottom:14px">
+            <div class="box">
+              <div class="box-title">⚔ ${L("Jets d'Attaque & Manœuvres", "Attack Rolls & Maneuvers")}</div>
+              <p class="box-txt">${L(
+                "<strong>Frappe / Attaque de sort :</strong> <code>d20 + Attaque</code> vs <strong>CA</strong>.<br><strong>Croche-pied / Lutte / Bouss. :</strong> <code>d20 + Athlétisme</code> vs <strong>DD Réflexes / Vigueur</strong> (<code>10 + mod</code>).<br><em>Tous ont le trait <code>Attaque</code> → subissent la PAM (-5/-10 ou -4/-8 Agile).</em>",
+                "<strong>Strike / Spell Attack:</strong> <code>d20 + Attack</code> vs <strong>AC</strong>.<br><strong>Trip / Grapple / Shove:</strong> <code>d20 + Athletics</code> vs <strong>Reflex / Fortitude DC</strong> (<code>10 + mod</code>).<br><em>All have the <code>Attack</code> trait → suffer MAP (-5/-10 or -4/-8 Agile).</em>"
+              )}</p>
+            </div>
+            <div class="box">
+              <div class="box-title">🛡 ${L("Jets de Sauvegarde & Compétences", "Saving Throws & Skill Checks")}</div>
+              <p class="box-txt">${L(
+                "<strong>Sauvegarde :</strong> la <strong>cible</strong> lance <code>d20 + Vig/Réf/Vol</code> vs <strong>DD du sort / piège</strong>.<br><strong>Compétences :</strong> <code>d20 + Compétence</code> vs <strong>DD Simple, DD par Niveau ou DD de Perception/Volonté</strong>.<br><em>Pas de trait <code>Attaque</code> → aucune PAM !</em>",
+                "<strong>Saving Throw:</strong> the <strong>target</strong> rolls <code>d20 + Fort/Ref/Will</code> vs <strong>Spell / Hazard DC</strong>.<br><strong>Skills:</strong> <code>d20 + Skill</code> vs <strong>Simple DC, Level DC, or Perception/Will DC</strong>.<br><em>No <code>Attack</code> trait → zero MAP!</em>"
+              )}</p>
+            </div>
+            <div class="box purple">
+              <div class="box-title">🔒 ${L("Jets Secrets & Jets Nus", "Secret Checks & Flat Checks")}</div>
+              <p class="box-txt">${L(
+                "<strong>Jet Secret :</strong> lancé par le <strong>MJ derrière l'écran</strong> (<em>Se souvenir, Chercher, Se cacher, Se faufiler, Deviner les intentions</em>).<br><strong>Jet Nu (Flat Check) :</strong> <code>1d20</code> pur, <strong>sans aucun bonus ni malus</strong> (Masqué 5, Caché 11, Persistant 15/10, Mourant 10+X).",
+                "<strong>Secret Check:</strong> rolled by the <strong>GM behind the screen</strong> (<em>Recall Knowledge, Seek, Hide, Sneak, Sense Motive</em>).<br><strong>Flat Check:</strong> pure <code>1d20</code>, <strong>zero modifiers</strong> (Concealed 5, Hidden 11, Persistent 15/10, Dying 10+X)."
+              )}</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="sub-title">${L("Table A — DD Simples (tâches sans niveau)", "Table A — Simple DCs (Level-Less Tasks)")}</div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>${L("Maîtrise", "Proficiency")}</th><th>DD / DC</th><th>${L("Exemples concrets", "Concrete Examples")}</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>${L("Inexpérimenté", "Untrained")}</strong></td><td><code>10</code></td><td>${L("Grimper une corde à nœuds, enfoncer une porte pourrie", "Climb a knotted rope, force a rotten door")}</td></tr>
+                    <tr><td><strong>${L("Qualifié", "Trained")}</strong></td><td><code>15</code></td><td>${L("Mur de pierre standard, soigner une plaie (Treat Wounds), Aider (Aid)", "Standard stone wall, Treat Wounds, Aid reaction")}</td></tr>
+                    <tr><td><strong>${L("Expert", "Expert")}</strong></td><td><code>20</code></td><td>${L("Paroi lisse avec peu de prises, serrure de qualité", "Smooth cliff with few handholds, good lock")}</td></tr>
+                    <tr><td><strong>${L("Maître", "Master")}</strong></td><td><code>30</code></td><td>${L("Prouesse héroïque, coffre-fort royal", "Heroic feat, royal vault")}</td></tr>
+                    <tr><td><strong>${L("Légendaire", "Legendary")}</strong></td><td><code>40</code></td><td>${L("Exploit mythique quasi impossible", "Mythic, near-impossible feat")}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div class="sub-title">${L("Table B — DD par Niveau (0–10) & Ajustements", "Table B — Level-Based DCs (0–10) & Adjustments")}</div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>${L("Niveau", "Level")}</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>${L("DD Niv.", "Lv DC")}</strong></td><td><code>14</code></td><td><code>15</code></td><td><code>16</code></td><td><code>18</code></td><td><code>19</code></td><td><code>20</code></td><td><code>22</code></td><td><code>23</code></td><td><code>24</code></td><td><code>26</code></td><td><code>27</code></td></tr>
+                    <tr><td><strong>${L("Rang Sort", "Spell Rk")}</strong></td><td>—</td><td>1→<code>15</code></td><td>2→<code>18</code></td><td>3→<code>20</code></td><td>4→<code>23</code></td><td>5→<code>26</code></td><td>6→<code>28</code></td><td>7→<code>31</code></td><td>8→<code>34</code></td><td>9→<code>36</code></td><td>10→<code>39</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="box gold" style="margin-top:10px">
+                <div class="box-txt">
+                  <strong>${L("Ajustements GM Core :", "GM Core Adjustments:")}</strong>
+                  ${L(
+                    "Incr. facile <code>-10</code> • Très facile <code>-5</code> (Lore précis) • Facile <code>-2</code> (Lore large) • Difficile <code>+2</code> (Peu commun) • Très difficile <code>+5</code> (Rare) • Incr. difficile <code>+10</code> (Unique).",
+                    "Incr. Easy <code>-10</code> • Very Easy <code>-5</code> (Specific Lore) • Easy <code>-2</code> (Broad Lore) • Hard <code>+2</code> (Uncommon) • Very Hard <code>+5</code> (Rare) • Incr. Hard <code>+10</code> (Unique)."
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: 14 CONCRETE SCENARIOS -->
+        <section class="card" id="situations">
+          <h2 class="sec-title">
+            <span>3. ${L("14 Situations Concrètes Pas à Pas (Niveaux 1 à 3)", "14 Step-by-Step Table Scenarios (Levels 1–3)")}</span>
+            <span class="pill pill-gold">${visibleScenarios.length} / ${allScenarios.length}</span>
+          </h2>
+          <div class="filter-bar no-print">
+            <span style="font-size:12px;font-weight:700;color:var(--mute)">${L("Filtrer :", "Filter:")}</span>
+            ${[
+              ["all", L("Toutes (14)", "All (14)")],
+              ["combat", L("⚔ Combat (4)", "⚔ Combat (4)")],
+              ["magic", L("✨ Magie & Saves (3)", "✨ Magic & Saves (3)")],
+              ["exploration", L("🧭 Hors-combat & Social (3)", "🧭 Exploration & Social (3)")],
+              ["special", L("🎯 Jets Spéciaux (4)", "🎯 Special Rolls (4)")]
+            ].map(([k, lbl]) => `<button type="button" class="btn btn-xs ${state.filter === k ? "active" : ""}" data-filter="${k}">${lbl}</button>`).join("")}
+          </div>
+
+          ${visibleScenarios.map(sc => `
+            <article class="scenario">
+              <div class="sc-head">
+                <div class="sc-title">${sc.title}</div>
+                <span class="pill ${sc.pillCls}">${sc.badge}</span>
+              </div>
+              <p class="sc-setup">${sc.setup}</p>
+              <div class="sc-steps">
+                ${sc.steps.map(([tag, txt]) => `
+                  <div class="sc-step">
+                    <span class="step-num">${tag}</span>
+                    <div>${txt}</div>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="gm-tip">${sc.tip}</div>
+            </article>
+          `).join("")}
+        </section>
+
+        <!-- SECTION 4: COUNTERACT MINI-HELPER + FLAT CHECKS MEMO -->
+        <div class="grid-2">
+          <section class="card" id="counteract-tool">
+            <h2 class="sec-title">
+              <span>4. ${L("Assistant Counteract (Contre-sort / Dissipation)", "Counteract Helper (Dispel / Cleanse)")}</span>
+              <span class="pill pill-purple">Player Core</span>
+            </h2>
+            <div class="tool-panel">
+              <div class="field-row">
+                <label class="field">${L("Votre Rang", "Your Rank")}
+                  <input type="number" id="inCaMy" min="0" max="10" value="${state.caMyRank}">
+                </label>
+                <label class="field">${L("Rang Cible", "Target Rank")}
+                  <input type="number" id="inCaTarget" min="0" max="10" value="${state.caTargetRank}">
+                </label>
+                <label class="field">${L("Degré du Jet", "Check Degree")}
+                  <select id="selCaDeg">
+                    <option value="3" ${state.caDeg === 3 ? "selected" : ""}>${L("🌟 Succès critique (≤ +3)", "🌟 Critical Success (≤ +3)")}</option>
+                    <option value="2" ${state.caDeg === 2 ? "selected" : ""}>${L("✓ Succès (≤ +1)", "✓ Success (≤ +1)")}</option>
+                    <option value="1" ${state.caDeg === 1 ? "selected" : ""}>${L("✖ Échec (< rang)", "✖ Failure (< rank)")}</option>
+                    <option value="0" ${state.caDeg === 0 ? "selected" : ""}>${L("💥 Échec critique (jamais)", "💥 Critical Failure (never)")}</option>
+                  </select>
+                </label>
+              </div>
+              <div class="out-box ${caRes.ok ? "ok" : "danger"}">
+                <strong>${caRes.ok ? L("✅ EFFET CONTRÉ / DISSIPÉ !", "✅ TARGET COUNTERACTED!") : L("❌ ÉCHEC DU CONTRE (l'effet continue)", "❌ FAILED TO COUNTERACT")}</strong>
+                <div style="font-size:12.5px;margin-top:4px">${caRes.rule}</div>
+              </div>
+              <div style="font-size:12.2px;color:var(--mute)">
+                ${L(
+                  "Rappel : Sort = son Rang de sort • Affliction / Objet / Danger = <code>Niveau ÷ 2</code> arrondi au supérieur (min. 0).",
+                  "Reminder: Spell = its Spell Rank • Affliction / Item / Hazard = <code>Level ÷ 2</code> rounded up (min. 0)."
+                )}
+              </div>
+            </div>
+          </section>
+
+          <section class="card" id="flat-checks">
+            <h2 class="sec-title">
+              <span>5. ${L("Mémo Express des Jets Nus (Flat Checks)", "Quick Flat Checks Reference")}</span>
+              <span class="pill pill-info">${L("1d20 pur • 0 bonus", "Pure 1d20 • 0 mod")}</span>
+            </h2>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>DD / DC</th><th>${L("Situation", "Situation")}</th><th>${L("Si réussi / raté", "Outcome")}</th></tr></thead>
+                <tbody>
+                  <tr><td><code>DD 5</code></td><td><strong>${L("Masqué (Concealed)", "Concealed")}</strong> ${L("ou Manipulation en étant Agrippé", "or Manipulate while Grabbed")}</td><td>${L("Échec = action perdue sans effet", "Failure = action lost with no effect")}</td></tr>
+                  <tr><td><code>DD 10</code></td><td><strong>${L("Dégâts persistants avec Aide", "Assisted Persistent Damage")}</strong></td><td>${L("Succès = fin immédiate des dégâts", "Success = persistent damage ends")}</td></tr>
+                  <tr><td><code>DD 11</code></td><td><strong>${L("Caché (Hidden)", "Hidden")}</strong> ${L("(invisible / obscurité ; secret si Non détecté)", "(invisible / darkness; secret if Undetected)")}</td><td>${L("Échec = cible manquée d'office", "Failure = automatically misses target")}</td></tr>
+                  <tr><td><code>DD 15</code></td><td><strong>${L("Dégâts persistants (fin de tour)", "Persistent Damage (end of turn)")}</strong></td><td>${L("Lancé APRÈS avoir subi les dégâts", "Rolled AFTER taking the damage")}</td></tr>
+                  <tr><td><code>10 + X</code></td><td><strong>${L("Jet de récupération (Mourant X)", "Recovery Check (Dying X)")}</strong></td><td>${L("CritS -2 • S -1 • É +1 • CritÉ +2 (4 = mort)", "CritS -2 • S -1 • F +1 • CritF +2 (4 = death)")}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- SECTION 6: 8 CLASSIC NEW GM PITFALLS -->
+        <section class="card" id="pieges">
+          <h2 class="sec-title">
+            <span>6. ${L("Les 8 Pièges Classiques du Nouveau MJ (Erreurs vs Vraie Règle)", "8 Classic New GM Pitfalls (Myth vs Official Rule)")}</span>
+            <span class="pill pill-warn">${L("À relire avant la 1re session", "Read before Session 1")}</span>
+          </h2>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            ${pitfalls.map(([bad, good]) => `
+              <div class="pitfall">
+                <div class="pf-bad">${bad}</div>
+                <div class="pf-good">${good}</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <footer>
+          <div>${L("Règles vérifiées Pathfinder 2e Remaster (Player Core & GM Core — Archives of Nethys 2e.aonprd.com).", "Verified Pathfinder 2e Remaster rules (Player Core & GM Core — Archives of Nethys 2e.aonprd.com).")}</div>
+          <div>
+            <a href="./index.html">${L("Accueil", "Home")}</a> ·
+            <a href="./guide_nouveau_mj_pf2e.html">${L("5 Piliers MJ", "5 GM Pillars")}</a> ·
+            <a href="./guide_des_pf2e.html">${L("Guide Dés Joueur", "Player Dice Guide")}</a> ·
+            <a href="./dictionnaire_mj_pf2e.html">${L("Dictionnaire MJ", "GM Dictionary")}</a>
+          </div>
+        </footer>
+      </main>
+    `;
+
+    // Bind events
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme(getTheme() === "dark" ? "light" : "dark");
+      render();
+    });
+    document.getElementById("langBtn").addEventListener("click", () => {
+      applyLang(getLang() === "en" ? "fr" : "en");
+      render();
+    });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    // Resolver inputs
+    const bindNum = (id, key, min, max) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", () => {
+        const v = parseInt(el.value, 10);
+        if (!Number.isNaN(v)) {
+          state[key] = Math.max(min, Math.min(max, v));
+          render();
+          const ref = document.getElementById(id);
+          if (ref) { ref.focus(); ref.setSelectionRange?.(String(ref.value).length, String(ref.value).length); }
+        }
+      });
+    };
+    bindNum("inD20", "d20", 1, 20);
+    bindNum("inBase", "baseMod", -5, 45);
+    bindNum("inCirc", "circMod", -10, 10);
+    bindNum("inStat", "statMod", -10, 10);
+    bindNum("inPen", "penMod", -15, 0);
+    bindNum("inDC", "dc", 1, 60);
+
+    document.getElementById("rollD20Btn").addEventListener("click", () => {
+      state.d20 = Math.floor(Math.random() * 20) + 1;
+      render();
+    });
+    document.getElementById("btnOffGuard").addEventListener("click", () => { state.offGuard = !state.offGuard; render(); });
+    document.getElementById("btnMap5").addEventListener("click", () => { state.penMod = state.penMod === -5 ? 0 : -5; render(); });
+    document.getElementById("btnMap4").addEventListener("click", () => { state.penMod = state.penMod === -4 ? 0 : -4; render(); });
+    document.getElementById("btnAid1").addEventListener("click", () => { state.circMod = state.circMod === 1 ? 0 : 1; render(); });
+    document.getElementById("btnResetRes").addEventListener("click", () => {
+      state.d20 = 15; state.baseMod = 9; state.circMod = 0; state.statMod = 0; state.penMod = 0; state.dc = 18; state.offGuard = false;
+      render();
+    });
+
+    // DC Finder controls
+    document.querySelectorAll("[data-dcmode]").forEach(btn => {
+      btn.addEventListener("click", () => { state.dcMode = btn.dataset.dcmode; render(); });
+    });
+    document.querySelectorAll("[data-adj]").forEach(btn => {
+      btn.addEventListener("click", () => { state.adj = parseInt(btn.dataset.adj, 10); render(); });
+    });
+    const selLevel = document.getElementById("selLevel");
+    if (selLevel) selLevel.addEventListener("change", () => { state.objLevel = parseInt(selLevel.value, 10); render(); });
+    const selSimple = document.getElementById("selSimple");
+    if (selSimple) selSimple.addEventListener("change", () => { state.simpleRank = selSimple.value; render(); });
+    const selSpell = document.getElementById("selSpell");
+    if (selSpell) selSpell.addEventListener("change", () => { state.spellRank = parseInt(selSpell.value, 10); render(); });
+
+    // Scenario filters
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => { state.filter = btn.dataset.filter; render(); });
+    });
+
+    // Counteract helper
+    bindNum("inCaMy", "caMyRank", 0, 10);
+    bindNum("inCaTarget", "caTargetRank", 0, 10);
+    const selCaDeg = document.getElementById("selCaDeg");
+    if (selCaDeg) selCaDeg.addEventListener("change", () => { state.caDeg = parseInt(selCaDeg.value, 10); render(); });
+  }
+
+  render();
+  window.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) { applyTheme(e.newValue === "light" ? "light" : "dark"); render(); }
+    if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) { applyLang(e.newValue); render(); }
+  });
+})();
+</script>
+</body>
+</html>

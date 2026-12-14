@@ -1113,6 +1113,8 @@ code {
         <a href="#xp-niveaux" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition" data-en="3. XP &amp; Bosses">3. XP &amp; Boss</a>
         <a href="#conditions-saves" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition" data-en="4. Bonuses &amp; Saves">4. Bonus &amp; Saves</a>
         <a href="#soins-mort" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition" data-en="5. Healing &amp; Dying">5. Soins &amp; Dying</a>
+        <a href="#posture-mj" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-emerald-700/60 hover:border-emerald-400 text-emerald-300 font-semibold transition" data-en="6. Table Craft">6. Posture MJ</a>
+        <a href="./guide_mj_jets_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-semibold transition" data-en="🎲 GM Dice Guide ↗">🎲 Jets MJ ↗</a>
         <button id="printGmGuideBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
         <button id="guideLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
         <a href="./dictionnaire_mj_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-purple-700/60 hover:border-purple-400 text-purple-300 font-semibold transition" data-en="Dictionary ↗">Dictionnaire ↗</a>
@@ -1144,6 +1146,7 @@ code {
         <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-red-400'>3. XP Budget:</strong> beware PL +3/+4 solo bosses"><strong class="text-red-400">3. Budget XP :</strong> attention aux boss PJ +3/+4</span>
         <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-purple-300'>4. Bonuses &amp; Conditions:</strong> non-stacking &amp; Off-Guard"><strong class="text-purple-300">4. Bonus &amp; Conditions :</strong> non-cumul &amp; Off-Guard</span>
         <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-emerald-400'>5. Healing &amp; Dying:</strong> full HP &amp; Wounded"><strong class="text-emerald-400">5. Soins &amp; Dying :</strong> PV pleins &amp; Wounded</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-amber-300'>6. Table Craft:</strong> pacing, Hero Points &amp; prep"><strong class="text-amber-300">6. Posture MJ :</strong> rythme, Points d'héroïsme &amp; prépa</span>
       </div>
     </section>
 
@@ -1440,7 +1443,7 @@ code {
         <div class="lg:col-span-5 bg-[#161b26] border border-emerald-800/50 rounded-2xl p-5 space-y-3">
           <h3 class="font-serif text-base font-bold text-emerald-300" data-en="Out of Combat: Let the PCs Recover">Hors-combat : laisser les PJ récupérer</h3>
           <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="PF2e encounter balance assumes the party enters most fights <strong>at full HP</strong> (or close to it), taking <strong>10 to 30 minutes</strong> after a battle to <em>Treat Wounds</em> (Medicine), <em>Refocus</em>, and cast healing focus spells.">
-            L'équilibrage de PF2e suppose que le groupe commence la plupart des rencontres <strong>à PV plets</strong> (ou presque), en prenant <strong>10 à 30 minutes</strong> après un combat pour utiliser <em>Treat Wounds</em> (Médecine), <em>Refocus</em> et les sorts Focus de soin.
+            L'équilibrage de PF2e suppose que le groupe commence la plupart des rencontres <strong>à PV pleins</strong> (ou presque), en prenant <strong>10 à 30 minutes</strong> après un combat pour utiliser <em>Treat Wounds</em> (Médecine), <em>Refocus</em> et les sorts Focus de soin.
           </p>
           <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5 text-[#94a3b8] leading-relaxed" data-en-html="<strong class='text-white'>GM Tip:</strong> don't routinely ambush the party during healing breaks. Chaining two <em>Moderate</em> encounters with no recovery quickly plays like a <em>Severe</em> or <em>Extreme</em> fight.">
             <strong class="text-white">Conseil MJ :</strong> n'interromps pas systématiquement leurs soins par des embuscades gratuites. Enchaîner deux combats <em>Moderate</em> sans récupération équivaut rapidement à une rencontre <em>Severe</em> ou <em>Extreme</em>.
@@ -1453,24 +1456,82 @@ code {
             <li data-en-html="<strong class='text-white'>1. Dropping to 0 HP:</strong> the PC falls <em>Unconscious</em> and gains <strong>Dying 1</strong> (or <strong>Dying 2</strong> if the blow was a critical hit or critical failure on a save)."><strong class="text-white">1. Passage à 0 PV :</strong> le PJ devient <em>Inconscient</em> et passe <strong>Dying 1</strong> (ou <strong>Dying 2</strong> si le coup était critique).</li>
             <li data-en-html="<strong class='text-[#eab308]'>2. Initiative Shift (commonly missed rule!):</strong> their initiative moves to <strong>immediately before</strong> the creature or effect that knocked them out — giving allies a full round to heal them before their first recovery check."><strong class="text-[#eab308]">2. Décalage d'initiative (règle souvent oubliée !) :</strong> son initiative recule <strong>juste avant</strong> le tour de la créature ou de l'effet qui l'a mis à terre — ses alliés ont ainsi un tour complet pour le soigner avant son jet de récupération.</li>
             <li data-en-html="<strong class='text-white'>3. Recovery Check:</strong> a flat check (unmodified d20) against <code>DC 10 + Dying value</code>. Success: <code>Dying -1</code> (<code>-2</code> on a crit); failure: <code>Dying +1</code> (<code>+2</code> on a crit fail)."><strong class="text-white">3. Jet de récupération (Recovery Check) :</strong> test nu (d20 sans modificateur) contre <code>DD 10 + valeur de Dying</code>. Succès : <code>Dying -1</code> (<code>-2</code> sur critique) ; échec : <code>Dying +1</code> (<code>+2</code> sur échec critique).</li>
-            <li data-en-html="<strong class='text-sky-300'>4. Brought Back Up:</strong> upon regaining ≥ 1 HP, they lose <em>Dying</em> and gain <strong>Wounded +1</strong> (removed only by resting 10 min at full HP or receiving a successful <em>Treat Wounds</em>)."><strong class="text-sky-300">4. Relevé par un soin :</strong> dès qu'il remonte à ≥ 1 PV, il perd <em>Dying</em> et gagne <strong>Wounded +1</strong> (se retire uniquement après 10 min à PV complets ou un soin critique de <em>Treat Wounds</em>).</li>
+            <li data-en-html="<strong class='text-sky-300'>4. Brought Back Up:</strong> upon regaining ≥ 1 HP, they lose <em>Dying</em> and gain <strong>Wounded +1</strong> (removed only by resting 10 min at full HP or receiving a successful <em>Treat Wounds</em>)."><strong class="text-sky-300">4. Relevé par un soin :</strong> dès qu'il remonte à ≥ 1 PV, il perd <em>Dying</em> et gagne <strong>Wounded +1</strong> (se retire après 10 min à PV complets ou un <em>Treat Wounds</em> réussi).</li>
             <li data-en-html="<strong class='text-red-400'>5. Dropping Again &amp; Death:</strong> if they drop to <code>0 HP</code> again with <em>Wounded X</em>, they start at <code>Dying (1 + X)</code> (or <code>2 + X</code> on a crit). At <strong>Dying 4</strong>, the character dies."><strong class="text-red-400">5. Rechute &amp; Mort :</strong> s'il retombe à <code>0 PV</code> avec <em>Wounded X</em>, il commence à <code>Dying (1 + X)</code> (ou <code>2 + X</code> sur un critique). À <strong>Dying 4</strong>, le personnage meurt.</li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6 : LIENS RAPIDES COMPENDIUM -->
+    <!-- SECTION 6 : POSTURE & RÉFLEXES DU MJ À TABLE -->
+    <section id="posture-mj" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="6. Table Craft, Pacing &amp; Hero Points (What to Know Before Session 1)">6. Posture MJ, Rythme &amp; Points d'Héroïsme (À savoir avant sa 1re session)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="You don't need to memorize every rule: these five table habits and two GM tools keep every session smooth and fun.">Tu n'as pas besoin de connaître toutes les règles par cœur : ces 5 réflexes à table et 2 outils MJ suffisent pour mener une super soirée.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <!-- 5 Table Habits -->
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-white" data-en="The 5 Golden Table Habits">Les 5 réflexes de maîtrise à table</h3>
+          <div class="space-y-2.5 leading-relaxed">
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5" data-en-html="<strong class='text-[#eab308]'>1. Rule in 10 seconds, check after the game:</strong> never stall combat for 5 minutes searching a rule. Pick a Simple DC (15/20) or a <code>±2</code> circumstance modifier, say <em>&ldquo;We'll play it like this now and check later&rdquo;</em>, and keep the momentum alive.">
+              <strong class="text-[#eab308]">1. Trancher en 10 secondes, vérifier après la partie :</strong> ne bloque jamais un combat 5 minutes pour chercher une règle. Choisis un DD Simple (15/20) ou un modificateur de <code>±2</code>, annonce <em>« On joue comme ça pour ce tour et je vérifierai après »</em>, et garde le rythme vivant.
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5" data-en-html="<strong class='text-emerald-300'>2. Be a fan of the PCs, not their adversary:</strong> you play the monsters to build tension, not to &ldquo;win&rdquo;. When a player has a creative idea, lean toward <em>&ldquo;Yes, roll [Skill] vs DC 16&rdquo;</em> rather than <em>&ldquo;No, that's not on your sheet&rdquo;</em>.">
+              <strong class="text-emerald-300">2. Être fan des PJ, pas leur adversaire :</strong> tu joues les monstres pour créer de la tension, pas pour « gagner ». Face à une idée créative, préfère <em>« Oui, fais-moi un jet de [Compétence] DD 16 »</em> plutôt que <em>« Non, ce n'est pas dans les règles »</em>.
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5" data-en-html="<strong class='text-sky-300'>3. Describe with 2 senses, then hand over the mic:</strong> skip 3-minute monologues. Give what they <strong>see + one sound/smell/mood detail</strong>, frame the situation clearly, and always end with: <strong>&ldquo;What do you do?&rdquo;</strong>">
+              <strong class="text-sky-300">3. Décrire avec 2 sens, puis passer vite la main :</strong> évite les monologues de 3 minutes. Donne ce qu'ils <strong>voient + un détail sonore/olfactif/d'ambiance</strong>, pose la situation, et finis toujours par : <strong>« Qu'est-ce que vous faites ? »</strong>
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5" data-en-html="<strong class='text-purple-300'>4. Trust players with their own sheets:</strong> your job is the world, NPCs, and monsters. It's each player's job to know their spells and feats — feel free to ask <em>&ldquo;Read me the exact effect of your spell.&rdquo;</em>">
+              <strong class="text-purple-300">4. Faire confiance aux joueurs pour leurs fiches :</strong> ton rôle, c'est le monde, les PNJ et les monstres. C'est aux joueurs de connaître leurs sorts et dons — demande sans aucune gêne <em>« Lis-moi l'effet exact de ton sort »</em>.
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5" data-en-html="<strong class='text-amber-300'>5. Prep situations, not a rigid script:</strong> players never follow a linear plot. Prep <strong>what the villains/NPCs want</strong>, <strong>3–4 floating clues</strong> (movable if they skip a room), and <strong>2–3 ready encounters</strong> to drop in at the right moment.">
+              <strong class="text-amber-300">5. Préparer des situations, pas un script rigide :</strong> les joueurs ne suivent jamais un scénario linéaire. Prépare <strong>ce que veulent les PNJ/méchants</strong>, <strong>3–4 indices mobiles</strong> (plaçables ailleurs s'ils ratent une salle) et <strong>2–3 rencontres prêtes</strong> à déclencher au bon moment.
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Points + 3-Second DCs -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[#161b26] border border-[#d4af37]/45 rounded-2xl p-5 space-y-3">
+            <h3 class="font-serif text-base font-bold text-[#d4af37]" data-en="Hero Points: Your Best Safety Valve">Points d'héroïsme (Hero Points) : ta soupape de sécurité</h3>
+            <ul class="space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+              <li data-en-html="<strong class='text-white'>Pacing (GM Core):</strong> every PC starts with <strong>1 Hero Point</strong> (max 3). Hand out roughly <strong>1 per hour</strong> for good ideas, roleplay, or teamwork."><strong class="text-white">Rythme (GM Core) :</strong> chaque PJ démarre la session avec <strong>1 Point</strong> (max 3). Donne-en environ <strong>1 par heure</strong> pour récompenser une bonne idée, du roleplay ou un jeu d'équipe.</li>
+              <li data-en-html="<strong class='text-sky-300'>Spend 1 Point:</strong> reroll a check (<em>Fortune</em> effect, 0 actions — <strong>must keep the 2nd roll</strong>)."><strong class="text-sky-300">Dépenser 1 Point :</strong> relancer un jet (effet <em>Fortune</em>, 0 action — <strong>on garde obligatoirement le 2e résultat</strong>).</li>
+              <li data-en-html="<strong class='text-emerald-300'>Spend ALL Points (min. 1):</strong> <em>Heroic Recovery</em> — lose <em>Dying</em>, stabilize at 0 HP, and <strong>do NOT increase Wounded</strong>."><strong class="text-emerald-300">Dépenser TOUS ses Points (min. 1) :</strong> <em>Récupération héroïque</em> — perd <em>Dying</em>, stabilise à 0 PV et <strong>n'augmente PAS Wounded</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="bg-[#161b26] border border-sky-800/50 rounded-2xl p-5 space-y-3">
+            <h3 class="font-serif text-base font-bold text-sky-300" data-en="Setting Any DC in 3 Seconds">Fixer un DD en 3 secondes (sans jet opposé)</h3>
+            <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Never roll opposed <code>d20 vs d20</code>. Pick a <strong>Simple DC</strong> for level-less obstacles (<code>10</code> Untrained • <code>15</code> Trained • <code>20</code> Expert • <code>30</code> Master) or a <strong>Level-Based DC</strong> for creatures/traps/locks (Lv 1 = <code>15</code>, Lv 2 = <code>16</code>, Lv 3 = <code>18</code>), plus at most one <code>±2 / ±5</code> adjustment.">
+              Jamais de jet opposé <code>d20 vs d20</code>. Utilise un <strong>DD Simple</strong> pour un obstacle sans niveau (<code>10</code> Inexp. • <code>15</code> Qualifié • <code>20</code> Expert • <code>30</code> Maître) ou un <strong>DD par Niveau</strong> pour une créature/piège/serrure (Niv. 1 = <code>15</code>, Niv. 2 = <code>16</code>, Niv. 3 = <code>18</code>), avec au plus un ajustement <code>±2 / ±5</code>.
+            </p>
+            <div class="pt-1">
+              <a href="./guide_mj_jets_pf2e.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition" data-en="🎲 Open Full GM Dice Rolls Guide (14 Scenarios) ↗">
+                🎲 Ouvrir le Guide Complet des Jets MJ (14 Situations) ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 : LIENS RAPIDES COMPENDIUM -->
     <section class="space-y-4">
       <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]" data-en="Explore More of the Compendium">Aller plus loin dans le Compendium</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <a href="./guide_mj_jets_pf2e.html" class="block bg-[#161b26] border border-[#d4af37]/50 hover:border-[#eab308] rounded-2xl p-4 space-y-1.5 transition">
+          <div class="font-serif font-bold text-sm text-[#eab308]" data-en="🎲 GM Dice Rolls Guide ↗">🎲 Guide MJ : Jets de Dés ↗</div>
+          <p class="text-[#94a3b8]" data-en="±10 &amp; DC Finder tools, Counteract helper, Flat Checks, and 14 step-by-step Lv 1–3 scenarios.">Résolveur ±10 &amp; Sélecteur de DD, outil Counteract, Jets nus et 14 situations pas à pas Niv. 1–3.</p>
+        </a>
         <a href="./guide_bestiary_standalone.html" class="block bg-[#161b26] border border-[#283044] hover:border-red-400 rounded-2xl p-4 space-y-1.5 transition">
           <div class="font-serif font-bold text-sm text-red-300" data-en="Bestiary Atlas (40) ↗">Atlas du Bestiaire (40) ↗</div>
           <p class="text-[#94a3b8]" data-en="Interactive XP calculator, live Weak/Normal/Elite templates, tactics, and GM dossiers.">Calculateur XP interactif, Weak/Normal/Elite en direct, tactiques et dossiers MJ.</p>
-        </a>
-        <a href="./guide_classes_subclasses_standalone.html" class="block bg-[#161b26] border border-[#283044] hover:border-sky-400 rounded-2xl p-4 space-y-1.5 transition">
-          <div class="font-serif font-bold text-sm text-sky-300" data-en="25 Classes &amp; 147 Subclasses ↗">25 Classes &amp; 147 Sous-classes ↗</div>
-          <p class="text-[#94a3b8]" data-en="Prep Session 0, avoid class pitfalls, and map out party roles.">Préparer sa Session 0, éviter les pièges de classes et situer les rôles d'équipe.</p>
         </a>
         <a href="./guide_recall_knowledge_cantrips_standalone.html" class="block bg-[#161b26] border border-[#283044] hover:border-emerald-400 rounded-2xl p-4 space-y-1.5 transition">
           <div class="font-serif font-bold text-sm text-emerald-300">Recall Knowledge &amp; Cantrips ↗</div>
@@ -1869,13 +1930,22 @@ code {
     return null;
   }
 
+  let currentLangMem = null;
+
   function getLang(defaultLang, legacyKey) {
+    if (currentLangMem === "fr" || currentLangMem === "en") return currentLangMem;
     try {
       const saved = global.localStorage ? global.localStorage.getItem(LANG_KEY) : null;
-      if (saved === "fr" || saved === "en") return saved;
+      if (saved === "fr" || saved === "en") {
+        currentLangMem = saved;
+        return saved;
+      }
     } catch (_) { /* ignore */ }
     const legacy = readLegacyLang(legacyKey);
-    if (legacy) return legacy;
+    if (legacy) {
+      currentLangMem = legacy;
+      return legacy;
+    }
     return defaultLang === "en" ? "en" : "fr";
   }
 
@@ -1893,6 +1963,7 @@ code {
 
   function setLang(lang, legacyKey) {
     const clean = lang === "en" ? "en" : "fr";
+    currentLangMem = clean;
     document.documentElement.lang = clean;
     document.documentElement.setAttribute("data-lang", clean);
     try {
@@ -1921,6 +1992,7 @@ code {
     });
     global.addEventListener("storage", (e) => {
       if (e.key === LANG_KEY && (e.newValue === "fr" || e.newValue === "en")) {
+        currentLangMem = e.newValue;
         document.documentElement.lang = e.newValue;
         document.documentElement.setAttribute("data-lang", e.newValue);
         updateLangButtons(e.newValue);
@@ -1955,13 +2027,19 @@ code {
   // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
   // =========================================================================
   const THEME_KEY = "pf2e-theme";
+  let currentThemeMem = null;
 
   function getTheme() {
+    if (currentThemeMem === "dark" || currentThemeMem === "light") return currentThemeMem;
     try {
       const saved = global.localStorage ? global.localStorage.getItem(THEME_KEY) : null;
-      if (saved === "dark" || saved === "light") return saved;
+      if (saved === "dark" || saved === "light") {
+        currentThemeMem = saved;
+        return saved;
+      }
     } catch (_) { /* ignore */ }
-    return "dark";
+    currentThemeMem = "dark";
+    return currentThemeMem;
   }
 
   function updateThemeButtons(mode) {
@@ -1981,6 +2059,7 @@ code {
 
   function setTheme(mode) {
     const clean = mode === "dark" ? "dark" : "light";
+    currentThemeMem = clean;
     document.documentElement.setAttribute("data-theme", clean);
     try {
       if (global.localStorage) global.localStorage.setItem(THEME_KEY, clean);
@@ -2036,6 +2115,7 @@ code {
   global.addEventListener("storage", (e) => {
     if (e.key === THEME_KEY) {
       const mode = e.newValue === "light" ? "light" : "dark";
+      currentThemeMem = mode;
       document.documentElement.setAttribute("data-theme", mode);
       updateThemeButtons(mode);
     }
