@@ -23,21 +23,9 @@
         </div>
       </a>
       <nav class="flex flex-wrap items-center gap-1.5 text-xs">
-        <a href="#regle-10" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. ±10</a>
-        <a href="#actions-map" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">2. 3 Actions &amp; MAP</a>
-        <a href="#xp-niveaux" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition" data-en="3. XP &amp; Bosses">3. XP &amp; Boss</a>
-        <a href="#conditions-saves" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition" data-en="4. Bonuses &amp; Saves">4. Bonus &amp; Saves</a>
-        <a href="#soins-mort" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition" data-en="5. Healing &amp; Dying">5. Soins &amp; Dying</a>
-        <a href="#posture-mj" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-emerald-700/60 hover:border-emerald-400 text-emerald-300 font-semibold transition" data-en="6. Table Craft">6. Posture MJ</a>
-        <a href="./guide_mj_jets_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-semibold transition" data-en="🎲 GM Dice Guide ↗">🎲 Jets MJ ↗</a>
+        <span data-guides-menu></span>
         <button id="printGmGuideBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
         <button id="guideLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
-        <a href="./dictionnaire_mj_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-purple-700/60 hover:border-purple-400 text-purple-300 font-semibold transition" data-en="Dictionary ↗">Dictionnaire ↗</a>
-        <a href="./guide_bestiary_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition" data-en="Bestiary ↗">Bestiaire ↗</a>
-        <a href="./guide_classes_subclasses_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">25 Classes ↗</a>
-        <a href="./guide_recall_knowledge_cantrips_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/70 hover:border-emerald-400 text-emerald-300 font-semibold transition">RK &amp; Cantrips ↗</a>
-        <a href="./guide_traits_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-amber-800/70 hover:border-amber-400 text-amber-300 font-semibold transition">561 Traits ↗</a>
-        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition" data-en="Encyclopedia ↗">Encyclopédie ↗</a>
       </nav>
     </div>
   </header>
@@ -64,6 +52,15 @@
         <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-amber-300'>6. Table Craft:</strong> pacing, Hero Points &amp; prep"><strong class="text-amber-300">6. Posture MJ :</strong> rythme, Points d'héroïsme &amp; prépa</span>
       </div>
     </section>
+
+    <nav class="pf2e-subnav no-print !mt-4" aria-label="Navigation des sections">
+      <a href="#regle-10" class="pf2e-subnav-link">1. ±10</a>
+      <a href="#actions-map" class="pf2e-subnav-link">2. 3 Actions &amp; MAP</a>
+      <a href="#xp-niveaux" class="pf2e-subnav-link is-accent" data-en="3. XP &amp; Bosses">3. XP &amp; Boss</a>
+      <a href="#conditions-saves" class="pf2e-subnav-link" data-en="4. Bonuses &amp; Saves">4. Bonus &amp; Saves</a>
+      <a href="#soins-mort" class="pf2e-subnav-link" data-en="5. Healing &amp; Dying">5. Soins &amp; Dying</a>
+      <a href="#posture-mj" class="pf2e-subnav-link" data-en="6. Table Craft">6. Posture MJ</a>
+    </nav>
 
     <!-- SECTION 1 : RÈGLE DU +/- 10 -->
     <section id="regle-10" class="scroll-mt-24 space-y-6">

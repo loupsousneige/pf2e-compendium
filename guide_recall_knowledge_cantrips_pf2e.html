@@ -23,16 +23,9 @@
         </div>
       </a>
       <nav class="flex flex-wrap items-center gap-1.5 text-xs">
-        <a href="#recall-knowledge" data-i18n="navRk" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. Recall Knowledge</a>
-        <a href="#cantrips" data-i18n="navCantrips" class="px-3 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">2. Cantrips</a>
-        <a href="#exemples" data-i18n="navExamples" class="px-3 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">3. Exemples de Combat</a>
-        <a href="#simulateur-rk" data-i18n="navSim" class="gm-only px-3 py-1.5 rounded-lg bg-[#161b26] border border-sky-700/60 hover:border-sky-400 text-sky-300 font-semibold transition">Simulateur MJ</a>
+        <span data-guides-menu></span>
         <button id="toggleRkGmBtn" class="px-2.5 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold transition">Mode MJ : ON</button>
         <button id="toggleRkLangBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-bold transition">Langue : FR</button>
-        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" data-i18n="navEnc" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie EN ↗</a>
-        <a href="./guide_classes_subclasses_pf2e.html" data-i18n="navClassesGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">Guide 25 Classes ↗</a>
-        <a href="./guide_bestiary_pf2e.html" data-i18n="navBestiaryGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition">Bestiaire 40 ↗</a>
-        <a href="./guide_traits_pf2e.html" data-i18n="navTraitsGuide" class="px-3 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/60 hover:border-emerald-400 text-emerald-300 font-semibold transition">561 Traits ↗</a>
       </nav>
     </div>
   </header>
@@ -56,6 +49,13 @@
         <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]"><strong class="text-emerald-400">3 Scènes complètes :</strong> Yuna vs Wight • Lyra vs Shadow Hound • Échec Critique MJ</span>
       </div>
     </section>
+
+    <nav class="pf2e-subnav no-print !mt-4" aria-label="Navigation des sections">
+      <a href="#recall-knowledge" data-i18n="navRk" class="pf2e-subnav-link">1. Recall Knowledge</a>
+      <a href="#cantrips" data-i18n="navCantrips" class="pf2e-subnav-link">2. Cantrips</a>
+      <a href="#exemples" data-i18n="navExamples" class="pf2e-subnav-link is-accent">3. Exemples de Combat</a>
+      <a href="#simulateur-rk" data-i18n="navSim" class="gm-only pf2e-subnav-link">Simulateur MJ</a>
+    </nav>
 
     <!-- SECTION 1 : RECALL KNOWLEDGE -->
     <section id="recall-knowledge" class="scroll-mt-20 space-y-6">

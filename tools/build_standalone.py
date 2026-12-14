@@ -37,8 +37,12 @@ def inline_html(filename, out_name):
 
     html = re.sub(r'<script\s+src="(\./[^"]+)"></script>', replace_js, html)
 
-    # Point home links from dist/ back to root index.html
+    # Point home and root-only asset/tool links from dist/ back to root
     html = html.replace('href="./index.html"', 'href="../index.html"')
+    html = html.replace('"./index.html"', '"../index.html"')
+    for root_rel in ("guide_des_pf2e.html", "guide_strikers_pf2e.html", "guide_mj_jets_pf2e.html", "fiches/index.html"):
+        html = html.replace(f'href="./{root_rel}"', f'href="../{root_rel}"')
+        html = html.replace(f'"./{root_rel}"', f'"../{root_rel}"')
 
     # Update cross-links between standalone HTMLs (with or without leading ./)
     for src_name, standalone_name in [
@@ -46,6 +50,7 @@ def inline_html(filename, out_name):
         ("guide_classes_subclasses_pf2e.html", "guide_classes_subclasses_standalone.html"),
         ("guide_bestiary_pf2e.html", "guide_bestiary_standalone.html"),
         ("guide_traits_pf2e.html", "guide_traits_standalone.html"),
+        ("guide_complet_mj_pf2e.html", "guide_complet_mj_standalone.html"),
         ("guide_nouveau_mj_pf2e.html", "guide_nouveau_mj_standalone.html"),
         ("dictionnaire_mj_pf2e.html", "dictionnaire_mj_standalone.html"),
         ("guide_demons_daemons_diables_pf2e.html", "guide_demons_daemons_diables_standalone.html"),
@@ -67,6 +72,7 @@ def main():
     inline_html("guide_classes_subclasses_pf2e.html", "guide_classes_subclasses_standalone.html")
     inline_html("guide_bestiary_pf2e.html", "guide_bestiary_standalone.html")
     inline_html("guide_traits_pf2e.html", "guide_traits_standalone.html")
+    inline_html("guide_complet_mj_pf2e.html", "guide_complet_mj_standalone.html")
     inline_html("guide_nouveau_mj_pf2e.html", "guide_nouveau_mj_standalone.html")
     inline_html("dictionnaire_mj_pf2e.html", "dictionnaire_mj_standalone.html")
     inline_html("guide_demons_daemons_diables_pf2e.html", "guide_demons_daemons_diables_standalone.html")

@@ -322,12 +322,12 @@ tr:last-child td{border-bottom:none}
     pv: {
       cat: "2. Tableau de bord vital",
       title: "Points de Vie (PV / HP), PV Temp & Blessé (Wounded)",
-      body: `<p><strong>Formule au Niv. 3 :</strong> <code>PV d'Ascendance + 3 × (PV de Classe + Mod. Constitution)</code>. Exemple ici (Humain 8 + Guerrier 10 + Con +3) : <code>8 + 3 × (10 + 3) = 47 PV</code> (ou +3 si don Robustesse).</p>
+      body: `<p><strong>Formule au Niv. 3 :</strong> <code>PV d'Ascendance + 3 × (PV de Classe + Mod. Constitution)</code>. Exemple ici (Humain 8 + Guerrier 10 + Con +2) : <code>8 + 3 × (10 + 2) = 44 PV</code> (ou +3 avec le don Robustesse).</p>
       <p><strong>PV temporaires :</strong> absorbés en premier avant les vrais PV (ne se cumulent pas entre sources).</p>
       <p><strong>À 0 PV :</strong> le PJ passe <em>Dying 1</em> (<em>2</em> sur critique). Chaque fois qu'il est relevé, il gagne <strong>Blessé +1 (Wounded)</strong> qui s'ajoutera à son prochain <em>Dying</em>.</p>`,
       cat_en: "2. Vital Dashboard",
       title_en: "Hit Points (HP), Temp HP & Wounded",
-      body_en: `<p><strong>Level 3 Formula:</strong> <code>Ancestry HP + 3 × (Class HP + Constitution Mod.)</code>. Example here (Human 8 + Fighter 10 + Con +3): <code>8 + 3 × (10 + 3) = 47 HP</code> (or +3 with Toughness).</p>
+      body_en: `<p><strong>Level 3 Formula:</strong> <code>Ancestry HP + 3 × (Class HP + Constitution Mod.)</code>. Example here (Human 8 + Fighter 10 + Con +2): <code>8 + 3 × (10 + 2) = 44 HP</code> (or +3 with Toughness).</p>
       <p><strong>Temporary HP:</strong> lost first before real HP (temp HP from different sources do not stack).</p>
       <p><strong>At 0 HP:</strong> the PC becomes <em>Dying 1</em> (<em>Dying 2</em> on a crit). Each time they recover from Dying, they gain <strong>Wounded +1</strong>, which adds to their next <em>Dying</em> value.</p>`
     },
@@ -335,11 +335,11 @@ tr:last-child td{border-bottom:none}
       cat: "2. Tableau de bord vital",
       title: "Classe d'Armure (CA / AC)",
       body: `<p>Score à atteindre ou dépasser par les ennemis pour toucher ce personnage. <strong>Formule :</strong> <code>10 + Mod. Dextérité (plafonné par l'armure) + Bonus de Maîtrise (2+Niv en Qualifié) + Bonus d'Armure</code>.</p>
-      <p><strong>Exemple (Cotte de mailles +3, Dex cap +1, Qualifié Niv. 3 = +5) :</strong> <code>10 + 1 + 5 + 3 = 19</code> — passe à <strong>21</strong> si le personnage dépense <code>[1] Lever le bouclier</code> (+2 circonstance).</p>`,
+      <p><strong>Exemple (Cotte de mailles +4, Dex +1 = cap +1, Qualifié Niv. 3 = +5) :</strong> <code>10 + 1 + 5 + 4 = 20</code> — passe à <strong>22</strong> si le personnage dépense <code>[1] Lever le bouclier</code> (+2 circonstance).</p>`,
       cat_en: "2. Vital Dashboard",
       title_en: "Armor Class (AC)",
       body_en: `<p>The target number enemies must meet or beat to hit this character. <strong>Formula:</strong> <code>10 + Dexterity Mod. (up to armor Dex Cap) + Proficiency Bonus (2+Level if Trained) + Armor Item Bonus</code>.</p>
-      <p><strong>Example (Chain Mail +3, Dex cap +1, Trained Lv. 3 = +5):</strong> <code>10 + 1 + 5 + 3 = 19</code> — increases to <strong>21</strong> when spending <code>[1] Raise a Shield</code> (+2 circumstance).</p>`
+      <p><strong>Example (Chain Mail +4, Dex +1 = cap +1, Trained Lv. 3 = +5):</strong> <code>10 + 1 + 5 + 4 = 20</code> — increases to <strong>22</strong> when spending <code>[1] Raise a Shield</code> (+2 circumstance).</p>`
     },
     perception: {
       cat: "2. Tableau de bord vital",
@@ -577,8 +577,8 @@ tr:last-child td{border-bottom:none}
   let activeTab = "combat";
   let showAll = false;
   let showDefs = true;
-  let curHp = 47;
-  const hpMax = 47;
+  let curHp = 44;
+  const hpMax = 44;
   let thp = 0;
   let hero = 1;
   let wounded = 0;
@@ -615,18 +615,18 @@ tr:last-child td{border-bottom:none}
     const attrs = isEn()
       ? [
           ["Strength", "Str", "+4", "Melee / Athl."],
-          ["Dexterity", "Dex", "+2", "AC / Ref / Ranged"],
-          ["Constitution", "Con", "+3", "HP / Fortitude"],
+          ["Dexterity", "Dex", "+1", "AC / Ref / Ranged"],
+          ["Constitution", "Con", "+2", "HP / Fortitude"],
           ["Intelligence", "Int", "+0", "Skills"],
-          ["Wisdom", "Wis", "+2", "Perc. / Will"],
+          ["Wisdom", "Wis", "+1", "Perc. / Will"],
           ["Charisma", "Cha", "+1", "Intimidation"]
         ]
       : [
           ["Force", "For", "+4", "Mêlée / Athl."],
-          ["Dextérité", "Dex", "+2", "CA / Réf / Tir"],
-          ["Constitution", "Con", "+3", "PV / Vigueur"],
+          ["Dextérité", "Dex", "+1", "CA / Réf / Tir"],
+          ["Constitution", "Con", "+2", "PV / Vigueur"],
           ["Intelligence", "Int", "+0", "Compétences"],
-          ["Sagesse", "Sag", "+2", "Perc. / Volonté"],
+          ["Sagesse", "Sag", "+1", "Perc. / Volonté"],
           ["Charisme", "Cha", "+1", "Intimidation"]
         ];
 
@@ -683,8 +683,8 @@ tr:last-child td{border-bottom:none}
           </div>
           <div class="def-box">
             ${L(
-              "<strong>Définition — Attributs :</strong> En Pathfinder 2e Remaster, on n'utilise plus de scores (10–18) : uniquement des <strong>modificateurs</strong> (<code>-1</code> à <code>+4</code> à bas niveau). L'<strong>attribut clé</strong> de la classe (ici la Force <code>+4</code> du Guerrier) détermine la puissance principale et le DD de classe.",
-              "<strong>Definition — Attributes:</strong> In Pathfinder 2e Remaster, legacy 10–18 scores are gone: only <strong>modifiers</strong> remain (<code>-1</code> to <code>+4</code> at low levels). Your class's <strong>Key Attribute</strong> (here Fighter's Strength <code>+4</code>) drives your primary combat power and Class DC."
+              "<strong>Définition — Attributs :</strong> En Pathfinder 2e Remaster, on n'utilise plus de scores (10–18) : uniquement des <strong>modificateurs</strong> (<strong>9 améliorations exactes</strong> au niv. 1–4 : Humain +1 For/+1 Con, Historique +1 For/+1 Dex, Classe +1 For, 4 libres +1 For/+1 Con/+1 Sag/+1 Cha ; max <code>+4</code>). L'<strong>attribut clé</strong> de la classe (Force <code>+4</code>) régit le toucher et le DD de classe.",
+              "<strong>Definition — Attributes:</strong> In Pathfinder 2e Remaster, legacy 10–18 scores are gone: only <strong>modifiers</strong> remain (exactly <strong>9 boosts</strong> at Lv. 1–4: Human +1 Str/+1 Con, Background +1 Str/+1 Dex, Class +1 Str, 4 free +1 Str/+1 Con/+1 Wis/+1 Cha; max <code>+4</code>). Your <strong>Key Attribute</strong> (Strength <code>+4</code>) drives your primary combat power and Class DC."
             )}
           </div>
         </div>
@@ -694,24 +694,24 @@ tr:last-child td{border-bottom:none}
           <div class="grid-3">
             <div class="mini-box ref-clickable" data-ref="saves">
               <div class="k">${L(T("Vigueur", "Vig"), T("Fortitude", "Fort"))} ⓘ</div>
-              <div class="v">+10</div>
-              <div class="s"><span class="rk rk-E">Expert</span> (Con +3, +7)</div>
+              <div class="v">+9</div>
+              <div class="s"><span class="rk rk-E">Expert</span> (Con +2, +7)</div>
             </div>
             <div class="mini-box ref-clickable" data-ref="saves">
               <div class="k">${L(T("Réflexes", "Réf"), T("Reflex", "Ref"))} ⓘ</div>
-              <div class="v">+9</div>
-              <div class="s"><span class="rk rk-E">Expert</span> (Dex +2, +7)</div>
+              <div class="v">+8</div>
+              <div class="s"><span class="rk rk-E">Expert</span> (Dex +1, +7)</div>
             </div>
             <div class="mini-box ref-clickable" data-ref="saves">
               <div class="k">${L(T("Volonté", "Vol"), "Will")} ⓘ</div>
-              <div class="v">+7</div>
-              <div class="s"><span class="rk rk-T">${L("Qualifié", "Trained")}</span> (${L("Sag", "Wis")} +2, +5)</div>
+              <div class="v">+6</div>
+              <div class="s"><span class="rk rk-T">${L("Qualifié", "Trained")}</span> (${L("Sag", "Wis")} +1, +5)</div>
             </div>
           </div>
           <div class="def-box">
             ${L(
-              "<strong>Définition — Sauvegardes :</strong> Défenses passives lancées <em>par le joueur</em> quand un ennemi ou un piège l'affecte : <strong>Vigueur</strong> (corps, poison), <strong>Réflexes</strong> (esquive, feu, chutes), <strong>Volonté</strong> (mental, peur, illusions). Ici, la Volonté est son point le plus bas (<code>+7</code>).",
-              "<strong>Definition — Saving Throws:</strong> Defensive rolls made <em>by the player</em> when targeted by a hazard or effect: <strong>Fortitude</strong> (body, poison), <strong>Reflex</strong> (dodging, fire, falls), <strong>Will</strong> (mind, fear, illusions). Here, Will is the lowest save (<code>+7</code>)."
+              "<strong>Définition — Sauvegardes :</strong> Défenses passives lancées <em>par le joueur</em> quand un ennemi ou un piège l'affecte : <strong>Vigueur</strong> (corps, poison), <strong>Réflexes</strong> (esquive, feu, chutes), <strong>Volonté</strong> (mental, peur, illusions). Ici, la Volonté est son point le plus bas (<code>+6</code>).",
+              "<strong>Definition — Saving Throws:</strong> Defensive rolls made <em>by the player</em> when targeted by a hazard or effect: <strong>Fortitude</strong> (body, poison), <strong>Reflex</strong> (dodging, fire, falls), <strong>Will</strong> (mind, fear, illusions). Here, Will is the lowest save (<code>+6</code>)."
             )}
           </div>
         </div>
@@ -759,8 +759,8 @@ tr:last-child td{border-bottom:none}
               <tr>
                 <td><strong>${L("Médecine", "Medicine")}</strong> <span class="stat-sub">${L("(Sagesse) — Soigner hors-combat (Treat Wounds)", "(Wisdom) — Out-of-combat healing (Treat Wounds)")}</span></td>
                 <td><span class="rk rk-T">${L("Qualifié", "Trained")}</span></td>
-                <td class="stat-sub">${L("Sag +2 + Maîtrise +5", "Wis +2 + Proficiency +5")}</td>
-                <td class="num" style="color:var(--rk-t-fg)">+7</td>
+                <td class="stat-sub">${L("Sag +1 + Maîtrise +5", "Wis +1 + Proficiency +5")}</td>
+                <td class="num" style="color:var(--rk-t-fg)">+6</td>
               </tr>
               <tr>
                 <td><strong>${L("Connaissance : Art de la guerre", "Warfare Lore")}</strong> <span class="stat-sub">${L("(Int) — Recall Knowledge (DD -2/-5)", "(Int) — Recall Knowledge (DC -2/-5)")}</span></td>
@@ -771,8 +771,8 @@ tr:last-child td{border-bottom:none}
               <tr>
                 <td><strong>${L("Discrétion", "Stealth")}</strong> <span class="stat-sub">${L("(Dextérité) — Exemple non-entraîné avec armure", "(Dexterity) — Untrained example with armor penalty")}</span></td>
                 <td><span class="rk rk-U">U</span></td>
-                <td class="stat-sub">${L("Dex +2 + 0 − Malus d'armure (2)", "Dex +2 + 0 − Armor Check Penalty (2)")}</td>
-                <td class="num">+0</td>
+                <td class="stat-sub">${L("Dex +1 + 0 − Malus d'armure (2)", "Dex +1 + 0 − Armor Check Penalty (2)")}</td>
+                <td class="num">-1</td>
               </tr>
             </tbody>
           </table>
@@ -837,17 +837,17 @@ tr:last-child td{border-bottom:none}
       </div>
 
       <div class="card">
-        <h2 class="sec-title"><span>🎒 ${L("Équipement &amp; Encombrement (Bulk)", "Equipment &amp; Bulk")}</span></h2>
+        <h2 class="sec-title"><span>🎒 ${L("Équipement (Table Niv. 3) &amp; Encombrement", "Gear (Lv. 3 Wealth) &amp; Bulk")}</span></h2>
         <p class="entry-desc" style="font-size:13.5px">
           ${L(
-            "<strong>Armes :</strong> Épée longue +1 (Encombrement 1), Dague (Légère). • <strong>Armure :</strong> Cotte de mailles (Enc. 2), Bouclier d'acier (Enc. 1, Solidité 5 / 20 PV). • <strong>Objets :</strong> Sac d'aventurier, 2 Potions de soins mineures.",
-            "<strong>Weapons:</strong> +1 Longsword (Bulk 1), Dagger (Light). • <strong>Armor:</strong> Chain Mail (Bulk 2), Steel Shield (Bulk 1, Hardness 5 / 20 HP). • <strong>Gear:</strong> Adventurer's Pack, 2 Minor Healing Potions."
+            "<strong>1 objet Niv. 2 :</strong> Épée longue +1 (Enc. 1). • <strong>2 objets Niv. 1 :</strong> 2× Potion de soin mineure (1d8 PV). • <strong>Achetés sur les 25 po de départ :</strong> Cotte de mailles (6 po, Enc. 2), Bouclier d'acier (2 po, Solidité 5 / 20 PV, Enc. 1), Dague (2 pa, L), Sac d'aventurier (15 pa, Enc. 1) → reste <strong>15 po, 3 pa</strong>.",
+            "<strong>1 Lv. 2 item:</strong> +1 Longsword (Bulk 1). • <strong>2 Lv. 1 items:</strong> 2× Minor Healing Potion (1d8 HP). • <strong>Bought from 25 gp starting coin:</strong> Chain Mail (6 gp, Bulk 2), Steel Shield (2 gp, Hardness 5 / 20 HP, Bulk 1), Dagger (2 sp, L), Adventurer's Pack (15 sp, Bulk 1) → <strong>15 gp, 3 sp</strong> remaining."
           )}
         </p>
         <div class="def-box">
           ${L(
-            "<strong>Définition — Encombrement (Bulk) &amp; Runes :</strong> Chaque objet pèse <code>-</code> (négligeable), <code>L</code> (Léger : 10 L = 1 Enc.) ou un entier (1, 2…). Limite normale : <code>5 + Force</code> (ici <code>9</code>). À partir du niveau 2, les armes gagnent des runes <code>+1</code> (+1 au toucher) puis <em>Striking</em> au niveau 4 (+1 dé de dégâts).",
-            "<strong>Definition — Bulk &amp; Runes:</strong> Each item weighs <code>—</code> (negligible), <code>L</code> (Light: 10 L = 1 Bulk), or a whole number (1, 2…). Encumbered limit: <code>5 + Strength</code> (here <code>9</code>). Starting at level 2, weapons gain <code>+1</code> Potency runes (+1 to hit), then <em>Striking</em> runes at level 4 (+1 weapon damage die)."
+            "<strong>Définition — Richesse Niv. 3 &amp; Encombrement (Bulk) :</strong> La table officielle <em>Treasure for New Characters</em> accorde au niveau 3 : <strong>1 objet niv. 2 + 2 objets niv. 1 + 25 po</strong>. Limite d'encombrement : <code>5 + Force</code> (ici <code>9</code>). À partir du niveau 4, les armes peuvent recevoir une rune <em>Striking</em> (+1 dé de dégâts).",
+            "<strong>Definition — Lv. 3 Starting Wealth &amp; Bulk:</strong> The official <em>Treasure for New Characters</em> table grants at level 3: <strong>1st-level ×2, 2nd-level ×1, plus 25 gp</strong>. Encumbered limit: <code>5 + Strength</code> (here <code>9</code>). Starting at level 4, weapons can gain a <em>Striking</em> rune (+1 weapon damage die)."
           )}
         </div>
       </div>
@@ -881,7 +881,7 @@ tr:last-child td{border-bottom:none}
         <div class="money-grid">
           <label class="money-item"><input type="number" value="0" min="0"><span>${L("Pièces de platine (PP = 10 PO)", "Platinum Pieces (pp = 10 gp)")}</span></label>
           <label class="money-item"><input type="number" value="15" min="0"><span>${L("Pièces d'or (PO = référence)", "Gold Pieces (gp = baseline)")}</span></label>
-          <label class="money-item"><input type="number" value="4" min="0"><span>${L("Pièces d'argent (PA = 1/10 PO)", "Silver Pieces (sp = 1/10 gp)")}</span></label>
+          <label class="money-item"><input type="number" value="3" min="0"><span>${L("Pièces d'argent (PA = 1/10 PO)", "Silver Pieces (sp = 1/10 gp)")}</span></label>
           <label class="money-item"><input type="number" value="0" min="0"><span>${L("Pièces de cuivre (PC = 1/100 PO)", "Copper Pieces (cp = 1/100 gp)")}</span></label>
         </div>
         <div class="def-box">
@@ -1021,14 +1021,14 @@ tr:last-child td{border-bottom:none}
 
           <div class="stat-card span-2 ref-clickable" data-ref="ca">
             <span class="stat-lbl">${L(T("Classe d'armure", "CA"), T("Armor Class", "AC"))} ⓘ</span>
-            <div class="stat-val">19 (21)</div>
-            <div class="stat-sub">${L("21 avec bouclier levé [1]", "21 with shield raised [1]")}</div>
+            <div class="stat-val">20 (22)</div>
+            <div class="stat-sub">${L("22 avec bouclier levé [1]", "22 with shield raised [1]")}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="perception">
             <span class="stat-lbl">${T("Perception", "Perc.")} ⓘ</span>
-            <div class="stat-val">+9</div>
-            <div class="stat-sub">${L("Expert (+7) + Sag (+2)", "Expert (+7) + Wis (+2)")}</div>
+            <div class="stat-val">+8</div>
+            <div class="stat-sub">${L("Expert (+7) + Sag (+1)", "Expert (+7) + Wis (+1)")}</div>
           </div>
 
           <div class="stat-card span-2 ref-clickable" data-ref="vitesse">

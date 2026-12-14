@@ -302,6 +302,93 @@ def customize_sheet_template(tpl):
               <p class="hero-bio">${esc(en ? (B.bioEn || B.bio || "") : (B.bio || ""))}</p>'''
     assert old_hero in out, "Could not locate hero-sub block in SHEET_TEMPLATE!"
     out = out.replace(old_hero, new_hero)
+
+    # Simplify topbar & point cross-repo links to pf2e_sessions / pf2e_compendium
+    css_anchor = '.btn-xs{font-size:11px; padding:4px 8px; border-radius:6px}'
+    drop_css = css_anchor + '''
+.nav-drop{position:relative; display:inline-block}
+.nav-drop>summary{list-style:none; cursor:pointer}
+.nav-drop>summary::-webkit-details-marker{display:none}
+.nav-drop[open]>summary{border-color:var(--gold); background:var(--gold-soft); color:var(--gold-bright)}
+.nav-drop-panel{
+  position:absolute; left:0; top:calc(100% + 6px); min-width:225px; z-index:80;
+  background:var(--card); border:1px solid var(--gold-border); border-radius:12px;
+  padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.42);
+  display:flex; flex-direction:column; gap:3px;
+}
+.nav-drop-group{font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); padding:5px 8px 2px}
+.nav-drop-link{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:6px 9px; border-radius:8px; font-size:12px; font-weight:600;
+  color:var(--ink); text-decoration:none;
+}
+.nav-drop-link:hover{background:var(--gold-soft); color:var(--gold-bright); text-decoration:none}
+.nav-drop-link.is-current{background:var(--accent-soft); color:var(--on-accent); font-weight:700}'''
+    assert css_anchor in out, "Could not locate .btn-xs CSS anchor in SHEET_TEMPLATE!"
+    out = out.replace(css_anchor, drop_css, 1)
+
+    old_hdr = '''      <header class="topbar no-print">
+        <div class="topbar-in">
+          <nav class="team-nav" aria-label="${L("Navigation du groupe", "Party navigation")}">
+            <a class="team-pill hub" href="../../../index.html" title="${L("Retour à l'accueil", "Back to Home")}"><span class="p2-mini">P2</span>${L("Accueil", "Home")}</a>
+            <a class="team-pill hub" href="../../equipes_joueurs.html">${L("← Équipes One-Shot", "← One-Shot Parties")}</a>
+            <span class="stat-lbl" style="margin:0 4px">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))} •</span>
+            ${PARTY.members.map(m => `
+              <a class="team-pill ${m.file === B.file ? "current" : ""}" href="./${m.file}" title="${esc(L(m.clsFr, m.clsEn || m.clsFr))}${m.optional ? L(" (5e joueur optionnel)", " (Optional 5th player)") : ""}">
+                ${esc(m.shortName)}${m.optional ? L(" (5e joueur)", " (5th player)") : ""}
+              </a>`).join("")}
+          </nav>
+          <div class="top-actions">
+            <button type="button" class="btn" id="labelModeBtn" title="${L("Basculer entre mots complets et abréviations", "Toggle between full words and abbreviations")}">${getLabelMode() === "abbr" ? L("🔤 Mots complets", "🔤 Full Words") : L("🔤 Abréviations", "🔤 Abbreviations")}</button>
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <button type="button" class="btn ${showAll ? "btn-gold" : ""}" id="toggleAllBtn">${showAll ? L("📑 Mode Onglets", "📑 Tabbed View") : L("📄 Tout afficher", "📄 Show All")}</button>
+            <button type="button" class="btn btn-gold" id="printBtn">${L("🖨 Imprimer", "🖨 Print")}</button>
+          </div>
+        </div>
+      </header>'''
+    new_hdr = '''      <header class="topbar no-print">
+        <div class="topbar-in">
+          <nav class="team-nav" aria-label="${L("Navigation du groupe", "Party navigation")}">
+            <a class="team-pill hub" href="../../equipes_joueurs.html" title="${L("Équipes One-Shot", "One-Shot Parties")}"><span class="p2-mini">P2</span>${L("Équipes", "Parties")}</a>
+            <details class="nav-drop">
+              <summary class="team-pill current">👥 ${esc(L(PARTY.title, PARTY.titleEn || PARTY.title))} ▾</summary>
+              <div class="nav-drop-panel" role="menu">
+                <div class="nav-drop-group">${esc(L(PARTY.diffLabel, PARTY.diffLabelEn || PARTY.diffLabel))}</div>
+                ${PARTY.members.map(m => `
+                  <a class="nav-drop-link ${m.file === B.file ? "is-current" : ""}" href="./${m.file}" title="${esc(L(m.clsFr, m.clsEn || m.clsFr))}${m.optional ? L(" (5e joueur optionnel)", " (Optional 5th player)") : ""}">
+                    <span>${esc(m.shortName)}${m.optional ? L(" (5e)", " (5th)") : ""}</span>
+                    <span>${m.file === B.file ? "●" : "↗"}</span>
+                  </a>`).join("")}
+                <div class="nav-drop-group">Compendium</div>
+                <a class="nav-drop-link" href="../../../../../pf2e_compendium/guide_des_pf2e.html"><span>${L("🎲 Guide des Dés", "🎲 Dice Guide")}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../../../../pf2e_compendium/fiches/fiche-type-expliquee.html"><span>${L("ⓘ Lire une Fiche", "ⓘ Read a Sheet")}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../../../../pf2e_compendium/index.html"><span>${L("📚 Compendium", "📚 Compendium")}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../../../index.html"><span>${L("🏠 Sessions MJ", "🏠 GM Sessions")}</span><span>↗</span></a>
+              </div>
+            </details>
+          </nav>
+          <div class="top-actions">
+            <button type="button" class="btn btn-xs" id="labelModeBtn" title="${L("Basculer entre mots complets et abréviations", "Toggle between full words and abbreviations")}">${getLabelMode() === "abbr" ? L("🔤 Complet", "🔤 Full") : L("🔤 Abrév.", "🔤 Abbr.")}</button>
+            <button type="button" class="btn btn-xs" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn btn-xs" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <button type="button" class="btn btn-xs ${showAll ? "btn-gold" : ""}" id="toggleAllBtn">${showAll ? L("📑 Onglets", "📑 Tabs") : L("📄 Tout", "📄 All")}</button>
+            <button type="button" class="btn btn-xs btn-gold" id="printBtn">${L("🖨 Impr.", "🖨 Print")}</button>
+          </div>
+        </div>
+      </header>'''
+    assert old_hdr in out, "Could not locate header block in SHEET_TEMPLATE!"
+    out = out.replace(old_hdr, new_hdr, 1)
+
+    print_bind = '    if (printBtn) printBtn.addEventListener("click", () => window.print());'
+    nav_bind = print_bind + '''
+    if (!window._navDropBound) {
+      window._navDropBound = true;
+      document.addEventListener("click", (e) => { document.querySelectorAll(".nav-drop[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open"); }); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".nav-drop[open]").forEach(d => d.removeAttribute("open")); });
+    }'''
+    assert print_bind in out, "Could not locate printBtn binding in SHEET_TEMPLATE!"
+    out = out.replace(print_bind, nav_bind, 1)
     return out
 
 
@@ -354,6 +441,24 @@ body{
 }
 .btn:hover{border-color:var(--gold); color:var(--gold-bright)}
 .btn-gold,.btn.active{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.btn-xs{font-size:11px; padding:4px 8px; border-radius:6px}
+.nav-drop{position:relative; display:inline-block}
+.nav-drop>summary{list-style:none; cursor:pointer}
+.nav-drop>summary::-webkit-details-marker{display:none}
+.nav-drop[open]>summary{border-color:var(--gold); background:var(--gold-soft); color:var(--gold-bright)}
+.nav-drop-panel{
+  position:absolute; right:0; top:calc(100% + 6px); min-width:225px; z-index:80;
+  background:var(--card); border:1px solid var(--gold-border); border-radius:12px;
+  padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.42);
+  display:flex; flex-direction:column; gap:3px;
+}
+.nav-drop-group{font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); padding:5px 8px 2px}
+.nav-drop-link{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:6px 9px; border-radius:8px; font-size:12px; font-weight:600;
+  color:var(--ink); text-decoration:none;
+}
+.nav-drop-link:hover{background:var(--gold-soft); color:var(--gold-bright)}
 
 main{max-width:1120px; margin:0 auto; padding:22px 16px 64px}
 .hero{
@@ -450,12 +555,20 @@ footer a:hover{text-decoration:underline}
     document.getElementById("root").innerHTML = `
       <header class="topbar">
         <div class="topbar-in">
-          <a class="brand" href="../index.html" title="${en ? "Back to Home" : "Retour à l'accueil"}"><span class="logo-p2">P2</span><span>${en ? "⚔ One-Shot Player Parties (Humans • Spoiler-Free)" : "⚔ Équipes Joueurs du One-Shot (Humains • Sans Spoil)"}</span></a>
+          <a class="brand" href="../../index.html" title="${en ? "Back to Home" : "Retour à l'accueil"}"><span class="logo-p2">P2</span><span>${en ? "⚔ Player Parties" : "⚔ Équipes Joueurs"}</span></a>
           <div class="top-actions">
-            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
-            <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
-            <a class="btn btn-gold" href="../guide_des_pf2e.html">${en ? "🎲 Dice &amp; Rolls Guide" : "🎲 Guide des Dés"}</a>
-            <a class="btn btn-gold" href="../fiches/fiche-type-expliquee.html">${en ? "ⓘ How to Read a Sheet" : "ⓘ Lire une Fiche"}</a>
+            <button type="button" class="btn btn-xs" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn btn-xs" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <details class="nav-drop">
+              <summary class="btn btn-xs">📚 Guides ▾</summary>
+              <div class="nav-drop-panel" role="menu">
+                <div class="nav-drop-group">${en ? "Player Aids" : "Aides Joueurs"}</div>
+                <a class="nav-drop-link" href="../../../pf2e_compendium/guide_des_pf2e.html"><span>${en ? "🎲 Dice &amp; Rolls Guide" : "🎲 Guide des Dés"}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../../pf2e_compendium/fiches/fiche-type-expliquee.html"><span>${en ? "ⓘ How to Read a Sheet" : "ⓘ Lire une Fiche"}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../../pf2e_compendium/index.html"><span>${en ? "📚 Compendium" : "📚 Compendium"}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../index.html"><span>${en ? "🏠 Sessions Home" : "🏠 Accueil Sessions"}</span><span>↗</span></a>
+              </div>
+            </details>
           </div>
         </div>
       </header>
@@ -499,13 +612,18 @@ footer a:hover{text-decoration:underline}
 
         <footer>
           <span>${en ? "All 23 sheets are Human (Level 3 Remaster), offline-ready, printable A4, with fillable name &amp; random generator." : "Les 23 fiches sont 100 % Humaines (Niveau 3 Remaster), hors ligne, imprimables A4, avec nom remplissable et générateur aléatoire."}</span>
-          <a href="../index.html">${en ? "← Back to Compendium Home" : "← Retour à l'accueil"}</a>
+          <a href="../../index.html">${en ? "← Back to Sessions Home" : "← Retour à l'accueil"}</a>
         </footer>
       </main>
     `;
 
     document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(getTheme() === "dark" ? "light" : "dark"); render(); });
     document.getElementById("langBtn").addEventListener("click", () => { applyLang(getLang() === "en" ? "fr" : "en"); render(); });
+    if (!window._navDropBound) {
+      window._navDropBound = true;
+      document.addEventListener("click", (e) => { document.querySelectorAll(".nav-drop[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open"); }); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".nav-drop[open]").forEach(d => d.removeAttribute("open")); });
+    }
     document.querySelectorAll("[data-f]").forEach(btn => {
       btn.addEventListener("click", () => { activeFilter = btn.getAttribute("data-f"); render(); });
     });
@@ -536,7 +654,7 @@ def main():
 
     sheet_tpl = customize_sheet_template(SHEET_TEMPLATE)
     ref_json = json.dumps(REF_DATA, ensure_ascii=False)
-    ref_modal_js = build_ref_modal_js("../../../")
+    ref_modal_js = build_ref_modal_js("../../../../../pf2e_compendium/")
 
     os.makedirs(EQUIPES_DIR, exist_ok=True)
     portal_parties = []

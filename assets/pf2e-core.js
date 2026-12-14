@@ -530,6 +530,53 @@
     return btn;
   }
 
+  const GUIDE_MENU_ITEMS = [
+    { group: "nav", href: "./index.html", fr: "Accueil Hub", en: "Hub Home" },
+    { group: "nav", href: "./ultimate_pathfinder_2e_encyclopedia_en.html", fr: "Encyclopédie & Builds", en: "Encyclopedia & Builds" },
+    { group: "guides", href: "./guide_complet_mj_pf2e.html", fr: "Guide Complet du MJ", en: "Complete New GM Manual" },
+    { group: "guides", href: "./guide_nouveau_mj_pf2e.html", fr: "Guide Nouveau MJ (6 Piliers)", en: "New GM Guide (6 Pillars)" },
+    { group: "guides", href: "./guide_mj_jets_pf2e.html", fr: "Guide Jets de Dés MJ", en: "GM Dice Rolls Guide" },
+    { group: "guides", href: "./dictionnaire_mj_pf2e.html", fr: "Dictionnaire MJ", en: "GM Dictionary" },
+    { group: "guides", href: "./guide_classes_subclasses_pf2e.html", fr: "25 Classes & 147 Sous-classes", en: "25 Classes & 147 Subclasses" },
+    { group: "guides", href: "./guide_bestiary_pf2e.html", fr: "Bestiaire & Monstres", en: "Bestiary & Monsters" },
+    { group: "guides", href: "./guide_traits_pf2e.html", fr: "561 Traits PF2e", en: "561 PF2e Traits" },
+    { group: "guides", href: "./guide_recall_knowledge_cantrips_pf2e.html", fr: "Test de connaissance & Tours", en: "Recall Knowledge & Cantrips" },
+    { group: "guides", href: "./guide_demons_daemons_diables_pf2e.html", fr: "Démons, Daemons & Diables", en: "Demons, Daemons & Devils" },
+    { group: "tools", href: "./guide_des_pf2e.html", fr: "Dés & Probabilités", en: "Dice & Probabilities" },
+    { group: "tools", href: "./guide_strikers_pf2e.html", fr: "Comparatif Strikers", en: "Striker Comparison" },
+    { group: "tools", href: "./fiches/index.html", fr: "Fiches Expliquées", en: "Explained Sheets" }
+  ];
+
+  function renderGuidesDropdown(lang) {
+    const isEn = lang === "en";
+    const currentFile = (global.location && global.location.pathname || "").split("/").pop() || "";
+    const groups = [
+      { id: "nav", fr: "Navigation", en: "Navigation" },
+      { id: "guides", fr: "Guides Règles & Référence", en: "Rules & Reference Guides" },
+      { id: "tools", fr: "Outils & Fiches", en: "Tools & Sheets" }
+    ];
+    let itemsHtml = "";
+    groups.forEach((g) => {
+      itemsHtml += `<div class="pf2e-guides-group">${escapeHtml(isEn ? g.en : g.fr)}</div>`;
+      GUIDE_MENU_ITEMS.filter((it) => it.group === g.id).forEach((it) => {
+        const fileName = it.href.split("/").pop();
+        const isCurrent = currentFile && (fileName === currentFile || fileName.replace("_pf2e.html", "_standalone.html") === currentFile);
+        const label = isEn ? it.en : it.fr;
+        itemsHtml += `<a href="${escapeHtml(it.href)}" class="pf2e-guides-item${isCurrent ? " is-current" : ""}"><span>${escapeHtml(label)}</span><span>${isCurrent ? "●" : "↗"}</span></a>`;
+      });
+    });
+    return `<details class="pf2e-guides-drop"><summary class="pf2e-guides-btn">📚 Guides ▾</summary><div class="pf2e-guides-panel" role="menu">${itemsHtml}</div></details>`;
+  }
+
+  function mountGuidesMenu() {
+    const hosts = document.querySelectorAll("[data-guides-menu]");
+    if (!hosts.length) return;
+    const lang = getLang();
+    hosts.forEach((host) => {
+      host.innerHTML = renderGuidesDropdown(lang);
+    });
+  }
+
   function mountThemeToggle() {
     if (document.querySelector(".pf2e-theme-toggle")) {
       updateThemeButtons(getTheme());
@@ -555,19 +602,41 @@
     updateThemeButtons(getTheme());
   }
 
+  function initSharedHeaderUi() {
+    mountGuidesMenu();
+    mountThemeToggle();
+  }
+
   // Apply saved theme immediately
   document.documentElement.setAttribute("data-theme", getTheme());
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountThemeToggle);
+    document.addEventListener("DOMContentLoaded", initSharedHeaderUi);
   } else {
-    mountThemeToggle();
+    initSharedHeaderUi();
   }
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".pf2e-guides-drop[open]").forEach((el) => {
+      if (!el.contains(e.target)) el.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".pf2e-guides-drop[open]").forEach((el) => {
+        el.removeAttribute("open");
+      });
+    }
+  });
+  onLangChange(() => {
+    mountGuidesMenu();
+  });
   global.addEventListener("storage", (e) => {
     if (e.key === THEME_KEY) {
       const mode = e.newValue === "light" ? "light" : "dark";
       currentThemeMem = mode;
       document.documentElement.setAttribute("data-theme", mode);
       updateThemeButtons(mode);
+    } else if (e.key === LANG_KEY) {
+      mountGuidesMenu();
     }
   });
 
@@ -597,6 +666,7 @@
     getTheme,
     setTheme,
     toggleTheme,
-    updateThemeButtons
+    updateThemeButtons,
+    mountGuidesMenu
   };
 })(window);

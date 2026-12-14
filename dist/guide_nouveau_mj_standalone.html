@@ -142,7 +142,6 @@ svg { display: block; vertical-align: middle; }
 .border-amber-700\/75 { border-color: rgb(var(--c-bd-amber) / 0.75); }
 .border-amber-800\/40 { border-color: rgb(var(--c-bd-amber) / 0.4); }
 .border-amber-800\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
-.border-amber-800\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
 .border-amber-900\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
 .border-amber-900\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
 .border-b { border-bottom-width: 1px; }
@@ -181,10 +180,12 @@ svg { display: block; vertical-align: middle; }
 .border-lime-700 { border-color: rgb(var(--c-bd-lime)); }
 .border-lime-700\/70 { border-color: rgb(var(--c-bd-lime) / 0.7); }
 .border-orange-700 { border-color: rgb(var(--c-bd-orange)); }
+.border-orange-700\/60 { border-color: rgb(var(--c-bd-orange) / 0.6); }
 .border-orange-800\/70 { border-color: rgb(var(--c-bd-orange) / 0.7); }
 .border-purple-700 { border-color: rgb(var(--c-bd-purple)); }
 .border-purple-700\/60 { border-color: rgb(var(--c-bd-purple) / 0.6); }
 .border-purple-700\/70 { border-color: rgb(var(--c-bd-purple) / 0.7); }
+.border-purple-800\/50 { border-color: rgb(var(--c-bd-purple) / 0.5); }
 .border-purple-800\/75 { border-color: rgb(var(--c-bd-purple) / 0.75); }
 .border-r { border-right-width: 1px; }
 .border-red-400 { border-color: rgb(var(--c-bd-red)); }
@@ -206,6 +207,7 @@ svg { display: block; vertical-align: middle; }
 .border-rose-700 { border-color: rgb(var(--c-bd-rose)); }
 .border-rose-700\/70 { border-color: rgb(var(--c-bd-rose) / 0.7); }
 .border-sky-600 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-600\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
 .border-sky-700 { border-color: rgb(var(--c-bd-sky)); }
 .border-sky-700\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
 .border-sky-700\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
@@ -280,6 +282,7 @@ svg { display: block; vertical-align: middle; }
 .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
 .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .group[open] .group-open\:rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
 .h-1\.5 { height: 0.375rem; }
@@ -314,7 +317,6 @@ svg { display: block; vertical-align: middle; }
 .hover\:border-\[\#d4af37\]:hover { border-color: rgb(var(--c-accent)); }
 .hover\:border-\[\#d4af37\]\/60:hover { border-color: rgb(var(--c-accent) / 0.6); }
 .hover\:border-\[\#eab308\]:hover { border-color: rgb(var(--c-accent-strong)); }
-.hover\:border-amber-400:hover { border-color: rgb(var(--c-bd-amber)); }
 .hover\:border-amber-700:hover { border-color: rgb(var(--c-bd-amber)); }
 .hover\:border-emerald-400:hover { border-color: rgb(var(--c-bd-emerald)); }
 .hover\:border-purple-400:hover { border-color: rgb(var(--c-bd-purple)); }
@@ -371,12 +373,14 @@ svg { display: block; vertical-align: middle; }
 .mb-1\.5 { margin-bottom: 0.375rem; }
 .mb-2 { margin-bottom: 0.5rem; }
 .mb-3 { margin-bottom: 0.75rem; }
+.min-h-\[24px\] { min-height: 24px; }
 .min-h-\[48px\] { min-height: 48px; }
 .min-h-screen { min-height: 100vh; }
 .min-w-0 { min-width: 0px; }
 .min-w-\[130px\] { min-width: 130px; }
 .ml-0\.5 { margin-left: 0.125rem; }
 .ml-1 { margin-left: 0.25rem; }
+.mr-1 { margin-right: 0.25rem; }
 .mr-1\.5 { margin-right: 0.375rem; }
 .mt-0\.5 { margin-top: 0.125rem; }
 .mt-1 { margin-top: 0.25rem; }
@@ -418,6 +422,7 @@ svg { display: block; vertical-align: middle; }
 .placeholder-\[\#94a3b8\]::placeholder { color: rgb(var(--c-mute)); }
 .pr-1 { padding-right: 0.25rem; }
 .pr-12 { padding-right: 3rem; }
+.pr-2 { padding-right: 0.5rem; }
 .pr-3 { padding-right: 0.75rem; }
 .pr-8 { padding-right: 2rem; }
 .pt-0\.5 { padding-top: 0.125rem; }
@@ -487,6 +492,7 @@ svg { display: block; vertical-align: middle; }
 .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
 .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
 .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
 .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
 .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
@@ -512,6 +518,7 @@ svg { display: block; vertical-align: middle; }
 .text-base { font-size: 1rem; line-height: 1.5rem; }
 .text-center { text-align: center; }
 .text-cyan-200 { color: rgb(var(--c-fg-cyan)); }
+.text-cyan-300 { color: rgb(var(--c-fg-cyan)); }
 .text-emerald-100 { color: rgb(var(--c-fg-emerald)); }
 .text-emerald-200 { color: rgb(var(--c-fg-emerald)); }
 .text-emerald-200\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
@@ -524,6 +531,7 @@ svg { display: block; vertical-align: middle; }
 .text-left { text-align: left; }
 .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
 .text-lime-200 { color: rgb(var(--c-fg-lime)); }
+.text-lime-300 { color: rgb(var(--c-fg-lime)); }
 .text-orange-200 { color: rgb(var(--c-fg-orange)); }
 .text-orange-300 { color: rgb(var(--c-fg-orange)); }
 .text-orange-400 { color: rgb(var(--c-fg-orange)); }
@@ -640,6 +648,7 @@ svg { display: block; vertical-align: middle; }
 
 @media (min-width: 1024px) {
   .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-6 { grid-column: span 6 / span 6; }
   .lg\:col-span-7 { grid-column: span 7 / span 7; }
   .lg\:flex-col { flex-direction: column; }
   .lg\:flex-row { flex-direction: row; }
@@ -1023,6 +1032,124 @@ code {
   .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* Shared Topbar Guides Dropdown & Hero Subnav */
+.pf2e-guides-drop {
+  position: relative;
+  display: inline-block;
+}
+.pf2e-guides-btn {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.375rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border, #283044);
+  color: var(--accent, #eab308);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.pf2e-guides-btn::-webkit-details-marker { display: none; }
+.pf2e-guides-btn:hover,
+.pf2e-guides-drop[open] .pf2e-guides-btn {
+  border-color: var(--accent-strong, #d4af37);
+  background: var(--surface-alt, #1d2433);
+}
+.pf2e-guides-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  width: min(21rem, calc(100vw - 1.5rem));
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 0.45rem;
+  border-radius: 0.75rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border-strong, #394563);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.pf2e-guides-group {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #9ca3af);
+  padding: 0.35rem 0.5rem 0.2rem;
+}
+.pf2e-guides-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.5rem;
+  color: var(--text, #e6e9f0);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pf2e-guides-item:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--accent, #eab308);
+}
+.pf2e-guides-item.is-current {
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--accent, #eab308);
+  font-weight: 700;
+}
+.pf2e-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border, #283044);
+}
+.pf2e-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--bg-soft, #0d1017);
+  border: 1px solid var(--border, #283044);
+  color: var(--text, #e6e9f0);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.pf2e-subnav-link:hover {
+  border-color: var(--accent-strong, #d4af37);
+  color: var(--accent, #eab308);
+}
+.pf2e-subnav-link.is-accent {
+  border-color: rgba(212, 175, 55, 0.45);
+  color: var(--accent, #eab308);
+  font-weight: 700;
+}
+html[data-theme="light"] .pf2e-guides-panel {
+  box-shadow: 0 14px 32px rgba(31, 41, 55, 0.16);
+}
+html[data-theme="light"] .pf2e-subnav-link {
+  background: #f8f5ec;
+}
+
 /* Hub Focus Mode, Active Navigation & Command Palette */
 .hub-hidden {
   display: none !important;
@@ -1070,7 +1197,7 @@ code {
 /* Table & Single-Sheet Print Optimization */
 @media print {
   body { background: #ffffff !important; color: #111827 !important; padding-bottom: 0 !important; }
-  aside, header, #topNavBar, #partyBar, #quickModal, #presetModal, #cmdSearchModal, #mobileOverlay, #hubFooterNav, #backToTopBtn, .pf2e-theme-toggle, .no-print { display: none !important; }
+  aside, header, #topNavBar, #partyBar, #quickModal, #presetModal, #cmdSearchModal, #mobileOverlay, #hubFooterNav, #backToTopBtn, .pf2e-theme-toggle, .pf2e-guides-drop, .pf2e-subnav, .no-print { display: none !important; }
   .hub-panel.hub-hidden { display: block !important; }
   main { padding: 0 !important; max-width: 100% !important; }
   article, section { break-inside: avoid; border-color: #9ca3af !important; background: #ffffff !important; color: #111827 !important; box-shadow: none !important; }
@@ -1108,21 +1235,9 @@ code {
         </div>
       </a>
       <nav class="flex flex-wrap items-center gap-1.5 text-xs">
-        <a href="#regle-10" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. ±10</a>
-        <a href="#actions-map" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">2. 3 Actions &amp; MAP</a>
-        <a href="#xp-niveaux" class="px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition" data-en="3. XP &amp; Bosses">3. XP &amp; Boss</a>
-        <a href="#conditions-saves" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition" data-en="4. Bonuses &amp; Saves">4. Bonus &amp; Saves</a>
-        <a href="#soins-mort" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition" data-en="5. Healing &amp; Dying">5. Soins &amp; Dying</a>
-        <a href="#posture-mj" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-emerald-700/60 hover:border-emerald-400 text-emerald-300 font-semibold transition" data-en="6. Table Craft">6. Posture MJ</a>
-        <a href="./guide_mj_jets_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-semibold transition" data-en="🎲 GM Dice Guide ↗">🎲 Jets MJ ↗</a>
+        <span data-guides-menu></span>
         <button id="printGmGuideBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
         <button id="guideLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
-        <a href="./dictionnaire_mj_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-purple-700/60 hover:border-purple-400 text-purple-300 font-semibold transition" data-en="Dictionary ↗">Dictionnaire ↗</a>
-        <a href="./guide_bestiary_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 hover:border-red-400 text-red-300 font-semibold transition" data-en="Bestiary ↗">Bestiaire ↗</a>
-        <a href="./guide_classes_subclasses_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">25 Classes ↗</a>
-        <a href="./guide_recall_knowledge_cantrips_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/70 hover:border-emerald-400 text-emerald-300 font-semibold transition">RK &amp; Cantrips ↗</a>
-        <a href="./guide_traits_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-amber-800/70 hover:border-amber-400 text-amber-300 font-semibold transition">561 Traits ↗</a>
-        <a href="./ultimate_pathfinder_2e_encyclopedia_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition" data-en="Encyclopedia ↗">Encyclopédie ↗</a>
       </nav>
     </div>
   </header>
@@ -1149,6 +1264,15 @@ code {
         <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-amber-300'>6. Table Craft:</strong> pacing, Hero Points &amp; prep"><strong class="text-amber-300">6. Posture MJ :</strong> rythme, Points d'héroïsme &amp; prépa</span>
       </div>
     </section>
+
+    <nav class="pf2e-subnav no-print !mt-4" aria-label="Navigation des sections">
+      <a href="#regle-10" class="pf2e-subnav-link">1. ±10</a>
+      <a href="#actions-map" class="pf2e-subnav-link">2. 3 Actions &amp; MAP</a>
+      <a href="#xp-niveaux" class="pf2e-subnav-link is-accent" data-en="3. XP &amp; Bosses">3. XP &amp; Boss</a>
+      <a href="#conditions-saves" class="pf2e-subnav-link" data-en="4. Bonuses &amp; Saves">4. Bonus &amp; Saves</a>
+      <a href="#soins-mort" class="pf2e-subnav-link" data-en="5. Healing &amp; Dying">5. Soins &amp; Dying</a>
+      <a href="#posture-mj" class="pf2e-subnav-link" data-en="6. Table Craft">6. Posture MJ</a>
+    </nav>
 
     <!-- SECTION 1 : RÈGLE DU +/- 10 -->
     <section id="regle-10" class="scroll-mt-24 space-y-6">
@@ -1512,7 +1636,7 @@ code {
               Jamais de jet opposé <code>d20 vs d20</code>. Utilise un <strong>DD Simple</strong> pour un obstacle sans niveau (<code>10</code> Inexp. • <code>15</code> Qualifié • <code>20</code> Expert • <code>30</code> Maître) ou un <strong>DD par Niveau</strong> pour une créature/piège/serrure (Niv. 1 = <code>15</code>, Niv. 2 = <code>16</code>, Niv. 3 = <code>18</code>), avec au plus un ajustement <code>±2 / ±5</code>.
             </p>
             <div class="pt-1">
-              <a href="./guide_mj_jets_pf2e.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition" data-en="🎲 Open Full GM Dice Rolls Guide (14 Scenarios) ↗">
+              <a href="../guide_mj_jets_pf2e.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition" data-en="🎲 Open Full GM Dice Rolls Guide (14 Scenarios) ↗">
                 🎲 Ouvrir le Guide Complet des Jets MJ (14 Situations) ↗
               </a>
             </div>
@@ -1525,7 +1649,7 @@ code {
     <section class="space-y-4">
       <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#d4af37]" data-en="Explore More of the Compendium">Aller plus loin dans le Compendium</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-        <a href="./guide_mj_jets_pf2e.html" class="block bg-[#161b26] border border-[#d4af37]/50 hover:border-[#eab308] rounded-2xl p-4 space-y-1.5 transition">
+        <a href="../guide_mj_jets_pf2e.html" class="block bg-[#161b26] border border-[#d4af37]/50 hover:border-[#eab308] rounded-2xl p-4 space-y-1.5 transition">
           <div class="font-serif font-bold text-sm text-[#eab308]" data-en="🎲 GM Dice Rolls Guide ↗">🎲 Guide MJ : Jets de Dés ↗</div>
           <p class="text-[#94a3b8]" data-en="±10 &amp; DC Finder tools, Counteract helper, Flat Checks, and 14 step-by-step Lv 1–3 scenarios.">Résolveur ±10 &amp; Sélecteur de DD, outil Counteract, Jets nus et 14 situations pas à pas Niv. 1–3.</p>
         </a>
@@ -2080,6 +2204,53 @@ code {
     return btn;
   }
 
+  const GUIDE_MENU_ITEMS = [
+    { group: "nav", href: "../index.html", fr: "Accueil Hub", en: "Hub Home" },
+    { group: "nav", href: "./ultimate_pathfinder_2e_encyclopedia_standalone.html", fr: "Encyclopédie & Builds", en: "Encyclopedia & Builds" },
+    { group: "guides", href: "./guide_complet_mj_standalone.html", fr: "Guide Complet du MJ", en: "Complete New GM Manual" },
+    { group: "guides", href: "./guide_nouveau_mj_standalone.html", fr: "Guide Nouveau MJ (6 Piliers)", en: "New GM Guide (6 Pillars)" },
+    { group: "guides", href: "../guide_mj_jets_pf2e.html", fr: "Guide Jets de Dés MJ", en: "GM Dice Rolls Guide" },
+    { group: "guides", href: "./dictionnaire_mj_standalone.html", fr: "Dictionnaire MJ", en: "GM Dictionary" },
+    { group: "guides", href: "./guide_classes_subclasses_standalone.html", fr: "25 Classes & 147 Sous-classes", en: "25 Classes & 147 Subclasses" },
+    { group: "guides", href: "./guide_bestiary_standalone.html", fr: "Bestiaire & Monstres", en: "Bestiary & Monsters" },
+    { group: "guides", href: "./guide_traits_standalone.html", fr: "561 Traits PF2e", en: "561 PF2e Traits" },
+    { group: "guides", href: "./guide_recall_knowledge_cantrips_standalone.html", fr: "Test de connaissance & Tours", en: "Recall Knowledge & Cantrips" },
+    { group: "guides", href: "./guide_demons_daemons_diables_standalone.html", fr: "Démons, Daemons & Diables", en: "Demons, Daemons & Devils" },
+    { group: "tools", href: "../guide_des_pf2e.html", fr: "Dés & Probabilités", en: "Dice & Probabilities" },
+    { group: "tools", href: "../guide_strikers_pf2e.html", fr: "Comparatif Strikers", en: "Striker Comparison" },
+    { group: "tools", href: "../fiches/index.html", fr: "Fiches Expliquées", en: "Explained Sheets" }
+  ];
+
+  function renderGuidesDropdown(lang) {
+    const isEn = lang === "en";
+    const currentFile = (global.location && global.location.pathname || "").split("/").pop() || "";
+    const groups = [
+      { id: "nav", fr: "Navigation", en: "Navigation" },
+      { id: "guides", fr: "Guides Règles & Référence", en: "Rules & Reference Guides" },
+      { id: "tools", fr: "Outils & Fiches", en: "Tools & Sheets" }
+    ];
+    let itemsHtml = "";
+    groups.forEach((g) => {
+      itemsHtml += `<div class="pf2e-guides-group">${escapeHtml(isEn ? g.en : g.fr)}</div>`;
+      GUIDE_MENU_ITEMS.filter((it) => it.group === g.id).forEach((it) => {
+        const fileName = it.href.split("/").pop();
+        const isCurrent = currentFile && (fileName === currentFile || fileName.replace("_pf2e.html", "_standalone.html") === currentFile);
+        const label = isEn ? it.en : it.fr;
+        itemsHtml += `<a href="${escapeHtml(it.href)}" class="pf2e-guides-item${isCurrent ? " is-current" : ""}"><span>${escapeHtml(label)}</span><span>${isCurrent ? "●" : "↗"}</span></a>`;
+      });
+    });
+    return `<details class="pf2e-guides-drop"><summary class="pf2e-guides-btn">📚 Guides ▾</summary><div class="pf2e-guides-panel" role="menu">${itemsHtml}</div></details>`;
+  }
+
+  function mountGuidesMenu() {
+    const hosts = document.querySelectorAll("[data-guides-menu]");
+    if (!hosts.length) return;
+    const lang = getLang();
+    hosts.forEach((host) => {
+      host.innerHTML = renderGuidesDropdown(lang);
+    });
+  }
+
   function mountThemeToggle() {
     if (document.querySelector(".pf2e-theme-toggle")) {
       updateThemeButtons(getTheme());
@@ -2105,19 +2276,41 @@ code {
     updateThemeButtons(getTheme());
   }
 
+  function initSharedHeaderUi() {
+    mountGuidesMenu();
+    mountThemeToggle();
+  }
+
   // Apply saved theme immediately
   document.documentElement.setAttribute("data-theme", getTheme());
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountThemeToggle);
+    document.addEventListener("DOMContentLoaded", initSharedHeaderUi);
   } else {
-    mountThemeToggle();
+    initSharedHeaderUi();
   }
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".pf2e-guides-drop[open]").forEach((el) => {
+      if (!el.contains(e.target)) el.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".pf2e-guides-drop[open]").forEach((el) => {
+        el.removeAttribute("open");
+      });
+    }
+  });
+  onLangChange(() => {
+    mountGuidesMenu();
+  });
   global.addEventListener("storage", (e) => {
     if (e.key === THEME_KEY) {
       const mode = e.newValue === "light" ? "light" : "dark";
       currentThemeMem = mode;
       document.documentElement.setAttribute("data-theme", mode);
       updateThemeButtons(mode);
+    } else if (e.key === LANG_KEY) {
+      mountGuidesMenu();
     }
   });
 
@@ -2147,7 +2340,8 @@ code {
     getTheme,
     setTheme,
     toggleTheme,
-    updateThemeButtons
+    updateThemeButtons,
+    mountGuidesMenu
   };
 })(window);
 

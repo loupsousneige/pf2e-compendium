@@ -1,0 +1,2978 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide Complet du Nouveau MJ — Pathfinder 2e Remaster (Sourcé AoN)</title>
+  <style>
+/* Inlined: ./assets/pf2e-offline.css */
+/* Offline Tailwind Preflight & Compiled Utilities */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #283044; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+p, blockquote, ul, ol, pre { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: inherit; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button { background-color: transparent; background-image: none; cursor: pointer; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; }
+svg { display: block; vertical-align: middle; }
+
+
+/* Base & State Utilities */
+.-translate-x-full { --tw-translate-x: -100%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.absolute { position: absolute; }
+.accent-\[\#d4af37\] { accent-color: rgb(var(--c-accent)); }
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.backdrop-blur { backdrop-filter: blur(8px); }
+.backdrop-blur-md { backdrop-filter: blur(12px); }
+.backdrop-blur-xs { backdrop-filter: blur(4px); }
+.bg-\[\#0a0d13\] { background-color: rgb(var(--c-bg-deep)); }
+.bg-\[\#0a0d13\]\/95 { background-color: rgb(var(--c-bg-deep) / 0.95); }
+.bg-\[\#0d1017\] { background-color: rgb(var(--c-bg)); }
+.bg-\[\#0d1017\]\/60 { background-color: rgb(var(--c-bg) / 0.6); }
+.bg-\[\#0d1017\]\/65 { background-color: rgb(var(--c-bg) / 0.65); }
+.bg-\[\#0d1017\]\/75 { background-color: rgb(var(--c-bg) / 0.75); }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-\[\#0d1017\]\/90 { background-color: rgb(var(--c-bg) / 0.9); }
+.bg-\[\#0d1017\]\/95 { background-color: rgb(var(--c-bg) / 0.95); }
+.bg-\[\#11151f\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#111520\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#161b26\] { background-color: rgb(var(--c-surface)); }
+.bg-\[\#161b26\]\/70 { background-color: rgb(var(--c-surface) / 0.7); }
+.bg-\[\#161b26\]\/95 { background-color: rgb(var(--c-surface) / 0.95); }
+.bg-\[\#1a1f2e\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#283044\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#d4af37\] { background-color: rgb(var(--c-accent)); }
+.bg-amber-400 { background-color: #fbbf24; }
+.bg-amber-950 { background-color: rgb(var(--c-tint-amber)); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.2); }
+.bg-amber-950\/25 { background-color: rgb(var(--c-tint-amber) / 0.25); }
+.bg-amber-950\/30 { background-color: rgb(var(--c-tint-amber) / 0.3); }
+.bg-amber-950\/35 { background-color: rgb(var(--c-tint-amber) / 0.35); }
+.bg-amber-950\/40 { background-color: rgb(var(--c-tint-amber) / 0.4); }
+.bg-amber-950\/45 { background-color: rgb(var(--c-tint-amber) / 0.45); }
+.bg-amber-950\/60 { background-color: rgb(var(--c-tint-amber) / 0.6); }
+.bg-amber-950\/80 { background-color: rgb(var(--c-tint-amber) / 0.8); }
+.bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+.bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+.bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+.bg-cyan-950 { background-color: rgb(var(--c-tint-cyan)); }
+.bg-emerald-500 { background-color: #10b981; }
+.bg-emerald-900\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950 { background-color: rgb(var(--c-tint-emerald)); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.2); }
+.bg-emerald-950\/25 { background-color: rgb(var(--c-tint-emerald) / 0.25); }
+.bg-emerald-950\/35 { background-color: rgb(var(--c-tint-emerald) / 0.35); }
+.bg-emerald-950\/40 { background-color: rgb(var(--c-tint-emerald) / 0.4); }
+.bg-emerald-950\/45 { background-color: rgb(var(--c-tint-emerald) / 0.45); }
+.bg-emerald-950\/50 { background-color: rgb(var(--c-tint-emerald) / 0.5); }
+.bg-emerald-950\/60 { background-color: rgb(var(--c-tint-emerald) / 0.6); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950\/80 { background-color: rgb(var(--c-tint-emerald) / 0.8); }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+.bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+.bg-indigo-950 { background-color: rgb(var(--c-tint-indigo)); }
+.bg-indigo-950\/35 { background-color: rgb(var(--c-tint-indigo) / 0.35); }
+.bg-indigo-950\/60 { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.bg-indigo-950\/80 { background-color: rgb(var(--c-tint-indigo) / 0.8); }
+.bg-lime-950 { background-color: rgb(var(--c-tint-lime)); }
+.bg-orange-950 { background-color: rgb(var(--c-tint-orange)); }
+.bg-purple-950 { background-color: rgb(var(--c-tint-purple)); }
+.bg-purple-950\/60 { background-color: rgb(var(--c-tint-purple) / 0.6); }
+.bg-red-500 { background-color: #ef4444; }
+.bg-red-950 { background-color: rgb(var(--c-tint-red)); }
+.bg-red-950\/25 { background-color: rgb(var(--c-tint-red) / 0.25); }
+.bg-red-950\/30 { background-color: rgb(var(--c-tint-red) / 0.3); }
+.bg-red-950\/35 { background-color: rgb(var(--c-tint-red) / 0.35); }
+.bg-red-950\/40 { background-color: rgb(var(--c-tint-red) / 0.4); }
+.bg-red-950\/50 { background-color: rgb(var(--c-tint-red) / 0.5); }
+.bg-red-950\/55 { background-color: rgb(var(--c-tint-red) / 0.55); }
+.bg-red-950\/60 { background-color: rgb(var(--c-tint-red) / 0.6); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+.bg-red-950\/80 { background-color: rgb(var(--c-tint-red) / 0.8); }
+.bg-rose-950 { background-color: rgb(var(--c-tint-rose)); }
+.bg-sky-950 { background-color: rgb(var(--c-tint-sky)); }
+.bg-sky-950\/20 { background-color: rgb(var(--c-tint-sky) / 0.2); }
+.bg-sky-950\/30 { background-color: rgb(var(--c-tint-sky) / 0.3); }
+.bg-sky-950\/35 { background-color: rgb(var(--c-tint-sky) / 0.35); }
+.bg-sky-950\/45 { background-color: rgb(var(--c-tint-sky) / 0.45); }
+.bg-sky-950\/50 { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.bg-sky-950\/60 { background-color: rgb(var(--c-tint-sky) / 0.6); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-sky-950\/80 { background-color: rgb(var(--c-tint-sky) / 0.8); }
+.bg-teal-950 { background-color: rgb(var(--c-tint-teal)); }
+.bg-transparent { background-color: transparent; }
+.bg-yellow-950 { background-color: rgb(var(--c-tint-yellow)); }
+.bg-yellow-950\/20 { background-color: rgb(var(--c-tint-yellow) / 0.2); }
+.bg-yellow-950\/25 { background-color: rgb(var(--c-tint-yellow) / 0.25); }
+.bg-yellow-950\/35 { background-color: rgb(var(--c-tint-yellow) / 0.35); }
+.bg-yellow-950\/60 { background-color: rgb(var(--c-tint-yellow) / 0.6); }
+.bg-yellow-950\/80 { background-color: rgb(var(--c-tint-yellow) / 0.8); }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-\[\#283044\] { border-color: rgb(var(--c-border)); }
+.border-\[\#283044\]\/70 { border-color: rgb(var(--c-border) / 0.7); }
+.border-\[\#283044\]\/80 { border-color: rgb(var(--c-border) / 0.8); }
+.border-\[\#d4af37\] { border-color: rgb(var(--c-accent)); }
+.border-\[\#d4af37\]\/30 { border-color: rgb(var(--c-accent) / 0.3); }
+.border-\[\#d4af37\]\/35 { border-color: rgb(var(--c-accent) / 0.35); }
+.border-\[\#d4af37\]\/40 { border-color: rgb(var(--c-accent) / 0.4); }
+.border-\[\#d4af37\]\/45 { border-color: rgb(var(--c-accent) / 0.45); }
+.border-\[\#d4af37\]\/50 { border-color: rgb(var(--c-accent) / 0.5); }
+.border-\[\#d4af37\]\/60 { border-color: rgb(var(--c-accent) / 0.6); }
+.border-\[\#d4af37\]\/70 { border-color: rgb(var(--c-accent) / 0.7); }
+.border-\[\#d4af37\]\/80 { border-color: rgb(var(--c-accent) / 0.8); }
+.border-\[\#eab308\] { border-color: rgb(var(--c-accent-strong)); }
+.border-\[\#eab308\]\/60 { border-color: rgb(var(--c-accent-strong) / 0.6); }
+.border-amber-400 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-500\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-600 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-600\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-700\/45 { border-color: rgb(var(--c-bd-amber) / 0.45); }
+.border-amber-700\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-700\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-700\/75 { border-color: rgb(var(--c-bd-amber) / 0.75); }
+.border-amber-800\/40 { border-color: rgb(var(--c-bd-amber) / 0.4); }
+.border-amber-800\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-900\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-900\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-b { border-bottom-width: 1px; }
+.border-collapse { border-collapse: collapse; }
+.border-cyan-700 { border-color: rgb(var(--c-bd-cyan)); }
+.border-cyan-700\/70 { border-color: rgb(var(--c-bd-cyan) / 0.7); }
+.border-emerald-400 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-600 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-600\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-700\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-700\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-800\/40 { border-color: rgb(var(--c-bd-emerald) / 0.4); }
+.border-emerald-800\/45 { border-color: rgb(var(--c-bd-emerald) / 0.45); }
+.border-emerald-800\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-800\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-800\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-900\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-900\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-indigo-500 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-500\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-700\/45 { border-color: rgb(var(--c-bd-indigo) / 0.45); }
+.border-indigo-700\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-800\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-900\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-l { border-left-width: 1px; }
+.border-l-2 { border-left-width: 2px; }
+.border-l-4 { border-left-width: 4px; }
+.border-lime-700 { border-color: rgb(var(--c-bd-lime)); }
+.border-lime-700\/70 { border-color: rgb(var(--c-bd-lime) / 0.7); }
+.border-orange-700 { border-color: rgb(var(--c-bd-orange)); }
+.border-orange-700\/60 { border-color: rgb(var(--c-bd-orange) / 0.6); }
+.border-orange-800\/70 { border-color: rgb(var(--c-bd-orange) / 0.7); }
+.border-purple-700 { border-color: rgb(var(--c-bd-purple)); }
+.border-purple-700\/60 { border-color: rgb(var(--c-bd-purple) / 0.6); }
+.border-purple-700\/70 { border-color: rgb(var(--c-bd-purple) / 0.7); }
+.border-purple-800\/50 { border-color: rgb(var(--c-bd-purple) / 0.5); }
+.border-purple-800\/75 { border-color: rgb(var(--c-bd-purple) / 0.75); }
+.border-r { border-right-width: 1px; }
+.border-red-400 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-600 { border-color: rgb(var(--c-bd-red)); }
+.border-red-600\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700 { border-color: rgb(var(--c-bd-red)); }
+.border-red-700\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-700\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/40 { border-color: rgb(var(--c-bd-red) / 0.4); }
+.border-red-800\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-800\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-800\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/75 { border-color: rgb(var(--c-bd-red) / 0.75); }
+.border-red-900\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-900\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-rose-700 { border-color: rgb(var(--c-bd-rose)); }
+.border-rose-700\/70 { border-color: rgb(var(--c-bd-rose) / 0.7); }
+.border-sky-600 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-600\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-700 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-700\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-700\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-700\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-700\/75 { border-color: rgb(var(--c-bd-sky) / 0.75); }
+.border-sky-800\/40 { border-color: rgb(var(--c-bd-sky) / 0.4); }
+.border-sky-800\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-800\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-800\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-900\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-900\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-t { border-top-width: 1px; }
+.border-teal-700 { border-color: rgb(var(--c-bd-teal)); }
+.border-teal-700\/70 { border-color: rgb(var(--c-bd-teal) / 0.7); }
+.border-transparent { border-color: transparent; }
+.border-y { border-top-width: 1px; border-bottom-width: 1px; }
+.border-yellow-700 { border-color: rgb(var(--c-bd-yellow)); }
+.border-yellow-700\/70 { border-color: rgb(var(--c-bd-yellow) / 0.7); }
+.bottom-0 { bottom: 0px; }
+.bottom-16 { bottom: 4rem; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.cursor-pointer { cursor: pointer; }
+.decoration-\[\#283044\] { text-decoration-color: rgb(var(--c-border)); }
+.divide-\[\#283044\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border)); }
+.divide-\[\#283044\]\/80 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border) / 0.8); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+.duration-200 { transition-duration: 200ms; }
+.ease-out { transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.focus-within\:border-\[\#d4af37\]:focus-within { border-color: rgb(var(--c-accent)); }
+.focus\:border-\[\#d4af37\]:focus { border-color: rgb(var(--c-accent)); }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-medium { font-weight: 500; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.font-normal { font-weight: 400; }
+.font-sans { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.font-semibold { font-weight: 600; }
+.font-serif { font-family: 'Cinzel', ui-serif, Georgia, serif; }
+.from-\[\#161b26\] { --tw-gradient-from: rgb(var(--c-surface)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-\[\#1a1418\] { --tw-gradient-from: rgb(var(--c-hero-crimson)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/50 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/80 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/60 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/80 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/55 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.55); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/60 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-700 { --tw-gradient-from: #b91c1c; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/45 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.45); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/50 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/60 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/80 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-sky-950\/50 { --tw-gradient-from: rgb(var(--c-tint-sky) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-yellow-600 { --tw-gradient-from: #ca8a04; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-x-4 { column-gap: 1rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.group[open] .group-open\:rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.h-1\.5 { height: 0.375rem; }
+.h-10 { height: 2.5rem; }
+.h-16 { height: 4rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.hidden { display: none; }
+.hover\:bg-\[\#0d1017\]:hover { background-color: rgb(var(--c-bg)); }
+.hover\:bg-\[\#0d1017\]\/60:hover { background-color: rgb(var(--c-bg) / 0.6); }
+.hover\:bg-\[\#161b26\]:hover { background-color: rgb(var(--c-surface)); }
+.hover\:bg-\[\#1e2536\]\/40:hover { background-color: rgba(30, 37, 54, 0.4); }
+.hover\:bg-\[\#283044\]:hover { background-color: rgb(var(--c-surface-hover)); }
+.hover\:bg-\[\#d4af37\]:hover { background-color: rgb(var(--c-accent)); }
+.hover\:bg-\[\#eab308\]:hover { background-color: rgb(var(--c-accent-strong)); }
+.hover\:bg-amber-900:hover { background-color: #78350f; }
+.hover\:bg-amber-950\/55:hover { background-color: rgb(var(--c-tint-amber) / 0.55); }
+.hover\:bg-emerald-800:hover { background-color: #065f46; }
+.hover\:bg-emerald-900:hover { background-color: rgb(var(--c-tint-emerald)); }
+.hover\:bg-indigo-950\/60:hover { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.hover\:bg-red-900:hover { background-color: #7f1d1d; }
+.hover\:bg-red-950\/50:hover { background-color: rgb(var(--c-tint-red) / 0.5); }
+.hover\:bg-red-950\/60:hover { background-color: rgb(var(--c-tint-red) / 0.6); }
+.hover\:bg-sky-900:hover { background-color: #0c4a6e; }
+.hover\:bg-sky-950\/50:hover { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.hover\:border-\[\#d4af37\]:hover { border-color: rgb(var(--c-accent)); }
+.hover\:border-\[\#d4af37\]\/60:hover { border-color: rgb(var(--c-accent) / 0.6); }
+.hover\:border-\[\#eab308\]:hover { border-color: rgb(var(--c-accent-strong)); }
+.hover\:border-amber-700:hover { border-color: rgb(var(--c-bd-amber)); }
+.hover\:border-emerald-400:hover { border-color: rgb(var(--c-bd-emerald)); }
+.hover\:border-purple-400:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-purple-700:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-red-400:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-500:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-700:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-sky-400:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-sky-700:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-white:hover { border-color: #ffffff; }
+.hover\:decoration-\[\#eab308\]:hover { text-decoration-color: rgb(var(--c-accent-strong)); }
+.hover\:text-\[\#0d1017\]:hover { color: rgb(var(--c-on-accent)); }
+.hover\:text-\[\#eab308\]:hover { color: rgb(var(--c-accent-strong)); }
+.hover\:text-red-300:hover { color: rgb(var(--c-fg-red)); }
+.hover\:text-white:hover { color: rgb(var(--c-ink-strong)); }
+.hover\:text-yellow-200:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:text-yellow-300:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:underline:hover { text-decoration-line: underline; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
+.italic { font-style: italic; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-start { align-items: flex-start; }
+.items-stretch { align-items: stretch; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.leading-relaxed { line-height: 1.625; }
+.leading-snug { line-height: 1.375; }
+.leading-tight { line-height: 1.25; }
+.left-0 { left: 0px; }
+.left-2\.5 { left: 0.625rem; }
+.left-3\.5 { left: 0.875rem; }
+.list-decimal { list-style-type: decimal; }
+.list-disc { list-style-type: disc; }
+.list-inside { list-style-position: inside; }
+.max-h-40 { max-height: 10rem; }
+.max-h-48 { max-height: 12rem; }
+.max-h-80 { max-height: 20rem; }
+.max-h-\[55vh\] { max-height: 55vh; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.max-w-\[1580px\] { max-width: 1580px; }
+.max-w-\[1620px\] { max-width: 1620px; }
+.max-w-\[180px\] { max-width: 180px; }
+.max-w-lg { max-width: 32rem; }
+.max-w-xl { max-width: 36rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.min-h-\[24px\] { min-height: 24px; }
+.min-h-\[48px\] { min-height: 48px; }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0px; }
+.min-w-\[130px\] { min-width: 130px; }
+.ml-0\.5 { margin-left: 0.125rem; }
+.ml-1 { margin-left: 0.25rem; }
+.mr-1 { margin-right: 0.25rem; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-12 { margin-top: 3rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+.opacity-75 { opacity: 0.75; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+.pb-12 { padding-bottom: 3rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-24 { padding-bottom: 6rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pb-3\.5 { padding-bottom: 0.875rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-6 { padding-bottom: 1.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+.pl-1 { padding-left: 0.25rem; }
+.pl-2 { padding-left: 0.5rem; }
+.pl-2\.5 { padding-left: 0.625rem; }
+.pl-4 { padding-left: 1rem; }
+.pl-5 { padding-left: 1.25rem; }
+.pl-8 { padding-left: 2rem; }
+.placeholder-\[\#94a3b8\]::placeholder { color: rgb(var(--c-mute)); }
+.pr-1 { padding-right: 0.25rem; }
+.pr-12 { padding-right: 3rem; }
+.pr-2 { padding-right: 0.5rem; }
+.pr-3 { padding-right: 0.75rem; }
+.pr-8 { padding-right: 2rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
+.pt-10 { padding-top: 2.5rem; }
+.pt-16 { padding-top: 4rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-6 { padding-top: 1.5rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.relative { position: relative; }
+.right-0 { right: 0px; }
+.right-1\.5 { right: 0.375rem; }
+.right-3\.5 { right: 0.875rem; }
+.right-4 { right: 1rem; }
+.right-6 { right: 1.5rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-r-2xl { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+.rounded-r-xl { border-top-right-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.scroll-mt-20 { scroll-margin-top: 5rem; }
+.scroll-mt-24 { scroll-margin-top: 6rem; }
+.scroll-smooth { scroll-behavior: smooth; }
+.select-none { user-select: none; }
+.selection\:bg-yellow-600\/40 ::selection { background-color: rgba(202, 138, 4, 0.4); }
+.selection\:text-yellow-100 ::selection { color: rgb(var(--c-fg-yellow)); }
+.shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.shadow-inner { box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+.shrink-0 { flex-shrink: 0; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
+.space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 3rem; }
+.space-y-14 > :not([hidden]) ~ :not([hidden]) { margin-top: 3.5rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+.space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+.sticky { position: sticky; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-\[\#0d1017\] { color: rgb(var(--c-on-accent)); }
+.text-\[\#94a3b8\] { color: rgb(var(--c-mute)); }
+.text-\[\#d4af37\] { color: rgb(var(--c-accent)); }
+.text-\[\#e6e9f0\] { color: rgb(var(--c-ink)); }
+.text-\[\#e6e9f0\]\/85 { color: rgb(var(--c-ink) / 0.85); }
+.text-\[\#e6e9f0\]\/90 { color: rgb(var(--c-ink) / 0.9); }
+.text-\[\#e6e9f0\]\/95 { color: rgb(var(--c-ink) / 0.95); }
+.text-\[\#eab308\] { color: rgb(var(--c-accent-strong)); }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[9px\] { font-size: 9px; }
+.text-amber-200 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300\/90 { color: rgb(var(--c-fg-amber) / 0.9); }
+.text-amber-400 { color: rgb(var(--c-fg-amber)); }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-center { text-align: center; }
+.text-cyan-200 { color: rgb(var(--c-fg-cyan)); }
+.text-cyan-300 { color: rgb(var(--c-fg-cyan)); }
+.text-emerald-100 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-300 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-300\/90 { color: rgb(var(--c-fg-emerald) / 0.9); }
+.text-emerald-300\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-400 { color: rgb(var(--c-fg-emerald)); }
+.text-indigo-200 { color: rgb(var(--c-fg-indigo)); }
+.text-indigo-300 { color: rgb(var(--c-fg-indigo)); }
+.text-left { text-align: left; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-lime-200 { color: rgb(var(--c-fg-lime)); }
+.text-lime-300 { color: rgb(var(--c-fg-lime)); }
+.text-orange-200 { color: rgb(var(--c-fg-orange)); }
+.text-orange-300 { color: rgb(var(--c-fg-orange)); }
+.text-orange-400 { color: rgb(var(--c-fg-orange)); }
+.text-purple-200 { color: rgb(var(--c-fg-purple)); }
+.text-purple-300 { color: rgb(var(--c-fg-purple)); }
+.text-red-200 { color: rgb(var(--c-fg-red)); }
+.text-red-300 { color: rgb(var(--c-fg-red)); }
+.text-red-300\/90 { color: rgb(var(--c-fg-red) / 0.9); }
+.text-red-400 { color: rgb(var(--c-fg-red)); }
+.text-red-500 { color: #ef4444; }
+.text-right { text-align: right; }
+.text-rose-200 { color: rgb(var(--c-fg-rose)); }
+.text-rose-300 { color: rgb(var(--c-fg-rose)); }
+.text-rose-400 { color: rgb(var(--c-fg-rose)); }
+.text-sky-200 { color: rgb(var(--c-fg-sky)); }
+.text-sky-200\/95 { color: rgb(var(--c-fg-sky) / 0.95); }
+.text-sky-300 { color: rgb(var(--c-fg-sky)); }
+.text-sky-400 { color: rgb(var(--c-fg-sky)); }
+.text-slate-200 { color: rgb(var(--c-fg-slate)); }
+.text-slate-300 { color: rgb(var(--c-fg-slate)); }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-teal-200 { color: rgb(var(--c-fg-teal)); }
+.text-teal-300 { color: rgb(var(--c-fg-teal)); }
+.text-white { color: rgb(var(--c-ink-strong)); }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-yellow-200 { color: rgb(var(--c-fg-yellow)); }
+.to-\[\#11151f\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#111520\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#121620\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#161b26\] { --tw-gradient-to: rgb(var(--c-surface)); }
+.to-\[\#261215\] { --tw-gradient-to: rgb(var(--c-hero-crimson)); }
+.to-emerald-900 { --tw-gradient-to: rgb(var(--c-tint-emerald)); }
+.to-red-900 { --tw-gradient-to: #7f1d1d; }
+.top-0 { top: 0px; }
+.top-1\/2 { top: 50%; }
+.top-12 { top: 3rem; }
+.top-4 { top: 1rem; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.transform { transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.underline { text-decoration-line: underline; }
+.underline-offset-4 { text-underline-offset: 4px; }
+.uppercase { text-transform: uppercase; }
+.via-\[\#121620\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface-alt)), var(--tw-gradient-to); }
+.via-\[\#121c19\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-emerald)), var(--tw-gradient-to); }
+.via-\[\#161b26\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface)), var(--tw-gradient-to); }
+.via-\[\#1b1418\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-crimson)), var(--tw-gradient-to); }
+.via-\[\#1c1711\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-amber)), var(--tw-gradient-to); }
+.via-amber-700 { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), #b45309, var(--tw-gradient-to); }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-24 { width: 6rem; }
+.w-28 { width: 7rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-36 { width: 9rem; }
+.w-4 { width: 1rem; }
+.w-48 { width: 12rem; }
+.w-5 { width: 1.25rem; }
+.w-72 { width: 18rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-fit { width: fit-content; }
+.w-full { width: 100%; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+@media (min-width: 640px) {
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:h-20 { height: 5rem; }
+  .sm\:inline { display: inline; }
+  .sm\:items-center { align-items: center; }
+  .sm\:items-end { align-items: flex-end; }
+  .sm\:items-start { align-items: flex-start; }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:p-6 { padding: 1.5rem; }
+  .sm\:p-8 { padding: 2rem; }
+  .sm\:p-9 { padding: 2.25rem; }
+  .sm\:pt-20 { padding-top: 5rem; }
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:w-20 { width: 5rem; }
+}
+
+@media (min-width: 768px) {
+  .md\:col-span-2 { grid-column: span 2 / span 2; }
+  .md\:col-span-3 { grid-column: span 3 / span 3; }
+  .md\:col-span-4 { grid-column: span 4 / span 4; }
+  .md\:col-span-5 { grid-column: span 5 / span 5; }
+  .md\:col-span-6 { grid-column: span 6 / span 6; }
+  .md\:flex-row { flex-direction: row; }
+  .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:items-center { align-items: center; }
+  .md\:items-end { align-items: flex-end; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-6 { grid-column: span 6 / span 6; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .lg\:flex-col { flex-direction: column; }
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lg\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .lg\:hidden { display: none; }
+  .lg\:items-center { align-items: center; }
+  .lg\:items-end { align-items: flex-end; }
+  .lg\:items-start { align-items: flex-start; }
+  .lg\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .lg\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .lg\:sticky { position: sticky; }
+  .lg\:translate-x-0 { --tw-translate-x: 0px; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+}
+
+@media (min-width: 1280px) {
+  .xl\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .xl\:w-80 { width: 20rem; }
+}
+
+</style>
+  <style>
+/* Inlined: ./assets/pf2e-theme.css */
+/* ==========================================================================
+   PF2e Remaster Dual Theme — Parchemin & Encre (Clair) ↔ Ardoise Moderne (Sombre)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Core Surfaces & Ink — Parchemin & Encre */
+  --c-bg: 244 238 227;
+  --c-bg-deep: 235 227 212;
+  --c-surface: 253 251 246;
+  --c-surface-alt: 248 243 233;
+  --c-surface-hover: 236 227 211;
+  --c-border: 212 199 178;
+  --c-ink: 38 33 28;
+  --c-ink-strong: 20 16 13;
+  --c-mute: 102 92 78;
+
+  /* Primary Accent — Pathfinder Crimson */
+  --c-accent: 140 35 35;
+  --c-accent-strong: 168 42 42;
+  --c-on-accent: 255 255 255;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 240 225 217;
+  --c-hero-emerald: 227 239 231;
+  --c-hero-amber: 245 234 212;
+
+  /* Semantic Soft Tinted Backgrounds (replaces *-950 on light parchment) */
+  --c-tint-red: 232 182 182;
+  --c-tint-rose: 236 184 198;
+  --c-tint-pink: 238 188 212;
+  --c-tint-orange: 240 202 170;
+  --c-tint-amber: 238 210 156;
+  --c-tint-yellow: 240 218 152;
+  --c-tint-lime: 204 226 164;
+  --c-tint-emerald: 170 220 195;
+  --c-tint-teal: 168 218 212;
+  --c-tint-cyan: 170 216 228;
+  --c-tint-sky: 174 210 236;
+  --c-tint-indigo: 192 198 238;
+  --c-tint-purple: 210 190 238;
+  --c-tint-slate: 208 202 192;
+
+  /* Semantic Readable Foregrounds (replaces *-200/300/400 on light parchment) */
+  --c-fg-red: 153 27 27;
+  --c-fg-rose: 159 18 57;
+  --c-fg-pink: 157 23 77;
+  --c-fg-orange: 154 52 18;
+  --c-fg-amber: 146 64 14;
+  --c-fg-yellow: 133 77 14;
+  --c-fg-lime: 63 98 18;
+  --c-fg-emerald: 6 95 70;
+  --c-fg-teal: 17 94 89;
+  --c-fg-cyan: 21 94 117;
+  --c-fg-sky: 7 89 133;
+  --c-fg-indigo: 55 48 163;
+  --c-fg-purple: 107 33 168;
+  --c-fg-slate: 55 65 81;
+
+  /* Semantic Borders */
+  --c-bd-red: 196 108 108;
+  --c-bd-rose: 204 116 140;
+  --c-bd-pink: 206 122 162;
+  --c-bd-orange: 210 136 86;
+  --c-bd-amber: 198 148 76;
+  --c-bd-yellow: 196 156 68;
+  --c-bd-lime: 134 168 74;
+  --c-bd-emerald: 84 164 128;
+  --c-bd-teal: 78 160 152;
+  --c-bd-cyan: 82 158 180;
+  --c-bd-sky: 88 152 198;
+  --c-bd-indigo: 126 134 204;
+  --c-bd-purple: 156 120 206;
+  --c-bd-slate: 156 148 136;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Core Surfaces & Ink — Ardoise Moderne */
+  --c-bg: 18 20 24;
+  --c-bg-deep: 13 15 19;
+  --c-surface: 26 30 37;
+  --c-surface-alt: 21 24 30;
+  --c-surface-hover: 37 43 53;
+  --c-border: 48 56 69;
+  --c-ink: 226 231 238;
+  --c-ink-strong: 248 250 252;
+  --c-mute: 154 163 175;
+
+  /* Primary Accent — Warm Copper-Sand (sobre, lisible) */
+  --c-accent: 216 154 88;
+  --c-accent-strong: 235 178 112;
+  --c-on-accent: 18 20 24;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 40 24 27;
+  --c-hero-emerald: 21 35 30;
+  --c-hero-amber: 38 30 21;
+
+  /* Semantic Tints (Dark Slate) */
+  --c-tint-red: 66 24 28;
+  --c-tint-rose: 68 22 36;
+  --c-tint-pink: 68 24 46;
+  --c-tint-orange: 64 34 18;
+  --c-tint-amber: 62 40 18;
+  --c-tint-yellow: 58 44 18;
+  --c-tint-lime: 34 50 18;
+  --c-tint-emerald: 18 52 40;
+  --c-tint-teal: 18 50 48;
+  --c-tint-cyan: 18 48 60;
+  --c-tint-sky: 20 44 66;
+  --c-tint-indigo: 32 34 68;
+  --c-tint-purple: 48 28 68;
+  --c-tint-slate: 38 44 54;
+
+  /* Semantic Foregrounds (Dark Slate) */
+  --c-fg-red: 248 150 150;
+  --c-fg-rose: 251 158 180;
+  --c-fg-pink: 249 168 212;
+  --c-fg-orange: 253 186 116;
+  --c-fg-amber: 246 200 116;
+  --c-fg-yellow: 246 214 122;
+  --c-fg-lime: 190 242 100;
+  --c-fg-emerald: 110 231 183;
+  --c-fg-teal: 94 234 212;
+  --c-fg-cyan: 103 232 249;
+  --c-fg-sky: 125 211 252;
+  --c-fg-indigo: 165 180 252;
+  --c-fg-purple: 216 180 254;
+  --c-fg-slate: 203 213 225;
+
+  /* Semantic Borders (Dark Slate) */
+  --c-bd-red: 160 66 66;
+  --c-bd-rose: 164 66 96;
+  --c-bd-pink: 162 68 118;
+  --c-bd-orange: 168 92 48;
+  --c-bd-amber: 168 114 48;
+  --c-bd-yellow: 162 124 44;
+  --c-bd-lime: 106 142 46;
+  --c-bd-emerald: 52 138 104;
+  --c-bd-teal: 48 134 128;
+  --c-bd-cyan: 48 130 152;
+  --c-bd-sky: 56 124 168;
+  --c-bd-indigo: 92 100 176;
+  --c-bd-purple: 126 84 176;
+  --c-bd-slate: 92 104 120;
+}
+
+/* Smooth Surface Polish */
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep solid logo badges and vibrant pills strictly white text in both themes */
+.from-yellow-600.text-white,
+.from-red-700.text-white,
+.bg-emerald-500.text-white,
+.bg-red-500.text-white {
+  color: #ffffff !important;
+}
+
+/* Subtle card shadows in Light Parchment mode */
+:root:not([data-theme="dark"]) .shadow,
+:root:not([data-theme="dark"]) .shadow-lg,
+:root:not([data-theme="dark"]) .shadow-xl,
+:root:not([data-theme="dark"]) .shadow-2xl {
+  box-shadow: 0 4px 16px rgba(48, 36, 20, 0.08), 0 1px 3px rgba(48, 36, 20, 0.06);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-border)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-accent)); }
+
+/* Target highlight pulse */
+@keyframes targetPulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0.85); border-color: rgb(var(--c-accent)); background-color: rgb(var(--c-accent) / 0.16); }
+  50% { box-shadow: 0 0 24px 6px rgb(var(--c-accent) / 0.35); border-color: rgb(var(--c-accent-strong)); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0); }
+}
+.target-highlight { animation: targetPulse 2.2s ease-out; }
+
+/* Theme Toggle Button (auto-injected by pf2e-core.js) */
+.pf2e-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-border));
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.pf2e-theme-toggle:hover {
+  border-color: rgb(var(--c-accent));
+  color: rgb(var(--c-accent-strong));
+}
+.pf2e-theme-toggle-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Badges — Dual Theme */
+.badge-trait {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.44rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff8e7;
+  background-color: #7f1d1d;
+  border: 1px solid #b48332;
+  border-radius: 0.25rem;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+html[data-theme="dark"] .badge-trait {
+  color: #fef0c7;
+  background-color: #6b1d20;
+  border-color: #c28b42;
+}
+[data-quick-trait].badge-trait { cursor: pointer; }
+[data-quick-trait].badge-trait:hover { background-color: #991b1b; color: #fff; transform: translateY(-1px); }
+
+.badge-cond {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-red));
+  background-color: rgb(var(--c-tint-red) / 0.45);
+  border: 1px solid rgb(var(--c-bd-red));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-cond:hover {
+  background-color: rgb(var(--c-fg-red));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-skill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-skill:hover {
+  background-color: rgb(var(--c-fg-sky));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-info {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+}
+
+.badge-prof {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+}
+.prof-t { background: rgb(var(--c-tint-amber) / 0.45); color: rgb(var(--c-fg-amber)); border: 1px solid rgb(var(--c-bd-amber)); }
+.prof-e { background: rgb(var(--c-tint-sky) / 0.45); color: rgb(var(--c-fg-sky)); border: 1px solid rgb(var(--c-bd-sky)); }
+.prof-m { background: rgb(var(--c-tint-emerald) / 0.45); color: rgb(var(--c-fg-emerald)); border: 1px solid rgb(var(--c-bd-emerald)); }
+.prof-l { background: rgb(var(--c-tint-purple) / 0.45); color: rgb(var(--c-fg-purple)); border: 1px solid rgb(var(--c-bd-purple)); }
+
+.pf-act {
+  color: rgb(var(--c-accent));
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgb(var(--c-accent) / 0.12);
+  border: 1px solid rgb(var(--c-accent) / 0.4);
+  padding: 0.04rem 0.36rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+body.hide-pedagogy .pedagogy-box {
+  display: none !important;
+}
+
+body.hide-gm-notes .gm-only {
+  display: none !important;
+}
+
+/* Text overflow & word-wrap safety for responsive cards */
+main section,
+main article {
+  overflow-wrap: break-word;
+}
+code {
+  overflow-wrap: anywhere;
+}
+
+/* Utility helpers not emitted by offline CSS generator */
+.bg-transparent { background-color: transparent; }
+.border-transparent { border-color: transparent; }
+.invisible { visibility: hidden; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.w-16 { width: 4rem; }
+.h-16 { height: 4rem; }
+.h-auto { height: auto; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.22); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.22); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+@media (min-width: 640px) {
+  .sm\:w-20 { width: 5rem; }
+  .sm\:h-20 { height: 5rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Shared Topbar Guides Dropdown & Hero Subnav */
+.pf2e-guides-drop {
+  position: relative;
+  display: inline-block;
+}
+.pf2e-guides-btn {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.375rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border, #283044);
+  color: var(--accent, #eab308);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.pf2e-guides-btn::-webkit-details-marker { display: none; }
+.pf2e-guides-btn:hover,
+.pf2e-guides-drop[open] .pf2e-guides-btn {
+  border-color: var(--accent-strong, #d4af37);
+  background: var(--surface-alt, #1d2433);
+}
+.pf2e-guides-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  width: min(21rem, calc(100vw - 1.5rem));
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 0.45rem;
+  border-radius: 0.75rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border-strong, #394563);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.pf2e-guides-group {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #9ca3af);
+  padding: 0.35rem 0.5rem 0.2rem;
+}
+.pf2e-guides-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.5rem;
+  color: var(--text, #e6e9f0);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pf2e-guides-item:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--accent, #eab308);
+}
+.pf2e-guides-item.is-current {
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--accent, #eab308);
+  font-weight: 700;
+}
+.pf2e-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border, #283044);
+}
+.pf2e-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--bg-soft, #0d1017);
+  border: 1px solid var(--border, #283044);
+  color: var(--text, #e6e9f0);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.pf2e-subnav-link:hover {
+  border-color: var(--accent-strong, #d4af37);
+  color: var(--accent, #eab308);
+}
+.pf2e-subnav-link.is-accent {
+  border-color: rgba(212, 175, 55, 0.45);
+  color: var(--accent, #eab308);
+  font-weight: 700;
+}
+html[data-theme="light"] .pf2e-guides-panel {
+  box-shadow: 0 14px 32px rgba(31, 41, 55, 0.16);
+}
+html[data-theme="light"] .pf2e-subnav-link {
+  background: #f8f5ec;
+}
+
+/* Hub Focus Mode, Active Navigation & Command Palette */
+.hub-hidden {
+  display: none !important;
+}
+
+.hub-panel section[id],
+.hub-panel div[id],
+.hub-panel article[id],
+.hub-panel footer[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+.nav-link.is-active {
+  background-color: rgb(var(--c-accent) / 0.14);
+  color: rgb(var(--c-accent)) !important;
+  border-color: rgb(var(--c-accent) / 0.55) !important;
+  box-shadow: inset 3px 0 0 rgb(var(--c-accent));
+  font-weight: 700;
+}
+
+.hub-tab-btn.is-active {
+  background-color: rgb(var(--c-accent));
+  color: rgb(var(--c-on-accent));
+  border-color: rgb(var(--c-accent-strong));
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgb(var(--c-accent) / 0.25);
+}
+
+.sub-tab-btn.is-active {
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  color: rgb(var(--c-fg-sky));
+  border-color: rgb(var(--c-bd-sky));
+  font-weight: 700;
+}
+
+.cmd-result-item.is-selected {
+  background-color: rgb(var(--c-accent) / 0.13);
+  border-left: 3px solid rgb(var(--c-accent));
+}
+
+#partyBar.is-collapsed #partyBarBody {
+  display: none;
+}
+
+/* Table & Single-Sheet Print Optimization */
+@media print {
+  body { background: #ffffff !important; color: #111827 !important; padding-bottom: 0 !important; }
+  aside, header, #topNavBar, #partyBar, #quickModal, #presetModal, #cmdSearchModal, #mobileOverlay, #hubFooterNav, #backToTopBtn, .pf2e-theme-toggle, .pf2e-guides-drop, .pf2e-subnav, .no-print { display: none !important; }
+  .hub-panel.hub-hidden { display: block !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+  article, section { break-inside: avoid; border-color: #9ca3af !important; background: #ffffff !important; color: #111827 !important; box-shadow: none !important; }
+  * { color: #111827 !important; }
+
+  /* Single-sheet print isolation */
+  body.print-single-mode * { visibility: hidden !important; }
+  body.print-single-mode .print-single-target,
+  body.print-single-mode .print-single-target * {
+    visibility: visible !important;
+  }
+  body.print-single-mode .print-single-target {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+    border: 1px solid #9ca3af !important;
+  }
+}
+
+</style>
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-3 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-en="Complete New GM Manual">Guide Complet du Nouveau MJ</div>
+          <div class="text-[11px] text-[#94a3b8]" data-en="PF2e Remaster • Player Core &amp; GM Core • Worked Examples &amp; AoN Sources">PF2e Remaster • Player Core &amp; GM Core • Exemples &amp; Sources AoN</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span data-guides-menu></span>
+        <button id="printFullGmBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
+        <button id="fullGmLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-9 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-en="Pathfinder 2e Remaster • Complete Reference Manual (AoN Verified)">
+        Pathfinder 2e Remaster • Manuel Complet du MJ Débutant (Sourcé AoN)
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight" data-en-html="Complete Guide for the <span class='text-[#d4af37]'>New Game Master</span>">
+        Guide Complet du <span class="text-[#d4af37]">Nouveau Maître de Jeu</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#e6e9f0]/90 max-w-4xl leading-relaxed" data-en="A complete, source-linked manual covering every core pillar of Pathfinder 2e Remaster (Player Core &amp; GM Core): the three modes of play, the ±10 math and DCs, 3-action combat and MAP, XP encounter budgeting, modifiers and conditions, Stealth &amp; detection states, Dying/Wounded &amp; Hero Points, Hazards, Exploration, Social Attitude, and Downtime — each illustrated with full worked table examples and direct Archives of Nethys references.">
+        Un manuel complet et sourcé couvrant tous les piliers de Pathfinder 2e Remaster (<em>Player Core</em> &amp; <em>GM Core</em>) : les 3 modes de jeu, la règle du ±10 et les DD, l'économie des 3 actions et le MAP, le budget d'XP des rencontres, les bonus et conditions, la discrétion et la détection, les soins et la séquence de mort (<em>Dying/Wounded/Hero Points</em>), les périls, l'exploration, les interactions sociales et le temps mort — avec des exemples chiffrés détaillés et les liens officiels Archives of Nethys.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1 text-xs">
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-[#eab308]'>9 Complete Chapters:</strong> Combat, Exploration, Social &amp; Downtime"><strong class="text-[#eab308]">9 Chapitres Complets :</strong> Combat, Exploration, Social &amp; Temps Mort</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-sky-300'>Interactive Tools:</strong> ±10 Tester, Level DCs &amp; XP Encounter Builder"><strong class="text-sky-300">Outils Interactifs :</strong> Testeur ±10, DD par Niveau &amp; Calculateur XP</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-en-html="<strong class='text-emerald-400'>AoN Sourced:</strong> Verified 2e.aonprd.com links in every chapter"><strong class="text-emerald-400">Sourcé AoN :</strong> Liens officiels 2e.aonprd.com dans chaque chapitre</span>
+      </div>
+    </section>
+
+    <!-- Chapter Subnav -->
+    <nav class="pf2e-subnav no-print !mt-4" aria-label="Navigation des chapitres">
+      <a href="#chap1-modes-jets" class="pf2e-subnav-link is-accent" data-en="1. Modes &amp; ±10">1. Modes &amp; ±10</a>
+      <a href="#chap2-actions-map" class="pf2e-subnav-link" data-en="2. 3 Actions &amp; MAP">2. 3 Actions &amp; MAP</a>
+      <a href="#chap3-rencontres-xp" class="pf2e-subnav-link" data-en="3. XP &amp; Encounters">3. Rencontres &amp; XP</a>
+      <a href="#chap4-bonus-conditions" class="pf2e-subnav-link" data-en="4. Bonuses &amp; Conditions">4. Bonus &amp; Conditions</a>
+      <a href="#chap5-discretion-detection" class="pf2e-subnav-link" data-en="5. Stealth &amp; Detection">5. Discrétion &amp; Sens</a>
+      <a href="#chap6-soins-dying" class="pf2e-subnav-link" data-en="6. Healing &amp; Dying">6. Soins &amp; Dying</a>
+      <a href="#chap7-perils" class="pf2e-subnav-link" data-en="7. Hazards">7. Périls &amp; Pièges</a>
+      <a href="#chap8-exploration-social" class="pf2e-subnav-link" data-en="8. Exploration &amp; Social">8. Exploration &amp; Social</a>
+      <a href="#chap9-downtime-arbitrage" class="pf2e-subnav-link" data-en="9. Downtime &amp; Flow">9. Temps Mort &amp; Arbitrage</a>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 1 : MODES DE JEU, JETS ±10, DD & JETS SECRETS                -->
+    <!-- ===================================================================== -->
+    <section id="chap1-modes-jets" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="1. Modes of Play, ±10 Degrees, DCs &amp; Secret Checks">1. Modes de Jeu, Règle du ±10, DD &amp; Jets Secrets</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="How Pathfinder 2e structures time and resolves every single d20 roll.">Comment Pathfinder 2e découpe le temps de jeu et résout absolument chaque jet de d20.</p>
+        </div>
+      </div>
+
+      <!-- 3 Modes of Play -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+        <div class="bg-[#161b26] border border-red-800/60 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-base font-bold text-red-300" data-en="Encounter Mode">Mode Rencontre (Encounter)</h3>
+            <span class="font-mono text-[#eab308]">6 sec / round</span>
+          </div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Used for combat and urgent time-critical hazards. Everyone rolls <strong>Initiative</strong>, takes structured turns of <strong>3 actions + 1 reaction</strong>, and tracks positioning square by square.">
+            Utilisé pour les combats et les périls urgents. Chacun lance l'<strong>Initiative</strong>, joue à son tour avec <strong>3 actions + 1 réaction</strong> et gère le placement case par case.
+          </p>
+        </div>
+        <div class="bg-[#161b26] border border-sky-800/60 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-base font-bold text-sky-300" data-en="Exploration Mode">Mode Exploration</h3>
+            <span class="font-mono text-[#eab308]" data-en="Min / Hours">Minutes / Heures</span>
+          </div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Used when traversing dungeons, scouting, traveling, or conversing. Characters pick an ongoing <strong>Exploration Activity</strong> (<em>Search</em>, <em>Scout</em>, <em>Avoid Notice</em>, <em>Detect Magic</em>…) while moving.">
+            Utilisé pour explorer un donjon, voyager ou discuter. Chaque PJ choisit une <strong>Activité d'Exploration</strong> continue (<em>Search</em>, <em>Scout</em>, <em>Avoid Notice</em>, <em>Detect Magic</em>…) en avançant.
+          </p>
+        </div>
+        <div class="bg-[#161b26] border border-emerald-800/60 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-base font-bold text-emerald-300" data-en="Downtime Mode">Mode Temps Mort (Downtime)</h3>
+            <span class="font-mono text-[#eab308]" data-en="Days / Weeks">Jours / Semaines</span>
+          </div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Used in safe settlements between adventures. Time advances day by day for <em>Crafting</em>, <em>Earn Income</em>, <em>Retraining</em>, or long-term recovery.">
+            Utilisé en lieu sûr entre deux aventures. Le temps passe jour après jour pour fabriquer (<em>Craft</em>), gagner sa vie (<em>Earn Income</em>), se réentraîner (<em>Retrain</em>) ou se reposer.
+          </p>
+        </div>
+      </div>
+
+      <!-- ±10 + Interactive Tester -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+          <h3 class="font-serif text-base font-bold text-white" data-en="The Four Degrees of Success &amp; Natural 20 / 1 Exact Rules">Les 4 Degrés de Succès &amp; Règle exacte du 20 / 1 naturel</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-emerald-950/35 border border-emerald-700/50 p-3.5 space-y-1">
+              <div class="font-bold text-emerald-300" data-en="Critical Success">Succès critique</div>
+              <div class="font-mono text-white" data-en="Total ≥ DC + 10">Total ≥ DD + 10</div>
+              <p class="text-[#94a3b8]" data-en="Double damage on a Strike, enhanced skill effect, or zero damage on a basic saving throw.">Dégâts ×2 sur une Frappe, effet majeur ou 0 dégât sur une sauvegarde basique.</p>
+            </div>
+            <div class="rounded-xl bg-sky-950/35 border border-sky-700/50 p-3.5 space-y-1">
+              <div class="font-bold text-sky-300" data-en="Success">Succès</div>
+              <div class="font-mono text-white" data-en="Total ≥ DC">Total ≥ DD</div>
+              <p class="text-[#94a3b8]" data-en="Normal attack/skill effect, or half damage taken on a basic save.">Effet normal, ou demi-dégâts subis sur une sauvegarde basique.</p>
+            </div>
+            <div class="rounded-xl bg-amber-950/35 border border-amber-700/50 p-3.5 space-y-1">
+              <div class="font-bold text-amber-300" data-en="Failure">Échec</div>
+              <div class="font-mono text-white" data-en="Total &lt; DC">Total &lt; DD</div>
+              <p class="text-[#94a3b8]" data-en="Attack misses, check fails, or full damage taken on a basic save.">Attaque ratée, action sans effet, ou pleins dégâts subis sur sauvegarde basique.</p>
+            </div>
+            <div class="rounded-xl bg-red-950/40 border border-red-700/50 p-3.5 space-y-1">
+              <div class="font-bold text-red-300" data-en="Critical Failure">Échec critique</div>
+              <div class="font-mono text-white" data-en="Total ≤ DC - 10">Total ≤ DD - 10</div>
+              <p class="text-[#94a3b8]" data-en="Extra backlash, false Recall Knowledge info, or double damage on a basic save.">Contrecoup aggravé, fausse piste sur Recall Knowledge, ou dégâts ×2 sur sauvegarde basique.</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#0d1017] border border-[#d4af37]/35 p-4 space-y-2 leading-relaxed">
+            <div class="lang-fr">
+              <strong class="text-[#eab308]">Subtilité clé du 20 et 1 naturel (à ne jamais oublier) :</strong> un <code class="text-emerald-300 font-bold">20</code> naturel n'est <em>pas</em> un succès critique automatique : il améliore le degré calculé mathématiquement d'<strong>1 cran</strong>. Si un PJ a <code>+2</code> contre <code>DD 35</code> (total <code>22</code> = Échec critique car <code>≤ DD - 10</code>), son 20 naturel devient un simple <strong>Échec</strong>. À l'inverse, s'il a <code>+25</code> contre <code>DD 15</code> et fait un <code class="text-red-400 font-bold">1</code> naturel (total <code>26</code> = Succès critique mathématique), le 1 naturel le rétrograde d'1 cran en simple <strong>Succès</strong> ! Si un don ou sort modifie aussi le degré de succès, appliquez toujours le 20/1 naturel <strong>en premier</strong>.
+            </div>
+            <div class="lang-en hidden">
+              <strong class="text-[#eab308]">Key Nuance of Natural 20 &amp; Natural 1:</strong> a natural <code class="text-emerald-300 font-bold">20</code> is <em>not</em> an automatic critical success: it shifts the mathematical degree of success up by <strong>one step</strong>. If a PC rolls <code>20 + 2 = 22</code> against <code>DC 35</code> (mathematically a Critical Failure because <code>≤ DC - 10</code>), the natural 20 turns it into a normal <strong>Failure</strong>. Conversely, rolling <code>1 + 25 = 26</code> against <code>DC 15</code> downgrades a math Crit Success into a normal <strong>Success</strong>! Always apply nat 20/1 adjustments <strong>before</strong> any feat or spell that alters degree of success.
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Simulateur ±10 + DD Niveau -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-[#161b26] border border-[#d4af37]/45 rounded-2xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-base font-bold text-[#d4af37]" data-en="Interactive ±10 Tester">Testeur interactif ±10</h3>
+              <span class="text-[11px] font-mono text-[#94a3b8]">Player Core</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="space-y-1">
+                <span class="text-[#94a3b8] block">d20</span>
+                <input id="fgmSimDie" type="number" min="1" max="20" value="20" class="w-full px-2.5 py-2 rounded-lg bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-white font-mono">
+              </label>
+              <label class="space-y-1">
+                <span class="text-[#94a3b8] block" data-en="Modifier">Modif.</span>
+                <input id="fgmSimMod" type="number" min="-10" max="50" value="4" class="w-full px-2.5 py-2 rounded-lg bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-white font-mono">
+              </label>
+              <label class="space-y-1">
+                <span class="text-[#94a3b8] block" data-en="Target DC">DD cible</span>
+                <input id="fgmSimDc" type="number" min="1" max="65" value="28" class="w-full px-2.5 py-2 rounded-lg bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-white font-mono">
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <button type="button" data-fgm-sim="20,4,28" class="fgm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-sky-300" data-en="Nat 20 on Failure">20 nat. sur Échec</button>
+              <button type="button" data-fgm-sim="15,10,15" class="fgm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-emerald-300" data-en="Exact +10 Crit">Crit exact (+10)</button>
+              <button type="button" data-fgm-sim="1,25,15" class="fgm-sim-preset px-2.5 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-amber-300" data-en="Nat 1 High Mod">1 nat. gros bonus</button>
+            </div>
+            <div id="fgmSimResult" class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5 space-y-1"></div>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+            <h3 class="font-serif text-base font-bold text-white" data-en="Simple DCs vs. Level-Based DCs">DD Simples vs DD par Niveau</h3>
+            <div class="grid grid-cols-5 gap-1.5 text-center font-mono text-[11px]">
+              <div class="rounded-lg bg-[#0d1017] border border-[#283044] p-2"><div class="text-[#94a3b8]">U</div><div class="font-bold text-white">10</div></div>
+              <div class="rounded-lg bg-[#0d1017] border border-[#283044] p-2"><div class="text-sky-300">T</div><div class="font-bold text-white">15</div></div>
+              <div class="rounded-lg bg-[#0d1017] border border-[#283044] p-2"><div class="text-emerald-300">E</div><div class="font-bold text-white">20</div></div>
+              <div class="rounded-lg bg-[#0d1017] border border-[#283044] p-2"><div class="text-purple-300">M</div><div class="font-bold text-white">30</div></div>
+              <div class="rounded-lg bg-[#0d1017] border border-[#283044] p-2"><div class="text-[#eab308]">L</div><div class="font-bold text-white">40</div></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <select id="fgmLvlDcSel" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] text-white font-mono text-xs"></select>
+              <select id="fgmRaritySel" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] text-white text-xs">
+                <option value="0" data-en="Common (+0)">Commun (+0)</option>
+                <option value="2" data-en="Uncommon (+2)">Peu commun (+2)</option>
+                <option value="5" data-en="Rare (+5)">Rare (+5)</option>
+                <option value="10" data-en="Unique (+10)">Unique (+10)</option>
+              </select>
+            </div>
+            <div id="fgmLvlDcOut" class="rounded-xl bg-[#0d1017] border border-[#283044] px-3 py-2 font-mono text-xs text-white"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secret Checks + Detailed Example -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <div class="lg:col-span-5 bg-[#161b26] border border-purple-800/50 rounded-2xl p-5 space-y-2.5">
+          <h3 class="font-serif text-base font-bold text-purple-300" data-en="Secret Checks (Why the GM Rolls Hidden)">Jets Secrets (Pourquoi le MJ lance caché)</h3>
+          <div class="lang-fr space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+            <p>Les actions portant le trait <span class="badge-trait">Secret</span> (<strong>Recall Knowledge</strong>, <strong>Seek</strong>, <strong>Hide</strong>, <strong>Sneak</strong>, <strong>Sense Motive</strong>) sont lancées <strong>par le MJ derrière son écran</strong> avec le bonus du joueur.</p>
+            <p><strong>Pourquoi ?</strong> Pour éviter le métagame involontaire : si un joueur voit qu'il a roulé un <code>2</code> sur un jet de discrétion ou de savoir, il sait instantanément que sa piste est fausse ou qu'il est repéré.</p>
+          </div>
+          <div class="lang-en hidden space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+            <p>Actions with the <span class="badge-trait">Secret</span> trait (<strong>Recall Knowledge</strong>, <strong>Seek</strong>, <strong>Hide</strong>, <strong>Sneak</strong>, <strong>Sense Motive</strong>) are rolled <strong>by the GM behind the screen</strong> using the player's modifier.</p>
+            <p><strong>Why?</strong> To prevent accidental metagaming: if a player sees they rolled a <code>2</code> on Knowledge or Stealth, they instantly know their clue is false or their cover is blown.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2.5">
+          <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — Setting DCs &amp; Secret Check">Exemple concret de table — Choix de DD &amp; Jet Secret</div>
+          <div class="lang-fr space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+            <p><strong>Situation :</strong> Un groupe niveau 3 explore les égouts. La Roublarde veut escalader une grille glissante sans niveau associé → le MJ applique un <strong>DD Simple Formé (15)</strong> ou ajoute +2 d'ajustement circonstanciel (glissant = <strong>DD 17</strong>). Plus loin, elle crochète le coffre d'un receleur de niveau 5 → l'objet a un niveau, donc le MJ utilise le <strong>DD par niveau 5 = DD 20</strong>.</p>
+            <p><strong>Jet Secret :</strong> Un monstre surgit dans la brume. La Magicienne dépense <span class="pf-act">[1]</span> <em>Recall Knowledge</em> (Arcanes <code>+9</code>). Le monstre est niveau 4 (DD de base <strong>19</strong>) et <em>Peu commun</em> (<code>+2</code>) → <strong>DD 21</strong>. Le MJ lance secrètement <code>1d20 = 2</code> + <code>9</code> = <strong>11</strong> (<code>≤ 21 - 10</code> = Échec critique !). Au lieu de dire « tu as raté », le MJ répond sérieusement : <em>« Ses écailles absorbent complètement le feu, attaque plutôt au froid ! »</em> (fausse info plausible).</p>
+          </div>
+          <div class="lang-en hidden space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+            <p><strong>Situation:</strong> A Level-3 party explores wet sewers. The Rogue climbs a slick grate with no level attached → the GM assigns a <strong>Simple Trained DC (15)</strong>, or adjusts +2 for slick iron = <strong>DC 17</strong>. Next, she picks a Level-5 fence's strongbox → because it has a level, the GM uses the <strong>Level-5 DC = 20</strong>.</p>
+            <p><strong>Secret Roll:</strong> A monster lunges out of the fog. The Wizard spends <span class="pf-act">[1]</span> <em>Recall Knowledge</em> (Arcana <code>+9</code>). The creature is Level 4 (base DC <strong>19</strong>) and <em>Uncommon</em> (<code>+2</code>) → <strong>DC 21</strong>. Behind the screen, the GM rolls <code>2 + 9 = 11</code> (<code>≤ 21 - 10</code> = Critical Failure!). Instead of saying "you failed," the GM tells her earnestly: <em>"Its scales completely absorb fire—hit it with cold instead!"</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8] pt-1">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2278" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Playing the Game (Player Core) ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2288" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Degrees of Success ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2290" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Secret Checks ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2628" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Difficulty Classes (GM Core) ↗</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 2 : 3 ACTIONS, MAP, DELAY/READY, FLANKING & COVER            -->
+    <!-- ===================================================================== -->
+    <section id="chap2-actions-map" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="2. 3-Action Economy, MAP, Delay/Ready, Flanking &amp; Cover">2. Économie des 3 Actions, MAP, Delay/Ready, Tenaille &amp; Abri</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Making combat mobile and tactical for both players and monsters.">Rendre les combats mobiles et tactiques autant pour les joueurs que pour vos créatures.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs">
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-base font-bold text-white" data-en="MAP &amp; Attack Maneuvers">MAP &amp; Manœuvres d'Attaque</h3>
+            <span class="font-mono text-[#eab308] font-bold">[1][1][1] + [R]</span>
+          </div>
+          <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1.5 font-mono">
+            <div class="flex justify-between"><span class="text-[#94a3b8]" data-en="1st Attack:">1re Attaque :</span><span class="text-emerald-300 font-bold">+0</span></div>
+            <div class="flex justify-between"><span class="text-[#94a3b8]" data-en="2nd Attack:">2e Attaque :</span><span class="text-amber-300 font-bold" data-en="-5 (-4 Agile)">-5 (-4 Agile)</span></div>
+            <div class="flex justify-between"><span class="text-[#94a3b8]" data-en="3rd+ Attack:">3e+ Attaque :</span><span class="text-red-400 font-bold" data-en="-10 (-8 Agile)">-10 (-8 Agile)</span></div>
+          </div>
+          <p class="text-[#e6e9f0]/90 leading-relaxed" data-en-html="Every action with the <span class='badge-trait'>Attack</span> trait counts toward MAP — not just <em>Strike</em>, but also <em>Trip</em>, <em>Grapple</em>, <em>Shove</em>, <em>Disarm</em>, and <em>Escape</em>! Attacks made as a Reaction (like <em>Reactive Strike</em>) do <strong>not</strong> suffer your turn's MAP.">
+            Toute action avec le trait <span class="badge-trait">Attack</span> augmente et subit le MAP : <em>Strike</em>, mais aussi <em>Trip</em>, <em>Grapple</em>, <em>Shove</em>, <em>Disarm</em> et <em>Escape</em> ! En revanche, une attaque hors de votre tour en Réaction (<em>Reactive Strike</em>) ne subit <strong>pas</strong> votre MAP.
+          </p>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-sky-300" data-en="Best Uses of the 3rd Action &amp; Movement">Meilleurs usages de la 3e Action &amp; Déplacement</h3>
+          <ul class="space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <li data-en-html="• <strong>Stride / Step <span class='pf-act'>[1]</span>:</strong> <em>Step</em> moves 5 ft without triggering <em>Reactive Strike</em> (cannot be used in difficult terrain).">• <strong>Stride / Step <span class="pf-act">[1]</span> :</strong> <em>Step</em> déplace de 1,5 m sans déclencher <em>Reactive Strike</em> (impossible en terrain difficile).</li>
+            <li data-en-html="• <strong>Demoralize <span class='pf-act'>[1]</span>:</strong> Intimidation vs. Will DC (30 ft) — no MAP! Inflicts <em>Frightened 1</em> (<code>2</code> on crit).">• <strong>Demoralize <span class="pf-act">[1]</span> :</strong> Intimidation vs DD Volonté (9 m) — sans MAP ! Donne <em>Frightened 1</em> (<code>2</code> sur crit).</li>
+            <li data-en-html="• <strong>Raise a Shield <span class='pf-act'>[1]</span>:</strong> +2 circ. AC until next turn + enables <em>Shield Block</em> <span class='pf-act'>[R]</span>.">• <strong>Raise a Shield <span class="pf-act">[1]</span> :</strong> +2 circ. CA jusqu'au tour suivant + autorise <em>Shield Block</em> <span class="pf-act">[R]</span>.</li>
+            <li data-en-html="• <strong>Aid <span class='pf-act'>[1]</span> + <span class='pf-act'>[R]</span>:</strong> Spend 1 action preparing, then spend your reaction when an ally acts (typical DC 15): +1 circ. (+2/+3/+4 on crit by rank).">• <strong>Aid <span class="pf-act">[1]</span> + <span class="pf-act'>[R]</span> :</strong> Préparer [1] puis dépenser [R] au jet allié (DD 15 typique) : +1 circ. (+2/+3/+4 sur crit selon rang).</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-amber-300" data-en="Delay vs. Ready, Flanking &amp; Cover">Delay vs Ready, Tenaille &amp; Abri</h3>
+          <ul class="space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <li data-en-html="• <strong>Delay <span class='pf-act'>[F]</span>:</strong> At start of turn, drop out of initiative and return after any turn (permanently shifts initiative). End/start-of-turn effects resolve immediately; no reactions while delaying.">• <strong>Delay <span class="pf-act">[F]</span> :</strong> Au début du tour, quitter l'initiative et revenir après le tour de n'importe qui (nouvel ordre permanent). Les effets de tour s'appliquent tout de suite ; aucune réaction tant qu'on retarde.</li>
+            <li data-en-html="• <strong>Ready <span class='pf-act'>[2]</span> + <span class='pf-act'>[R]</span>:</strong> Spend 2 actions to set a trigger, then fire a 1-action/free-action on Reaction. <strong>Keeps your current MAP!</strong>">• <strong>Ready <span class="pf-act">[2]</span> + <span class="pf-act">[R]</span> :</strong> Dépenser 2 actions pour préparer un déclencheur, puis exécuter 1 action en Réaction. <strong>Conserve votre MAP actuel !</strong></li>
+            <li data-en-html="• <strong>Flanking:</strong> Line between centers crosses opposite sides/corners of foe → foe is <strong>Off-Guard (-2 circ. AC)</strong> to both melee flankers.">• <strong>Tenaille (Flanking) :</strong> Ligne entre centres traverse côtés/coins opposés → cible <strong>Off-Guard (-2 circ. CA)</strong> face aux deux flanqueurs en mêlée.</li>
+            <li data-en-html="• <strong>Cover:</strong> Lesser <code>+1</code> AC (creatures); Standard <code>+2</code> AC/Reflex/Stealth; Greater <code>+4</code> via <em>Take Cover</em> <span class='pf-act'>[1]</span>.">• <strong>Abri (Cover) :</strong> Léger <code>+1</code> CA (créatures) ; Standard <code>+2</code> CA/Réflexes/Discrétion ; Important <code>+4</code> via <em>Take Cover</em> <span class="pf-act">[1]</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Worked Example -->
+      <div class="bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2.5 text-xs">
+        <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — Dynamic 3-Action Monster Turn &amp; Ready/Delay">Exemple concret de table — Tour monstre dynamique vs « sac à PV » + Delay/Ready</div>
+        <div class="lang-fr space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+          <p><strong>Côté Monstre (Hobgobelin niv. 1, attaque +8, CA 18, Bouclier) :</strong> Au lieu de faire 3 attaques sur place (<code>+8 / +3 / -2</code>), il ouvre par <span class="pf-act">[1]</span> <strong>Demoralize</strong> contre le Guerrier (sans MAP → <em>Frightened 1</em> = -1 CA/attaques du Guerrier !), lance <span class="pf-act">[1]</span> <strong>Strike</strong> à plein bonus (<code>+8</code> contre une CA réduite de 1) puis termine par <span class="pf-act">[1]</span> <strong>Raise a Shield</strong> (passe à <strong>CA 20</strong>) ou <strong>Step</strong> arrière. Le combat devient tactique et force les PJ à manœuvrer.</p>
+          <p><strong>Côté PJ (Delay vs Ready) :</strong> La Prêtresse joue avant le Guerrier et veut le soigner dès qu'il prendra la charge du boss, ou laisser le Barde chanter d'abord. Si elle utilise <strong>Delay</strong> pour agir <em>après</em> le Barde, elle profite du <code>+1</code> de chant avant d'attaquer sans perdre de ressource. Si un Archer veut tirer dès qu'un gobelin sort d'une meurtrière, il dépense <span class="pf-act">[2]</span> <strong>Ready</strong> (<em>Stride</em> non, <em>Strike</em> 1 action dès qu'une cible apparaît) : s'il n'avait fait aucune attaque avant, sa flèche part sans MAP en <span class="pf-act">[R]</span> — mais s'il avait déjà frappé une fois avant de <em>Ready</em>, la flèche subirait <code>-5</code> !</p>
+        </div>
+        <div class="lang-en hidden space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+          <p><strong>Monster Side (Hobgoblin Lv 1, +8 attack, AC 18, Shield):</strong> Instead of attacking three times while standing still (<code>+8 / +3 / -2</code>), it opens with <span class="pf-act">[1]</span> <strong>Demoralize</strong> against the Fighter (no MAP → <em>Frightened 1</em> = -1 AC/attacks), makes a full-bonus <span class="pf-act">[1]</span> <strong>Strike</strong> (+8 against lowered AC), and ends with <span class="pf-act">[1]</span> <strong>Raise a Shield</strong> (rising to <strong>AC 20</strong>) or a <strong>Step</strong> back. The fight immediately feels dynamic.</p>
+          <p><strong>PC Side (Delay vs Ready):</strong> The Cleric acts right before the Bard and wants the Bard's +1 attack song before striking: she uses <strong>Delay</strong> <span class="pf-act">[F]</span> to shift permanently right after the Bard. Conversely, an Archer waiting for an enemy to peek through an arrow slit uses <span class="pf-act">[2]</span> <strong>Ready</strong> (1-action Strike on the trigger) and fires as a <span class="pf-act">[R]</span> — with 0 MAP if he hadn't attacked earlier that turn, or <code>-5</code> if he already made one Strike before readying!</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8]">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2306" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Strike ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2304" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Step ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2316" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Raise a Shield ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2292" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Aid ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2395" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Demoralize ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=1268" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Flanking ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=459" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Cover ↗</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 3 : CONSTRUIRE UNE RENCONTRE (BUDGET XP, WEAK/ELITE)         -->
+    <!-- ===================================================================== -->
+    <section id="chap3-rencontres-xp" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="3. Encounter Design, XP Budget &amp; Weak/Elite Templates">3. Construire une Rencontre : Budget XP &amp; Templates Weak/Elite</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="PF2e's encounter math is reliable — learn how to tune it cleanly for 3 to 6 players.">Les mathématiques d'XP de PF2e fonctionnent vraiment : voici comment calibrer vos scènes pour 3 à 6 joueurs.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <!-- Tables Budget + Cost -->
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-4">
+          <h3 class="font-serif text-base font-bold text-white" data-en="Official Encounter Budget (GM Core Table)">Budget d'XP officiel (GM Core)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#d4af37] uppercase text-[11px]">
+                  <th class="py-2 pr-3" data-en="Threat">Menace</th>
+                  <th class="py-2 pr-3" data-en="Budget (4 PCs)">Budget (4 PJ)</th>
+                  <th class="py-2 pr-3" data-en="Per ±1 PC">Ajustement / PJ</th>
+                  <th class="py-2" data-en="Table Feel">Ressenti en jeu</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#283044]">
+                <tr><td class="py-2 pr-3 font-bold text-slate-300">Trivial</td><td class="py-2 pr-3 font-mono text-white">≤ 40 XP</td><td class="py-2 pr-3 font-mono text-[#94a3b8]">±10 XP</td><td class="py-2 text-[#94a3b8]" data-en="Showcase fight; almost zero resource drain.">Scène de démonstration ; quasi aucune dépense.</td></tr>
+                <tr><td class="py-2 pr-3 font-bold text-emerald-300">Low</td><td class="py-2 pr-3 font-mono text-white">60 XP</td><td class="py-2 pr-3 font-mono text-[#94a3b8]">±15 XP</td><td class="py-2 text-[#94a3b8]" data-en="Light skirmish; minor HP/spell cost.">Escarmouche légère ; consomme un peu de PV/sorts.</td></tr>
+                <tr class="bg-sky-950/20"><td class="py-2 pr-3 font-bold text-sky-300">Moderate</td><td class="py-2 pr-3 font-mono text-white">80 XP</td><td class="py-2 pr-3 font-mono text-[#94a3b8]">±20 XP</td><td class="py-2 text-[#e6e9f0]" data-en="Standard tactical fight (default choice).">Vrai combat tactique standard (par défaut).</td></tr>
+                <tr class="bg-amber-950/20"><td class="py-2 pr-3 font-bold text-amber-300">Severe</td><td class="py-2 pr-3 font-mono text-white">120 XP</td><td class="py-2 pr-3 font-mono text-[#94a3b8]">±30 XP</td><td class="py-2 text-[#e6e9f0]" data-en="Climax or mini-boss; requires teamwork &amp; full HP.">Mini-boss / climax ; exige coordination et PV pleins.</td></tr>
+                <tr class="bg-red-950/25"><td class="py-2 pr-3 font-bold text-red-400">Extreme</td><td class="py-2 pr-3 font-mono text-white">160 XP</td><td class="py-2 pr-3 font-mono text-[#94a3b8]">±40 XP</td><td class="py-2 text-[#e6e9f0]" data-en="Campaign finale — real risk of PC death / TPK.">Final de campagne — risque réel de mort ou TPK.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="font-serif text-sm font-bold text-[#d4af37]" data-en="Creature XP Cost (Relative to Party Level)">Coût XP par créature (Niveau Créature − Niveau Groupe)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse font-mono">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#94a3b8] text-[11px]">
+                  <th class="py-1.5 px-1.5">PJ -4</th><th class="py-1.5 px-1.5">PJ -3</th><th class="py-1.5 px-1.5">PJ -2</th><th class="py-1.5 px-1.5">PJ -1</th>
+                  <th class="py-1.5 px-1.5 text-white">PJ +0</th><th class="py-1.5 px-1.5 text-sky-300">PJ +1</th><th class="py-1.5 px-1.5 text-amber-300">PJ +2</th><th class="py-1.5 px-1.5 text-orange-400">PJ +3</th><th class="py-1.5 px-1.5 text-red-400">PJ +4</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="text-white font-bold">
+                  <td class="py-2 px-1.5">10</td><td class="py-2 px-1.5">15</td><td class="py-2 px-1.5">20</td><td class="py-2 px-1.5">30</td>
+                  <td class="py-2 px-1.5">40</td><td class="py-2 px-1.5 text-sky-300">60</td><td class="py-2 px-1.5 text-amber-300">80</td><td class="py-2 px-1.5 text-orange-400">120</td><td class="py-2 px-1.5 text-red-400">160</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounded-xl bg-[#0d1017] border border-red-800/60 p-3.5 leading-relaxed">
+            <div class="lang-fr">
+              <strong class="text-red-300">Attention aux Boss Solitaires (PJ +3 / +4) et aux récompenses d'XP :</strong><br>
+              • Aux niveaux 1–3, évitez les boss solitaires <code>PJ +3</code> ou <code>+4</code> : leurs jets touchent très haut, critiquent sur 13–15+ et peuvent tomber un PJ d'un coup. Remplacez-les par 2 à 4 créatures entre <code>PJ -1</code> et <code>PJ +1</code>.<br>
+              • Si vous avez 5 ou 6 PJ et augmentez le budget (ex. Moderate = 100 XP), les PJ gagnent quand même l'XP de base à 4 joueurs (<strong>80 XP</strong> chacun), pas 100 XP !
+            </div>
+            <div class="lang-en hidden">
+              <strong class="text-red-300">Solo Boss Trap (PL +3 / +4) &amp; XP Rewards:</strong><br>
+              • At levels 1–3, avoid solo <code>PL +3</code> or <code>PL +4</code> bosses: their high AC causes constant misses and their attacks crit often enough to drop a PC in one blow. Use 2–4 foes from <code>PL -1</code> to <code>PL +1</code> instead.<br>
+              • When scaling the XP budget for 3, 5, or 6 PCs (e.g., Moderate = 100 XP for 5 PCs), players still earn the standard 4-PC XP award (<strong>80 XP</strong> each), not 100 XP!
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Encounter Builder + Weak/Elite -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-[#161b26] border border-[#d4af37]/45 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-base font-bold text-[#d4af37]" data-en="Quick XP Encounter Builder">Calculateur Rapide de Rencontre</h3>
+              <button type="button" id="fgmEncResetBtn" class="px-2 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[11px]" data-en="Reset">Réinit.</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="space-y-1">
+                <span class="text-[#94a3b8] block" data-en="Party Size">Nb de PJ</span>
+                <select id="fgmPartySize" class="w-full px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] text-white text-xs">
+                  <option value="3">3 PJ</option>
+                  <option value="4" selected>4 PJ</option>
+                  <option value="5">5 PJ</option>
+                  <option value="6">6 PJ</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[#94a3b8] block" data-en="Target Threat">Difficulté visée</span>
+                <select id="fgmThreatSel" class="w-full px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] text-white text-xs">
+                  <option value="trivial">Trivial (40)</option>
+                  <option value="low">Low (60)</option>
+                  <option value="moderate" selected>Moderate (80)</option>
+                  <option value="severe">Severe (120)</option>
+                  <option value="extreme">Extreme (160)</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <button type="button" data-add-xp="20" data-lbl="PJ -2 (20)" class="fgm-add-foe px-2 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-white">+ PJ -2 (20)</button>
+              <button type="button" data-add-xp="30" data-lbl="PJ -1 (30)" class="fgm-add-foe px-2 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-white">+ PJ -1 (30)</button>
+              <button type="button" data-add-xp="40" data-lbl="PJ +0 (40)" class="fgm-add-foe px-2 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-sky-300">+ PJ +0 (40)</button>
+              <button type="button" data-add-xp="60" data-lbl="PJ +1 (60)" class="fgm-add-foe px-2 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-amber-300">+ PJ +1 (60)</button>
+              <button type="button" data-add-xp="80" data-lbl="PJ +2 (80)" class="fgm-add-foe px-2 py-1 rounded bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-orange-300">+ PJ +2 (80)</button>
+              <button type="button" data-add-xp="8" data-lbl="Simple Hazard (8)" class="fgm-add-foe px-2 py-1 rounded bg-[#0d1017] border border-purple-700/60 hover:border-purple-400 text-purple-300">+ Péril simple PJ+0 (8)</button>
+            </div>
+            <div id="fgmEncRoster" class="text-[11px] text-[#94a3b8] min-h-[24px]"></div>
+            <div id="fgmEncResult" class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 font-mono text-xs"></div>
+          </div>
+
+          <div class="bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2.5">
+            <h3 class="font-serif text-base font-bold text-sky-300" data-en="Weak &amp; Elite Adjustments (Exact Stats)">Templates Weak &amp; Elite (Chiffres exacts)</h3>
+            <div class="lang-fr space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+              <p><strong class="text-red-300">Elite (+1 niv., ou +2 si niv. -1/0) :</strong> <code>+2</code> CA, attaques, DD, sauvegardes, Perception, compétences et dégâts de Frappe (<code>+4</code> pour sorts/souffles limités). PV : <code>+10</code> (niv. ≤1), <code>+15</code> (2–4), <code>+20</code> (5–19), <code>+30</code> (20+).</p>
+              <p><strong class="text-sky-300">Weak (-1 niv.) :</strong> <code>-2</code> CA, attaques, DD, sauvegardes, compétences et dégâts de Frappe (<code>-4</code> effets limités). PV : <code>-10</code> (niv. 1–2), <code>-15</code> (3–5), <code>-20</code> (6–20), <code>-30</code> (21+).</p>
+              <p class="text-[11px] text-[#94a3b8]">Ne pas appliquer deux fois à la même créature, et ne jamais appliquer aux périls.</p>
+            </div>
+            <div class="lang-en hidden space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+              <p><strong class="text-red-300">Elite (+1 lv., or +2 if lv. -1/0):</strong> <code>+2</code> AC, attacks, DCs, saves, Perception, skills &amp; Strike damage (<code>+4</code> limited abilities). HP: <code>+10</code> (lv. ≤1), <code>+15</code> (2–4), <code>+20</code> (5–19), <code>+30</code> (20+).</p>
+              <p><strong class="text-sky-300">Weak (-1 lv.):</strong> <code>-2</code> AC, attacks, DCs, saves, skills &amp; Strike damage (<code>-4</code> limited abilities). HP: <code>-10</code> (lv. 1–2), <code>-15</code> (3–5), <code>-20</code> (6–20), <code>-30</code> (21+).</p>
+              <p class="text-[11px] text-[#94a3b8]">Do not stack twice on one creature, and never apply to hazards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worked Example -->
+      <div class="bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2 text-xs">
+        <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — Adapting a Moderate Fight to 5 PCs Using Weak">Exemple concret de table — Adapter une rencontre Moderate à 5 PJ avec Weak</div>
+        <div class="lang-fr text-[#e6e9f0]/90 leading-relaxed">
+          Vos <strong>5 PJ sont niveau 3</strong>. Vous voulez un combat <em>Moderate</em> : le budget passe de 80 à <code>80 + 20 = 100 XP</code>. Vous prenez un chef gobelin niveau 4 (<code>PJ +1 = 60 XP</code>) et deux éclaireurs niveau 2 (<code>2 × 20 XP = 40 XP</code>) → total exact <strong>100 XP</strong>. Si vous aviez voulu utiliser une goule de niveau 3 un peu trop coriace en renfort, lui appliquer <strong>Weak</strong> la descend à niveau 2 (<code>-2</code> partout et <code>-15 PV</code>), soit <strong>20 XP</strong> au lieu de 40 XP ! À la fin, chaque joueur reçoit bien <strong>80 XP</strong> (base 4 PJ).
+        </div>
+        <div class="lang-en hidden text-[#e6e9f0]/90 leading-relaxed">
+          Your <strong>5 PCs are Level 3</strong>. You want a <em>Moderate</em> battle: your budget scales from 80 to <code>80 + 20 = 100 XP</code>. You pick one Level-4 boss (<code>PL +1 = 60 XP</code>) plus two Level-2 scouts (<code>2 × 20 XP = 40 XP</code>) → exact <strong>100 XP</strong>. Need to soften a Level-3 ghoul down into a Level-2 minion? Apply <strong>Weak</strong> (<code>-2</code> to stats/damage and <code>-15 HP</code>), dropping its cost from 40 XP to <strong>20 XP</strong>. After victory, each PC still earns <strong>80 XP</strong> (4-PC baseline).
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8]">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2715" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Encounter Design (GM Core) ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=789" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Adjusting Creatures (Elite/Weak) ↗</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 4 : BONUS, MALUS, CONDITIONS & DÉGÂTS PERSISTANTS            -->
+    <!-- ===================================================================== -->
+    <section id="chap4-bonus-conditions" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="4. Modifiers Stacking, Key Conditions &amp; Persistent Damage">4. Cumul des Bonus/Malus, Conditions Clés &amp; Dégâts Persistants</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Why bonuses don't stack carelessly — and how conditions swing combat math.">Pourquoi les bonus ne se cumulent jamais n'importe comment, et comment les états font basculer les critiques.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <div class="lg:col-span-5 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-white" data-en="The 3 Modifier Types (Zero Same-Type Stacking)">Les 3 Types de Modificateurs</h3>
+          <ul class="space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <li data-en-html="• <strong class='text-emerald-300'>Status:</strong> spells, magical buffs, and conditions like <em>Frightened</em> or <em>Sickened</em>.">• <strong class="text-emerald-300">Statut :</strong> sorts, chants, bénédictions et états (<em>Frightened</em>, <em>Sickened</em>).</li>
+            <li data-en-html="• <strong class='text-sky-300'>Circumstance:</strong> positioning and tactical maneuvers (Flanking, Shields, Cover, <em>Aid</em>, <em>Off-Guard</em>).">• <strong class="text-sky-300">Circonstance :</strong> placement et manœuvres (Tenaille, Bouclier, Abri, <em>Aid</em>, <em>Off-Guard</em>).</li>
+            <li data-en-html="• <strong class='text-amber-300'>Item:</strong> equipment, weapon potency runes, armor, alchemical mutagens.">• <strong class="text-amber-300">Objet :</strong> armures, runes de puissance (+1/+2/+3), outils et élixirs.</li>
+          </ul>
+          <div class="rounded-xl bg-[#0d1017] border border-[#d4af37]/35 p-3.5 leading-relaxed">
+            <div class="lang-fr">
+              <strong>Règle absolue :</strong> on ne garde que le plus fort bonus (et le pire malus) de <strong>chaque type</strong>.<br>
+              • Deux bonus de Statut (+1 <em>Bless</em> et +1 <em>Courageous Anthem</em>) = <strong>+1 Statut seulement</strong>.<br>
+              • Sur les malus : <em>Frightened 1</em> (-1 statut CA) + <em>Clumsy 2</em> (-2 statut CA) = <strong>-2 statut CA</strong> (ils ne s'additionnent pas !).<br>
+              • En revanche, <em>Off-Guard</em> (-2 <strong>circonstance</strong> CA) + <em>Frightened 1</em> (-1 <strong>statut</strong> CA) = <strong>-3 CA net</strong> !
+            </div>
+            <div class="lang-en hidden">
+              <strong>Golden Rule:</strong> keep only the highest bonus and worst penalty of <strong>each type</strong>.<br>
+              • Two Status bonuses (+1 <em>Bless</em> &amp; +1 <em>Courageous Anthem</em>) = <strong>only +1 Status</strong>.<br>
+              • Penalties follow the same rule: <em>Frightened 1</em> (-1 status AC) + <em>Clumsy 2</em> (-2 status AC) = <strong>-2 status AC</strong> (not -3!).<br>
+              • Different types stack: <em>Off-Guard</em> (-2 <strong>circ.</strong> AC) + <em>Frightened 1</em> (-1 <strong>status</strong> AC) = <strong>-3 net AC</strong>!
+            </div>
+          </div>
+          <div class="rounded-xl bg-red-950/30 border border-red-700/50 p-3.5 leading-relaxed">
+            <div class="lang-fr">
+              <strong class="text-red-300">Dégâts persistants (Persistent Damage) :</strong> subis à la <strong>fin du tour</strong> de la victime, suivis d'un <strong>test nu DD 15</strong> pour y mettre fin (<code>DD 10</code> avec aide ciblée, ex. se rouler au sol contre le feu). Si vous êtes déjà <em>Dying</em>, tous vos dégâts persistants s'appliquent en même temps et n'augmentent <em>Dying</em> qu'une seule fois par tour.
+            </div>
+            <div class="lang-en hidden">
+              <strong class="text-red-300">Persistent Damage:</strong> taken at the <strong>end of your turn</strong>, followed immediately by a <strong>DC 15 flat check</strong> to end it (<code>DC 10</code> with appropriate assisted recovery). If you are <em>Dying</em>, all persistent damage ticks simultaneously and only increases your <em>Dying</em> value once per turn.
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-white" data-en="8 Essential Combat Conditions">8 États de Combat à Connaître par Cœur</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
+              <div class="font-bold text-[#eab308]">Off-Guard (Pris au dépourvu)</div>
+              <p class="text-[#94a3b8]" data-en-html="<code>-2</code> circumstance penalty to AC (flanking, <em>Prone</em>, <em>Grabbed</em>, hidden foes)."><code>-2</code> circonstance à la CA (tenaille, <em>Prone</em>, <em>Grabbed</em>, ennemis cachés).</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
+              <div class="font-bold text-red-300">Frightened X (Effrayé)</div>
+              <p class="text-[#94a3b8]" data-en-html="<code>-X</code> status penalty to <strong>all</strong> checks &amp; DCs (AC included). Drops by <code>1</code> at end of your turn."><code>-X</code> statut à <strong>tous</strong> les jets &amp; DD (CA incluse). Baisse de <code>1</code> en fin de tour.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
+              <div class="font-bold text-amber-300">Clumsy X / Enfeebled X</div>
+              <p class="text-[#94a3b8]" data-en-html="<code>-X</code> status to Dex checks/DCs (AC, Reflex, ranged) or Str checks/damage (melee Strikes, Athletics)."><code>-X</code> statut aux jets/DD Dextérité (CA, Réflexes) ou Force (attaques/dégâts mêlée, Athlétisme).</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
+              <div class="font-bold text-lime-300">Sickened X (Nauséeux)</div>
+              <p class="text-[#94a3b8]" data-en-html="<code>-X</code> status to all checks/DCs; cannot willingly ingest potions/elixirs. Spend <span class='pf-act'>[1]</span> to retch (Fort save)."><code>-X</code> statut partout ; impossible de boire une potion. Dépenser <span class="pf-act">[1]</span> pour vomir (jet de Vigueur).</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
+              <div class="font-bold text-sky-300">Prone (À terre)</div>
+              <p class="text-[#94a3b8]" data-en-html="<em>Off-Guard</em> (<code>-2 AC</code>), <code>-2</code> circ. to attacks; must spend <span class='pf-act'>[1]</span> <em>Stand</em> (triggers reactions) or <em>Crawl</em>."><em>Off-Guard</em> (<code>-2 CA</code>), <code>-2</code> circ. aux attaques ; se relever coûte <span class="pf-act">[1]</span> <em>Stand</em> (déclenche réactions).</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
+              <div class="font-bold text-orange-300">Grabbed / Restrained</div>
+              <p class="text-[#94a3b8]" data-en-html="<em>Grabbed:</em> Immobilized + Off-Guard + DC 5 flat check for Manipulate. <em>Restrained:</em> can only Attempt to <em>Escape</em> or Recall Knowledge."><em>Grabbed :</em> Immobilisé + Off-Guard + DD 5 sur Manipulate. <em>Restrained :</em> seul <em>Escape</em> ou mental autorisé.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
+              <div class="font-bold text-purple-300">Slowed X / Stunned X</div>
+              <p class="text-[#94a3b8]" data-en-html="Regain <code>X</code> fewer actions on turn start. While <em>Stunned</em>, you cannot act (incl. reactions) until the lost actions clear it.">Gagnez <code>X</code> actions de moins au début du tour. Tant que <em>Stunned</em>, aucune action ni réaction possible.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3 space-y-1">
+              <div class="font-bold text-cyan-300" data-en="Drained X / Doomed X">Drained X / Doomed X</div>
+              <p class="text-[#94a3b8]" data-en-html="<em>Drained:</em> <code>-X</code> Fortitude + lose <code>X × Level</code> HP &amp; max HP. <em>Doomed:</em> lowers lethal Dying threshold (<code>4 - X</code>)."><em>Drained :</em> <code>-X</code> Vigueur + perte de <code>X × Niv.</code> PV/PV max. <em>Doomed :</em> abaisse le seuil de mort (<code>4 - X</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2 text-xs">
+        <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — Building a +4 Net Team Swing">Exemple concret de table — Créer un écart net de +4 grâce au travail d'équipe</div>
+        <div class="lang-fr text-[#e6e9f0]/90 leading-relaxed">
+          Un Guerrier niv. 3 (<code>+12</code> attaque) frappe un Chef Ogre (<code>CA 21</code>). Seul : <code>12 + d20 vs 21</code> → touche sur 9+, critique sur 19–20 (10 %). Avec l'équipe : le Barde chante <em>Courageous Anthem</em> (<code>+1 statut</code> à l'attaque = <code>+13</code>), la Roublarde flanque avec le Guerrier (Ogre <strong>Off-Guard</strong> = <code>-2 circ. CA</code> → <code>CA 19</code>), puis le Prêtre réussit <em>Demoralize</em> (Ogre <strong>Frightened 1</strong> = <code>-1 statut CA</code> → <code>CA 18</code>). Le Guerrier lance maintenant à <code>+13 vs CA 18</code> : touche sur <strong>5+</strong> et critique sur <strong>15–20 (30 % !)</strong> — la proba de critique a triplé sans enfreindre aucune règle de cumul !
+        </div>
+        <div class="lang-en hidden text-[#e6e9f0]/90 leading-relaxed">
+          A Level-3 Fighter (<code>+12</code> to hit) faces an Ogre Boss (<code>AC 21</code>). Alone: hits on 9+, crits on 19–20 (10%). Now add teamwork: the Bard casts <em>Courageous Anthem</em> (<code>+1 status</code> to attack → <code>+13</code>), the Rogue flanks with him (<strong>Off-Guard</strong> <code>-2 circ. AC</code> → <code>AC 19</code>), and the Cleric succeeds at <em>Demoralize</em> (<strong>Frightened 1</strong> <code>-1 status AC</code> → <code>AC 18</code>). Now the Fighter rolls <code>+13 vs AC 18</code>: hits on <strong>5+</strong> and crits on <strong>15–20 (30%!)</strong> — tripling critical chance cleanly using distinct modifier types!
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8]">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=58" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Off-Guard ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=86" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Persistent Damage ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=67" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Doomed ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=68" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Drained ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=88" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Prone ↗</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 5 : DISCRÉTION, DÉTECTION & SENS                             -->
+    <!-- ===================================================================== -->
+    <section id="chap5-discretion-detection" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="5. Stealth, Detection States &amp; Flat Checks">5. Discrétion, États de Détection &amp; Tests Nus (Flat Checks)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Clear distinction between Observed, Concealed, Hidden, Undetected, and Unnoticed.">Distinguer sans hésiter Observed, Concealed, Hidden, Undetected et Unnoticed.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+        <div class="bg-[#161b26] border border-emerald-700/60 rounded-2xl p-4 space-y-1.5">
+          <div class="font-serif font-bold text-emerald-300">1. Observed</div>
+          <div class="font-mono text-[11px] text-white" data-en="No flat check">Aucun test nu</div>
+          <p class="text-[#94a3b8]" data-en="Clearly perceived by a precise sense (usually sight). Targeted normally.">Perçu clairement par un sens précis (vue). Ciblable normalement.</p>
+        </div>
+        <div class="bg-[#161b26] border border-sky-700/60 rounded-2xl p-4 space-y-1.5">
+          <div class="font-serif font-bold text-sky-300">2. Concealed</div>
+          <div class="font-mono text-[11px] text-white" data-en="DC 5 Flat Check">Test nu DD 5</div>
+          <p class="text-[#94a3b8]" data-en="Still Observed (dim light, mist), just hard to pinpoint. Target is NOT Off-Guard.">Reste Observé (pénombre, brume), mais flou. La cible n'est PAS Off-Guard.</p>
+        </div>
+        <div class="bg-[#161b26] border border-amber-700/60 rounded-2xl p-4 space-y-1.5">
+          <div class="font-serif font-bold text-amber-300">3. Hidden</div>
+          <div class="font-mono text-[11px] text-white" data-en="DC 11 Flat Check">Test nu DD 11</div>
+          <p class="text-[#94a3b8]" data-en="You know which square (imprecise sense like hearing), not exact sight. You are Off-Guard to it.">Case connue (ouïe), mais pas de vue précise. Vous êtes Off-Guard face à lui.</p>
+        </div>
+        <div class="bg-[#161b26] border border-orange-700/60 rounded-2xl p-4 space-y-1.5">
+          <div class="font-serif font-bold text-orange-300">4. Undetected</div>
+          <div class="font-mono text-[11px] text-white" data-en="Guess square + secret DC 11">Case devinée + DD 11 secret</div>
+          <p class="text-[#94a3b8]" data-en="Known to be nearby, exact square unknown (e.g., Invisible + Sneak). AoEs still hit normally.">Présence connue, case inconnue. Les sorts de zone touchent normalement.</p>
+        </div>
+        <div class="bg-[#161b26] border border-red-800/60 rounded-2xl p-4 space-y-1.5">
+          <div class="font-serif font-bold text-red-300">5. Unnoticed</div>
+          <div class="font-mono text-[11px] text-white" data-en="Unaware of existence">Existence ignorée</div>
+          <p class="text-[#94a3b8]" data-en="Target has no idea the creature or hazard is even present (ambush before initiative).">Aucune conscience de sa présence (embuscade avant l'initiative).</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <div class="lg:col-span-5 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2.5">
+          <h3 class="font-serif text-base font-bold text-white" data-en="The Hide → Sneak → Seek Loop">La Boucle Hide → Sneak → Seek</h3>
+          <ul class="space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <li data-en-html="• <strong>Hide <span class='pf-act'>[1]</span> (Secret):</strong> Need Cover or Concealment. Stealth vs. Perception DC → become <em>Hidden</em>.">• <strong>Hide <span class="pf-act">[1]</span> (Secret) :</strong> Exige Abri standard/important ou <em>Concealed</em>. Discrétion vs DD Perception → devient <em>Hidden</em>.</li>
+            <li data-en-html="• <strong>Sneak <span class='pf-act'>[1]</span> (Secret):</strong> While Hidden/Undetected, move up to half Speed (Stealth vs. Perception DC) to end <em>Undetected</em> (provided you still end behind cover/concealment).">• <strong>Sneak <span class="pf-act">[1]</span> (Secret) :</strong> En étant Caché/Indétecté, se déplacer jusqu'à demi-vitesse → reste <em>Undetected</em> (si arrivée à couvert/masquée).</li>
+            <li data-en-html="• <strong>Seek <span class='pf-act'>[1]</span> (Secret):</strong> Perception vs. Stealth DC in a 30-ft cone or 15-ft burst to downgrade <em>Undetected → Hidden → Observed</em>.">• <strong>Seek <span class="pf-act">[1]</span> (Secret) :</strong> Perception vs DD Discrétion (cône 9 m ou zone 4,5 m) pour ramener <em>Undetected → Hidden → Observed</em>.</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2">
+          <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — Stealthy Rogue &amp; Guard Retaliation">Exemple concret de table — Embuscade du Roublard &amp; Riposte</div>
+          <div class="lang-fr space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+            <p><strong>Tour du Roublard :</strong> Il est derrière un pilier (Abri standard) en vue d'un garde (DD Perception 18). Il fait <span class="pf-act">[1]</span> <strong>Hide</strong> : le MJ lance secrètement <code>d20 + 11 = 22 ≥ 18</code> → il devient <strong>Hidden</strong>. Puis il dépense <span class="pf-act">[1]</span> <strong>Sneak</strong> pour longer le mur vers un deuxième pilier derrière le garde (<code>d20 + 11 = 19 ≥ 18</code>) → il est <strong>Undetected</strong> ! Enfin <span class="pf-act">[1]</span> <strong>Strike</strong> à la dague : le garde est <strong>Off-Guard (-2 CA)</strong> contre son attaque, déclenchant l'<em>Attaque sournoise</em> ! Juste après la frappe, le Roublard redevient <em>Observed</em> (ou <em>Hidden</em> s'il est encore masqué/à couvert selon le champ de vision).</p>
+            <p><strong>Réponse si le garde cherche un ennemi invisible :</strong> Le garde entend un souffle sur une case (<em>Hidden</em>). Il dépense <span class="pf-act">[1]</span> <strong>Strike</strong> : il doit d'abord réussir un <strong>test nu DD 11</strong> (<code>1d20 ≥ 11</code>) avant même de comparer son jet d'attaque à la CA !</p>
+          </div>
+          <div class="lang-en hidden space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+            <p><strong>Rogue's Turn:</strong> Behind a pillar (Standard Cover) against a guard (Perception DC 18), he uses <span class="pf-act">[1]</span> <strong>Hide</strong>: GM rolls secretly <code>22 ≥ 18</code> → he becomes <strong>Hidden</strong>. Then he spends <span class="pf-act">[1]</span> <strong>Sneak</strong> along the wall to another pillar behind the guard (<code>19 ≥ 18</code>) → <strong>Undetected</strong>! Finally, <span class="pf-act">[1]</span> <strong>Strike</strong>: the guard is <strong>Off-Guard (-2 AC)</strong>, enabling Sneak Attack! After striking, the Rogue becomes <em>Observed</em>.</p>
+            <p><strong>Attacking an Invisible/Hidden Foe:</strong> A guard hears boots in a known square (<em>Hidden</em>). On his <span class="pf-act">[1]</span> <strong>Strike</strong>, he must first roll a <strong>DC 11 flat check</strong> (unmodified <code>d20 ≥ 11</code>) before his attack roll can even hit AC.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8]">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2409" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Detecting Creatures ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2404" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Hide ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2405" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Sneak ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2301" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Seek ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=79" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Hidden ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=96" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Undetected ↗</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 6 : SOINS, DYING, WOUNDED & POINTS D'HÉROÏSME                -->
+    <!-- ===================================================================== -->
+    <section id="chap6-soins-dying" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="6. Healing, Dying / Wounded Sequence &amp; Hero Points">6. Soins (Treat Wounds), Séquence de Mort (Dying/Wounded) &amp; Héroïsme</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Exact recovery math between fights and step-by-step handling when a PC hits 0 HP.">Rythme de récupération hors-combat et protocole exact lorsqu'un PJ tombe à 0 PV.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <!-- Treat Wounds + Refocus -->
+        <div class="lg:col-span-5 bg-[#161b26] border border-emerald-800/50 rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-emerald-300" data-en="Treat Wounds Official Table (10 min • Healer's Toolkit)">Table officielle Treat Wounds (10 min • Trousse de secours)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#283044] text-[#d4af37] text-[11px] uppercase">
+                  <th class="py-1.5 pr-2" data-en="Rank">Maîtrise</th>
+                  <th class="py-1.5 pr-2" data-en="DC">DD</th>
+                  <th class="py-1.5 pr-2" data-en="Success">Succès</th>
+                  <th class="py-1.5" data-en="Crit Succ.">Critique</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#283044] font-mono">
+                <tr><td class="py-1.5 pr-2 font-sans text-white" data-en="Trained">Formé</td><td class="py-1.5 pr-2 text-white">15</td><td class="py-1.5 pr-2 text-emerald-300">2d8</td><td class="py-1.5 text-emerald-200">4d8</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans text-sky-300">Expert*</td><td class="py-1.5 pr-2 text-white">20</td><td class="py-1.5 pr-2 text-emerald-300">2d8+10</td><td class="py-1.5 text-emerald-200">4d8+10</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans text-purple-300" data-en="Master*">Maître*</td><td class="py-1.5 pr-2 text-white">30</td><td class="py-1.5 pr-2 text-emerald-300">2d8+30</td><td class="py-1.5 text-emerald-200">4d8+30</td></tr>
+                <tr><td class="py-1.5 pr-2 font-sans text-[#eab308]" data-en="Legendary*">Légendaire*</td><td class="py-1.5 pr-2 text-white">40</td><td class="py-1.5 pr-2 text-emerald-300">2d8+50</td><td class="py-1.5 text-emerald-200">4d8+50</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lang-fr space-y-1.5 text-[#94a3b8] leading-relaxed">
+            <p>• <strong>Immunité :</strong> 1 heure par cible (inclut les 10 min de soin). Optionnel : continuer jusqu'à 1 h pour <strong>doubler les PV</strong>.</p>
+            <p>• <strong>Wounded :</strong> un <em>Succès</em> ou <em>Succès critique</em> retire l'état <em>Wounded</em> ! Un <em>Échec critique</em> inflige <code>1d8</code> dégâts.</p>
+            <p>• <strong>Refocus (10 min) :</strong> restaure 1 Point de focalisation pendant la même pause de soins.</p>
+          </div>
+          <div class="lang-en hidden space-y-1.5 text-[#94a3b8] leading-relaxed">
+            <p>• <strong>Cooldown:</strong> target is immune for 1 hour (overlapping the 10-min treatment). Optionally treat for a full hour to <strong>double HP healed</strong>.</p>
+            <p>• <strong>Wounded:</strong> a <em>Success</em> or <em>Critical Success</em> removes <em>Wounded</em>! A <em>Critical Failure</em> deals <code>1d8</code> damage.</p>
+            <p>• <strong>Refocus (10 min):</strong> restores 1 Focus Point during the same rest window.</p>
+          </div>
+        </div>
+
+        <!-- Dying Sequence + Hero Points -->
+        <div class="lg:col-span-7 bg-[#161b26] border border-red-900/50 rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-red-300" data-en="Exact Sequence at 0 HP &amp; Heroic Recovery">Séquence exacte à 0 PV &amp; Points d'Héroïsme</h3>
+          <ol class="space-y-1.5 text-[#e6e9f0]/95 leading-relaxed">
+            <li data-en-html="<strong class='text-white'>1. Drop to 0 HP:</strong> Fall <em>Unconscious</em> and gain <strong>Dying 1</strong> (<strong>Dying 2</strong> on enemy crit / crit-fail save) + existing <strong>Wounded</strong> value."><strong class="text-white">1. Passage à 0 PV :</strong> Tombe <em>Inconscient</em> et passe <strong>Dying 1</strong> (<strong>Dying 2</strong> sur critique ennemi ou échec critique sur save) + sa valeur actuelle de <strong>Wounded</strong>.</li>
+            <li data-en-html="<strong class='text-[#eab308]'>2. Initiative Shift:</strong> Move PC's initiative to <strong>immediately before</strong> the creature/effect that knocked them down — allies get a full round to heal them first!"><strong class="text-[#eab308]">2. Décalage d'initiative :</strong> Son initiative passe <strong>juste avant</strong> le tour de l'auteur/effet du KO — ses alliés ont ainsi un tour complet avant son premier jet de récupération !</li>
+            <li data-en-html="<strong class='text-white'>3. Recovery Check (start of turn):</strong> Flat check (unmodified d20) vs <code>DC 10 + Dying</code>. Crit Succ <code>-2</code>, Succ <code>-1</code>, Fail <code>+1</code>, Crit Fail <code>+2</code>. Reach 0 → stabilize + gain <em>Wounded +1</em>. Reach <strong>Dying 4</strong> (or <code>4 - Doomed</code>) → death."><strong class="text-white">3. Recovery Check (début de tour) :</strong> Test nu (d20 pur) vs <code>DD 10 + Dying</code>. Crit <code>-2</code>, Succès <code>-1</code>, Échec <code>+1</code>, Échec crit <code>+2</code>. À 0 → stabilisé + <em>Wounded +1</em>. À <strong>Dying 4</strong> (ou <code>4 - Doomed</code>) → mort.</li>
+            <li data-en-html="<strong class='text-sky-300'>4. Damage While Dying:</strong> Normal hit adds <code>Dying +1</code>; enemy crit adds <code>Dying +2</code>."><strong class="text-sky-300">4. Dégâts reçus en Dying :</strong> Coup normal ajoute <code>Dying +1</code> ; coup critique ajoute <code>Dying +2</code>.</li>
+            <li data-en-html="<strong class='text-emerald-300'>5. Hero Points (1–3 max, 1 at session start):</strong> Either reroll a check (trait <em>Fortune</em>, keep 2nd roll) OR spend <strong>ALL</strong> remaining Hero Points at start of turn / when Dying would increase → lose <em>Dying</em> &amp; stabilize at 0 HP <strong>WITHOUT increasing Wounded</strong>!"><strong class="text-emerald-300">5. Points d'Héroïsme (1–3 max, 1 en début de séance) :</strong> Soit relancer un test (<em>Fortune</em>, garder le 2e résultat), soit dépenser <strong>TOUS</strong> ses Points restants pour perdre <em>Dying</em> et stabiliser à 0 PV <strong>SANS augmenter Wounded</strong> !</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2 text-xs">
+        <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — The Yo-Yo Healing Danger &amp; Heroic Recovery">Exemple concret de table — Risque du soin « Yo-Yo » &amp; Point d'Héroïsme</div>
+        <div class="lang-fr space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+          <p><strong>Tour 1 (Ogre, init 14) :</strong> L'Ogre frappe et met Torvald le Barbare à <code>0 PV</code> (coup normal → <strong>Dying 1</strong>). Torvald (qui était init 18) voit son initiative déplacée juste <strong>avant</strong> l'Ogre (<strong>init 14.5</strong>). La Prêtresse (init 10) le relève avec <em>Heal</em> (+14 PV) : Torvald perd <em>Dying</em> et devient <strong>Wounded 1</strong> (il reste <em>À terre</em> et lâche son arme au passage à 0 PV : il devra se relever et ramasser à son tour !).</p>
+          <p><strong>Tour 2 (Ogre critique !) :</strong> L'Ogre frappe de nouveau et inflige un <strong>Coup Critique</strong> qui remet Torvald à <code>0 PV</code>. Comme Torvald est <strong>Wounded 1</strong> et que le coup est critique (<code>Dying 2 + Wounded 1</code>), il tombe directement à <strong>Dying 3</strong> ! À l'instant où il allait mourir sur un souffle ou un échec au tour suivant, le joueur dépense <strong>tous ses Points d'Héroïsme restants (1)</strong> pour déclencher <em>Heroic Recovery</em> : Torvald perd <em>Dying</em>, se stabilise à 0 PV et reste simplement <strong>Wounded 1</strong> (il ne passe pas Wounded 2 !).</p>
+        </div>
+        <div class="lang-en hidden space-y-2 text-[#e6e9f0]/90 leading-relaxed">
+          <p><strong>Turn 1 (Ogre, init 14):</strong> The Ogre knocks Torvald to <code>0 HP</code> on a regular hit → <strong>Dying 1</strong>. Torvald's initiative (was 18) shifts right <strong>before</strong> the Ogre (<strong>14+</strong>). At init 10, the Cleric casts <em>Heal</em> (+14 HP): Torvald loses <em>Dying</em> and becomes <strong>Wounded 1</strong> (still <em>Prone</em>, with his greataxe dropped on the ground).</p>
+          <p><strong>Turn 2 (Ogre Crits!):</strong> Another hit <strong>Crits</strong> Torvald back to <code>0 HP</code>. Because he has <strong>Wounded 1</strong> and it was a crit (<code>2 + 1</code>), he enters <strong>Dying 3</strong>! Right before dying, Torvald spends <strong>all remaining Hero Points (1)</strong> for <em>Heroic Recovery</em>: he immediately loses <em>Dying</em>, stabilizes at 0 HP, and stays <strong>Wounded 1</strong> (without gaining Wounded 2).</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8]">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2306" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Dying &amp; Recovery ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2309" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Hero Points ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2399" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Treat Wounds ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2621" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Refocus ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=69" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Dying ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=99" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Wounded ↗</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 7 : PÉRILS, PIÈGES & ENVIRONNEMENT                           -->
+    <!-- ===================================================================== -->
+    <section id="chap7-perils" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="7. Hazards: Simple vs. Complex Traps, Haunts &amp; Disabling">7. Périls : Pièges Simples vs Complexes, Hantises &amp; Désamorçage</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Integrating traps and environmental dangers cleanly into Exploration and Encounter modes.">Intégrer pièges et hantises sans bloquer la fluidité ni casser le budget XP.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+        <div class="bg-[#161b26] border border-sky-800/50 rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-base font-bold text-sky-300" data-en="Simple Hazards (1/5 XP)">Périls Simples (1/5 XP)</h3>
+            <span class="font-mono text-[#eab308]" data-en="PL+0 = 8 XP">PJ+0 = 8 XP</span>
+          </div>
+          <div class="lang-fr space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <p>Se résolvent entièrement en <strong>Mode Exploration</strong> : ils disposent d'une seule Réaction (ou Action libre) déclenchée lorsqu'un PJ remplit la condition (ex. marcher sur une dalle), puis deviennent inertes sauf réarmement.</p>
+            <p>• <strong>Détection :</strong> Jet secret de Perception si un PJ utilise l'activité <em>Search</em> (ou <em>Detect Magic</em> pour piège magique). Attention au <strong>rang de maîtrise minimal</strong> parfois exigé sur le statblock !</p>
+            <p>• <strong>Désamorçage :</strong> Souvent 1 succès en <em>Thievery</em> (mécanique) ou <em>Religion/Occultism</em> (hantise).</p>
+          </div>
+          <div class="lang-en hidden space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <p>Resolved in <strong>Exploration Mode</strong>: they fire a single Reaction (or Free Action) when triggered (e.g., pressure plate), then stop unless manually reset.</p>
+            <p>• <strong>Detection:</strong> Secret Perception check via the <em>Search</em> activity (or <em>Detect Magic</em> for magical traps). Watch out for minimum <strong>proficiency rank requirements</strong> on Stealth/Disable!</p>
+            <p>• <strong>Disable:</strong> Usually 1 check using <em>Thievery</em> (mechanical) or <em>Religion/Occultism</em> (haunts).</p>
+          </div>
+        </div>
+
+        <div class="bg-[#161b26] border border-red-800/50 rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-base font-bold text-red-300" data-en="Complex Hazards (Full Creature XP)">Périls Complexes (1/1 XP Créature)</h3>
+            <span class="font-mono text-[#eab308]" data-en="PL+0 = 40 XP">PJ+0 = 40 XP</span>
+          </div>
+          <div class="lang-fr space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <p>Fonctionnent comme un <strong>monstre</strong> : au déclenchement, leur réaction fait <strong>lancer l'initiative</strong> (sur Stealth pour le péril) et lance une <strong>Routine</strong> à chaque round (lames rotatives, salle qui se remplit d'eau, orgue hanté).</p>
+            <p>• <strong>Budget XP :</strong> Un péril complexe de niveau <code>PJ +0</code> coûte exactement <strong>40 XP</strong> (comme une créature) et peut être combiné avec des gardes dans une même rencontre !</p>
+            <p>• <strong>Neutralisation :</strong> Demandent souvent plusieurs succès (ou d'interagir avec plusieurs mécanismes séparés) ou d'être détruits (CA, Solidité, PV/BT).</p>
+          </div>
+          <div class="lang-en hidden space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <p>Act like a <strong>monster</strong>: when triggered, their reaction rolls <strong>Initiative</strong> (using Stealth) and executes a multi-action <strong>Routine</strong> every round (spinning blades, flooding chamber, haunted organ).</p>
+            <p>• <strong>XP Cost:</strong> A <code>PL +0</code> complex hazard costs a full <strong>40 XP</strong> and can be paired with monsters in the same encounter budget.</p>
+            <p>• <strong>Disable:</strong> Often require multiple checks across distinct components, or physical destruction (AC, Hardness, HP/Break Threshold).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2 text-xs">
+        <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — Mixed Encounter With a Complex Hazard">Exemple concret de table — Piège Simple vs Rencontre Mixte avec Péril Complexe</div>
+        <div class="lang-fr text-[#e6e9f0]/90 leading-relaxed">
+          Dans un couloir niveau 3, la Rôdeuse explore en faisant <strong>Search</strong> (Perception <code>+9</code>) face à un piège à fléchette simple niv. 2 (DD Discrétion 18, <em>Formé</em> requis). Le MJ lance en secret <code>11 + 9 = 20 ≥ 18</code> → elle repère le fil tendu avant de marcher dessus ! Plus loin, la salle du trône contient 1 Garde niv. 3 (<strong>40 XP</strong>) + 1 Statue à lames rotatives <strong>complexe</strong> niv. 3 (<strong>40 XP</strong>) = rencontre <strong>Moderate (80 XP)</strong>. La Roublarde doit dépenser des actions de <em>Thievery</em> en plein combat pour désamorcer le socle pendant que le Guerrier retient le garde !
+        </div>
+        <div class="lang-en hidden text-[#e6e9f0]/90 leading-relaxed">
+          In a Level-3 corridor, the Ranger uses <strong>Search</strong> (Perception <code>+9</code>) approaching a Level-2 Simple Poison Dart Trap (Stealth DC 18, Trained required). The GM secretly rolls <code>11 + 9 = 20 ≥ 18</code> → she spots the tripwire safely! In the next room, the GM combines 1 Level-3 Guard (<strong>40 XP</strong>) + 1 Level-3 <strong>Complex</strong> Spinning-Blade Statue (<strong>40 XP</strong>) = a <strong>Moderate (80 XP)</strong> encounter where the Rogue spends <em>Thievery</em> actions under fire to shut down the pedestal while the Fighter holds the guard.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8]">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=664" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Hazards Overview ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=665" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Simple Hazards ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=668" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Complex Hazards ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2715" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Hazard XP Budget (GM Core) ↗</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 8 : EXPLORATION & RENCONTRES SOCIALES                        -->
+    <!-- ===================================================================== -->
+    <section id="chap8-exploration-social" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="8. Exploration Activities &amp; Social Attitude Loop">8. Activités d'Exploration &amp; Rencontres Sociales (Attitude / Request)</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="Keep dungeons moving smoothly and handle Diplomacy without letting one roll break roleplay.">Fluidifier les déplacements hors combat et arbitrer les discussions avec justesse.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <div class="lg:col-span-6 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-sky-300" data-en="Key Exploration Activities (Pick 1 While Moving)">Activités d'Exploration Clés (1 par PJ en avançant)</h3>
+          <ul class="space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <li data-en-html="• <strong>Scout:</strong> Half Speed → grants <strong>+1 circumstance bonus to Initiative</strong> to the entire party at the next encounter.">• <strong>Scout :</strong> Demi-vitesse → donne <strong>+1 circonstance à l'Initiative</strong> à tout le groupe au combat suivant.</li>
+            <li data-en-html="• <strong>Avoid Notice:</strong> Half Speed → roll Stealth for Initiative and start hidden/undetected against weaker Perception DCs.">• <strong>Avoid Notice :</strong> Demi-vitesse → lance Discrétion pour l'Initiative et permet de démarrer caché.</li>
+            <li data-en-html="• <strong>Search:</strong> Half Speed (or slower) → GM rolls secret Perception checks for secret doors and hazards.">• <strong>Search :</strong> Demi-vitesse → le MJ lance des Perception secrets pour portes dérobées et périls.</li>
+            <li data-en-html="• <strong>Detect Magic:</strong> Half Speed → automatically detects magic auras ahead before walking into magical traps.">• <strong>Detect Magic :</strong> Demi-vitesse → repère automatiquement les auras magiques devant soi.</li>
+            <li data-en-html="• <strong>Defend / Repeat a Spell:</strong> Half Speed → start combat with shield already raised (or <em>Shield</em> cantrip active).">• <strong>Defend / Repeat a Spell :</strong> Demi-vitesse → débuter l'initiative bouclier levé (ou tour <em>Shield</em> actif).</li>
+            <li data-en-html="• <strong>Investigate:</strong> Half Speed → GM grants clues/Recall Knowledge checks about surroundings as you progress.">• <strong>Investigate :</strong> Demi-vitesse → le MJ accorde des jets de savoir sur l'architecture ou les indices croisés.</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-3">
+          <h3 class="font-serif text-base font-bold text-[#eab308]" data-en="The 5 Attitudes &amp; Social Sequence">Les 5 Attitudes &amp; Séquence Sociale</h3>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-1 rounded bg-emerald-950/60 border border-emerald-600/60 text-emerald-300">Helpful</span>
+            <span>↔</span>
+            <span class="px-2 py-1 rounded bg-sky-950/60 border border-sky-600/60 text-sky-300">Friendly</span>
+            <span>↔</span>
+            <span class="px-2 py-1 rounded bg-[#0d1017] border border-[#283044] text-white" data-en="Indifferent (default)">Indifferent (défaut)</span>
+            <span>↔</span>
+            <span class="px-2 py-1 rounded bg-amber-950/60 border border-amber-600/60 text-amber-300">Unfriendly</span>
+            <span>↔</span>
+            <span class="px-2 py-1 rounded bg-red-950/60 border border-red-600/60 text-red-300">Hostile</span>
+          </div>
+          <div class="lang-fr space-y-2 text-[#e6e9f0]/90 leading-relaxed pt-1">
+            <p><strong>1. Make an Impression (≥ 1 min, Diplomatie vs DD Volonté) :</strong> Succès = +1 cran d'attitude (+2 sur Critique, -1 sur Échec critique). Sert à amener un PNJ <em>Indifferent</em> au rang <em>Friendly</em>.</p>
+            <p><strong>2. Request (<span class="pf-act">[1]</span>, Diplomatie vs DD fixé par le MJ) :</strong> <span class="text-red-300 font-bold">Prérequis strict : le PNJ doit déjà être Friendly ou Helpful !</span> Impossible de « forcer une faveur » par simple <em>Request</em> sur un inconnu <em>Indifferent</em>.</p>
+            <p><strong>3. Coerce (≥ 1 min, Intimidation vs DD Volonté) :</strong> Force l'obéissance sous la menace si sans danger mortel direct, mais dégrade ensuite le PNJ en <em>Unfriendly</em> ou <em>Hostile</em>.</p>
+          </div>
+          <div class="lang-en hidden space-y-2 text-[#e6e9f0]/90 leading-relaxed pt-1">
+            <p><strong>1. Make an Impression (≥ 1 min, Diplomacy vs Will DC):</strong> Success improves attitude by 1 step (+2 Crit Success, -1 Crit Failure). This is how you raise an <em>Indifferent</em> NPC to <em>Friendly</em>.</p>
+            <p><strong>2. Request (<span class="pf-act">[1]</span>, Diplomacy vs GM-set DC):</strong> <span class="text-red-300 font-bold">Strict requirement: target must already be Friendly or Helpful!</span> You cannot skip straight to Request on an <em>Indifferent</em> stranger.</p>
+            <p><strong>3. Coerce (≥ 1 min, Intimidation vs Will DC):</strong> Bullies a target into complying (if not directly harmful), but drops their attitude afterward to <em>Unfriendly</em> or <em>Hostile</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2 text-xs">
+        <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — Convincing an Indifferent Archivist">Exemple concret de table — Négocier l'accès aux archives avec un PNJ Indifferent</div>
+        <div class="lang-fr text-[#e6e9f0]/90 leading-relaxed">
+          Le Barde demande d'emblée à l'archiviste du temple (<strong>Indifferent</strong>, DD Volonté 19) de lui confier un registre scellé. Le MJ explique : « Elle ne te connaît pas encore assez pour une <em>Request</em> ! » Le Barde prend donc <strong>1 minute</strong> de conversation courtoise et loue son classement : jet de <strong>Make an Impression</strong> (Diplomatie <code>+9</code> vs DD 19 → <code>21</code> = Succès) → l'archiviste passe <strong>Friendly</strong>. Il formule ensuite son <strong>Request</strong> (DD 18 fixé par le MJ car document sensible, mais la joueuse cite un argument clé donc -2 au DD → DD 16) : <code>19 ≥ 16</code>, elle lui autorise une consultation de 15 minutes sur place !
+        </div>
+        <div class="lang-en hidden text-[#e6e9f0]/90 leading-relaxed">
+          The Bard asks an archive clerk (<strong>Indifferent</strong>, Will DC 19) to hand over a sealed ledger right away. The GM notes: "She's still Indifferent—she won't grant a <em>Request</em> yet!" The Bard spends <strong>1 minute</strong> chatting respectfully about rare manuscripts and rolls <strong>Make an Impression</strong> (Diplomacy <code>+9</code> vs Will DC 19 → <code>21</code> = Success), raising her to <strong>Friendly</strong>. Now he uses <span class="pf-act">[1]</span> <strong>Request</strong> (GM sets DC 18, lowered to 16 for smart roleplay → <code>19</code> = Success): she unlocks the reading room for 15 minutes.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8]">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2434" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Exploration Mode ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=2392" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Make an Impression ↗</a> •
+        <a href="https://2e.aonprd.com/Actions.aspx?ID=67" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Request ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=75" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Friendly ↗</a> •
+        <a href="https://2e.aonprd.com/Conditions.aspx?ID=82" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Indifferent ↗</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHAPITRE 9 : TEMPS MORT & ARBORESCENCE DE DÉCISION EN SESSION         -->
+    <!-- ===================================================================== -->
+    <section id="chap9-downtime-arbitrage" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#283044] pb-3">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#d4af37]" data-en="9. Downtime Mode &amp; 30-Second Table Arbitration">9. Temps Mort (Downtime) &amp; Réflexe d'Arbitrage en 30 Secondes</h2>
+          <p class="text-xs sm:text-sm text-[#94a3b8] mt-1" data-en="How to run weeks in town cleanly and keep session pacing smooth when players improvise.">Gérer les séjours en ville et arbitrer n'importe quelle improvisation de joueur sans casser le rythme.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <div class="lg:col-span-6 bg-[#161b26] border border-[#283044] rounded-2xl p-5 space-y-2.5">
+          <h3 class="font-serif text-base font-bold text-emerald-300" data-en="Downtime Mode Activities (Days to Weeks)">Activités de Temps Mort (Jours / Semaines)</h3>
+          <ul class="space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <li data-en-html="• <strong>Earn Income:</strong> Roll Crafting, Performance, or Lore against a settled task level's DC to earn daily silver/gold.">• <strong>Earn Income :</strong> Jet d'Artisanat, Représentation ou Connaissance contre le DD d'une tâche locale pour gagner un salaire journalier.</li>
+            <li data-en-html="• <strong>Craft:</strong> Spend downtime days and raw materials (typically half price up front, finishing via Crafting check + remaining cost or extra days) to forge runes, potions, or gear.">• <strong>Craft :</strong> Passer des jours à forger runes, potions ou équipement avec matières premières et jet d'Artisanat.</li>
+            <li data-en-html="• <strong>Retrain:</strong> Swap a skill, feat, or selectable class choice over roughly a week (1 month for major choices) with GM guidance.">• <strong>Retrain :</strong> Remplacer un don, une compétence ou un choix de classe en ~1 semaine (jusqu'à 1 mois pour un choix majeur) — vital pour rassurer un débutant sur son build !</li>
+            <li data-en-html="• <strong>Long-Term Rest:</strong> 24h complete bed rest doubles natural overnight HP recovery and helps clear persistent afflictions.">• <strong>Long-Term Rest :</strong> 24 h de repos complet doublent la récupération naturelle des PV et aident contre les afflictions.</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6 bg-[#161b26] border border-[#d4af37]/45 rounded-2xl p-5 space-y-2.5">
+          <h3 class="font-serif text-base font-bold text-[#eab308]" data-en="The 30-Second Improvisation Decision Tree">Arbre de Décision en 30 Secondes (Improvisation)</h3>
+          <ol class="space-y-1.5 text-[#e6e9f0]/90 leading-relaxed">
+            <li data-en-html="<strong>1. Is it already a codifed Action?</strong> Map it cleanly (e.g., swinging from a chandelier = Acrobatics or Athletics; scaring guards = Demoralize)."><strong>1. Est-ce proche d'une action existante ?</strong> Rattachez-la (se balancer sur un lustre = Acrobaties/Athlétisme ; intimider = Demoralize).</li>
+            <li data-en-html="<strong>2. Set the DC in 2 seconds:</strong> No level → <strong>Simple DC</strong> (10/15/20/30/40). Linked to creature/item/trap → <strong>Level DC</strong> (+0/+2/+5 rarity). Easy/Hard situation → adjust <code>±2</code> or <code>±5</code>."><strong>2. Fixer le DD en 2 secondes :</strong> Sans niveau → <strong>DD Simple</strong> (10/15/20/30/40). Lié à une créature/objet/piège → <strong>DD par Niveau</strong>. Circonstance favorable/défavorable → <code>±2</code> (ou <code>±5</code> extrême).</li>
+            <li data-en-html="<strong>3. Resolve via ±10 &amp; keep moving:</strong> Never stall the table more than 30–60 seconds looking up an obscure edge rule — make a fair ruling now, jot it down, and check Archives of Nethys after the session."><strong>3. Résoudre avec ±10 et avancer :</strong> Ne bloquez jamais la table plus de 30–60 secondes pour chercher un cas limite : prenez une décision juste, notez-la et vérifiez sur Archives of Nethys après la séance !</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="bg-[#0d1017] border border-[#d4af37]/40 rounded-2xl p-5 space-y-2 text-xs">
+        <div class="font-serif text-sm font-bold text-[#eab308]" data-en="Worked Example — 7 Days of Downtime Between Chapters">Exemple concret de table — 7 jours de Temps Mort en ville</div>
+        <div class="lang-fr text-[#e6e9f0]/90 leading-relaxed">
+          Entre deux arcs, le MJ accorde <strong>7 jours</strong> à Absalom. Le Guerrier débutant trouve que son don de niveau 1 ne lui sert jamais : il utilise <strong>Retrain</strong> (7 jours) pour le changer proprement sans refaire son personnage. Pendant ce temps, l'Alchimiste brasse des élixirs via <strong>Craft</strong> et le Barde joue en taverne via <strong>Earn Income</strong> (tâche niv. 3 = DD 18) : en une seule scène de 5 minutes autour de la table, tout le monde repart équipé et motivé !
+        </div>
+        <div class="lang-en hidden text-[#e6e9f0]/90 leading-relaxed">
+          Between story arcs, the GM grants <strong>7 days</strong> of downtime in town. The new Fighter player realizes his Level-1 feat rarely triggers: he uses <strong>Retrain</strong> (7 days) to swap it legally without rebuilding from scratch. Meanwhile, the Alchemist brews elixirs via <strong>Craft</strong> and the Bard plays taverns via <strong>Earn Income</strong> (Level-3 task = DC 18). Five minutes of table time resolves a whole week cleanly!
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#94a3b8]">
+        <span class="font-bold text-[#d4af37]" data-en="AoN Sources:">Sources AoN :</span>
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2441" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Downtime Mode ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2285" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Skill Checks &amp; DCs ↗</a> •
+        <a href="https://2e.aonprd.com/Rules.aspx?ID=2628" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#eab308]">Setting DCs (GM Core) ↗</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#283044] pt-6 text-xs text-[#94a3b8] flex flex-wrap items-center justify-between gap-3">
+      <span data-en="Complete New GM Guide • Pathfinder 2e Remaster (Player Core &amp; GM Core) • Verified via Archives of Nethys">Guide Complet du Nouveau MJ • Pathfinder 2e Remaster (Player Core &amp; GM Core) • Vérifié sur Archives of Nethys</span>
+      <div class="flex flex-wrap gap-3">
+        <a href="./guide_nouveau_mj_standalone.html" class="text-[#eab308] hover:underline" data-en="5 Pillars Quick Sheet ↗">Fiche Rapide 5 Piliers ↗</a>
+        <a href="./dictionnaire_mj_standalone.html" class="text-[#eab308] hover:underline" data-en="GM Dictionary ↗">Dictionnaire MJ ↗</a>
+        <a href="./guide_bestiary_standalone.html" class="text-[#eab308] hover:underline" data-en="Bestiary Atlas ↗">Atlas Bestiaire ↗</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+/* Inlined: ./assets/pf2e-core.js */
+/**
+ * Shared Pathfinder 2e Remaster Core Utilities
+ * Compatible with file://, offline usage, and standalone bundles.
+ */
+(function (global) {
+  "use strict";
+
+  // Official PF2e Level-Based DCs (Levels -1 to 25)
+  const LEVEL_DC = {
+    "-1": 13, "0": 14, "1": 15, "2": 16, "3": 18, "4": 19, "5": 20,
+    "6": 22, "7": 23, "8": 24, "9": 26, "10": 27, "11": 28, "12": 30,
+    "13": 31, "14": 32, "15": 34, "16": 35, "17": 36, "18": 38, "19": 39,
+    "20": 40, "21": 42, "22": 44, "23": 46, "24": 48, "25": 50
+  };
+
+  // Trait -> Recall Knowledge Skill mapping
+  const RK_SKILL_BY_TRAIT = {
+    arcane: "Arcana",
+    beast: "Arcana / Nature",
+    construct: "Arcana / Crafting",
+    dragon: "Arcana",
+    animal: "Nature",
+    fey: "Nature",
+    fungus: "Nature",
+    leshy: "Nature",
+    plant: "Nature",
+    aberration: "Occultism",
+    astral: "Occultism",
+    dream: "Occultism",
+    ethereal: "Occultism",
+    ooze: "Occultism",
+    shadow: "Occultism",
+    spirit: "Occultism / Religion",
+    celestial: "Religion",
+    demon: "Religion",
+    devil: "Religion",
+    fiend: "Religion",
+    monitor: "Religion",
+    undead: "Religion",
+    unholy: "Religion",
+    holy: "Religion",
+    humanoid: "Society"
+  };
+
+  /**
+   * Evaluate a PF2e check using +/- 10 and natural 1 / natural 20 rules.
+   * Returns degreeIndex: 0 = Crit Fail, 1 = Fail, 2 = Success, 3 = Crit Success.
+   */
+  function evaluateDegree(rawDie, rawMod, rawDc) {
+    const die = Math.max(1, Math.min(20, parseInt(rawDie, 10) || 1));
+    const mod = parseInt(rawMod, 10) || 0;
+    const dc = parseInt(rawDc, 10);
+    const safeDc = Number.isFinite(dc) ? dc : 10;
+    const total = die + mod;
+
+    let degreeIndex = 1;
+    if (total >= safeDc + 10) degreeIndex = 3;
+    else if (total >= safeDc) degreeIndex = 2;
+    else if (total <= safeDc - 10) degreeIndex = 0;
+
+    let natType = null;
+    if (die === 20 && degreeIndex < 3) {
+      degreeIndex += 1;
+      natType = "nat20";
+    } else if (die === 1 && degreeIndex > 0) {
+      degreeIndex -= 1;
+      natType = "nat1";
+    }
+
+    return { die, mod, dc: safeDc, total, degreeIndex, natType };
+  }
+
+  /**
+   * Official PF2e Weak / Elite template adjustments.
+   * HP delta by creature base level: <=1 -> 10, 2-4 -> 15, 5-19 -> 20, 20+ -> 30.
+   */
+  function getTemplateHpDelta(baseLevel) {
+    const lvl = parseInt(baseLevel, 10) || 0;
+    if (lvl <= 1) return 10;
+    if (lvl <= 4) return 15;
+    if (lvl <= 19) return 20;
+    return 30;
+  }
+
+  function shiftSignedNumbers(text, delta) {
+    if (!delta || !text) return text;
+    return String(text).replace(/([+-]\d+)/g, (m) => {
+      const val = parseInt(m, 10) + delta;
+      return val >= 0 ? `+${val}` : String(val);
+    });
+  }
+
+  function adjustCreatureForTemplate(creature, mode) {
+    const template = mode === "weak" || mode === "elite" ? mode : "normal";
+    const lvlDelta = template === "weak" ? -1 : template === "elite" ? 1 : 0;
+    const statDelta = template === "weak" ? -2 : template === "elite" ? 2 : 0;
+    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(creature.level);
+
+    const effLevel = Math.max(-1, creature.level + lvlDelta);
+    const effAc = statDelta
+      ? String(creature.ac).replace(/\d+/g, (m) => String(Math.max(1, parseInt(m, 10) + statDelta)))
+      : String(creature.ac);
+
+    const hpMatch = String(creature.hp).match(/^(\d+)(.*)$/);
+    const effHp = hpMatch ? `${Math.max(1, parseInt(hpMatch[1], 10) + hpDelta)}${hpMatch[2]}` : creature.hp;
+
+    return {
+      template,
+      lvlDelta,
+      statDelta,
+      hpDelta,
+      effLevel,
+      effAc,
+      effHp,
+      effPerc: shiftSignedNumbers(creature.perc, statDelta),
+      effSaves: shiftSignedNumbers(creature.saves, statDelta),
+      effSkills: shiftSignedNumbers(creature.skills, statDelta),
+      effDc: LEVEL_DC[String(effLevel)] ?? LEVEL_DC["25"]
+    };
+  }
+
+  /**
+   * Calculate cantrip rank, dice, and save/attack outcome.
+   * mode: "save" (basic save: CritSucc=0, Succ=floor(dmg/2), Fail=dmg, CritFail=dmg*2)
+   *       or "attack" (spell attack: CritSucc=dmg*2, Succ=dmg, Fail=0, CritFail=0)
+   */
+  function evaluateCantrip(opts) {
+    const charLevel = Math.max(1, Math.min(20, parseInt(opts.charLevel, 10) || 1));
+    const cantripRank = Math.ceil(charLevel / 2);
+    const baseDice = parseInt(opts.baseDice, 10) || 2;
+    const dicePerRank = parseInt(opts.dicePerRank, 10) || 1;
+    const stepRanks = parseInt(opts.stepRanks, 10) || 1;
+    const dieSize = parseInt(opts.dieSize, 10) || 4;
+    const diceCount = baseDice + Math.floor((cantripRank - 1) / stepRanks) * dicePerRank;
+
+    const rolledDmg = Math.max(1, parseInt(opts.rolledDmg, 10) || Math.round(diceCount * ((dieSize + 1) / 2)));
+    const weakness = Math.max(0, parseInt(opts.weakness, 10) || 0);
+    const evalRes = evaluateDegree(opts.die, opts.mod, opts.dc);
+
+    let finalDamage = 0;
+    if (opts.mode === "attack") {
+      if (evalRes.degreeIndex === 3) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = rolledDmg + weakness;
+    } else {
+      // Basic saving throw rolled by monster against caster's DC
+      if (evalRes.degreeIndex === 0) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 1) finalDamage = rolledDmg + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = Math.floor(rolledDmg / 2) + (Math.floor(rolledDmg / 2) > 0 ? weakness : 0);
+      else finalDamage = 0;
+    }
+
+    return {
+      charLevel,
+      cantripRank,
+      diceFormula: `${diceCount}d${dieSize}`,
+      diceCount,
+      dieSize,
+      rolledDmg,
+      weakness,
+      evalRes,
+      finalDamage
+    };
+  }
+
+  function suggestRecallSkills(traits) {
+    if (!Array.isArray(traits)) return ["Arcana / Nature / Occultism / Religion"];
+    const found = new Set();
+    traits.forEach(t => {
+      const key = String(t).trim().toLowerCase();
+      if (RK_SKILL_BY_TRAIT[key]) found.add(RK_SKILL_BY_TRAIT[key]);
+    });
+    return found.size ? [...found] : ["Society / Lore"];
+  }
+
+  function setButtonActive(btn, active) {
+    btn.classList.toggle("bg-[#d4af37]", active);
+    btn.classList.toggle("text-[#0d1017]", active);
+    btn.classList.toggle("font-bold", active);
+    btn.classList.toggle("border-[#eab308]", active);
+    btn.classList.toggle("bg-[#0d1017]", !active);
+    btn.classList.toggle("text-[#e6e9f0]", !active);
+    btn.classList.toggle("border-[#283044]", !active);
+  }
+
+  function bindButtonGroup(containerOrId, btnClass, onSelect) {
+    const container = typeof containerOrId === "string"
+      ? document.getElementById(containerOrId)
+      : containerOrId;
+    if (!container) return;
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest(`.${btnClass}`);
+      if (!btn) return;
+      container.querySelectorAll(`.${btnClass}`).forEach(b => setButtonActive(b, b === btn));
+      onSelect(btn);
+    });
+  }
+
+  const storage = {
+    getJSON(key, fallback) {
+      try {
+        const raw = global.localStorage ? global.localStorage.getItem(key) : null;
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    },
+    setJSON(key, value) {
+      try {
+        if (global.localStorage) global.localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) { /* ignore */ }
+    }
+  };
+
+  function highlightElement(el, updateHash = true) {
+    if (!el) return;
+    if (updateHash && el.id && global.history && global.history.replaceState) {
+      try {
+        global.history.replaceState(null, "", `#${el.id}`);
+      } catch (_) { /* ignore */ }
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("target-highlight");
+    void el.offsetWidth;
+    el.classList.add("target-highlight");
+  }
+
+  function printSingleArticle(articleEl) {
+    if (!articleEl) return;
+    document.querySelectorAll(".print-single-target").forEach(el => el.classList.remove("print-single-target"));
+    articleEl.classList.add("print-single-target");
+    document.body.classList.add("print-single-mode");
+    const cleanup = () => {
+      document.body.classList.remove("print-single-mode");
+      articleEl.classList.remove("print-single-target");
+      global.removeEventListener("afterprint", cleanup);
+    };
+    global.addEventListener("afterprint", cleanup);
+    global.print();
+    setTimeout(cleanup, 1200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /**
+   * Creates shared lookup maps, safe HTML auto-linking for Conditions & Skills,
+   * and clickable Trait badge rendering across pages.
+   */
+  function createGlossaryHelper(conditions = [], skills = [], traits = []) {
+    const condMap = Object.fromEntries(conditions.map(c => [c.id, c]));
+    const skillMap = Object.fromEntries(skills.map(s => [s.id, s]));
+    const traitMap = Object.fromEntries(traits.map(tr => [tr.id, tr]));
+    const traitByName = {};
+    traits.forEach(tr => {
+      traitByName[tr.id.toLowerCase()] = tr;
+      traitByName[tr.name.toLowerCase()] = tr;
+    });
+
+    const glossaryTerms = {};
+    conditions.forEach(c => { glossaryTerms[c.name.toLowerCase()] = { type: "cond", id: c.id }; });
+    skills.forEach(s => { glossaryTerms[s.name.toLowerCase()] = { type: "skill", id: s.id }; });
+
+    const termKeys = Object.keys(glossaryTerms);
+    const glossaryPattern = termKeys.length
+      ? new RegExp(
+          "\\b(" +
+            termKeys
+              .sort((a, b) => b.length - a.length)
+              .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+              .join("|") +
+          ")\\b",
+          "gi"
+        )
+      : null;
+
+    function autoLinkHtml(html, withTitles = false) {
+      if (!html || !glossaryPattern) return html || "";
+      const parts = String(html).split(/(<[^>]+>)/g);
+      let skipDepth = 0;
+      return parts.map(part => {
+        if (part.startsWith("<")) {
+          const lower = part.toLowerCase();
+          if (/^<(a|button|code)\b/.test(lower) || /class="[^"]*badge-/.test(lower)) skipDepth++;
+          else if (/^<\/(a|button|code|span)>/.test(lower) && skipDepth > 0) skipDepth--;
+          return part;
+        }
+        if (skipDepth > 0) return part;
+        return part.replace(glossaryPattern, (match) => {
+          const entry = glossaryTerms[match.toLowerCase()];
+          if (!entry) return match;
+          if (entry.type === "cond") {
+            const titleAttr = withTitles ? ' title="Click for condition"' : "";
+            return `<span class="badge-cond" data-quick-cond="${entry.id}"${titleAttr}>${match}</span>`;
+          }
+          const titleAttr = withTitles ? ' title="Click for skill"' : "";
+          return `<span class="badge-skill" data-quick-skill="${entry.id}"${titleAttr}>${match}</span>`;
+        });
+      }).join("");
+    }
+
+    function resolveTrait(rawTrait) {
+      const clean = String(rawTrait || "").trim().toLowerCase();
+      if (!clean) return null;
+      if (traitByName[clean]) return traitByName[clean];
+      const baseWord = clean.split(/\s+/)[0].replace(/[^a-z-]/g, "");
+      return traitByName[baseWord] || null;
+    }
+
+    function renderTraitBadges(traitList, withTitles = false) {
+      if (!Array.isArray(traitList) || !traitList.length) return "";
+      const titleAttr = withTitles ? ' title="Click for trait rules"' : "";
+      return traitList.map(raw => {
+        const matched = resolveTrait(raw);
+        if (matched) {
+          return `<span class="badge-trait" data-quick-trait="${matched.id}"${titleAttr}>${escapeHtml(raw)}</span>`;
+        }
+        return `<span class="badge-trait">${escapeHtml(raw)}</span>`;
+      }).join("");
+    }
+
+    return {
+      condMap,
+      skillMap,
+      traitMap,
+      traitByName,
+      resolveTrait,
+      autoLinkHtml,
+      renderTraitBadges
+    };
+  }
+
+  /**
+   * Binds a flex/hidden modal with close buttons, backdrop clicks, and Escape key.
+   */
+  function bindModal(modalId, closeBtnIds = []) {
+    const el = document.getElementById(modalId);
+    if (!el) return { el: null, open: () => {}, close: () => {} };
+
+    function close() {
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function open(onOpen) {
+      if (typeof onOpen === "function") onOpen(el);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    closeBtnIds.forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", close);
+    });
+    el.addEventListener("click", (e) => { if (e.target === el) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !el.classList.contains("hidden")) close();
+    });
+
+    return { el, open, close };
+  }
+
+  // =========================================================================
+  // Shared Language Manager — Français (fr) <-> English (en) via localStorage
+  // =========================================================================
+  const LANG_KEY = "pf2e-lang";
+
+  function readLegacyLang(legacyKey) {
+    if (!legacyKey) return null;
+    try {
+      const raw = global.localStorage ? global.localStorage.getItem(legacyKey) : null;
+      if (!raw) return null;
+      const parsed = raw.startsWith("\"") ? JSON.parse(raw) : raw;
+      if (parsed === "fr" || parsed === "en") return parsed;
+    } catch (_) { /* ignore */ }
+    return null;
+  }
+
+  let currentLangMem = null;
+
+  function getLang(defaultLang, legacyKey) {
+    if (currentLangMem === "fr" || currentLangMem === "en") return currentLangMem;
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(LANG_KEY) : null;
+      if (saved === "fr" || saved === "en") {
+        currentLangMem = saved;
+        return saved;
+      }
+    } catch (_) { /* ignore */ }
+    const legacy = readLegacyLang(legacyKey);
+    if (legacy) {
+      currentLangMem = legacy;
+      return legacy;
+    }
+    return defaultLang === "en" ? "en" : "fr";
+  }
+
+  function updateLangButtons(lang) {
+    const clean = lang === "en" ? "en" : "fr";
+    const title = clean === "en"
+      ? "Passer en français / Switch to French"
+      : "Switch to English / Passer en anglais";
+    document.querySelectorAll(".pf2e-lang-toggle").forEach(btn => {
+      btn.textContent = clean === "en" ? "🌐 EN" : "🌐 FR";
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", clean === "en" ? "true" : "false");
+    });
+  }
+
+  function setLang(lang, legacyKey) {
+    const clean = lang === "en" ? "en" : "fr";
+    currentLangMem = clean;
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try {
+      if (global.localStorage) {
+        global.localStorage.setItem(LANG_KEY, clean);
+        if (legacyKey) global.localStorage.setItem(legacyKey, JSON.stringify(clean));
+      }
+    } catch (_) { /* ignore */ }
+    updateLangButtons(clean);
+    updateThemeButtons(getTheme());
+    try {
+      global.dispatchEvent(new CustomEvent("pf2e:langchange", { detail: { lang: clean } }));
+    } catch (_) { /* ignore */ }
+    return clean;
+  }
+
+  function toggleLang(defaultLang, legacyKey) {
+    return setLang(getLang(defaultLang, legacyKey) === "en" ? "fr" : "en", legacyKey);
+  }
+
+  function onLangChange(cb) {
+    if (typeof cb !== "function") return;
+    global.addEventListener("pf2e:langchange", (e) => {
+      const l = e && e.detail && e.detail.lang === "en" ? "en" : "fr";
+      cb(l);
+    });
+    global.addEventListener("storage", (e) => {
+      if (e.key === LANG_KEY && (e.newValue === "fr" || e.newValue === "en")) {
+        currentLangMem = e.newValue;
+        document.documentElement.lang = e.newValue;
+        document.documentElement.setAttribute("data-lang", e.newValue);
+        updateLangButtons(e.newValue);
+        updateThemeButtons(getTheme());
+        cb(e.newValue);
+      }
+    });
+  }
+
+  function applyBilingualDom(lang, root) {
+    const scope = root || document;
+    const isEn = lang === "en";
+    scope.querySelectorAll("[data-en]").forEach(el => {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.textContent;
+      el.textContent = isEn ? el.dataset.en : el.dataset.fr;
+    });
+    scope.querySelectorAll("[data-en-html]").forEach(el => {
+      if (el.dataset.frHtml === undefined) el.dataset.frHtml = el.innerHTML;
+      el.innerHTML = isEn ? el.dataset.enHtml : el.dataset.frHtml;
+    });
+    scope.querySelectorAll("[data-en-ph]").forEach(el => {
+      if (el.dataset.frPh === undefined) el.dataset.frPh = el.getAttribute("placeholder") || "";
+      el.setAttribute("placeholder", isEn ? el.dataset.enPh : el.dataset.frPh);
+    });
+    scope.querySelectorAll("[data-en-title]").forEach(el => {
+      if (el.dataset.frTitle === undefined) el.dataset.frTitle = el.getAttribute("title") || "";
+      el.setAttribute("title", isEn ? el.dataset.enTitle : el.dataset.frTitle);
+    });
+  }
+
+  // =========================================================================
+  // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
+  // =========================================================================
+  const THEME_KEY = "pf2e-theme";
+  let currentThemeMem = null;
+
+  function getTheme() {
+    if (currentThemeMem === "dark" || currentThemeMem === "light") return currentThemeMem;
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(THEME_KEY) : null;
+      if (saved === "dark" || saved === "light") {
+        currentThemeMem = saved;
+        return saved;
+      }
+    } catch (_) { /* ignore */ }
+    currentThemeMem = "dark";
+    return currentThemeMem;
+  }
+
+  function updateThemeButtons(mode) {
+    const isEn = (document.documentElement.getAttribute("data-lang") || document.documentElement.lang || getLang("fr")) === "en";
+    const label = mode === "dark"
+      ? (isEn ? "☀ Parchment" : "☀ Parchemin")
+      : (isEn ? "🌙 Slate" : "🌙 Ardoise");
+    const title = mode === "dark"
+      ? (isEn ? "Switch to light theme (Parchment & Ink)" : "Passer au thème clair (Parchemin & Encre)")
+      : (isEn ? "Switch to dark theme (Modern Slate)" : "Passer au thème sombre (Ardoise Moderne)");
+    document.querySelectorAll(".pf2e-theme-toggle").forEach(btn => {
+      btn.textContent = label;
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    });
+  }
+
+  function setTheme(mode) {
+    const clean = mode === "dark" ? "dark" : "light";
+    currentThemeMem = clean;
+    document.documentElement.setAttribute("data-theme", clean);
+    try {
+      if (global.localStorage) global.localStorage.setItem(THEME_KEY, clean);
+    } catch (_) { /* ignore */ }
+    updateThemeButtons(clean);
+    return clean;
+  }
+
+  function toggleTheme() {
+    return setTheme(getTheme() === "dark" ? "light" : "dark");
+  }
+
+  function createThemeButton(extraClass) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf2e-theme-toggle no-print" + (extraClass ? " " + extraClass : "");
+    btn.addEventListener("click", toggleTheme);
+    return btn;
+  }
+
+  const GUIDE_MENU_ITEMS = [
+    { group: "nav", href: "../index.html", fr: "Accueil Hub", en: "Hub Home" },
+    { group: "nav", href: "./ultimate_pathfinder_2e_encyclopedia_standalone.html", fr: "Encyclopédie & Builds", en: "Encyclopedia & Builds" },
+    { group: "guides", href: "./guide_complet_mj_standalone.html", fr: "Guide Complet du MJ", en: "Complete New GM Manual" },
+    { group: "guides", href: "./guide_nouveau_mj_standalone.html", fr: "Guide Nouveau MJ (6 Piliers)", en: "New GM Guide (6 Pillars)" },
+    { group: "guides", href: "../guide_mj_jets_pf2e.html", fr: "Guide Jets de Dés MJ", en: "GM Dice Rolls Guide" },
+    { group: "guides", href: "./dictionnaire_mj_standalone.html", fr: "Dictionnaire MJ", en: "GM Dictionary" },
+    { group: "guides", href: "./guide_classes_subclasses_standalone.html", fr: "25 Classes & 147 Sous-classes", en: "25 Classes & 147 Subclasses" },
+    { group: "guides", href: "./guide_bestiary_standalone.html", fr: "Bestiaire & Monstres", en: "Bestiary & Monsters" },
+    { group: "guides", href: "./guide_traits_standalone.html", fr: "561 Traits PF2e", en: "561 PF2e Traits" },
+    { group: "guides", href: "./guide_recall_knowledge_cantrips_standalone.html", fr: "Test de connaissance & Tours", en: "Recall Knowledge & Cantrips" },
+    { group: "guides", href: "./guide_demons_daemons_diables_standalone.html", fr: "Démons, Daemons & Diables", en: "Demons, Daemons & Devils" },
+    { group: "tools", href: "../guide_des_pf2e.html", fr: "Dés & Probabilités", en: "Dice & Probabilities" },
+    { group: "tools", href: "../guide_strikers_pf2e.html", fr: "Comparatif Strikers", en: "Striker Comparison" },
+    { group: "tools", href: "../fiches/index.html", fr: "Fiches Expliquées", en: "Explained Sheets" }
+  ];
+
+  function renderGuidesDropdown(lang) {
+    const isEn = lang === "en";
+    const currentFile = (global.location && global.location.pathname || "").split("/").pop() || "";
+    const groups = [
+      { id: "nav", fr: "Navigation", en: "Navigation" },
+      { id: "guides", fr: "Guides Règles & Référence", en: "Rules & Reference Guides" },
+      { id: "tools", fr: "Outils & Fiches", en: "Tools & Sheets" }
+    ];
+    let itemsHtml = "";
+    groups.forEach((g) => {
+      itemsHtml += `<div class="pf2e-guides-group">${escapeHtml(isEn ? g.en : g.fr)}</div>`;
+      GUIDE_MENU_ITEMS.filter((it) => it.group === g.id).forEach((it) => {
+        const fileName = it.href.split("/").pop();
+        const isCurrent = currentFile && (fileName === currentFile || fileName.replace("_pf2e.html", "_standalone.html") === currentFile);
+        const label = isEn ? it.en : it.fr;
+        itemsHtml += `<a href="${escapeHtml(it.href)}" class="pf2e-guides-item${isCurrent ? " is-current" : ""}"><span>${escapeHtml(label)}</span><span>${isCurrent ? "●" : "↗"}</span></a>`;
+      });
+    });
+    return `<details class="pf2e-guides-drop"><summary class="pf2e-guides-btn">📚 Guides ▾</summary><div class="pf2e-guides-panel" role="menu">${itemsHtml}</div></details>`;
+  }
+
+  function mountGuidesMenu() {
+    const hosts = document.querySelectorAll("[data-guides-menu]");
+    if (!hosts.length) return;
+    const lang = getLang();
+    hosts.forEach((host) => {
+      host.innerHTML = renderGuidesDropdown(lang);
+    });
+  }
+
+  function mountThemeToggle() {
+    if (document.querySelector(".pf2e-theme-toggle")) {
+      updateThemeButtons(getTheme());
+      return;
+    }
+    const langBtn = document.getElementById("toggleLangBtn");
+    if (langBtn && langBtn.parentElement && langBtn.parentElement.parentElement) {
+      const sideBtn = createThemeButton("w-full justify-center");
+      langBtn.parentElement.parentElement.appendChild(sideBtn);
+      const mobHeader = document.querySelector("header");
+      if (mobHeader) {
+        const mobBtn = createThemeButton("");
+        mobHeader.appendChild(mobBtn);
+      }
+    } else {
+      const headerNav = document.querySelector("header nav");
+      if (headerNav) {
+        headerNav.appendChild(createThemeButton(""));
+      } else {
+        document.body.appendChild(createThemeButton("pf2e-theme-toggle-float"));
+      }
+    }
+    updateThemeButtons(getTheme());
+  }
+
+  function initSharedHeaderUi() {
+    mountGuidesMenu();
+    mountThemeToggle();
+  }
+
+  // Apply saved theme immediately
+  document.documentElement.setAttribute("data-theme", getTheme());
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSharedHeaderUi);
+  } else {
+    initSharedHeaderUi();
+  }
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".pf2e-guides-drop[open]").forEach((el) => {
+      if (!el.contains(e.target)) el.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".pf2e-guides-drop[open]").forEach((el) => {
+        el.removeAttribute("open");
+      });
+    }
+  });
+  onLangChange(() => {
+    mountGuidesMenu();
+  });
+  global.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) {
+      const mode = e.newValue === "light" ? "light" : "dark";
+      currentThemeMem = mode;
+      document.documentElement.setAttribute("data-theme", mode);
+      updateThemeButtons(mode);
+    } else if (e.key === LANG_KEY) {
+      mountGuidesMenu();
+    }
+  });
+
+  global.PF2ECore = {
+    LEVEL_DC,
+    RK_SKILL_BY_TRAIT,
+    evaluateDegree,
+    getTemplateHpDelta,
+    adjustCreatureForTemplate,
+    evaluateCantrip,
+    suggestRecallSkills,
+    setButtonActive,
+    bindButtonGroup,
+    storage,
+    highlightElement,
+    printSingleArticle,
+    escapeHtml,
+    createGlossaryHelper,
+    bindModal,
+    LANG_KEY,
+    getLang,
+    setLang,
+    toggleLang,
+    onLangChange,
+    updateLangButtons,
+    applyBilingualDom,
+    getTheme,
+    setTheme,
+    toggleTheme,
+    updateThemeButtons,
+    mountGuidesMenu
+  };
+})(window);
+
+</script>
+  <script>
+    (function () {
+      "use strict";
+      const core = window.PF2ECore;
+      if (!core) return;
+
+      const TITLE_FR = "Guide Complet du Nouveau MJ — Pathfinder 2e Remaster (Sourcé AoN)";
+      const TITLE_EN = "Complete New GM Manual — Pathfinder 2e Remaster (AoN Sourced)";
+
+      const LABELS = {
+        fr: [
+          { text: "Échec critique", cls: "text-red-400" },
+          { text: "Échec", cls: "text-amber-300" },
+          { text: "Succès", cls: "text-sky-300" },
+          { text: "Succès critique", cls: "text-emerald-300" }
+        ],
+        en: [
+          { text: "Critical Failure", cls: "text-red-400" },
+          { text: "Failure", cls: "text-amber-300" },
+          { text: "Success", cls: "text-sky-300" },
+          { text: "Critical Success", cls: "text-emerald-300" }
+        ]
+      };
+
+      let lang = core.getLang("fr");
+      let encRoster = [
+        { lbl: "PJ +0 (40)", xp: 40 },
+        { lbl: "PJ +0 (40)", xp: 40 }
+      ];
+
+      const dieEl = document.getElementById("fgmSimDie");
+      const modEl = document.getElementById("fgmSimMod");
+      const dcEl = document.getElementById("fgmSimDc");
+      const outEl = document.getElementById("fgmSimResult");
+      const lvlSel = document.getElementById("fgmLvlDcSel");
+      const rarSel = document.getElementById("fgmRaritySel");
+      const lvlOut = document.getElementById("fgmLvlDcOut");
+      const sizeSel = document.getElementById("fgmPartySize");
+      const threatSel = document.getElementById("fgmThreatSel");
+      const encRosterEl = document.getElementById("fgmEncRoster");
+      const encResEl = document.getElementById("fgmEncResult");
+
+      function updateSim() {
+        if (!outEl) return;
+        const res = core.evaluateDegree(dieEl.value, modEl.value, dcEl.value);
+        const isEn = lang === "en";
+        const info = LABELS[lang][res.degreeIndex];
+        const natNote = res.natType === "nat20"
+          ? (isEn ? ' <span class="text-emerald-300">(Nat 20: +1 step)</span>' : ' <span class="text-emerald-300">(20 nat. : +1 cran)</span>')
+          : res.natType === "nat1"
+            ? (isEn ? ' <span class="text-red-400">(Nat 1: -1 step)</span>' : ' <span class="text-red-400">(1 nat. : -1 cran)</span>')
+            : "";
+        const rollLine = isEn
+          ? `Roll: ${res.die} + (${res.mod}) = <strong class="text-white">${res.total}</strong> vs DC <strong class="text-white">${res.dc}</strong>`
+          : `Jet : ${res.die} + (${res.mod}) = <strong class="text-white">${res.total}</strong> vs DD <strong class="text-white">${res.dc}</strong>`;
+        outEl.innerHTML = `<div class="font-bold text-sm ${info.cls}">${info.text}${natNote}</div><div class="font-mono text-[#94a3b8]">${rollLine}</div>`;
+      }
+
+      function populateLevelOptions() {
+        if (!lvlSel) return;
+        const cur = lvlSel.value || "3";
+        const prefix = lang === "en" ? "Level " : "Niveau ";
+        lvlSel.innerHTML = "";
+        for (let l = -1; l <= 25; l++) {
+          const opt = document.createElement("option");
+          opt.value = String(l);
+          opt.textContent = prefix + l;
+          if (String(l) === cur) opt.selected = true;
+          lvlSel.appendChild(opt);
+        }
+      }
+
+      function renderDc() {
+        if (!lvlSel || !rarSel || !lvlOut) return;
+        const lv = lvlSel.value;
+        const base = core.LEVEL_DC[lv] || 18;
+        const adj = Number(rarSel.value) || 0;
+        const finalDc = base + adj;
+        lvlOut.innerHTML = lang === "en"
+          ? `Level ${lv}: Base ${base}${adj ? ` + ${adj}` : ""} → <strong class="text-[#eab308]">DC ${finalDc}</strong>`
+          : `Niveau ${lv} : Base ${base}${adj ? ` + ${adj}` : ""} → <strong class="text-[#eab308]">DD ${finalDc}</strong>`;
+      }
+
+      const THREATS = {
+        trivial:  { base: 40,  adj: 10, fr: "Trivial",  en: "Trivial" },
+        low:      { base: 60,  adj: 15, fr: "Low",      en: "Low" },
+        moderate: { base: 80,  adj: 20, fr: "Moderate", en: "Moderate" },
+        severe:   { base: 120, adj: 30, fr: "Severe",   en: "Severe" },
+        extreme:  { base: 160, adj: 40, fr: "Extreme",  en: "Extreme" }
+      };
+
+      function renderEnc() {
+        if (!sizeSel || !threatSel || !encRosterEl || !encResEl) return;
+        const isEn = lang === "en";
+        const pcCount = Number(sizeSel.value) || 4;
+        const t = THREATS[threatSel.value] || THREATS.moderate;
+        const targetBudget = t.base + (pcCount - 4) * t.adj;
+        const spent = encRoster.reduce((acc, it) => acc + it.xp, 0);
+
+        if (!encRoster.length) {
+          encRosterEl.innerHTML = isEn ? "<em>No creatures added yet.</em>" : "<em>Aucune créature ajoutée.</em>";
+        } else {
+          encRosterEl.innerHTML = encRoster.map((it, idx) =>
+            `<button type="button" data-rm-idx="${idx}" class="mr-1 mb-1 px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] hover:border-red-400 text-[#e6e9f0]">${core.escapeHtml(it.lbl)} ✕</button>`
+          ).join("");
+          encRosterEl.querySelectorAll("[data-rm-idx]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              encRoster.splice(Number(btn.getAttribute("data-rm-idx")), 1);
+              renderEnc();
+            });
+          });
+        }
+
+        const diff = spent - targetBudget;
+        const statusCls = Math.abs(diff) <= 10 ? "text-emerald-300" : (diff > 10 ? "text-red-400" : "text-sky-300");
+        const statusTxt = isEn
+          ? (Math.abs(diff) <= 10 ? "On target" : (diff > 10 ? `+${diff} XP over budget` : `${-diff} XP remaining`))
+          : (Math.abs(diff) <= 10 ? "Budget calibré" : (diff > 10 ? `+${diff} XP au-dessus` : `${-diff} XP restants`));
+        const soloWarn = encRoster.some(x => x.xp >= 120)
+          ? (isEn ? `<div class="text-amber-300 text-[11px] mt-1">⚠ Care at Lv 1–3 with PL+3/+4 solo foes.</div>` : `<div class="text-amber-300 text-[11px] mt-1">⚠ Prudence Niv. 1–3 avec un ennemi PJ+3/+4.</div>`)
+          : "";
+
+        encResEl.innerHTML =
+          `<div class="flex justify-between"><span>${isEn ? "Target Budget" : "Budget cible"} (${pcCount} ${isEn ? "PCs" : "PJ"}):</span><strong class="text-white">${targetBudget} XP</strong></div>` +
+          `<div class="flex justify-between"><span>${isEn ? "Spent / Award per PC" : "Dépensé / Gain par PJ"}:</span><strong class="${statusCls}">${spent} XP (${t.base} XP)</strong></div>` +
+          `<div class="text-[11px] ${statusCls} mt-0.5">${statusTxt}</div>` +
+          soloWarn;
+      }
+
+      function applyLang(nextLang) {
+        lang = nextLang === "en" ? "en" : "fr";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en" ? TITLE_EN : TITLE_FR;
+        core.applyBilingualDom(lang);
+        document.querySelectorAll(".lang-fr").forEach(el => el.classList.toggle("hidden", lang === "en"));
+        document.querySelectorAll(".lang-en").forEach(el => el.classList.toggle("hidden", lang !== "en"));
+        if (rarSel) {
+          Array.from(rarSel.options).forEach(opt => {
+            if (opt.dataset.fr === undefined) opt.dataset.fr = opt.textContent;
+            opt.textContent = lang === "en" ? (opt.getAttribute("data-en") || opt.dataset.fr) : opt.dataset.fr;
+          });
+        }
+        core.updateLangButtons(lang);
+        core.updateThemeButtons(core.getTheme());
+        populateLevelOptions();
+        updateSim();
+        renderDc();
+        renderEnc();
+      }
+
+      [dieEl, modEl, dcEl].forEach(el => el && el.addEventListener("input", updateSim));
+      document.querySelectorAll(".fgm-sim-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const parts = btn.getAttribute("data-fgm-sim").split(",");
+          dieEl.value = parts[0];
+          modEl.value = parts[1];
+          dcEl.value = parts[2];
+          updateSim();
+        });
+      });
+
+      if (lvlSel) lvlSel.addEventListener("change", renderDc);
+      if (rarSel) rarSel.addEventListener("change", renderDc);
+      if (sizeSel) sizeSel.addEventListener("change", renderEnc);
+      if (threatSel) threatSel.addEventListener("change", renderEnc);
+      document.querySelectorAll(".fgm-add-foe").forEach(btn => {
+        btn.addEventListener("click", () => {
+          encRoster.push({ lbl: btn.getAttribute("data-lbl"), xp: Number(btn.getAttribute("data-add-xp")) });
+          renderEnc();
+        });
+      });
+      const resetBtn = document.getElementById("fgmEncResetBtn");
+      if (resetBtn) resetBtn.addEventListener("click", () => { encRoster = []; renderEnc(); });
+
+      const printBtn = document.getElementById("printFullGmBtn");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+      const langBtn = document.getElementById("fullGmLangBtn");
+      if (langBtn) langBtn.addEventListener("click", () => core.setLang(lang === "fr" ? "en" : "fr"));
+
+      core.onLangChange((next) => {
+        if (next !== lang) applyLang(next);
+      });
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>

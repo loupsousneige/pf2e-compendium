@@ -39,16 +39,9 @@
         </div>
       </a>
       <nav class="flex flex-wrap items-center gap-1.5 text-xs">
-        <a href="#cartographie-bestiaire" data-i18n="navIntro" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">1. Schémas &amp; Règles</a>
-        <a href="#gm-bestiaire" data-i18n="navGm" class="gm-only px-2.5 py-1.5 rounded-lg bg-red-950/50 border border-[#d4af37]/50 hover:border-[#eab308] text-[#eab308] font-bold transition">2. Outils MJ Débutant</a>
-        <a href="#atlas-bestiaire" data-i18n="navAtlas" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-sky-700/60 hover:border-sky-400 text-sky-300 font-semibold transition">3. 40 Créatures (Niv. -1→23)</a>
-        <a href="#comparateur-bestiaire" data-i18n="navCompare" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] font-semibold transition">4. Comparateur</a>
+        <span data-guides-menu></span>
         <button id="toggleBgGmBtn" class="px-2.5 py-1.5 rounded-lg bg-[#d4af37] text-[#0d1017] font-bold transition">Mode MJ : ON</button>
         <button id="toggleBgLangBtn" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#eab308] font-bold transition">Langue : FR</button>
-        <a href="./ultimate_pathfinder_2e_encyclopedia_en.html" data-i18n="navEnc" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">Encyclopédie ↗</a>
-        <a href="./guide_classes_subclasses_pf2e.html" data-i18n="navClasses" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">25 Classes ↗</a>
-        <a href="./guide_traits_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-amber-700/60 hover:border-amber-400 text-amber-300 font-semibold transition">561 Traits ↗</a>
-        <a href="./guide_recall_knowledge_cantrips_pf2e.html" data-i18n="navRk" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-emerald-800/70 hover:border-emerald-400 text-emerald-300 font-semibold transition">RK &amp; Cantrips ↗</a>
       </nav>
     </div>
   </header>
@@ -72,6 +65,13 @@
         <span class="px-3 py-1 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0]" data-i18n="heroPill3"><strong class="text-emerald-400">Constructeur de Rencontre XP :</strong> Calcule la difficulté réelle pour 3–6 PJ</span>
       </div>
     </section>
+
+    <nav class="pf2e-subnav no-print !mt-4" aria-label="Navigation des sections">
+      <a href="#cartographie-bestiaire" data-i18n="navIntro" class="pf2e-subnav-link">1. Schémas &amp; Règles</a>
+      <a href="#gm-bestiaire" data-i18n="navGm" class="gm-only pf2e-subnav-link is-accent">2. Outils MJ Débutant</a>
+      <a href="#atlas-bestiaire" data-i18n="navAtlas" class="pf2e-subnav-link">3. 40 Créatures (Niv. -1→23)</a>
+      <a href="#comparateur-bestiaire" data-i18n="navCompare" class="pf2e-subnav-link">4. Comparateur</a>
+    </nav>
 
     <!-- SECTION 1 : CARTOGRAPHIE VISUELLE DU BESTIAIRE -->
     <section id="cartographie-bestiaire" class="scroll-mt-24 space-y-6">
