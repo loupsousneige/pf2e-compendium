@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Second Prince Disparu — Portail One-Shot (PF2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --solar:#b45309; --solar-soft:rgba(180,83,9,.11); --solar-bd:rgba(180,83,9,.42);
+  --ok:#047857; --ok-soft:rgba(4,120,87,.10); --ok-bd:rgba(4,120,87,.38);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --solar:#f59e0b; --solar-soft:rgba(245,158,11,.14); --solar-bd:rgba(245,158,11,.45);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1040px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15px; text-decoration:none;
+}
+.logo{
+  width:32px; height:32px; border-radius:9px; flex-shrink:0;
+  background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:Cinzel,Georgia,serif; font-weight:800; font-size:14px;
+}
+.actions{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.btn{
+  font:600 12px/1.2 inherit; padding:7px 12px; border-radius:9px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; text-decoration:none; display:inline-flex; align-items:center; gap:5px;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.btn-ok{background:var(--ok-soft); border-color:var(--ok-bd); color:var(--ok); font-weight:700}
+
+main{max-width:1040px; margin:0 auto; padding:22px 16px 60px}
+
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 58%, var(--solar-soft) 100%);
+  border:1px solid var(--solar-bd); border-radius:16px;
+  padding:22px 24px; box-shadow:var(--shadow); margin-bottom:22px;
+}
+.badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.pill{
+  font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px;
+  background:var(--bg-deep); border:1px solid var(--border); color:var(--mute); white-space:nowrap;
+}
+.pill-solar{background:var(--solar-soft); border-color:var(--solar-bd); color:var(--solar)}
+.pill-ok{background:var(--ok-soft); border-color:var(--ok-bd); color:var(--ok)}
+.pill-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.55rem,4.5vw,2.2rem); color:var(--ink-strong)}
+.hero-sub{margin:8px 0 0; font-size:14px; color:var(--ink-soft); max-width:780px}
+
+.pitch-box{
+  margin-top:16px; padding:15px 17px; border-radius:12px;
+  background:var(--bg-deep); border:1px solid var(--ok-bd);
+}
+.pitch-head{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;
+}
+.pitch-label{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--ok)}
+.pitch-text{margin:0; font-size:14px; color:var(--ink); line-height:1.6}
+
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.12rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:26px 0 12px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px}
+.nav-card{
+  display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+  padding:16px; border-radius:13px; background:var(--card); border:1px solid var(--border);
+  box-shadow:var(--shadow); text-decoration:none; color:var(--ink); transition:.15s;
+}
+.nav-card:hover{border-color:var(--gold); transform:translateY(-2px)}
+.nav-card.featured{border-color:var(--gold-border); background:linear-gradient(135deg, var(--card), var(--gold-soft))}
+.nav-card.player{border-color:var(--ok-bd); background:linear-gradient(135deg, var(--card), var(--ok-soft))}
+.nav-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.nav-title{font-family:Cinzel,Georgia,serif; font-weight:700; font-size:15px; color:var(--ink-strong)}
+.nav-desc{font-size:13px; color:var(--mute); margin:0; line-height:1.45}
+
+.gm-gate{
+  background:var(--card); border:1px dashed var(--gold-border); border-radius:14px;
+  padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+  box-shadow:var(--shadow);
+}
+.checklist{
+  margin-top:14px; background:var(--card); border:1px solid var(--border); border-radius:13px;
+  padding:14px 16px; box-shadow:var(--shadow);
+}
+.checklist h3{margin:0 0 10px; font-family:Cinzel,Georgia,serif; font-size:14px; color:var(--gold)}
+.chk-item{display:flex; align-items:center; gap:9px; padding:5px 0; font-size:13px; cursor:pointer}
+.chk-item input{width:16px; height:16px; accent-color:var(--gold)}
+.chk-item.done span{text-decoration:line-through; color:var(--mute)}
+
+.row-links{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+footer{
+  margin-top:34px; text-align:center; font-size:12px; color:var(--mute);
+  border-top:1px solid var(--border); padding-top:16px;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../index.html"><span class="logo">P2</span> <span data-en="Back to Compendium">Retour Compendium</span></a>
+    <div class="actions">
+      <a class="btn" href="../../outils/bibliotheque_oneshots_pf2e.html" data-en="📚 One-Shots Library">📚 Bibliothèque One-Shots</a>
+      <button type="button" class="btn" id="langBtn"></button>
+      <button type="button" class="btn" id="themeBtn"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + SPOILER-FREE PITCH -->
+  <section class="hero">
+    <div class="badges">
+      <span class="pill pill-solar" data-en="Pathfinder 2e Remaster • One-Shot">Pathfinder 2e Remaster • One-Shot</span>
+      <span class="pill pill-ok" data-en="Level 3 • 4–5 Players">Niveau 3 • 4–5 Joueurs</span>
+      <span class="pill" data-en="3–5 Hours • 5 Acts">3–5 Heures • 5 Actes</span>
+      <span class="pill" data-en="100% Human Parties">Équipes 100 % Humaines</span>
+    </div>
+    <h1 data-en="The Missing Second Prince">Le Second Prince Disparu</h1>
+    <p class="hero-sub" data-en="Complete One-Shot hub: spoiler-free Player Area at the top to share with your table, and locked Game Master Dossier below.">Portail complet du One-Shot : Espace Joueurs 100 % sans spoil en haut à partager à ta table, et Dossier Maître du Jeu verrouillé ci-dessous.</p>
+
+    <div class="pitch-box">
+      <div class="pitch-head">
+        <span class="pitch-label" data-en="👁 Spoiler-Free Player Pitch (Safe to Read / Share)">👁 Pitch Joueurs • 100 % Sans Spoil (à lire ou partager)</span>
+        <button type="button" class="btn btn-ok" id="copyPitchBtn" data-en="📋 Copy Pitch">📋 Copier le pitch</button>
+      </div>
+      <p class="pitch-text" id="pitchText" data-en="For three days, Second Prince Cassien has vanished from his royal quarters with no ransom note and no sign of forced entry. To prevent political panic at court, Captain Lucian Vance discreetly hires a reliable human adventuring squad to follow the prince's trail into the rural borderlands—and bring him home alive before rumors ignite.">Depuis trois jours, le Second Prince Cassien a disparu de ses appartements royaux sans laisser de rançon ni de trace de lutte. Pour éviter une panique politique à la Cour, le capitaine Lucian Vance mandate discrètement un groupe d'aventuriers humains fiables afin de suivre la piste du prince jusqu'aux confins ruraux du royaume — et de le ramener vivant avant que la rumeur n'éclate.</p>
+    </div>
+  </section>
+
+  <!-- ZONE 1: JOUEURS (SANS SPOIL) -->
+  <h2 class="sec-title"><span data-en="🧙 Player Area (100% Spoiler-Free)">🧙 Espace Joueurs (100 % Sans Spoil)</span></h2>
+  <div class="grid">
+    <a class="nav-card player" href="./equipes_joueurs.html" style="grid-column:1 / -1">
+      <div class="nav-head">
+        <span class="nav-title" data-en="🧙 Choose Your Party &amp; Character Sheet (5 Parties • 23 Human Sheets)">🧙 Choisir son Équipe &amp; sa Fiche (5 Équipes • 23 Fiches Humains)</span>
+        <span class="pill pill-ok" data-en="Spoiler-Free">Sans Spoil</span>
+      </div>
+      <p class="nav-desc" data-en="Pick from 5 balanced Level-3 Human-only parties (Classic, Frontier, Hunters, Urban, Occultists), fill in your own character name (or roll a random name), and play right from mobile or desktop.">Choisis parmi 5 équipes équilibrées 100 % Humaines de niveau 3 (Classique, Frontière, Chasseurs, Urbaine, Occultistes), inscris ton nom (ou génère-en un) et joue directement sur mobile ou ordinateur.</p>
+    </a>
+  </div>
+  <div class="row-links">
+    <a class="btn" href="../../fiches/fiche-type-expliquee.html" data-en="ⓘ How to Read a PF2e Sheet">ⓘ Lire une fiche PF2e (Annotée)</a>
+    <a class="btn" href="../../guides/guide_des_pf2e.html" data-en="🎲 Dice &amp; Rolls Guide">🎲 Guide des Dés &amp; Jets</a>
+    <a class="btn" href="../../outils/constructeur_personnage_pf2e.html" data-en="🛠 Build a Custom Lv 3 PC">🛠 Créer un PJ perso Niv. 3</a>
+  </div>
+
+  <!-- ZONE 2: MAITRE DU JEU (VERROUILLE PAR DEFAUT) -->
+  <h2 class="sec-title"><span data-en="🔒 Game Master Dossier (Spoilers)">🔒 Dossier Maître du Jeu (Spoilers)</span></h2>
+  <div id="gmZone"></div>
+
+  <footer data-en="One-Shot “The Missing Second Prince” • Pathfinder 2e Remaster Compendium">One-Shot « Le Second Prince Disparu » • Compendium Pathfinder 2e Remaster</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const CHK_KEY = "pf2e-oneshot-noble-prep-v1";
+
+  let currentTheme = (() => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "dark";
+  })();
+  let lang = (() => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  })();
+  let gmOpen = false;
+  let prepChecks = (() => {
+    try { return JSON.parse(localStorage.getItem(CHK_KEY)) || {}; } catch(e) { return {}; }
+  })();
+
+  const saveChecks = () => { try { localStorage.setItem(CHK_KEY, JSON.stringify(prepChecks)); } catch(e) {} };
+
+  const PREP_ITEMS = [
+    { id: "pitch", fr: "Envoyer le Pitch sans spoil + le lien Équipes Joueurs aux joueurs", en: "Send the spoiler-free Pitch + Player Parties link to players" },
+    { id: "calib", fr: "Régler le nombre de joueurs (4 ou 5 PJ) dans le Scénario MJ & la fiche Boss", en: "Set party size (4 or 5 PCs) in the GM Scenario & Boss sheet" },
+    { id: "clues", fr: "Relire les 4 indices du Palais (Acte I) et le déroulé du Village de Clairbois (Acte II)", en: "Review the 4 Palace clues (Act I) and Clairbois Village (Act II)" },
+    { id: "chase", fr: "Garder le tracker de Poursuite & le Minuteur de Rituel prêts pour l'Acte III–IV", en: "Keep the Chase Tracker & Hidden Ritual Timer ready for Acts III–IV" },
+    { id: "memo", fr: "Ouvrir les Fiches PNJ Live et le Mémo MJ ±10 dans un onglet secondaire", en: "Open Live NPC Sheets and the ±10 GM Cheat Sheet in a second tab" }
+  ];
+
+  function updateThemeBtn(mode) {
+    const btn = document.getElementById("themeBtn");
+    if (!btn) return;
+    btn.textContent = lang === "en"
+      ? (mode === "dark" ? "☀ Parchment" : "🌙 Slate")
+      : (mode === "dark" ? "☀ Parchemin" : "🌙 Ardoise");
+  }
+
+  function applyTheme(mode) {
+    currentTheme = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    try { localStorage.setItem(THEME_KEY, currentTheme); } catch(e) {}
+    updateThemeBtn(currentTheme);
+  }
+
+  function renderGmZone() {
+    const host = document.getElementById("gmZone");
+    const en = lang === "en";
+    if (!gmOpen) {
+      host.innerHTML = `
+        <div class="gm-gate">
+          <div>
+            <strong style="color:var(--ink-strong)">${en ? "Game Master Dossier Hidden (Anti-Spoiler)" : "Dossier Maître du Jeu masqué (Anti-Spoil)"}</strong>
+            <div style="font-size:13px;color:var(--mute)">${en ? "Safe to keep this page open in front of players. Click to reveal the Scenario, NPCs, Boss, and Lore." : "Tu peux partager cette page aux joueurs sans risque. Clique pour révéler le Scénario, les PNJ, le Boss et le Lore."}</div>
+          </div>
+          <button type="button" class="btn btn-gold" id="openGmBtn">${en ? "🔒 Unlock GM Dossier" : "🔒 Ouvrir le Dossier MJ"}</button>
+        </div>`;
+      document.getElementById("openGmBtn").addEventListener("click", () => { gmOpen = true; renderGmZone(); });
+      return;
+    }
+
+    host.innerHTML = `
+      <div class="grid">
+        <a class="nav-card featured" href="./scenario_noble_disparu.html" style="grid-column:1 / -1">
+          <div class="nav-head"><span class="nav-title">${en ? "📜 Complete GM Scenario (5 Acts &amp; Live Trackers)" : "📜 Scénario Complet MJ (5 Actes &amp; Trackers Live)"}</span><span class="pill pill-gold">5 Actes</span></div>
+          <p class="nav-desc">${en ? "Calibration (Lv 2–5, 4–5 PCs), 4 Palace clues checklist, Clairbois Village, Great Fallen Chase tracker, Hidden Ritual Timer &amp; Epilogues." : "Calibrage (Niv. 2–5, 4–5 PJ), checklist des 4 indices du Palais, Village de Clairbois, tracker de Poursuite, Minuteur de Rituel caché &amp; Épilogues."}</p>
+        </a>
+        <a class="nav-card" href="./fiches_pnj_oneshot.html">
+          <div class="nav-head"><span class="nav-title">${en ? "🎭 NPC &amp; Enemy Sheets (Live HP)" : "🎭 Fiches PNJ &amp; Ennemis (PV Live)"}</span><span class="pill">4 Fiches</span></div>
+          <p class="nav-desc">${en ? "Cultists (3 archetypes), Great Fallen of Anguish (Backpack), Captain Lucian Vance (Lv 4/5), and Prince Cassien." : "Cultistes (3 archétypes), Grand Déchu d'Angoisse (Sac à dos), Capitaine Lucian Vance (Niv. 4/5) et Prince Cassien."}</p>
+        </a>
+        <a class="nav-card" href="./boss_solar_agonisant.html">
+          <div class="nav-head"><span class="nav-title">${en ? "☀ Boss: Fallen &amp; Dying Solar" : "☀ Boss : Solar Déchu et Mourant"}</span><span class="pill pill-solar">Boss</span></div>
+          <p class="nav-desc">${en ? "Interactive boss sheet with 4 calibrations (Lv 6–7), 3 Restraints (Wing Chain, Heart Stake, Halo Lock) &amp; Easier Rescue mode." : "Fiche de boss interactive avec 4 calibrages (Niv. 6–7), 3 Entraves (Chaîne des ailes, Pieu du cœur, Verrou du halo) &amp; Sauvetage facilité."}</p>
+        </a>
+        <a class="nav-card" href="./ascendance_thymeens.html">
+          <div class="nav-head"><span class="nav-title">${en ? "✦ Ancestry: The Thymeans" : "✦ Ascendance : Les Thyméens"}</span><span class="pill">Homebrew</span></div>
+          <p class="nav-desc">${en ? "Complete lore &amp; mechanics: 5 Stages (Spark to Manifestation), 21 Facets, Loss of Control, Fallen template, 14 feats &amp; generator." : "Lore &amp; règles complètes : 5 Stades (Étincelle à Manifestation), 21 Facettes, Perte de contrôle, Déchus, 14 dons &amp; générateur."}</p>
+        </a>
+        <a class="nav-card" href="./memo_tour_mj.html">
+          <div class="nav-head"><span class="nav-title">${en ? "🎲 GM Turn &amp; ±10 Cheat Sheet" : "🎲 Mémo MJ : Tour &amp; Jets ±10"}</span><span class="pill">±10</span></div>
+          <p class="nav-desc">${en ? "Step-by-step combat turn walkthrough (Attacks, Saves, Maneuvers, Reactions) + instant 2-second ±10 resolver." : "Déroulé pas à pas d'un tour côté MJ (Attaques, Sauvegardes, Manœuvres, Réactions) + résolveur ±10 instantané."}</p>
+        </a>
+      </div>
+
+      <div class="checklist">
+        <h3>${en ? "✅ Quick Session Prep Checklist" : "✅ Checklist Rapide Avant Session"}</h3>
+        ${PREP_ITEMS.map(it => {
+          const on = !!prepChecks[it.id];
+          return `<label class="chk-item${on ? " done" : ""}"><input type="checkbox" data-chk="${it.id}"${on ? " checked" : ""}><span>${en ? it.en : it.fr}</span></label>`;
+        }).join("")}
+      </div>
+
+      <div style="margin-top:12px">
+        <button type="button" class="btn" id="lockGmBtn">${en ? "🙈 Hide GM Dossier" : "🙈 Refermer le Dossier MJ"}</button>
+      </div>`;
+
+    document.getElementById("lockGmBtn").addEventListener("click", () => { gmOpen = false; renderGmZone(); });
+    host.querySelectorAll("[data-chk]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        prepChecks[cb.dataset.chk] = cb.checked;
+        saveChecks();
+        cb.closest(".chk-item").classList.toggle("done", cb.checked);
+      });
+    });
+  }
+
+  function applyLang(next) {
+    lang = next === "en" ? "en" : "fr";
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    document.title = lang === "en"
+      ? "The Missing Second Prince — One-Shot Hub (PF2e Remaster)"
+      : "Le Second Prince Disparu — Portail One-Shot (PF2e Remaster)";
+    try { localStorage.setItem(LANG_KEY, lang); } catch(e) {}
+    const lbtn = document.getElementById("langBtn");
+    if (lbtn) lbtn.textContent = lang === "en" ? "🌐 EN" : "🌐 FR";
+    document.querySelectorAll("[data-en]").forEach(el => {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.textContent;
+      el.textContent = lang === "en" ? el.dataset.en : el.dataset.fr;
+    });
+    updateThemeBtn(currentTheme);
+    renderGmZone();
+  }
+
+  document.getElementById("copyPitchBtn").addEventListener("click", () => {
+    const txt = document.getElementById("pitchText").textContent;
+    if (navigator.clipboard && txt) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+      const btn = document.getElementById("copyPitchBtn");
+      const prev = btn.textContent;
+      btn.textContent = lang === "en" ? "✓ Copied!" : "✓ Copié !";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+  });
+
+  document.getElementById("themeBtn").addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
+  document.getElementById("langBtn").addEventListener("click", () => applyLang(lang === "en" ? "fr" : "en"));
+
+  applyTheme(currentTheme);
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>

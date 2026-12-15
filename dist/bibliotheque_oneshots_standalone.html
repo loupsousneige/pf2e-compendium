@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliothèque de One-Shots &amp; Carnet MJ — Pathfinder 2e Remaster</title>
+  <style>
+/* Inlined: assets/pf2e-offline.css */
+/* Offline Tailwind Preflight & Compiled Utilities */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #283044; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+p, blockquote, ul, ol, pre { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: inherit; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button { background-color: transparent; background-image: none; cursor: pointer; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; }
+svg { display: block; vertical-align: middle; }
+
+
+/* Base & State Utilities */
+.-translate-x-full { --tw-translate-x: -100%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.absolute { position: absolute; }
+.accent-\[\#d4af37\] { accent-color: rgb(var(--c-accent)); }
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.backdrop-blur { backdrop-filter: blur(8px); }
+.backdrop-blur-md { backdrop-filter: blur(12px); }
+.backdrop-blur-xs { backdrop-filter: blur(4px); }
+.bg-\[\#0a0d13\] { background-color: rgb(var(--c-bg-deep)); }
+.bg-\[\#0a0d13\]\/95 { background-color: rgb(var(--c-bg-deep) / 0.95); }
+.bg-\[\#0d1017\] { background-color: rgb(var(--c-bg)); }
+.bg-\[\#0d1017\]\/60 { background-color: rgb(var(--c-bg) / 0.6); }
+.bg-\[\#0d1017\]\/65 { background-color: rgb(var(--c-bg) / 0.65); }
+.bg-\[\#0d1017\]\/75 { background-color: rgb(var(--c-bg) / 0.75); }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-\[\#0d1017\]\/85 { background-color: rgb(var(--c-bg) / 0.85); }
+.bg-\[\#0d1017\]\/90 { background-color: rgb(var(--c-bg) / 0.9); }
+.bg-\[\#0d1017\]\/95 { background-color: rgb(var(--c-bg) / 0.95); }
+.bg-\[\#11151f\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#111520\] { background-color: rgb(var(--c-surface-alt)); }
+.bg-\[\#161b26\] { background-color: rgb(var(--c-surface)); }
+.bg-\[\#161b26\]\/70 { background-color: rgb(var(--c-surface) / 0.7); }
+.bg-\[\#161b26\]\/95 { background-color: rgb(var(--c-surface) / 0.95); }
+.bg-\[\#1a1f2e\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#283044\] { background-color: rgb(var(--c-surface-hover)); }
+.bg-\[\#d4af37\] { background-color: rgb(var(--c-accent)); }
+.bg-amber-400 { background-color: #fbbf24; }
+.bg-amber-950 { background-color: rgb(var(--c-tint-amber)); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.2); }
+.bg-amber-950\/25 { background-color: rgb(var(--c-tint-amber) / 0.25); }
+.bg-amber-950\/30 { background-color: rgb(var(--c-tint-amber) / 0.3); }
+.bg-amber-950\/35 { background-color: rgb(var(--c-tint-amber) / 0.35); }
+.bg-amber-950\/40 { background-color: rgb(var(--c-tint-amber) / 0.4); }
+.bg-amber-950\/45 { background-color: rgb(var(--c-tint-amber) / 0.45); }
+.bg-amber-950\/60 { background-color: rgb(var(--c-tint-amber) / 0.6); }
+.bg-amber-950\/70 { background-color: rgb(var(--c-tint-amber) / 0.7); }
+.bg-amber-950\/80 { background-color: rgb(var(--c-tint-amber) / 0.8); }
+.bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+.bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+.bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+.bg-cyan-950 { background-color: rgb(var(--c-tint-cyan)); }
+.bg-emerald-500 { background-color: #10b981; }
+.bg-emerald-600 { background-color: #059669; }
+.bg-emerald-900\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950 { background-color: rgb(var(--c-tint-emerald)); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.2); }
+.bg-emerald-950\/25 { background-color: rgb(var(--c-tint-emerald) / 0.25); }
+.bg-emerald-950\/35 { background-color: rgb(var(--c-tint-emerald) / 0.35); }
+.bg-emerald-950\/40 { background-color: rgb(var(--c-tint-emerald) / 0.4); }
+.bg-emerald-950\/45 { background-color: rgb(var(--c-tint-emerald) / 0.45); }
+.bg-emerald-950\/50 { background-color: rgb(var(--c-tint-emerald) / 0.5); }
+.bg-emerald-950\/60 { background-color: rgb(var(--c-tint-emerald) / 0.6); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-emerald-950\/80 { background-color: rgb(var(--c-tint-emerald) / 0.8); }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+.bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+.bg-indigo-950 { background-color: rgb(var(--c-tint-indigo)); }
+.bg-indigo-950\/35 { background-color: rgb(var(--c-tint-indigo) / 0.35); }
+.bg-indigo-950\/60 { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.bg-indigo-950\/80 { background-color: rgb(var(--c-tint-indigo) / 0.8); }
+.bg-lime-950 { background-color: rgb(var(--c-tint-lime)); }
+.bg-orange-950 { background-color: rgb(var(--c-tint-orange)); }
+.bg-purple-950 { background-color: rgb(var(--c-tint-purple)); }
+.bg-purple-950\/30 { background-color: rgb(var(--c-tint-purple) / 0.3); }
+.bg-purple-950\/60 { background-color: rgb(var(--c-tint-purple) / 0.6); }
+.bg-red-500 { background-color: #ef4444; }
+.bg-red-950 { background-color: rgb(var(--c-tint-red)); }
+.bg-red-950\/25 { background-color: rgb(var(--c-tint-red) / 0.25); }
+.bg-red-950\/30 { background-color: rgb(var(--c-tint-red) / 0.3); }
+.bg-red-950\/35 { background-color: rgb(var(--c-tint-red) / 0.35); }
+.bg-red-950\/40 { background-color: rgb(var(--c-tint-red) / 0.4); }
+.bg-red-950\/50 { background-color: rgb(var(--c-tint-red) / 0.5); }
+.bg-red-950\/55 { background-color: rgb(var(--c-tint-red) / 0.55); }
+.bg-red-950\/60 { background-color: rgb(var(--c-tint-red) / 0.6); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+.bg-red-950\/80 { background-color: rgb(var(--c-tint-red) / 0.8); }
+.bg-rose-950 { background-color: rgb(var(--c-tint-rose)); }
+.bg-sky-950 { background-color: rgb(var(--c-tint-sky)); }
+.bg-sky-950\/20 { background-color: rgb(var(--c-tint-sky) / 0.2); }
+.bg-sky-950\/30 { background-color: rgb(var(--c-tint-sky) / 0.3); }
+.bg-sky-950\/35 { background-color: rgb(var(--c-tint-sky) / 0.35); }
+.bg-sky-950\/45 { background-color: rgb(var(--c-tint-sky) / 0.45); }
+.bg-sky-950\/50 { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.bg-sky-950\/60 { background-color: rgb(var(--c-tint-sky) / 0.6); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-sky-950\/80 { background-color: rgb(var(--c-tint-sky) / 0.8); }
+.bg-slate-800 { background-color: #1e293b; }
+.bg-teal-950 { background-color: rgb(var(--c-tint-teal)); }
+.bg-transparent { background-color: transparent; }
+.bg-yellow-950 { background-color: rgb(var(--c-tint-yellow)); }
+.bg-yellow-950\/20 { background-color: rgb(var(--c-tint-yellow) / 0.2); }
+.bg-yellow-950\/25 { background-color: rgb(var(--c-tint-yellow) / 0.25); }
+.bg-yellow-950\/35 { background-color: rgb(var(--c-tint-yellow) / 0.35); }
+.bg-yellow-950\/60 { background-color: rgb(var(--c-tint-yellow) / 0.6); }
+.bg-yellow-950\/80 { background-color: rgb(var(--c-tint-yellow) / 0.8); }
+.block { display: block; }
+.border { border-width: 1px; }
+.border-\[\#1e293b\] { border-color: #1e293b; }
+.border-\[\#283044\] { border-color: rgb(var(--c-border)); }
+.border-\[\#283044\]\/60 { border-color: rgb(var(--c-border) / 0.6); }
+.border-\[\#283044\]\/70 { border-color: rgb(var(--c-border) / 0.7); }
+.border-\[\#283044\]\/80 { border-color: rgb(var(--c-border) / 0.8); }
+.border-\[\#d4af37\] { border-color: rgb(var(--c-accent)); }
+.border-\[\#d4af37\]\/30 { border-color: rgb(var(--c-accent) / 0.3); }
+.border-\[\#d4af37\]\/35 { border-color: rgb(var(--c-accent) / 0.35); }
+.border-\[\#d4af37\]\/40 { border-color: rgb(var(--c-accent) / 0.4); }
+.border-\[\#d4af37\]\/45 { border-color: rgb(var(--c-accent) / 0.45); }
+.border-\[\#d4af37\]\/50 { border-color: rgb(var(--c-accent) / 0.5); }
+.border-\[\#d4af37\]\/60 { border-color: rgb(var(--c-accent) / 0.6); }
+.border-\[\#d4af37\]\/65 { border-color: rgb(var(--c-accent) / 0.65); }
+.border-\[\#d4af37\]\/70 { border-color: rgb(var(--c-accent) / 0.7); }
+.border-\[\#d4af37\]\/80 { border-color: rgb(var(--c-accent) / 0.8); }
+.border-\[\#eab308\] { border-color: rgb(var(--c-accent-strong)); }
+.border-\[\#eab308\]\/60 { border-color: rgb(var(--c-accent-strong) / 0.6); }
+.border-amber-400 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-500\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-500\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-600 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-600\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-600\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-700 { border-color: rgb(var(--c-bd-amber)); }
+.border-amber-700\/45 { border-color: rgb(var(--c-bd-amber) / 0.45); }
+.border-amber-700\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-700\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-amber-700\/70 { border-color: rgb(var(--c-bd-amber) / 0.7); }
+.border-amber-700\/75 { border-color: rgb(var(--c-bd-amber) / 0.75); }
+.border-amber-800\/40 { border-color: rgb(var(--c-bd-amber) / 0.4); }
+.border-amber-800\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-900\/50 { border-color: rgb(var(--c-bd-amber) / 0.5); }
+.border-amber-900\/60 { border-color: rgb(var(--c-bd-amber) / 0.6); }
+.border-b { border-bottom-width: 1px; }
+.border-collapse { border-collapse: collapse; }
+.border-cyan-700 { border-color: rgb(var(--c-bd-cyan)); }
+.border-cyan-700\/70 { border-color: rgb(var(--c-bd-cyan) / 0.7); }
+.border-emerald-400 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-500\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-600 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-600\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700 { border-color: rgb(var(--c-bd-emerald)); }
+.border-emerald-700\/45 { border-color: rgb(var(--c-bd-emerald) / 0.45); }
+.border-emerald-700\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-700\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-700\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-800\/40 { border-color: rgb(var(--c-bd-emerald) / 0.4); }
+.border-emerald-800\/45 { border-color: rgb(var(--c-bd-emerald) / 0.45); }
+.border-emerald-800\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-800\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-emerald-800\/70 { border-color: rgb(var(--c-bd-emerald) / 0.7); }
+.border-emerald-900\/50 { border-color: rgb(var(--c-bd-emerald) / 0.5); }
+.border-emerald-900\/60 { border-color: rgb(var(--c-bd-emerald) / 0.6); }
+.border-indigo-500 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-500\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-indigo-600\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700 { border-color: rgb(var(--c-bd-indigo)); }
+.border-indigo-700\/45 { border-color: rgb(var(--c-bd-indigo) / 0.45); }
+.border-indigo-700\/60 { border-color: rgb(var(--c-bd-indigo) / 0.6); }
+.border-indigo-700\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-800\/70 { border-color: rgb(var(--c-bd-indigo) / 0.7); }
+.border-indigo-900\/50 { border-color: rgb(var(--c-bd-indigo) / 0.5); }
+.border-l { border-left-width: 1px; }
+.border-l-2 { border-left-width: 2px; }
+.border-l-4 { border-left-width: 4px; }
+.border-lime-700 { border-color: rgb(var(--c-bd-lime)); }
+.border-lime-700\/70 { border-color: rgb(var(--c-bd-lime) / 0.7); }
+.border-orange-700 { border-color: rgb(var(--c-bd-orange)); }
+.border-orange-700\/60 { border-color: rgb(var(--c-bd-orange) / 0.6); }
+.border-orange-800\/70 { border-color: rgb(var(--c-bd-orange) / 0.7); }
+.border-purple-700 { border-color: rgb(var(--c-bd-purple)); }
+.border-purple-700\/45 { border-color: rgb(var(--c-bd-purple) / 0.45); }
+.border-purple-700\/50 { border-color: rgb(var(--c-bd-purple) / 0.5); }
+.border-purple-700\/60 { border-color: rgb(var(--c-bd-purple) / 0.6); }
+.border-purple-700\/70 { border-color: rgb(var(--c-bd-purple) / 0.7); }
+.border-purple-800\/50 { border-color: rgb(var(--c-bd-purple) / 0.5); }
+.border-purple-800\/75 { border-color: rgb(var(--c-bd-purple) / 0.75); }
+.border-r { border-right-width: 1px; }
+.border-red-400 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500 { border-color: rgb(var(--c-bd-red)); }
+.border-red-500\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-600 { border-color: rgb(var(--c-bd-red)); }
+.border-red-600\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700 { border-color: rgb(var(--c-bd-red)); }
+.border-red-700\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-700\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-700\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/40 { border-color: rgb(var(--c-bd-red) / 0.4); }
+.border-red-800\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-800\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-red-800\/70 { border-color: rgb(var(--c-bd-red) / 0.7); }
+.border-red-800\/75 { border-color: rgb(var(--c-bd-red) / 0.75); }
+.border-red-900\/50 { border-color: rgb(var(--c-bd-red) / 0.5); }
+.border-red-900\/60 { border-color: rgb(var(--c-bd-red) / 0.6); }
+.border-rose-700 { border-color: rgb(var(--c-bd-rose)); }
+.border-rose-700\/70 { border-color: rgb(var(--c-bd-rose) / 0.7); }
+.border-sky-500\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-600 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-600\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-600\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-700 { border-color: rgb(var(--c-bd-sky)); }
+.border-sky-700\/35 { border-color: rgb(var(--c-bd-sky) / 0.35); }
+.border-sky-700\/40 { border-color: rgb(var(--c-bd-sky) / 0.4); }
+.border-sky-700\/45 { border-color: rgb(var(--c-bd-sky) / 0.45); }
+.border-sky-700\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-700\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-700\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-700\/75 { border-color: rgb(var(--c-bd-sky) / 0.75); }
+.border-sky-800\/40 { border-color: rgb(var(--c-bd-sky) / 0.4); }
+.border-sky-800\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-800\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-sky-800\/70 { border-color: rgb(var(--c-bd-sky) / 0.7); }
+.border-sky-900\/50 { border-color: rgb(var(--c-bd-sky) / 0.5); }
+.border-sky-900\/60 { border-color: rgb(var(--c-bd-sky) / 0.6); }
+.border-slate-600 { border-color: rgb(var(--c-bd-slate)); }
+.border-t { border-top-width: 1px; }
+.border-t-2 { border-top-width: 2px; }
+.border-teal-700 { border-color: rgb(var(--c-bd-teal)); }
+.border-teal-700\/70 { border-color: rgb(var(--c-bd-teal) / 0.7); }
+.border-transparent { border-color: transparent; }
+.border-y { border-top-width: 1px; border-bottom-width: 1px; }
+.border-yellow-700 { border-color: rgb(var(--c-bd-yellow)); }
+.border-yellow-700\/70 { border-color: rgb(var(--c-bd-yellow) / 0.7); }
+.bottom-0 { bottom: 0px; }
+.bottom-16 { bottom: 4rem; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.cursor-pointer { cursor: pointer; }
+.decoration-\[\#283044\] { text-decoration-color: rgb(var(--c-border)); }
+.divide-\[\#283044\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border)); }
+.divide-\[\#283044\]\/70 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border) / 0.7); }
+.divide-\[\#283044\]\/80 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--c-border) / 0.8); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+.duration-200 { transition-duration: 200ms; }
+.ease-out { transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.first\:border-t-0 { border-top-width: 0px; }
+.first\:pt-0 { padding-top: 0px; }
+.fixed { position: fixed; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.focus-within\:border-\[\#d4af37\]:focus-within { border-color: rgb(var(--c-accent)); }
+.focus\:border-\[\#d4af37\]:focus { border-color: rgb(var(--c-accent)); }
+.focus\:border-emerald-400:focus { border-color: rgb(var(--c-bd-emerald)); }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-medium { font-weight: 500; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.font-normal { font-weight: 400; }
+.font-sans { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.font-semibold { font-weight: 600; }
+.font-serif { font-family: 'Cinzel', ui-serif, Georgia, serif; }
+.from-\[\#161b26\] { --tw-gradient-from: rgb(var(--c-surface)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-\[\#1a1418\] { --tw-gradient-from: rgb(var(--c-hero-crimson)); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/50 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-amber-950\/80 { --tw-gradient-from: rgb(var(--c-tint-amber) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/60 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-emerald-950\/80 { --tw-gradient-from: rgb(var(--c-tint-emerald) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/55 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.55); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-indigo-950\/60 { --tw-gradient-from: rgb(var(--c-tint-indigo) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-700 { --tw-gradient-from: #b91c1c; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/45 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.45); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/50 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/60 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.6); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-red-950\/80 { --tw-gradient-from: rgb(var(--c-tint-red) / 0.8); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-sky-950\/50 { --tw-gradient-from: rgb(var(--c-tint-sky) / 0.5); --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-yellow-600 { --tw-gradient-from: #ca8a04; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-3\.5 { gap: 0.875rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-x-4 { column-gap: 1rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.group[open] .group-open\:rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.h-1\.5 { height: 0.375rem; }
+.h-10 { height: 2.5rem; }
+.h-16 { height: 4rem; }
+.h-3\.5 { height: 0.875rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-7 { height: 1.75rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.hidden { display: none; }
+.hover\:bg-\[\#0d1017\]:hover { background-color: rgb(var(--c-bg)); }
+.hover\:bg-\[\#0d1017\]\/60:hover { background-color: rgb(var(--c-bg) / 0.6); }
+.hover\:bg-\[\#161b26\]:hover { background-color: rgb(var(--c-surface)); }
+.hover\:bg-\[\#1e2536\]\/40:hover { background-color: rgba(30, 37, 54, 0.4); }
+.hover\:bg-\[\#283044\]:hover { background-color: rgb(var(--c-surface-hover)); }
+.hover\:bg-\[\#d4af37\]:hover { background-color: rgb(var(--c-accent)); }
+.hover\:bg-\[\#eab308\]:hover { background-color: rgb(var(--c-accent-strong)); }
+.hover\:bg-amber-900:hover { background-color: #78350f; }
+.hover\:bg-amber-950\/55:hover { background-color: rgb(var(--c-tint-amber) / 0.55); }
+.hover\:bg-emerald-800:hover { background-color: #065f46; }
+.hover\:bg-emerald-900:hover { background-color: rgb(var(--c-tint-emerald)); }
+.hover\:bg-indigo-950\/60:hover { background-color: rgb(var(--c-tint-indigo) / 0.6); }
+.hover\:bg-red-900:hover { background-color: #7f1d1d; }
+.hover\:bg-red-950\/50:hover { background-color: rgb(var(--c-tint-red) / 0.5); }
+.hover\:bg-red-950\/60:hover { background-color: rgb(var(--c-tint-red) / 0.6); }
+.hover\:bg-sky-900:hover { background-color: #0c4a6e; }
+.hover\:bg-sky-950\/50:hover { background-color: rgb(var(--c-tint-sky) / 0.5); }
+.hover\:border-\[\#d4af37\]:hover { border-color: rgb(var(--c-accent)); }
+.hover\:border-\[\#d4af37\]\/60:hover { border-color: rgb(var(--c-accent) / 0.6); }
+.hover\:border-\[\#eab308\]:hover { border-color: rgb(var(--c-accent-strong)); }
+.hover\:border-amber-700:hover { border-color: rgb(var(--c-bd-amber)); }
+.hover\:border-emerald-400:hover { border-color: rgb(var(--c-bd-emerald)); }
+.hover\:border-purple-400:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-purple-700:hover { border-color: rgb(var(--c-bd-purple)); }
+.hover\:border-red-400:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-500:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-red-700:hover { border-color: rgb(var(--c-bd-red)); }
+.hover\:border-sky-400:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-sky-700:hover { border-color: rgb(var(--c-bd-sky)); }
+.hover\:border-white:hover { border-color: #ffffff; }
+.hover\:decoration-\[\#eab308\]:hover { text-decoration-color: rgb(var(--c-accent-strong)); }
+.hover\:text-\[\#0d1017\]:hover { color: rgb(var(--c-on-accent)); }
+.hover\:text-\[\#eab308\]:hover { color: rgb(var(--c-accent-strong)); }
+.hover\:text-red-300:hover { color: rgb(var(--c-fg-red)); }
+.hover\:text-white:hover { color: rgb(var(--c-ink-strong)); }
+.hover\:text-yellow-200:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:text-yellow-300:hover { color: rgb(var(--c-fg-yellow)); }
+.hover\:underline:hover { text-decoration-line: underline; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
+.italic { font-style: italic; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-start { align-items: flex-start; }
+.items-stretch { align-items: stretch; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.leading-relaxed { line-height: 1.625; }
+.leading-snug { line-height: 1.375; }
+.leading-tight { line-height: 1.25; }
+.left-0 { left: 0px; }
+.left-2\.5 { left: 0.625rem; }
+.left-3\.5 { left: 0.875rem; }
+.list-decimal { list-style-type: decimal; }
+.list-disc { list-style-type: disc; }
+.list-inside { list-style-position: inside; }
+.max-h-40 { max-height: 10rem; }
+.max-h-48 { max-height: 12rem; }
+.max-h-80 { max-height: 20rem; }
+.max-h-\[16rem\] { max-height: 16rem; }
+.max-h-\[28rem\] { max-height: 28rem; }
+.max-h-\[55vh\] { max-height: 55vh; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-3xl { max-width: 48rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-7xl { max-width: 80rem; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.max-w-\[1580px\] { max-width: 1580px; }
+.max-w-\[1620px\] { max-width: 1620px; }
+.max-w-\[180px\] { max-width: 180px; }
+.max-w-\[210px\] { max-width: 210px; }
+.max-w-lg { max-width: 32rem; }
+.max-w-xl { max-width: 36rem; }
+.mb-0\.5 { margin-bottom: 0.125rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-1\.5 { margin-bottom: 0.375rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.min-h-\[24px\] { min-height: 24px; }
+.min-h-\[48px\] { min-height: 48px; }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0px; }
+.min-w-\[130px\] { min-width: 130px; }
+.min-w-\[560px\] { min-width: 560px; }
+.ml-0\.5 { margin-left: 0.125rem; }
+.ml-1 { margin-left: 0.25rem; }
+.mr-1 { margin-right: 0.25rem; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-12 { margin-top: 3rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+.my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.opacity-75 { opacity: 0.75; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.p-1\.5 { padding: 0.375rem; }
+.p-2 { padding: 0.5rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.pb-1 { padding-bottom: 0.25rem; }
+.pb-10 { padding-bottom: 2.5rem; }
+.pb-12 { padding-bottom: 3rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-24 { padding-bottom: 6rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pb-3\.5 { padding-bottom: 0.875rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-6 { padding-bottom: 1.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+.pl-1 { padding-left: 0.25rem; }
+.pl-2 { padding-left: 0.5rem; }
+.pl-2\.5 { padding-left: 0.625rem; }
+.pl-4 { padding-left: 1rem; }
+.pl-5 { padding-left: 1.25rem; }
+.pl-8 { padding-left: 2rem; }
+.placeholder-\[\#64748b\]::placeholder { color: #64748b; }
+.placeholder-\[\#94a3b8\]::placeholder { color: rgb(var(--c-mute)); }
+.pr-1 { padding-right: 0.25rem; }
+.pr-12 { padding-right: 3rem; }
+.pr-2 { padding-right: 0.5rem; }
+.pr-3 { padding-right: 0.75rem; }
+.pr-8 { padding-right: 2rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-1\.5 { padding-top: 0.375rem; }
+.pt-10 { padding-top: 2.5rem; }
+.pt-16 { padding-top: 4rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-6 { padding-top: 1.5rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.relative { position: relative; }
+.right-0 { right: 0px; }
+.right-1\.5 { right: 0.375rem; }
+.right-3\.5 { right: 0.875rem; }
+.right-4 { right: 1rem; }
+.right-6 { right: 1.5rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-r-2xl { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+.rounded-r-xl { border-top-right-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.scroll-mt-20 { scroll-margin-top: 5rem; }
+.scroll-mt-24 { scroll-margin-top: 6rem; }
+.scroll-smooth { scroll-behavior: smooth; }
+.select-none { user-select: none; }
+.selection\:bg-yellow-600\/40 ::selection { background-color: rgba(202, 138, 4, 0.4); }
+.selection\:text-yellow-100 ::selection { color: rgb(var(--c-fg-yellow)); }
+.shadow { box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.shadow-inner { box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+.shrink-0 { flex-shrink: 0; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
+.space-y-12 > :not([hidden]) ~ :not([hidden]) { margin-top: 3rem; }
+.space-y-14 > :not([hidden]) ~ :not([hidden]) { margin-top: 3.5rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+.space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+.sticky { position: sticky; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-\[\#0d1017\] { color: rgb(var(--c-on-accent)); }
+.text-\[\#334155\] { color: #334155; }
+.text-\[\#475569\] { color: #475569; }
+.text-\[\#64748b\] { color: #64748b; }
+.text-\[\#94a3b8\] { color: rgb(var(--c-mute)); }
+.text-\[\#cbd5e1\] { color: #cbd5e1; }
+.text-\[\#d4af37\] { color: rgb(var(--c-accent)); }
+.text-\[\#e6e9f0\] { color: rgb(var(--c-ink)); }
+.text-\[\#e6e9f0\]\/85 { color: rgb(var(--c-ink) / 0.85); }
+.text-\[\#e6e9f0\]\/90 { color: rgb(var(--c-ink) / 0.9); }
+.text-\[\#e6e9f0\]\/95 { color: rgb(var(--c-ink) / 0.95); }
+.text-\[\#eab308\] { color: rgb(var(--c-accent-strong)); }
+.text-\[10\.5px\] { font-size: 10.5px; }
+.text-\[10px\] { font-size: 10px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[9\.5px\] { font-size: 9.5px; }
+.text-\[9px\] { font-size: 9px; }
+.text-amber-100\/95 { color: rgb(var(--c-fg-amber) / 0.95); }
+.text-amber-200 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300 { color: rgb(var(--c-fg-amber)); }
+.text-amber-300\/90 { color: rgb(var(--c-fg-amber) / 0.9); }
+.text-amber-400 { color: rgb(var(--c-fg-amber)); }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-center { text-align: center; }
+.text-cyan-200 { color: rgb(var(--c-fg-cyan)); }
+.text-cyan-300 { color: rgb(var(--c-fg-cyan)); }
+.text-emerald-100 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-200\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-300 { color: rgb(var(--c-fg-emerald)); }
+.text-emerald-300\/90 { color: rgb(var(--c-fg-emerald) / 0.9); }
+.text-emerald-300\/95 { color: rgb(var(--c-fg-emerald) / 0.95); }
+.text-emerald-400 { color: rgb(var(--c-fg-emerald)); }
+.text-indigo-200 { color: rgb(var(--c-fg-indigo)); }
+.text-indigo-300 { color: rgb(var(--c-fg-indigo)); }
+.text-left { text-align: left; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-lime-200 { color: rgb(var(--c-fg-lime)); }
+.text-lime-300 { color: rgb(var(--c-fg-lime)); }
+.text-orange-200 { color: rgb(var(--c-fg-orange)); }
+.text-orange-300 { color: rgb(var(--c-fg-orange)); }
+.text-orange-400 { color: rgb(var(--c-fg-orange)); }
+.text-purple-100 { color: rgb(var(--c-fg-purple)); }
+.text-purple-200 { color: rgb(var(--c-fg-purple)); }
+.text-purple-300 { color: rgb(var(--c-fg-purple)); }
+.text-red-200 { color: rgb(var(--c-fg-red)); }
+.text-red-300 { color: rgb(var(--c-fg-red)); }
+.text-red-300\/90 { color: rgb(var(--c-fg-red) / 0.9); }
+.text-red-400 { color: rgb(var(--c-fg-red)); }
+.text-red-500 { color: #ef4444; }
+.text-right { text-align: right; }
+.text-rose-200 { color: rgb(var(--c-fg-rose)); }
+.text-rose-300 { color: rgb(var(--c-fg-rose)); }
+.text-rose-400 { color: rgb(var(--c-fg-rose)); }
+.text-sky-200 { color: rgb(var(--c-fg-sky)); }
+.text-sky-200\/80 { color: rgb(var(--c-fg-sky) / 0.8); }
+.text-sky-200\/95 { color: rgb(var(--c-fg-sky) / 0.95); }
+.text-sky-300 { color: rgb(var(--c-fg-sky)); }
+.text-sky-400 { color: rgb(var(--c-fg-sky)); }
+.text-slate-200 { color: rgb(var(--c-fg-slate)); }
+.text-slate-300 { color: rgb(var(--c-fg-slate)); }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-teal-200 { color: rgb(var(--c-fg-teal)); }
+.text-teal-300 { color: rgb(var(--c-fg-teal)); }
+.text-white { color: rgb(var(--c-ink-strong)); }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-yellow-200 { color: rgb(var(--c-fg-yellow)); }
+.to-\[\#11151f\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#111520\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#121620\] { --tw-gradient-to: rgb(var(--c-surface-alt)); }
+.to-\[\#161b26\] { --tw-gradient-to: rgb(var(--c-surface)); }
+.to-\[\#261215\] { --tw-gradient-to: rgb(var(--c-hero-crimson)); }
+.to-emerald-900 { --tw-gradient-to: rgb(var(--c-tint-emerald)); }
+.to-red-900 { --tw-gradient-to: #7f1d1d; }
+.top-0 { top: 0px; }
+.top-1\/2 { top: 50%; }
+.top-12 { top: 3rem; }
+.top-20 { top: 5rem; }
+.top-4 { top: 1rem; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.transform { transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.underline { text-decoration-line: underline; }
+.underline-offset-4 { text-underline-offset: 4px; }
+.uppercase { text-transform: uppercase; }
+.via-\[\#121620\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface-alt)), var(--tw-gradient-to); }
+.via-\[\#121c19\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-emerald)), var(--tw-gradient-to); }
+.via-\[\#161b26\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-surface)), var(--tw-gradient-to); }
+.via-\[\#1b1418\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-crimson)), var(--tw-gradient-to); }
+.via-\[\#1c1711\] { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), rgb(var(--c-hero-amber)), var(--tw-gradient-to); }
+.via-amber-700 { --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), #b45309, var(--tw-gradient-to); }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-24 { width: 6rem; }
+.w-28 { width: 7rem; }
+.w-3\.5 { width: 0.875rem; }
+.w-36 { width: 9rem; }
+.w-4 { width: 1rem; }
+.w-48 { width: 12rem; }
+.w-5 { width: 1.25rem; }
+.w-7 { width: 1.75rem; }
+.w-72 { width: 18rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-fit { width: fit-content; }
+.w-full { width: 100%; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+@media (min-width: 640px) {
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:col-span-4 { grid-column: span 4 / span 4; }
+  .sm\:col-span-6 { grid-column: span 6 / span 6; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:h-20 { height: 5rem; }
+  .sm\:inline { display: inline; }
+  .sm\:items-center { align-items: center; }
+  .sm\:items-end { align-items: flex-end; }
+  .sm\:items-start { align-items: flex-start; }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:p-6 { padding: 1.5rem; }
+  .sm\:p-8 { padding: 2rem; }
+  .sm\:p-9 { padding: 2.25rem; }
+  .sm\:pt-20 { padding-top: 5rem; }
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .sm\:w-20 { width: 5rem; }
+}
+
+@media (min-width: 768px) {
+  .md\:col-span-2 { grid-column: span 2 / span 2; }
+  .md\:col-span-3 { grid-column: span 3 / span 3; }
+  .md\:col-span-4 { grid-column: span 4 / span 4; }
+  .md\:col-span-5 { grid-column: span 5 / span 5; }
+  .md\:col-span-6 { grid-column: span 6 / span 6; }
+  .md\:flex-row { flex-direction: row; }
+  .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:items-center { align-items: center; }
+  .md\:items-end { align-items: flex-end; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-6 { grid-column: span 6 / span 6; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .lg\:flex-col { flex-direction: column; }
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lg\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .lg\:hidden { display: none; }
+  .lg\:items-center { align-items: center; }
+  .lg\:items-end { align-items: flex-end; }
+  .lg\:items-start { align-items: flex-start; }
+  .lg\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .lg\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .lg\:sticky { position: sticky; }
+  .lg\:translate-x-0 { --tw-translate-x: 0px; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+}
+
+@media (min-width: 1280px) {
+  .xl\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .xl\:w-80 { width: 20rem; }
+}
+
+</style>
+  <style>
+/* Inlined: assets/pf2e-theme.css */
+/* ==========================================================================
+   PF2e Remaster Dual Theme — Parchemin & Encre (Clair) ↔ Ardoise Moderne (Sombre)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Core Surfaces & Ink — Parchemin & Encre */
+  --c-bg: 244 238 227;
+  --c-bg-deep: 235 227 212;
+  --c-surface: 253 251 246;
+  --c-surface-alt: 248 243 233;
+  --c-surface-hover: 236 227 211;
+  --c-border: 212 199 178;
+  --c-ink: 38 33 28;
+  --c-ink-strong: 20 16 13;
+  --c-mute: 102 92 78;
+
+  /* Primary Accent — Pathfinder Crimson */
+  --c-accent: 140 35 35;
+  --c-accent-strong: 168 42 42;
+  --c-on-accent: 255 255 255;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 240 225 217;
+  --c-hero-emerald: 227 239 231;
+  --c-hero-amber: 245 234 212;
+
+  /* Semantic Soft Tinted Backgrounds (replaces *-950 on light parchment) */
+  --c-tint-red: 232 182 182;
+  --c-tint-rose: 236 184 198;
+  --c-tint-pink: 238 188 212;
+  --c-tint-orange: 240 202 170;
+  --c-tint-amber: 238 210 156;
+  --c-tint-yellow: 240 218 152;
+  --c-tint-lime: 204 226 164;
+  --c-tint-emerald: 170 220 195;
+  --c-tint-teal: 168 218 212;
+  --c-tint-cyan: 170 216 228;
+  --c-tint-sky: 174 210 236;
+  --c-tint-indigo: 192 198 238;
+  --c-tint-purple: 210 190 238;
+  --c-tint-slate: 208 202 192;
+
+  /* Semantic Readable Foregrounds (replaces *-200/300/400 on light parchment) */
+  --c-fg-red: 153 27 27;
+  --c-fg-rose: 159 18 57;
+  --c-fg-pink: 157 23 77;
+  --c-fg-orange: 154 52 18;
+  --c-fg-amber: 146 64 14;
+  --c-fg-yellow: 133 77 14;
+  --c-fg-lime: 63 98 18;
+  --c-fg-emerald: 6 95 70;
+  --c-fg-teal: 17 94 89;
+  --c-fg-cyan: 21 94 117;
+  --c-fg-sky: 7 89 133;
+  --c-fg-indigo: 55 48 163;
+  --c-fg-purple: 107 33 168;
+  --c-fg-slate: 55 65 81;
+
+  /* Semantic Borders */
+  --c-bd-red: 196 108 108;
+  --c-bd-rose: 204 116 140;
+  --c-bd-pink: 206 122 162;
+  --c-bd-orange: 210 136 86;
+  --c-bd-amber: 198 148 76;
+  --c-bd-yellow: 196 156 68;
+  --c-bd-lime: 134 168 74;
+  --c-bd-emerald: 84 164 128;
+  --c-bd-teal: 78 160 152;
+  --c-bd-cyan: 82 158 180;
+  --c-bd-sky: 88 152 198;
+  --c-bd-indigo: 126 134 204;
+  --c-bd-purple: 156 120 206;
+  --c-bd-slate: 156 148 136;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Core Surfaces & Ink — Ardoise Moderne */
+  --c-bg: 18 20 24;
+  --c-bg-deep: 13 15 19;
+  --c-surface: 26 30 37;
+  --c-surface-alt: 21 24 30;
+  --c-surface-hover: 37 43 53;
+  --c-border: 48 56 69;
+  --c-ink: 226 231 238;
+  --c-ink-strong: 248 250 252;
+  --c-mute: 154 163 175;
+
+  /* Primary Accent — Warm Copper-Sand (sobre, lisible) */
+  --c-accent: 216 154 88;
+  --c-accent-strong: 235 178 112;
+  --c-on-accent: 18 20 24;
+
+  /* Hero Subtle Gradient Tints */
+  --c-hero-crimson: 40 24 27;
+  --c-hero-emerald: 21 35 30;
+  --c-hero-amber: 38 30 21;
+
+  /* Semantic Tints (Dark Slate) */
+  --c-tint-red: 66 24 28;
+  --c-tint-rose: 68 22 36;
+  --c-tint-pink: 68 24 46;
+  --c-tint-orange: 64 34 18;
+  --c-tint-amber: 62 40 18;
+  --c-tint-yellow: 58 44 18;
+  --c-tint-lime: 34 50 18;
+  --c-tint-emerald: 18 52 40;
+  --c-tint-teal: 18 50 48;
+  --c-tint-cyan: 18 48 60;
+  --c-tint-sky: 20 44 66;
+  --c-tint-indigo: 32 34 68;
+  --c-tint-purple: 48 28 68;
+  --c-tint-slate: 38 44 54;
+
+  /* Semantic Foregrounds (Dark Slate) */
+  --c-fg-red: 248 150 150;
+  --c-fg-rose: 251 158 180;
+  --c-fg-pink: 249 168 212;
+  --c-fg-orange: 253 186 116;
+  --c-fg-amber: 246 200 116;
+  --c-fg-yellow: 246 214 122;
+  --c-fg-lime: 190 242 100;
+  --c-fg-emerald: 110 231 183;
+  --c-fg-teal: 94 234 212;
+  --c-fg-cyan: 103 232 249;
+  --c-fg-sky: 125 211 252;
+  --c-fg-indigo: 165 180 252;
+  --c-fg-purple: 216 180 254;
+  --c-fg-slate: 203 213 225;
+
+  /* Semantic Borders (Dark Slate) */
+  --c-bd-red: 160 66 66;
+  --c-bd-rose: 164 66 96;
+  --c-bd-pink: 162 68 118;
+  --c-bd-orange: 168 92 48;
+  --c-bd-amber: 168 114 48;
+  --c-bd-yellow: 162 124 44;
+  --c-bd-lime: 106 142 46;
+  --c-bd-emerald: 52 138 104;
+  --c-bd-teal: 48 134 128;
+  --c-bd-cyan: 48 130 152;
+  --c-bd-sky: 56 124 168;
+  --c-bd-indigo: 92 100 176;
+  --c-bd-purple: 126 84 176;
+  --c-bd-slate: 92 104 120;
+}
+
+/* Smooth Surface Polish */
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep solid logo badges and vibrant pills strictly white text in both themes */
+.from-yellow-600.text-white,
+.from-red-700.text-white,
+.bg-emerald-500.text-white,
+.bg-red-500.text-white {
+  color: #ffffff !important;
+}
+
+/* Subtle card shadows in Light Parchment mode */
+:root:not([data-theme="dark"]) .shadow,
+:root:not([data-theme="dark"]) .shadow-lg,
+:root:not([data-theme="dark"]) .shadow-xl,
+:root:not([data-theme="dark"]) .shadow-2xl {
+  box-shadow: 0 4px 16px rgba(48, 36, 20, 0.08), 0 1px 3px rgba(48, 36, 20, 0.06);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-border)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-accent)); }
+
+/* Target highlight pulse */
+@keyframes targetPulse {
+  0% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0.85); border-color: rgb(var(--c-accent)); background-color: rgb(var(--c-accent) / 0.16); }
+  50% { box-shadow: 0 0 24px 6px rgb(var(--c-accent) / 0.35); border-color: rgb(var(--c-accent-strong)); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0); }
+}
+.target-highlight { animation: targetPulse 2.2s ease-out; }
+
+/* Theme Toggle Button (auto-injected by pf2e-core.js) */
+.pf2e-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-border));
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.pf2e-theme-toggle:hover {
+  border-color: rgb(var(--c-accent));
+  color: rgb(var(--c-accent-strong));
+}
+.pf2e-theme-toggle-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Badges — Dual Theme */
+.badge-trait {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.44rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff8e7;
+  background-color: #7f1d1d;
+  border: 1px solid #b48332;
+  border-radius: 0.25rem;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+html[data-theme="dark"] .badge-trait {
+  color: #fef0c7;
+  background-color: #6b1d20;
+  border-color: #c28b42;
+}
+[data-quick-trait].badge-trait { cursor: pointer; }
+[data-quick-trait].badge-trait:hover { background-color: #991b1b; color: #fff; transform: translateY(-1px); }
+
+.badge-cond {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-red));
+  background-color: rgb(var(--c-tint-red) / 0.45);
+  border: 1px solid rgb(var(--c-bd-red));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-cond:hover {
+  background-color: rgb(var(--c-fg-red));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-skill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+.badge-skill:hover {
+  background-color: rgb(var(--c-fg-sky));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.badge-info {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgb(var(--c-fg-sky));
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  border: 1px solid rgb(var(--c-bd-sky));
+  border-radius: 0.25rem;
+}
+
+.badge-prof {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+}
+.prof-t { background: rgb(var(--c-tint-amber) / 0.45); color: rgb(var(--c-fg-amber)); border: 1px solid rgb(var(--c-bd-amber)); }
+.prof-e { background: rgb(var(--c-tint-sky) / 0.45); color: rgb(var(--c-fg-sky)); border: 1px solid rgb(var(--c-bd-sky)); }
+.prof-m { background: rgb(var(--c-tint-emerald) / 0.45); color: rgb(var(--c-fg-emerald)); border: 1px solid rgb(var(--c-bd-emerald)); }
+.prof-l { background: rgb(var(--c-tint-purple) / 0.45); color: rgb(var(--c-fg-purple)); border: 1px solid rgb(var(--c-bd-purple)); }
+
+.pf-act {
+  color: rgb(var(--c-accent));
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgb(var(--c-accent) / 0.12);
+  border: 1px solid rgb(var(--c-accent) / 0.4);
+  padding: 0.04rem 0.36rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+body.hide-pedagogy .pedagogy-box {
+  display: none !important;
+}
+
+body.hide-gm-notes .gm-only {
+  display: none !important;
+}
+
+/* Text overflow & word-wrap safety for responsive cards */
+main section,
+main article {
+  overflow-wrap: break-word;
+}
+code {
+  overflow-wrap: anywhere;
+}
+
+/* Utility helpers not emitted by offline CSS generator */
+.bg-transparent { background-color: transparent; }
+.border-transparent { border-color: transparent; }
+.invisible { visibility: hidden; }
+.max-w-\[1440px\] { max-width: 1440px; }
+.w-16 { width: 4rem; }
+.h-16 { height: 4rem; }
+.h-auto { height: auto; }
+.mr-1\.5 { margin-right: 0.375rem; }
+.bg-\[\#0d1017\]\/80 { background-color: rgb(var(--c-bg) / 0.8); }
+.bg-emerald-950\/20 { background-color: rgb(var(--c-tint-emerald) / 0.22); }
+.bg-amber-950\/20 { background-color: rgb(var(--c-tint-amber) / 0.22); }
+.bg-emerald-950\/70 { background-color: rgb(var(--c-tint-emerald) / 0.7); }
+.bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
+.bg-red-950\/70 { background-color: rgb(var(--c-tint-red) / 0.7); }
+@media (min-width: 640px) {
+  .sm\:w-20 { width: 5rem; }
+  .sm\:h-20 { height: 5rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Shared Topbar Guides Dropdown & Hero Subnav */
+.pf2e-guides-drop {
+  position: relative;
+  display: inline-block;
+}
+.pf2e-guides-btn {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.375rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border, #283044);
+  color: var(--accent, #eab308);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.pf2e-guides-btn::-webkit-details-marker { display: none; }
+.pf2e-guides-btn:hover,
+.pf2e-guides-drop[open] .pf2e-guides-btn {
+  border-color: var(--accent-strong, #d4af37);
+  background: var(--surface-alt, #1d2433);
+}
+.pf2e-guides-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  width: min(21rem, calc(100vw - 1.5rem));
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 0.45rem;
+  border-radius: 0.75rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border-strong, #394563);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.pf2e-guides-group {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #9ca3af);
+  padding: 0.35rem 0.5rem 0.2rem;
+}
+.pf2e-guides-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.5rem;
+  color: var(--text, #e6e9f0);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pf2e-guides-item:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--accent, #eab308);
+}
+.pf2e-guides-item.is-current {
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--accent, #eab308);
+  font-weight: 700;
+}
+.pf2e-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--surface, #161b26);
+  border: 1px solid var(--border, #283044);
+}
+.pf2e-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--bg-soft, #0d1017);
+  border: 1px solid var(--border, #283044);
+  color: var(--text, #e6e9f0);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.pf2e-subnav-link:hover {
+  border-color: var(--accent-strong, #d4af37);
+  color: var(--accent, #eab308);
+}
+.pf2e-subnav-link.is-accent {
+  border-color: rgba(212, 175, 55, 0.45);
+  color: var(--accent, #eab308);
+  font-weight: 700;
+}
+html[data-theme="light"] .pf2e-guides-panel {
+  box-shadow: 0 14px 32px rgba(31, 41, 55, 0.16);
+}
+html[data-theme="light"] .pf2e-subnav-link {
+  background: #f8f5ec;
+}
+
+/* Hub Focus Mode, Active Navigation & Command Palette */
+.hub-hidden {
+  display: none !important;
+}
+
+.hub-panel section[id],
+.hub-panel div[id],
+.hub-panel article[id],
+.hub-panel footer[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+.nav-link.is-active {
+  background-color: rgb(var(--c-accent) / 0.14);
+  color: rgb(var(--c-accent)) !important;
+  border-color: rgb(var(--c-accent) / 0.55) !important;
+  box-shadow: inset 3px 0 0 rgb(var(--c-accent));
+  font-weight: 700;
+}
+
+.hub-tab-btn.is-active {
+  background-color: rgb(var(--c-accent));
+  color: rgb(var(--c-on-accent));
+  border-color: rgb(var(--c-accent-strong));
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgb(var(--c-accent) / 0.25);
+}
+
+.sub-tab-btn.is-active {
+  background-color: rgb(var(--c-tint-sky) / 0.45);
+  color: rgb(var(--c-fg-sky));
+  border-color: rgb(var(--c-bd-sky));
+  font-weight: 700;
+}
+
+.cmd-result-item.is-selected {
+  background-color: rgb(var(--c-accent) / 0.13);
+  border-left: 3px solid rgb(var(--c-accent));
+}
+
+#partyBar.is-collapsed #partyBarBody {
+  display: none;
+}
+
+/* Table & Single-Sheet Print Optimization */
+@media print {
+  body { background: #ffffff !important; color: #111827 !important; padding-bottom: 0 !important; }
+  aside, header, #topNavBar, #partyBar, #quickModal, #presetModal, #cmdSearchModal, #mobileOverlay, #hubFooterNav, #backToTopBtn, .pf2e-theme-toggle, .pf2e-guides-drop, .pf2e-subnav, .no-print { display: none !important; }
+  .hub-panel.hub-hidden { display: block !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+  article, section { break-inside: avoid; border-color: #9ca3af !important; background: #ffffff !important; color: #111827 !important; box-shadow: none !important; }
+  * { color: #111827 !important; }
+
+  /* Single-sheet print isolation */
+  body.print-single-mode * { visibility: hidden !important; }
+  body.print-single-mode .print-single-target,
+  body.print-single-mode .print-single-target * {
+    visibility: visible !important;
+  }
+  body.print-single-mode .print-single-target {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+    border: 1px solid #9ca3af !important;
+  }
+}
+
+</style>
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Spoiler-Free Player Pitch Modal -->
+  <div id="pitchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="pitchModalTitle">
+    <div class="bg-[#161b26] border border-[#d4af37]/65 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 relative">
+      <button id="closePitchBtn" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#283044] transition">✕</button>
+      <div class="pr-8">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-600/60 text-emerald-300 text-[10.5px] font-bold uppercase tracking-wider" data-en="Spoiler-Free Player Handout">Pitch Joueurs • 100 % Sans Spoil</span>
+        <h3 id="pitchModalTitle" class="font-serif text-xl sm:text-2xl font-bold text-white mt-1.5"></h3>
+        <div id="pitchModalMeta" class="text-xs text-[#eab308] font-mono mt-0.5"></div>
+      </div>
+      <div id="pitchModalBody" class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 text-sm text-[#e6e9f0] leading-relaxed whitespace-pre-line"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#283044]">
+        <div id="pitchExtraLinks" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-2">
+          <button id="copyPitchBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/60 text-xs font-bold text-[#eab308] hover:border-[#eab308] transition" data-en="📋 Copy Pitch">📋 Copier le pitch</button>
+          <button id="okPitchBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#d4af37] text-[#0d1017] text-xs font-bold hover:bg-[#eab308] transition">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit One-Shot Modal -->
+  <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="bg-[#161b26] border border-[#d4af37]/65 rounded-2xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl space-y-4 relative my-6">
+      <button id="closeEditorBtn" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#283044] transition">✕</button>
+      <h3 id="editorModalTitle" class="font-serif text-xl font-bold text-[#d4af37]" data-en="New Personal One-Shot">Nouveau One-Shot Personnel</h3>
+
+      <form id="oneshotForm" class="space-y-3.5 text-xs">
+        <input type="hidden" id="osId">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <label class="sm:col-span-6 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Title *">Titre du One-Shot *</span>
+            <input id="osTitle" type="text" required placeholder="Ex: La Crypte de l'Éclipse" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-sm text-white focus:outline-none">
+          </label>
+          <label class="sm:col-span-2 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Level">Niveau</span>
+            <input id="osLevel" type="number" min="1" max="20" value="3" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-sm text-white font-mono">
+          </label>
+          <label class="sm:col-span-2 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Players">Joueurs</span>
+            <input id="osPlayers" type="number" min="2" max="8" value="4" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-sm text-white font-mono">
+          </label>
+          <label class="sm:col-span-2 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Duration">Durée</span>
+            <input id="osDuration" type="text" value="3–4h" placeholder="3–4h" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-sm text-white">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <label class="sm:col-span-4 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Status">Statut</span>
+            <select id="osStatus" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white">
+              <option value="ready" data-en="Ready to Run">Prêt à jouer</option>
+              <option value="prep" data-en="In Prep">En préparation</option>
+              <option value="played" data-en="Played">Déjà joué</option>
+            </select>
+          </label>
+          <label class="sm:col-span-4 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Tags / Mood">Tags / Ambiance</span>
+            <input id="osTags" type="text" placeholder="Enquête, Donjon, Sombre..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white">
+          </label>
+          <label class="sm:col-span-4 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Optional Link / URL">Lien externe / fichier (optionnel)</span>
+            <input id="osLink" type="text" placeholder="https://... ou ./mon_dossier/..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white">
+          </label>
+        </div>
+
+        <!-- Auto PF2e Calibration Helper -->
+        <div id="osCalibrationBox" class="rounded-xl bg-[#0d1017] border border-sky-700/45 px-3.5 py-2.5 text-[11.5px] text-sky-200"></div>
+
+        <label class="block space-y-1">
+          <span class="font-bold uppercase text-[10.5px] text-emerald-300" data-en="👁 Spoiler-Free Player Pitch (safe to share)">👁 Pitch Joueurs (100 % sans spoil — partageable)</span>
+          <textarea id="osPitch" rows="3" placeholder="L'accroche lue aux joueurs avant la session pour présenter la mission et l'ambiance sans révéler les secrets..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-emerald-700/45 text-white focus:border-emerald-400 focus:outline-none"></textarea>
+        </label>
+
+        <label class="block space-y-1">
+          <span class="font-bold uppercase text-[10.5px] text-[#eab308]" data-en="🔒 GM Synopsis &amp; Twist">🔒 Synopsis &amp; Secrets MJ (Twist, antagoniste)</span>
+          <textarea id="osSynopsis" rows="3" placeholder="Ce qui se passe réellement en coulisses, l'objectif de l'antagoniste, les rebondissements..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Acts / Scenes">Actes / Scènes clés</span>
+            <textarea id="osScenes" rows="4" placeholder="Acte 1 : Accroche & enquête&#10;Acte 2 : Voyage & péril&#10;Acte 3 : Climax & épilogue" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+          </label>
+          <label class="block space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Encounters, NPCs &amp; Treasure">Rencontres, PNJ &amp; Trésors</span>
+            <textarea id="osEncounters" rows="4" placeholder="- Rencontre Modérée (80 XP) : ...&#10;- PNJ clés : ...&#10;- Récompenses / Objets : ..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+          </label>
+        </div>
+
+        <label class="block space-y-1">
+          <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Session Notes / Debrief">Notes MJ / Retours de table</span>
+          <textarea id="osNotes" rows="2" placeholder="Timing réel, idées d'improvisation, suites possibles..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#283044]">
+          <button id="cancelEditorBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-[#e6e9f0] font-semibold" data-en="Cancel">Annuler</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] font-bold" data-en="💾 Save One-Shot">💾 Sauvegarder le One-Shot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-3 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-en="One-Shots Library &amp; GM Notebook">Bibliothèque de One-Shots &amp; Carnet MJ</div>
+          <div class="text-[11px] text-[#94a3b8]" data-en="Pathfinder 2e Remaster • Ready Packs, Spoiler-Free Pitches &amp; Personal Scenarios">Pathfinder 2e Remaster • Packs Complets, Pitchs Sans Spoil &amp; Carnet Perso</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span data-guides-menu></span>
+        <a href="./constructeur_personnage_standalone.html" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🛠 Builder">🛠 Constructeur</a>
+        <button id="osPrintBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
+        <button id="osLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-en="🔒 Game Master Area • Personal One-Shot Vault">
+          🔒 Espace Maître du Jeu • Bibliothèque Personnelle de One-Shots
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs no-print">
+          <button id="newOneShotBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] font-bold transition shadow" data-en="+ New One-Shot">+ Nouveau One-Shot</button>
+          <button id="exportLibBtn" type="button" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="⬇ Export JSON">⬇ Exporter JSON</button>
+          <label class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition cursor-pointer">
+            <span data-en="⬆ Import JSON">⬆ Importer JSON</span>
+            <input id="importLibInput" type="file" accept="application/json" class="hidden">
+          </label>
+        </div>
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight" data-en-html="Library of <span class='text-[#d4af37]'>One-Shots</span> &amp; GM Notebook">
+        Bibliothèque de <span class="text-[#d4af37]">One-Shots</span> &amp; Carnet MJ
+      </h1>
+      <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed" data-en="Centralize all your Pathfinder 2e Remaster one-shots in one place: launch your complete interactive packs (starting with “The Missing Second Prince”), share spoiler-free player pitches in one click, and draft your own upcoming one-shots with automatic PF2e XP budgets and level-based DCs.">
+        Centralise tous tes one-shots Pathfinder 2e Remaster au même endroit : lance tes packs interactifs complets (dont « Le Second Prince Disparu »), partage un <strong>Pitch Joueurs sans spoil</strong> en un clic, et prépare tes futurs one-shots personnels dans ton carnet avec calcul automatique des budgets XP et DD par niveau.
+      </p>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between no-print">
+      <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0d1017] border border-[#283044] focus-within:border-[#d4af37]">
+        <span class="text-[#d4af37] text-sm font-bold">⌕</span>
+        <input id="libSearch" type="text" placeholder="Rechercher un one-shot, tag, PNJ, ambiance..." data-en-ph="Search a one-shot, tag, NPC, mood..." class="flex-1 bg-transparent text-sm text-white placeholder-[#94a3b8] focus:outline-none">
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <select id="libStatusFilter" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-[#e6e9f0] font-semibold">
+          <option value="all" data-en="All statuses">Tous statuts</option>
+          <option value="ready" data-en="Ready to Run">Prêt à jouer</option>
+          <option value="prep" data-en="In Prep">En préparation</option>
+          <option value="played" data-en="Played">Déjà joué</option>
+        </select>
+        <span id="libCountBadge" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/40 text-[#eab308] font-mono font-bold">1 one-shot</span>
+      </div>
+    </section>
+
+    <!-- Built-in Featured Pack + Personal One-Shots List -->
+    <section id="libContainer" class="space-y-5"></section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 pt-4 text-center text-xs text-[#94a3b8] border-t border-[#283044]">
+    <span data-en="Your personal one-shots and GM notes are saved automatically on this device (localStorage) and can be backed up via Export JSON.">Tes one-shots personnels et notes MJ sont sauvegardés automatiquement sur cet appareil (localStorage) et exportables en JSON.</span>
+  </footer>
+
+  <script>
+/* Inlined: assets/pf2e-core.js */
+/**
+ * Shared Pathfinder 2e Remaster Core Utilities
+ * Compatible with file://, offline usage, and standalone bundles.
+ */
+(function (global) {
+  "use strict";
+
+  // Official PF2e Level-Based DCs (Levels -1 to 25)
+  const LEVEL_DC = {
+    "-1": 13, "0": 14, "1": 15, "2": 16, "3": 18, "4": 19, "5": 20,
+    "6": 22, "7": 23, "8": 24, "9": 26, "10": 27, "11": 28, "12": 30,
+    "13": 31, "14": 32, "15": 34, "16": 35, "17": 36, "18": 38, "19": 39,
+    "20": 40, "21": 42, "22": 44, "23": 46, "24": 48, "25": 50
+  };
+
+  // Trait -> Recall Knowledge Skill mapping
+  const RK_SKILL_BY_TRAIT = {
+    arcane: "Arcana",
+    beast: "Arcana / Nature",
+    construct: "Arcana / Crafting",
+    dragon: "Arcana",
+    animal: "Nature",
+    fey: "Nature",
+    fungus: "Nature",
+    leshy: "Nature",
+    plant: "Nature",
+    aberration: "Occultism",
+    astral: "Occultism",
+    dream: "Occultism",
+    ethereal: "Occultism",
+    ooze: "Occultism",
+    shadow: "Occultism",
+    spirit: "Occultism / Religion",
+    celestial: "Religion",
+    demon: "Religion",
+    devil: "Religion",
+    fiend: "Religion",
+    monitor: "Religion",
+    undead: "Religion",
+    unholy: "Religion",
+    holy: "Religion",
+    humanoid: "Society"
+  };
+
+  /**
+   * Evaluate a PF2e check using +/- 10 and natural 1 / natural 20 rules.
+   * Returns degreeIndex: 0 = Crit Fail, 1 = Fail, 2 = Success, 3 = Crit Success.
+   */
+  function evaluateDegree(rawDie, rawMod, rawDc) {
+    const die = Math.max(1, Math.min(20, parseInt(rawDie, 10) || 1));
+    const mod = parseInt(rawMod, 10) || 0;
+    const dc = parseInt(rawDc, 10);
+    const safeDc = Number.isFinite(dc) ? dc : 10;
+    const total = die + mod;
+
+    let degreeIndex = 1;
+    if (total >= safeDc + 10) degreeIndex = 3;
+    else if (total >= safeDc) degreeIndex = 2;
+    else if (total <= safeDc - 10) degreeIndex = 0;
+
+    let natType = null;
+    if (die === 20 && degreeIndex < 3) {
+      degreeIndex += 1;
+      natType = "nat20";
+    } else if (die === 1 && degreeIndex > 0) {
+      degreeIndex -= 1;
+      natType = "nat1";
+    }
+
+    return { die, mod, dc: safeDc, total, degreeIndex, natType };
+  }
+
+  /**
+   * Official PF2e Weak / Elite template adjustments.
+   * HP delta by creature base level: <=1 -> 10, 2-4 -> 15, 5-19 -> 20, 20+ -> 30.
+   */
+  function getTemplateHpDelta(baseLevel) {
+    const lvl = parseInt(baseLevel, 10) || 0;
+    if (lvl <= 1) return 10;
+    if (lvl <= 4) return 15;
+    if (lvl <= 19) return 20;
+    return 30;
+  }
+
+  function shiftSignedNumbers(text, delta) {
+    if (!delta || !text) return text;
+    return String(text).replace(/([+-]\d+)/g, (m) => {
+      const val = parseInt(m, 10) + delta;
+      return val >= 0 ? `+${val}` : String(val);
+    });
+  }
+
+  function adjustCreatureForTemplate(creature, mode) {
+    const template = mode === "weak" || mode === "elite" ? mode : "normal";
+    const lvlDelta = template === "weak" ? -1 : template === "elite" ? 1 : 0;
+    const statDelta = template === "weak" ? -2 : template === "elite" ? 2 : 0;
+    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(creature.level);
+
+    const effLevel = Math.max(-1, creature.level + lvlDelta);
+    const effAc = statDelta
+      ? String(creature.ac).replace(/\d+/g, (m) => String(Math.max(1, parseInt(m, 10) + statDelta)))
+      : String(creature.ac);
+
+    const hpMatch = String(creature.hp).match(/^(\d+)(.*)$/);
+    const effHp = hpMatch ? `${Math.max(1, parseInt(hpMatch[1], 10) + hpDelta)}${hpMatch[2]}` : creature.hp;
+
+    return {
+      template,
+      lvlDelta,
+      statDelta,
+      hpDelta,
+      effLevel,
+      effAc,
+      effHp,
+      effPerc: shiftSignedNumbers(creature.perc, statDelta),
+      effSaves: shiftSignedNumbers(creature.saves, statDelta),
+      effSkills: shiftSignedNumbers(creature.skills, statDelta),
+      effDc: LEVEL_DC[String(effLevel)] ?? LEVEL_DC["25"]
+    };
+  }
+
+  /**
+   * Calculate cantrip rank, dice, and save/attack outcome.
+   * mode: "save" (basic save: CritSucc=0, Succ=floor(dmg/2), Fail=dmg, CritFail=dmg*2)
+   *       or "attack" (spell attack: CritSucc=dmg*2, Succ=dmg, Fail=0, CritFail=0)
+   */
+  function evaluateCantrip(opts) {
+    const charLevel = Math.max(1, Math.min(20, parseInt(opts.charLevel, 10) || 1));
+    const cantripRank = Math.ceil(charLevel / 2);
+    const baseDice = parseInt(opts.baseDice, 10) || 2;
+    const dicePerRank = parseInt(opts.dicePerRank, 10) || 1;
+    const stepRanks = parseInt(opts.stepRanks, 10) || 1;
+    const dieSize = parseInt(opts.dieSize, 10) || 4;
+    const diceCount = baseDice + Math.floor((cantripRank - 1) / stepRanks) * dicePerRank;
+
+    const rolledDmg = Math.max(1, parseInt(opts.rolledDmg, 10) || Math.round(diceCount * ((dieSize + 1) / 2)));
+    const weakness = Math.max(0, parseInt(opts.weakness, 10) || 0);
+    const evalRes = evaluateDegree(opts.die, opts.mod, opts.dc);
+
+    let finalDamage = 0;
+    if (opts.mode === "attack") {
+      if (evalRes.degreeIndex === 3) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = rolledDmg + weakness;
+    } else {
+      // Basic saving throw rolled by monster against caster's DC
+      if (evalRes.degreeIndex === 0) finalDamage = rolledDmg * 2 + weakness;
+      else if (evalRes.degreeIndex === 1) finalDamage = rolledDmg + weakness;
+      else if (evalRes.degreeIndex === 2) finalDamage = Math.floor(rolledDmg / 2) + (Math.floor(rolledDmg / 2) > 0 ? weakness : 0);
+      else finalDamage = 0;
+    }
+
+    return {
+      charLevel,
+      cantripRank,
+      diceFormula: `${diceCount}d${dieSize}`,
+      diceCount,
+      dieSize,
+      rolledDmg,
+      weakness,
+      evalRes,
+      finalDamage
+    };
+  }
+
+  function suggestRecallSkills(traits) {
+    if (!Array.isArray(traits)) return ["Arcana / Nature / Occultism / Religion"];
+    const found = new Set();
+    traits.forEach(t => {
+      const key = String(t).trim().toLowerCase();
+      if (RK_SKILL_BY_TRAIT[key]) found.add(RK_SKILL_BY_TRAIT[key]);
+    });
+    return found.size ? [...found] : ["Society / Lore"];
+  }
+
+  function setButtonActive(btn, active) {
+    btn.classList.toggle("bg-[#d4af37]", active);
+    btn.classList.toggle("text-[#0d1017]", active);
+    btn.classList.toggle("font-bold", active);
+    btn.classList.toggle("border-[#eab308]", active);
+    btn.classList.toggle("bg-[#0d1017]", !active);
+    btn.classList.toggle("text-[#e6e9f0]", !active);
+    btn.classList.toggle("border-[#283044]", !active);
+  }
+
+  function bindButtonGroup(containerOrId, btnClass, onSelect) {
+    const container = typeof containerOrId === "string"
+      ? document.getElementById(containerOrId)
+      : containerOrId;
+    if (!container) return;
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest(`.${btnClass}`);
+      if (!btn) return;
+      container.querySelectorAll(`.${btnClass}`).forEach(b => setButtonActive(b, b === btn));
+      onSelect(btn);
+    });
+  }
+
+  const storage = {
+    getJSON(key, fallback) {
+      try {
+        const raw = global.localStorage ? global.localStorage.getItem(key) : null;
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    },
+    setJSON(key, value) {
+      try {
+        if (global.localStorage) global.localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) { /* ignore */ }
+    }
+  };
+
+  function highlightElement(el, updateHash = true) {
+    if (!el) return;
+    if (updateHash && el.id && global.history && global.history.replaceState) {
+      try {
+        global.history.replaceState(null, "", `#${el.id}`);
+      } catch (_) { /* ignore */ }
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("target-highlight");
+    void el.offsetWidth;
+    el.classList.add("target-highlight");
+  }
+
+  function printSingleArticle(articleEl) {
+    if (!articleEl) return;
+    document.querySelectorAll(".print-single-target").forEach(el => el.classList.remove("print-single-target"));
+    articleEl.classList.add("print-single-target");
+    document.body.classList.add("print-single-mode");
+    const cleanup = () => {
+      document.body.classList.remove("print-single-mode");
+      articleEl.classList.remove("print-single-target");
+      global.removeEventListener("afterprint", cleanup);
+    };
+    global.addEventListener("afterprint", cleanup);
+    global.print();
+    setTimeout(cleanup, 1200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /**
+   * Creates shared lookup maps, safe HTML auto-linking for Conditions & Skills,
+   * and clickable Trait badge rendering across pages.
+   */
+  function createGlossaryHelper(conditions = [], skills = [], traits = []) {
+    const condMap = Object.fromEntries(conditions.map(c => [c.id, c]));
+    const skillMap = Object.fromEntries(skills.map(s => [s.id, s]));
+    const traitMap = Object.fromEntries(traits.map(tr => [tr.id, tr]));
+    const traitByName = {};
+    traits.forEach(tr => {
+      traitByName[tr.id.toLowerCase()] = tr;
+      traitByName[tr.name.toLowerCase()] = tr;
+    });
+
+    const glossaryTerms = {};
+    conditions.forEach(c => { glossaryTerms[c.name.toLowerCase()] = { type: "cond", id: c.id }; });
+    skills.forEach(s => { glossaryTerms[s.name.toLowerCase()] = { type: "skill", id: s.id }; });
+
+    const termKeys = Object.keys(glossaryTerms);
+    const glossaryPattern = termKeys.length
+      ? new RegExp(
+          "\\b(" +
+            termKeys
+              .sort((a, b) => b.length - a.length)
+              .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+              .join("|") +
+          ")\\b",
+          "gi"
+        )
+      : null;
+
+    function autoLinkHtml(html, withTitles = false) {
+      if (!html || !glossaryPattern) return html || "";
+      const parts = String(html).split(/(<[^>]+>)/g);
+      let skipDepth = 0;
+      return parts.map(part => {
+        if (part.startsWith("<")) {
+          const lower = part.toLowerCase();
+          if (/^<(a|button|code)\b/.test(lower) || /class="[^"]*badge-/.test(lower)) skipDepth++;
+          else if (/^<\/(a|button|code|span)>/.test(lower) && skipDepth > 0) skipDepth--;
+          return part;
+        }
+        if (skipDepth > 0) return part;
+        return part.replace(glossaryPattern, (match) => {
+          const entry = glossaryTerms[match.toLowerCase()];
+          if (!entry) return match;
+          if (entry.type === "cond") {
+            const titleAttr = withTitles ? ' title="Click for condition"' : "";
+            return `<span class="badge-cond" data-quick-cond="${entry.id}"${titleAttr}>${match}</span>`;
+          }
+          const titleAttr = withTitles ? ' title="Click for skill"' : "";
+          return `<span class="badge-skill" data-quick-skill="${entry.id}"${titleAttr}>${match}</span>`;
+        });
+      }).join("");
+    }
+
+    function resolveTrait(rawTrait) {
+      const clean = String(rawTrait || "").trim().toLowerCase();
+      if (!clean) return null;
+      if (traitByName[clean]) return traitByName[clean];
+      const baseWord = clean.split(/\s+/)[0].replace(/[^a-z-]/g, "");
+      return traitByName[baseWord] || null;
+    }
+
+    function renderTraitBadges(traitList, withTitles = false) {
+      if (!Array.isArray(traitList) || !traitList.length) return "";
+      const titleAttr = withTitles ? ' title="Click for trait rules"' : "";
+      return traitList.map(raw => {
+        const matched = resolveTrait(raw);
+        if (matched) {
+          return `<span class="badge-trait" data-quick-trait="${matched.id}"${titleAttr}>${escapeHtml(raw)}</span>`;
+        }
+        return `<span class="badge-trait">${escapeHtml(raw)}</span>`;
+      }).join("");
+    }
+
+    return {
+      condMap,
+      skillMap,
+      traitMap,
+      traitByName,
+      resolveTrait,
+      autoLinkHtml,
+      renderTraitBadges
+    };
+  }
+
+  /**
+   * Binds a flex/hidden modal with close buttons, backdrop clicks, and Escape key.
+   */
+  function bindModal(modalId, closeBtnIds = []) {
+    const el = document.getElementById(modalId);
+    if (!el) return { el: null, open: () => {}, close: () => {} };
+
+    function close() {
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function open(onOpen) {
+      if (typeof onOpen === "function") onOpen(el);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    closeBtnIds.forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", close);
+    });
+    el.addEventListener("click", (e) => { if (e.target === el) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !el.classList.contains("hidden")) close();
+    });
+
+    return { el, open, close };
+  }
+
+  // =========================================================================
+  // Shared Language Manager — Français (fr) <-> English (en) via localStorage
+  // =========================================================================
+  const LANG_KEY = "pf2e-lang";
+
+  function readLegacyLang(legacyKey) {
+    if (!legacyKey) return null;
+    try {
+      const raw = global.localStorage ? global.localStorage.getItem(legacyKey) : null;
+      if (!raw) return null;
+      const parsed = raw.startsWith("\"") ? JSON.parse(raw) : raw;
+      if (parsed === "fr" || parsed === "en") return parsed;
+    } catch (_) { /* ignore */ }
+    return null;
+  }
+
+  let currentLangMem = null;
+
+  function getLang(defaultLang, legacyKey) {
+    if (currentLangMem === "fr" || currentLangMem === "en") return currentLangMem;
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(LANG_KEY) : null;
+      if (saved === "fr" || saved === "en") {
+        currentLangMem = saved;
+        return saved;
+      }
+    } catch (_) { /* ignore */ }
+    const legacy = readLegacyLang(legacyKey);
+    if (legacy) {
+      currentLangMem = legacy;
+      return legacy;
+    }
+    return defaultLang === "en" ? "en" : "fr";
+  }
+
+  function updateLangButtons(lang) {
+    const clean = lang === "en" ? "en" : "fr";
+    const title = clean === "en"
+      ? "Passer en français / Switch to French"
+      : "Switch to English / Passer en anglais";
+    document.querySelectorAll(".pf2e-lang-toggle").forEach(btn => {
+      btn.textContent = clean === "en" ? "🌐 EN" : "🌐 FR";
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", clean === "en" ? "true" : "false");
+    });
+  }
+
+  function setLang(lang, legacyKey) {
+    const clean = lang === "en" ? "en" : "fr";
+    currentLangMem = clean;
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try {
+      if (global.localStorage) {
+        global.localStorage.setItem(LANG_KEY, clean);
+        if (legacyKey) global.localStorage.setItem(legacyKey, JSON.stringify(clean));
+      }
+    } catch (_) { /* ignore */ }
+    updateLangButtons(clean);
+    updateThemeButtons(getTheme());
+    try {
+      global.dispatchEvent(new CustomEvent("pf2e:langchange", { detail: { lang: clean } }));
+    } catch (_) { /* ignore */ }
+    return clean;
+  }
+
+  function toggleLang(defaultLang, legacyKey) {
+    return setLang(getLang(defaultLang, legacyKey) === "en" ? "fr" : "en", legacyKey);
+  }
+
+  function onLangChange(cb) {
+    if (typeof cb !== "function") return;
+    global.addEventListener("pf2e:langchange", (e) => {
+      const l = e && e.detail && e.detail.lang === "en" ? "en" : "fr";
+      cb(l);
+    });
+    global.addEventListener("storage", (e) => {
+      if (e.key === LANG_KEY && (e.newValue === "fr" || e.newValue === "en")) {
+        currentLangMem = e.newValue;
+        document.documentElement.lang = e.newValue;
+        document.documentElement.setAttribute("data-lang", e.newValue);
+        updateLangButtons(e.newValue);
+        updateThemeButtons(getTheme());
+        cb(e.newValue);
+      }
+    });
+  }
+
+  function applyBilingualDom(lang, root) {
+    const scope = root || document;
+    const isEn = lang === "en";
+    scope.querySelectorAll("[data-en]").forEach(el => {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.textContent;
+      el.textContent = isEn ? el.dataset.en : el.dataset.fr;
+    });
+    scope.querySelectorAll("[data-en-html]").forEach(el => {
+      if (el.dataset.frHtml === undefined) el.dataset.frHtml = el.innerHTML;
+      el.innerHTML = isEn ? el.dataset.enHtml : el.dataset.frHtml;
+    });
+    scope.querySelectorAll("[data-en-ph]").forEach(el => {
+      if (el.dataset.frPh === undefined) el.dataset.frPh = el.getAttribute("placeholder") || "";
+      el.setAttribute("placeholder", isEn ? el.dataset.enPh : el.dataset.frPh);
+    });
+    scope.querySelectorAll("[data-en-title]").forEach(el => {
+      if (el.dataset.frTitle === undefined) el.dataset.frTitle = el.getAttribute("title") || "";
+      el.setAttribute("title", isEn ? el.dataset.enTitle : el.dataset.frTitle);
+    });
+  }
+
+  // =========================================================================
+  // Dual Theme Manager — Parchemin & Encre (light) <-> Ardoise Moderne (dark)
+  // =========================================================================
+  const THEME_KEY = "pf2e-theme";
+  let currentThemeMem = null;
+
+  function getTheme() {
+    if (currentThemeMem === "dark" || currentThemeMem === "light") return currentThemeMem;
+    try {
+      const saved = global.localStorage ? global.localStorage.getItem(THEME_KEY) : null;
+      if (saved === "dark" || saved === "light") {
+        currentThemeMem = saved;
+        return saved;
+      }
+    } catch (_) { /* ignore */ }
+    currentThemeMem = "dark";
+    return currentThemeMem;
+  }
+
+  function updateThemeButtons(mode) {
+    const isEn = (document.documentElement.getAttribute("data-lang") || document.documentElement.lang || getLang("fr")) === "en";
+    const label = mode === "dark"
+      ? (isEn ? "☀ Parchment" : "☀ Parchemin")
+      : (isEn ? "🌙 Slate" : "🌙 Ardoise");
+    const title = mode === "dark"
+      ? (isEn ? "Switch to light theme (Parchment & Ink)" : "Passer au thème clair (Parchemin & Encre)")
+      : (isEn ? "Switch to dark theme (Modern Slate)" : "Passer au thème sombre (Ardoise Moderne)");
+    document.querySelectorAll(".pf2e-theme-toggle").forEach(btn => {
+      btn.textContent = label;
+      btn.setAttribute("title", title);
+      btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    });
+  }
+
+  function setTheme(mode) {
+    const clean = mode === "dark" ? "dark" : "light";
+    currentThemeMem = clean;
+    document.documentElement.setAttribute("data-theme", clean);
+    try {
+      if (global.localStorage) global.localStorage.setItem(THEME_KEY, clean);
+    } catch (_) { /* ignore */ }
+    updateThemeButtons(clean);
+    return clean;
+  }
+
+  function toggleTheme() {
+    return setTheme(getTheme() === "dark" ? "light" : "dark");
+  }
+
+  function createThemeButton(extraClass) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf2e-theme-toggle no-print" + (extraClass ? " " + extraClass : "");
+    btn.addEventListener("click", toggleTheme);
+    return btn;
+  }
+
+  const GUIDE_MENU_ITEMS = [
+    { group: "nav", path: "index.html", fr: "Accueil Hub", en: "Hub Home" },
+    { group: "nav", path: "outils/ultimate_pathfinder_2e_encyclopedia_en.html", standalone: "ultimate_pathfinder_2e_encyclopedia_standalone.html", fr: "Encyclopédie & Builds", en: "Encyclopedia & Builds" },
+    { group: "guides", path: "guides/guide_complet_mj_pf2e.html", standalone: "guide_complet_mj_standalone.html", fr: "Guide Complet du MJ", en: "Complete New GM Manual" },
+    { group: "guides", path: "guides/guide_nouveau_mj_pf2e.html", standalone: "guide_nouveau_mj_standalone.html", fr: "Guide Nouveau MJ (6 Piliers)", en: "New GM Guide (6 Pillars)" },
+    { group: "guides", path: "guides/guide_mj_jets_pf2e.html", fr: "Guide Jets de Dés MJ", en: "GM Dice Rolls Guide" },
+    { group: "guides", path: "dictionnaires/dictionnaire_mj_pf2e.html", standalone: "dictionnaire_mj_standalone.html", fr: "Dictionnaire MJ", en: "GM Dictionary" },
+    { group: "guides", path: "dictionnaires/dictionnaire_ascendances_pf2e.html", standalone: "dictionnaire_ascendances_standalone.html", fr: "Dictionnaire Ascendances (54 + 18)", en: "Ancestries Dictionary (54 + 18)" },
+    { group: "guides", path: "dictionnaires/dictionnaire_historiques_pf2e.html", standalone: "dictionnaire_historiques_standalone.html", fr: "Dictionnaire Historiques (166)", en: "Backgrounds Dictionary (166)" },
+    { group: "guides", path: "guides/guide_classes_subclasses_pf2e.html", standalone: "guide_classes_subclasses_standalone.html", fr: "25 Classes & 147 Sous-classes", en: "25 Classes & 147 Subclasses" },
+    { group: "guides", path: "guides/guide_bestiary_pf2e.html", standalone: "guide_bestiary_standalone.html", fr: "Bestiaire & Monstres", en: "Bestiary & Monsters" },
+    { group: "guides", path: "guides/guide_traits_pf2e.html", standalone: "guide_traits_standalone.html", fr: "561 Traits PF2e", en: "561 PF2e Traits" },
+    { group: "guides", path: "guides/guide_recall_knowledge_cantrips_pf2e.html", standalone: "guide_recall_knowledge_cantrips_standalone.html", fr: "Test de connaissance & Tours", en: "Recall Knowledge & Cantrips" },
+    { group: "guides", path: "guides/guide_demons_daemons_diables_pf2e.html", standalone: "guide_demons_daemons_diables_standalone.html", fr: "Démons, Daemons & Diables", en: "Demons, Daemons & Devils" },
+    { group: "tools", path: "outils/constructeur_personnage_pf2e.html", standalone: "constructeur_personnage_standalone.html", fr: "🛠 Constructeur de Personnage (Pathbuilder)", en: "🛠 Character Builder (Pathbuilder-style)" },
+    { group: "tools", path: "outils/bibliotheque_oneshots_pf2e.html", standalone: "bibliotheque_oneshots_standalone.html", fr: "🔒 Bibliothèque de One-Shots (MJ)", en: "🔒 One-Shots Library (GM)" },
+    { group: "tools", path: "guides/guide_des_pf2e.html", fr: "Dés & Probabilités", en: "Dice & Probabilities" },
+    { group: "tools", path: "guides/guide_strikers_pf2e.html", fr: "Comparatif Strikers", en: "Striker Comparison" },
+    { group: "tools", path: "fiches/index.html", fr: "Fiches Expliquées", en: "Explained Sheets" }
+  ];
+
+  function getRootPrefix() {
+    const p = ((global.location && global.location.pathname) || "").replace(/\\/g, "/");
+    if (/\/oneshots\/[^/]+\/equipes\/[^/]+\//.test(p)) return "../../../../";
+    if (/\/oneshots\/[^/]+\//.test(p)) return "../../";
+    if (/\/(?:guides|dictionnaires|outils|dist|fiches)\//.test(p)) return "../";
+    return "./";
+  }
+
+  function isStandalonePage() {
+    const p = ((global.location && global.location.pathname) || "").replace(/\\/g, "/");
+    return p.includes("_standalone.html") || /\/dist\//.test(p);
+  }
+
+  function resolveMenuHref(item) {
+    const standalone = isStandalonePage();
+    if (standalone && item.standalone) return "./" + item.standalone;
+    return getRootPrefix() + item.path;
+  }
+
+  function renderGuidesDropdown(lang) {
+    const isEn = lang === "en";
+    const currentFile = ((global.location && global.location.pathname) || "").split("/").pop() || "";
+    const groups = [
+      { id: "nav", fr: "Navigation", en: "Navigation" },
+      { id: "guides", fr: "Guides Règles & Dictionnaires", en: "Rules Guides & Dictionaries" },
+      { id: "tools", fr: "Outils, Fiches & One-Shots", en: "Tools, Sheets & One-Shots" }
+    ];
+    let itemsHtml = "";
+    groups.forEach((g) => {
+      itemsHtml += `<div class="pf2e-guides-group">${escapeHtml(isEn ? g.en : g.fr)}</div>`;
+      GUIDE_MENU_ITEMS.filter((it) => it.group === g.id).forEach((it) => {
+        const fileName = it.path.split("/").pop();
+        const isCurrent = currentFile && (fileName === currentFile || (it.standalone && it.standalone === currentFile));
+        const label = isEn ? it.en : it.fr;
+        const href = resolveMenuHref(it);
+        itemsHtml += `<a href="${escapeHtml(href)}" class="pf2e-guides-item${isCurrent ? " is-current" : ""}"><span>${escapeHtml(label)}</span><span>${isCurrent ? "●" : "↗"}</span></a>`;
+      });
+    });
+    return `<details class="pf2e-guides-drop"><summary class="pf2e-guides-btn">📚 Guides ▾</summary><div class="pf2e-guides-panel" role="menu">${itemsHtml}</div></details>`;
+  }
+
+  function mountGuidesMenu() {
+    const hosts = document.querySelectorAll("[data-guides-menu]");
+    if (!hosts.length) return;
+    const lang = getLang();
+    hosts.forEach((host) => {
+      host.innerHTML = renderGuidesDropdown(lang);
+    });
+  }
+
+  function mountThemeToggle() {
+    if (document.querySelector(".pf2e-theme-toggle")) {
+      updateThemeButtons(getTheme());
+      return;
+    }
+    const langBtn = document.getElementById("toggleLangBtn");
+    if (langBtn && langBtn.parentElement && langBtn.parentElement.parentElement) {
+      const sideBtn = createThemeButton("w-full justify-center");
+      langBtn.parentElement.parentElement.appendChild(sideBtn);
+      const mobHeader = document.querySelector("header");
+      if (mobHeader) {
+        const mobBtn = createThemeButton("");
+        mobHeader.appendChild(mobBtn);
+      }
+    } else {
+      const headerNav = document.querySelector("header nav");
+      if (headerNav) {
+        headerNav.appendChild(createThemeButton(""));
+      } else {
+        document.body.appendChild(createThemeButton("pf2e-theme-toggle-float"));
+      }
+    }
+    updateThemeButtons(getTheme());
+  }
+
+  function initSharedHeaderUi() {
+    mountGuidesMenu();
+    mountThemeToggle();
+  }
+
+  // Apply saved theme immediately
+  document.documentElement.setAttribute("data-theme", getTheme());
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSharedHeaderUi);
+  } else {
+    initSharedHeaderUi();
+  }
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".pf2e-guides-drop[open]").forEach((el) => {
+      if (!el.contains(e.target)) el.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".pf2e-guides-drop[open]").forEach((el) => {
+        el.removeAttribute("open");
+      });
+    }
+  });
+  onLangChange(() => {
+    mountGuidesMenu();
+  });
+  global.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) {
+      const mode = e.newValue === "light" ? "light" : "dark";
+      currentThemeMem = mode;
+      document.documentElement.setAttribute("data-theme", mode);
+      updateThemeButtons(mode);
+    } else if (e.key === LANG_KEY) {
+      mountGuidesMenu();
+    }
+  });
+
+  global.PF2ECore = {
+    LEVEL_DC,
+    RK_SKILL_BY_TRAIT,
+    evaluateDegree,
+    getTemplateHpDelta,
+    adjustCreatureForTemplate,
+    evaluateCantrip,
+    suggestRecallSkills,
+    setButtonActive,
+    bindButtonGroup,
+    storage,
+    highlightElement,
+    printSingleArticle,
+    escapeHtml,
+    createGlossaryHelper,
+    bindModal,
+    LANG_KEY,
+    getLang,
+    setLang,
+    toggleLang,
+    onLangChange,
+    updateLangButtons,
+    applyBilingualDom,
+    getTheme,
+    setTheme,
+    toggleTheme,
+    updateThemeButtons,
+    mountGuidesMenu
+  };
+})(window);
+
+</script>
+  <script>
+    (function () {
+      "use strict";
+      const core = window.PF2ECore;
+      const esc = core ? core.escapeHtml : (s) => String(s ?? "");
+      const STORAGE_KEY = "pf2e-oneshots-notebook-v1";
+      const PACK_STATE_KEY = "pf2e-oneshots-pack-state-v1";
+
+      const LEVEL_DC = (core && core.LEVEL_DC) || {
+        "1": 15, "2": 16, "3": 18, "4": 19, "5": 20, "6": 22, "7": 23, "8": 24, "9": 26, "10": 27,
+        "11": 28, "12": 30, "13": 31, "14": 32, "15": 34, "16": 35, "17": 36, "18": 38, "19": 39, "20": 40
+      };
+
+      const STATUS_META = {
+        ready: { fr: "Prêt à jouer", en: "Ready to Run", cls: "bg-emerald-950/60 text-emerald-300 border-emerald-700/60" },
+        prep: { fr: "En préparation", en: "In Prep", cls: "bg-amber-950/60 text-amber-300 border-amber-700/60" },
+        played: { fr: "Déjà joué", en: "Played", cls: "bg-sky-950/60 text-sky-300 border-sky-700/60" }
+      };
+
+      const BUILTIN_PACK = {
+        id: "builtin-noble-disparu",
+        builtin: true,
+        titleFr: "Le Second Prince Disparu",
+        titleEn: "The Missing Second Prince",
+        level: 3,
+        players: "4–5",
+        duration: "3–5h",
+        tags: ["Enquête", "Dark Fantasy", "5 Actes", "Poursuite", "Boss Céleste", "Thyméens"],
+        pitchFr: "Depuis trois jours, le Second Prince Cassien a disparu de ses appartements royaux sans laisser de rançon ni de trace de lutte. Pour éviter une panique politique à la Cour, le capitaine Lucian Vance mandate discrètement un groupe d'aventuriers humains fiables afin de suivre la piste du prince jusqu'aux confins ruraux du royaume — et de le ramener vivant avant que la rumeur n'éclate.",
+        pitchEn: "For three days, Second Prince Cassien has vanished from his royal quarters with no ransom note and no sign of forced entry. To prevent political panic at court, Captain Lucian Vance discreetly hires a reliable human adventuring squad to trace the prince's trail into the rural borderlands—and bring him home alive before rumors ignite.",
+        synopsisFr: "Pack MJ interactif complet en 5 Actes : enquête au Palais (4 indices à traquer), village vidé de Clairbois, traque du Grand Déchu au sac à dos avec compteur de Poursuite, rituel païen caché autour d'un Solar Déchu et Mourant (3 Entraves), et lien avec l'ascendance homebrew des Thyméens. Inclut 5 équipes de prétirés 100 % Humains niveau 3 (23 fiches sans spoil), 4 fiches PNJ/Ennemis live, la fiche Boss 4 calibrages et le mémo MJ ±10.",
+        synopsisEn: "Complete 5-Act interactive GM pack: Palace investigation (4 clues), empty village of Clairbois, Great Fallen backpack chase tracker, hidden pagan ritual binding a Fallen & Dying Solar (3 Restraints), and the homebrew Thymeans ancestry. Includes 5 Level-3 Human-only spoiler-free parties (23 sheets), 4 live NPC/Enemy sheets, 4-calibration Boss dossier, and a GM ±10 turn cheat sheet.",
+        playerPortalHref: "../oneshots/noble_disparu/equipes_joueurs.html",
+        modules: [
+          { href: "../oneshots/noble_disparu/index.html", fr: "🏠 Portail Index du One-Shot (Joueurs + MJ)", en: "🏠 One-Shot Index Hub (Players + GM)", badge: "Index" },
+          { href: "../oneshots/noble_disparu/scenario_noble_disparu.html", fr: "📜 Scénario MJ (5 Actes & Trackers)", en: "📜 GM Scenario (5 Acts & Trackers)", badge: "MJ" },
+          { href: "../oneshots/noble_disparu/equipes_joueurs.html", fr: "🧙 Équipes Joueurs (5 Équipes • 23 Fiches)", en: "🧙 Player Parties (5 Parties • 23 Sheets)", badge: "Sans Spoil" },
+          { href: "../oneshots/noble_disparu/fiches_pnj_oneshot.html", fr: "🎭 Fiches PNJ & Ennemis (4 Fiches Live)", en: "🎭 NPC & Enemy Sheets (4 Live Sheets)", badge: "MJ" },
+          { href: "../oneshots/noble_disparu/boss_solar_agonisant.html", fr: "☀ Boss : Solar Déchu et Mourant", en: "☀ Boss: Fallen & Dying Solar", badge: "Boss" },
+          { href: "../oneshots/noble_disparu/ascendance_thymeens.html", fr: "✦ Ascendance : Les Thyméens (5 Stades)", en: "✦ Ancestry: The Thymeans (5 Stages)", badge: "Lore" },
+          { href: "../oneshots/noble_disparu/memo_tour_mj.html", fr: "🎲 Mémo MJ : Tour & Jets ±10", en: "🎲 GM Turn & ±10 Cheat Sheet", badge: "Table" }
+        ]
+      };
+
+      let lang = core ? core.getLang() : "fr";
+
+      function loadPersonal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) { return []; }
+      }
+      function savePersonal(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+      }
+      function loadPackState() {
+        try { return JSON.parse(localStorage.getItem(PACK_STATE_KEY)) || { status: "ready", notes: "" }; }
+        catch (_) { return { status: "ready", notes: "" }; }
+      }
+      function savePackState(st) {
+        try { localStorage.setItem(PACK_STATE_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+
+      let personalList = loadPersonal();
+      let packState = loadPackState();
+
+      function calcXpLine(level, players, isEn) {
+        const lv = Math.max(1, Math.min(20, parseInt(level, 10) || 3));
+        const pc = Math.max(2, Math.min(8, parseInt(players, 10) || 4));
+        const delta = pc - 4;
+        const dc = LEVEL_DC[String(lv)] || 18;
+        const low = 60 + delta * 15;
+        const mod = 80 + delta * 20;
+        const sev = 120 + delta * 30;
+        const ext = 160 + delta * 40;
+        return isEn
+          ? `PF2e Remaster Calibration (Lv ${lv}, ${pc} PCs): Standard DC ${dc} • XP Budgets → Low ${low} | Moderate ${mod} | Severe ${sev} | Extreme ${ext}`
+          : `Calibrage PF2e Remaster (Niv. ${lv}, ${pc} PJ) : DD standard ${dc} • Budgets XP → Faible ${low} | Modérée ${mod} | Sérieuse ${sev} | Extrême ${ext}`;
+      }
+
+      // Pitch Modal
+      const pitchModal = document.getElementById("pitchModal");
+      let activePitchText = "";
+
+      function openPitch(title, meta, text, playerUrl) {
+        activePitchText = text || "";
+        document.getElementById("pitchModalTitle").textContent = title;
+        document.getElementById("pitchModalMeta").textContent = meta;
+        document.getElementById("pitchModalBody").textContent = text || (lang === "en" ? "(No player pitch written yet.)" : "(Aucun pitch joueurs rédigé pour l'instant.)");
+        const extra = document.getElementById("pitchExtraLinks");
+        extra.innerHTML = playerUrl
+          ? `<a href="${esc(playerUrl)}" class="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-600/60 text-emerald-300 text-xs font-bold hover:border-emerald-400 transition">${lang === "en" ? "🧙 Open Player Parties (Spoiler-Free) ↗" : "🧙 Ouvrir les Équipes Joueurs (Sans Spoil) ↗"}</a>`
+          : "";
+        pitchModal.classList.remove("hidden");
+        pitchModal.classList.add("flex");
+      }
+      function closePitch() {
+        pitchModal.classList.add("hidden");
+        pitchModal.classList.remove("flex");
+      }
+      document.getElementById("closePitchBtn").addEventListener("click", closePitch);
+      document.getElementById("okPitchBtn").addEventListener("click", closePitch);
+      document.getElementById("copyPitchBtn").addEventListener("click", () => {
+        if (navigator.clipboard && activePitchText) {
+          navigator.clipboard.writeText(activePitchText).catch(() => {});
+          const btn = document.getElementById("copyPitchBtn");
+          const prev = btn.textContent;
+          btn.textContent = lang === "en" ? "✓ Copied!" : "✓ Copié !";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        }
+      });
+
+      // Editor Modal
+      const editorModal = document.getElementById("editorModal");
+      const form = document.getElementById("oneshotForm");
+
+      function refreshCalibrationBox() {
+        const box = document.getElementById("osCalibrationBox");
+        if (box) box.textContent = calcXpLine(document.getElementById("osLevel").value, document.getElementById("osPlayers").value, lang === "en");
+      }
+      document.getElementById("osLevel").addEventListener("input", refreshCalibrationBox);
+      document.getElementById("osPlayers").addEventListener("input", refreshCalibrationBox);
+
+      function openEditor(item) {
+        const isEn = lang === "en";
+        document.getElementById("editorModalTitle").textContent = item
+          ? (isEn ? "Edit Personal One-Shot" : "Modifier le One-Shot Personnel")
+          : (isEn ? "New Personal One-Shot" : "Nouveau One-Shot Personnel");
+        document.getElementById("osId").value = item ? item.id : "";
+        document.getElementById("osTitle").value = item ? item.title : "";
+        document.getElementById("osLevel").value = item ? item.level : 3;
+        document.getElementById("osPlayers").value = item ? item.players : 4;
+        document.getElementById("osDuration").value = item ? item.duration : "3–4h";
+        document.getElementById("osStatus").value = item ? item.status : "prep";
+        document.getElementById("osTags").value = item ? (item.tags || []).join(", ") : "";
+        document.getElementById("osLink").value = item ? (item.link || "") : "";
+        document.getElementById("osPitch").value = item ? (item.pitch || "") : "";
+        document.getElementById("osSynopsis").value = item ? (item.synopsis || "") : "";
+        document.getElementById("osScenes").value = item ? (item.scenes || "") : "";
+        document.getElementById("osEncounters").value = item ? (item.encounters || "") : "";
+        document.getElementById("osNotes").value = item ? (item.notes || "") : "";
+        refreshCalibrationBox();
+        editorModal.classList.remove("hidden");
+        editorModal.classList.add("flex");
+      }
+      function closeEditor() {
+        editorModal.classList.add("hidden");
+        editorModal.classList.remove("flex");
+      }
+      document.getElementById("newOneShotBtn").addEventListener("click", () => openEditor(null));
+      document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
+      document.getElementById("cancelEditorBtn").addEventListener("click", closeEditor);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("osId").value || ("os-" + Date.now());
+        const entry = {
+          id,
+          title: document.getElementById("osTitle").value.trim(),
+          level: Math.max(1, Math.min(20, parseInt(document.getElementById("osLevel").value, 10) || 3)),
+          players: Math.max(2, Math.min(8, parseInt(document.getElementById("osPlayers").value, 10) || 4)),
+          duration: document.getElementById("osDuration").value.trim() || "3–4h",
+          status: document.getElementById("osStatus").value || "prep",
+          tags: document.getElementById("osTags").value.split(",").map((s) => s.trim()).filter(Boolean),
+          link: document.getElementById("osLink").value.trim(),
+          pitch: document.getElementById("osPitch").value.trim(),
+          synopsis: document.getElementById("osSynopsis").value.trim(),
+          scenes: document.getElementById("osScenes").value.trim(),
+          encounters: document.getElementById("osEncounters").value.trim(),
+          notes: document.getElementById("osNotes").value.trim(),
+          updatedAt: new Date().toISOString().slice(0, 10)
+        };
+        const idx = personalList.findIndex((x) => x.id === id);
+        if (idx >= 0) personalList[idx] = entry;
+        else personalList.unshift(entry);
+        savePersonal(personalList);
+        closeEditor();
+        render();
+      });
+
+      function render() {
+        const isEn = lang === "en";
+        const q = (document.getElementById("libSearch").value || "").trim().toLowerCase();
+        const stFilter = document.getElementById("libStatusFilter").value;
+        const host = document.getElementById("libContainer");
+
+        const cards = [];
+
+        // 1. Built-in Pack: Le Second Prince Disparu
+        const pStatus = packState.status || "ready";
+        const matchPackStatus = stFilter === "all" || stFilter === pStatus;
+        const packHay = [BUILTIN_PACK.titleFr, BUILTIN_PACK.titleEn, BUILTIN_PACK.pitchFr, BUILTIN_PACK.synopsisFr, BUILTIN_PACK.tags.join(" "), packState.notes || ""].join(" ").toLowerCase();
+        if (matchPackStatus && (!q || packHay.includes(q))) {
+          const sm = STATUS_META[pStatus] || STATUS_META.ready;
+          cards.push(`
+            <article class="bg-[#161b26] border-2 border-[#d4af37]/65 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-red-950/80 border border-[#d4af37]/50 text-[#eab308] text-[10.5px] font-bold uppercase tracking-wider">${isEn ? "Complete Interactive Pack" : "Pack Complet Interactif"}</span>
+                    <span class="px-2.5 py-0.5 rounded-full border text-[10.5px] font-bold uppercase ${sm.cls}">${esc(isEn ? sm.en : sm.fr)}</span>
+                    <span class="text-xs font-mono text-[#94a3b8]">${isEn ? "Lv" : "Niv."} ${BUILTIN_PACK.level} • ${BUILTIN_PACK.players} ${isEn ? "PCs" : "PJ"} • ${BUILTIN_PACK.duration}</span>
+                  </div>
+                  <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-white">${esc(isEn ? BUILTIN_PACK.titleEn : BUILTIN_PACK.titleFr)}</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs no-print">
+                  <button type="button" id="openBuiltinPitchBtn" class="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-600/60 hover:border-emerald-400 text-emerald-300 font-bold transition">${isEn ? "👁 Spoiler-Free Pitch" : "👁 Pitch Joueurs (Sans Spoil)"}</button>
+                  <select id="builtinStatusSel" class="px-2.5 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white font-semibold">
+                    <option value="ready"${pStatus === "ready" ? " selected" : ""}>${isEn ? "Ready to Run" : "Prêt à jouer"}</option>
+                    <option value="prep"${pStatus === "prep" ? " selected" : ""}>${isEn ? "In Prep" : "En préparation"}</option>
+                    <option value="played"${pStatus === "played" ? " selected" : ""}>${isEn ? "Played" : "Déjà joué"}</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${BUILTIN_PACK.tags.map((t) => `<span class="px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[11px] text-[#cbd5e1]">#${esc(t)}</span>`).join("")}
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${esc(isEn ? BUILTIN_PACK.synopsisEn : BUILTIN_PACK.synopsisFr)}</p>
+
+              <!-- 6 Pack Modules Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${BUILTIN_PACK.modules.map((m) => `
+                  <a href="${esc(m.href)}" class="flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-white transition">
+                    <span>${esc(isEn ? m.en : m.fr)}</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded bg-[#161b26] border border-[#d4af37]/40 text-[10px] font-bold text-[#eab308]">${esc(m.badge)} ↗</span>
+                  </a>
+                `).join("")}
+              </div>
+
+              <!-- Personal GM Table Notes for this pack -->
+              <div class="pt-2 border-t border-[#283044]/80 space-y-1.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-[#94a3b8]" for="builtinNotesInput">${isEn ? "My GM Table Notes (auto-saved)" : "Mes notes MJ de table (sauvegarde auto)"}</label>
+                <textarea id="builtinNotesInput" rows="2" placeholder="${isEn ? "Date played, party chosen, house twists, debrief..." : "Date de session, équipe choisie par les joueurs, adaptations, suite prévue..."}" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-xs text-white focus:outline-none">${esc(packState.notes || "")}</textarea>
+              </div>
+            </article>
+          `);
+        }
+
+        // 2. Personal One-Shots from Notebook
+        const filteredPers = personalList.filter((item) => {
+          if (stFilter !== "all" && item.status !== stFilter) return false;
+          if (!q) return true;
+          const hay = [item.title, (item.tags || []).join(" "), item.pitch, item.synopsis, item.scenes, item.encounters, item.notes].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        filteredPers.forEach((item) => {
+          const sm = STATUS_META[item.status] || STATUS_META.prep;
+          cards.push(`
+            <article class="bg-[#161b26] border border-[#283044] hover:border-[#d4af37]/60 rounded-2xl p-5 space-y-4 transition">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-purple-950/60 border border-purple-700/60 text-purple-300 text-[10.5px] font-bold uppercase">${isEn ? "Personal Notebook" : "Carnet Perso"}</span>
+                    <span class="px-2.5 py-0.5 rounded-full border text-[10.5px] font-bold uppercase ${sm.cls}">${esc(isEn ? sm.en : sm.fr)}</span>
+                    <span class="text-xs font-mono text-[#94a3b8]">${isEn ? "Lv" : "Niv."} ${item.level} • ${item.players} ${isEn ? "PCs" : "PJ"} • ${esc(item.duration)}</span>
+                  </div>
+                  <h2 class="font-serif text-lg sm:text-xl font-bold text-white">${esc(item.title)}</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs no-print">
+                  <button type="button" data-os-pitch="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-600/60 text-emerald-300 font-bold">👁 ${isEn ? "Pitch" : "Pitch"}</button>
+                  <button type="button" data-os-edit="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold">✏ ${isEn ? "Edit" : "Éditer"}</button>
+                  <button type="button" data-os-del="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 text-red-300 font-semibold">🗑</button>
+                </div>
+              </div>
+
+              ${(item.tags || []).length ? `<div class="flex flex-wrap gap-1.5">${item.tags.map((t) => `<span class="px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[11px] text-[#cbd5e1]">#${esc(t)}</span>`).join("")}</div>` : ""}
+
+              <div class="rounded-xl bg-[#0d1017] border border-sky-700/35 px-3.5 py-2 text-[11.5px] font-mono text-sky-200">${esc(calcXpLine(item.level, item.players, isEn))}</div>
+
+              ${item.synopsis ? `<p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed whitespace-pre-line">${esc(item.synopsis)}</p>` : ""}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                ${item.scenes ? `<div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5"><div class="font-bold uppercase text-[10.5px] text-[#d4af37] mb-1">${isEn ? "Acts / Scenes" : "Actes / Scènes"}</div><div class="text-[#cbd5e1] whitespace-pre-line leading-relaxed">${esc(item.scenes)}</div></div>` : ""}
+                ${item.encounters ? `<div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5"><div class="font-bold uppercase text-[10.5px] text-[#d4af37] mb-1">${isEn ? "Encounters, NPCs & Treasure" : "Rencontres, PNJ & Trésors"}</div><div class="text-[#cbd5e1] whitespace-pre-line leading-relaxed">${esc(item.encounters)}</div></div>` : ""}
+              </div>
+
+              ${item.notes ? `<div class="rounded-xl bg-[#0d1017] border border-[#283044] px-3.5 py-2.5 text-xs text-[#94a3b8] whitespace-pre-line"><strong class="text-white">${isEn ? "GM Notes:" : "Notes MJ :"}</strong> ${esc(item.notes)}</div>` : ""}
+              ${item.link ? `<div class="flex justify-end"><a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#eab308] hover:underline">${isEn ? "Open Linked Resource ↗" : "Ouvrir la ressource liée ↗"}</a></div>` : ""}
+            </article>
+          `);
+        });
+
+        // Empty hint for adding personal oneshots
+        if (!personalList.length && !q) {
+          cards.push(`
+            <div class="rounded-2xl bg-[#161b26] border border-dashed border-[#d4af37]/45 p-6 text-center space-y-3 no-print">
+              <div class="font-serif text-base font-bold text-[#d4af37]">${isEn ? "Your Personal One-Shot Notebook is Ready" : "Ton Carnet Personnel de One-Shots est prêt"}</div>
+              <p class="text-xs text-[#94a3b8] max-w-xl mx-auto">${isEn ? "Click “+ New One-Shot” to draft your next adventure with spoiler-free player pitch, scenes, NPCs, automatic PF2e XP budgets, and JSON backup." : "Clique sur « + Nouveau One-Shot » pour préparer ta prochaine aventure avec pitch joueurs sans spoil, scènes, PNJ, budgets XP PF2e automatiques et sauvegarde JSON."}</p>
+              <button type="button" id="emptyNewBtn" class="px-4 py-2 rounded-xl bg-[#d4af37] text-[#0d1017] text-xs font-bold hover:bg-[#eab308] transition">${isEn ? "+ Create My First Personal One-Shot" : "+ Créer mon premier One-Shot personnel"}</button>
+            </div>
+          `);
+        }
+
+        const totalShown = (matchPackStatus && (!q || packHay.includes(q)) ? 1 : 0) + filteredPers.length;
+        document.getElementById("libCountBadge").textContent = isEn
+          ? `${totalShown} one-shot${totalShown !== 1 ? "s" : ""}`
+          : `${totalShown} one-shot${totalShown > 1 ? "s" : ""}`;
+
+        host.innerHTML = cards.length
+          ? cards.join("")
+          : `<div class="rounded-2xl bg-[#161b26] border border-[#283044] p-8 text-center text-sm text-[#94a3b8]">${isEn ? "No one-shot matches this search." : "Aucun one-shot ne correspond à cette recherche."}</div>`;
+
+        // Bind dynamic listeners
+        document.getElementById("openBuiltinPitchBtn")?.addEventListener("click", () => {
+          openPitch(
+            isEn ? BUILTIN_PACK.titleEn : BUILTIN_PACK.titleFr,
+            `${isEn ? "Level" : "Niveau"} ${BUILTIN_PACK.level} • ${BUILTIN_PACK.players} ${isEn ? "PCs" : "PJ"} • ${BUILTIN_PACK.duration}`,
+            isEn ? BUILTIN_PACK.pitchEn : BUILTIN_PACK.pitchFr,
+            BUILTIN_PACK.playerPortalHref
+          );
+        });
+        document.getElementById("builtinStatusSel")?.addEventListener("change", (e) => {
+          packState.status = e.target.value;
+          savePackState(packState);
+          render();
+        });
+        document.getElementById("builtinNotesInput")?.addEventListener("input", (e) => {
+          packState.notes = e.target.value;
+          savePackState(packState);
+        });
+        document.getElementById("emptyNewBtn")?.addEventListener("click", () => openEditor(null));
+      }
+
+      document.getElementById("libContainer").addEventListener("click", (ev) => {
+        const pBtn = ev.target.closest("[data-os-pitch]");
+        if (pBtn) {
+          const it = personalList.find((x) => x.id === pBtn.getAttribute("data-os-pitch"));
+          if (it) openPitch(it.title, `${lang === "en" ? "Level" : "Niveau"} ${it.level} • ${it.players} ${lang === "en" ? "PCs" : "PJ"} • ${it.duration}`, it.pitch, "");
+          return;
+        }
+        const eBtn = ev.target.closest("[data-os-edit]");
+        if (eBtn) {
+          const it = personalList.find((x) => x.id === eBtn.getAttribute("data-os-edit"));
+          if (it) openEditor(it);
+          return;
+        }
+        const dBtn = ev.target.closest("[data-os-del]");
+        if (dBtn) {
+          const id = dBtn.getAttribute("data-os-del");
+          personalList = personalList.filter((x) => x.id !== id);
+          savePersonal(personalList);
+          render();
+        }
+      });
+
+      document.getElementById("libSearch").addEventListener("input", render);
+      document.getElementById("libStatusFilter").addEventListener("change", render);
+
+      document.getElementById("exportLibBtn").addEventListener("click", () => {
+        const payload = { version: 1, packState, personalOneShots: personalList };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "pf2e-bibliotheque-oneshots.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+
+      document.getElementById("importLibInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (Array.isArray(data.personalOneShots)) {
+              personalList = data.personalOneShots;
+              savePersonal(personalList);
+            }
+            if (data.packState) {
+              packState = data.packState;
+              savePackState(packState);
+            }
+            render();
+          } catch (_) {}
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      function applyLang(nextLang) {
+        lang = nextLang === "en" ? "en" : "fr";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en"
+          ? "One-Shots Library & GM Notebook — Pathfinder 2e Remaster"
+          : "Bibliothèque de One-Shots & Carnet MJ — Pathfinder 2e Remaster";
+        if (core) {
+          core.applyBilingualDom(lang);
+          core.updateLangButtons(lang);
+          core.updateThemeButtons(core.getTheme());
+        }
+        render();
+      }
+
+      document.getElementById("osPrintBtn").addEventListener("click", () => window.print());
+      document.getElementById("osLangBtn").addEventListener("click", () => { if (core) core.setLang(lang === "fr" ? "en" : "fr"); });
+      if (core) core.onLangChange((next) => { if (next !== lang) applyLang(next); });
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>

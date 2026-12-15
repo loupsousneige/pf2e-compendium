@@ -331,8 +331,8 @@ footer{
         }
       },
       sheets: [
-        { labelFr: "Croqueacier (Gobelin Niv. 3)", labelEn: "Croqueacier (Goblin Lv 3)", href: "./fiches/fiche-croqueacier.html" },
-        { labelFr: "Thrain Iron-Breaker (Niv. 3)", labelEn: "Thrain Iron-Breaker (Lv 3)", href: "./fiches/groupes/groupe-01-classique/01-guerrier-thrain-iron-breaker.html" }
+        { labelFr: "Croqueacier (Gobelin Niv. 3)", labelEn: "Croqueacier (Goblin Lv 3)", href: "../fiches/fiche-croqueacier.html" },
+        { labelFr: "Thrain Iron-Breaker (Niv. 3)", labelEn: "Thrain Iron-Breaker (Lv 3)", href: "../fiches/groupes/groupe-01-classique/01-guerrier-thrain-iron-breaker.html" }
       ]
     },
     {
@@ -425,8 +425,8 @@ footer{
         }
       },
       sheets: [
-        { labelFr: "Berserker (Gobelin Niv. 3)", labelEn: "Berserker (Goblin Lv 3)", href: "./fiches/fiche-berserker.html" },
-        { labelFr: "Rorek Steel-Fangs (Niv. 3)", labelEn: "Rorek Steel-Fangs (Lv 3)", href: "./fiches/groupes/groupe-01-classique/02-barbare-rorek-steel-fangs.html" }
+        { labelFr: "Berserker (Gobelin Niv. 3)", labelEn: "Berserker (Goblin Lv 3)", href: "../fiches/fiche-berserker.html" },
+        { labelFr: "Rorek Steel-Fangs (Niv. 3)", labelEn: "Rorek Steel-Fangs (Lv 3)", href: "../fiches/groupes/groupe-01-classique/02-barbare-rorek-steel-fangs.html" }
       ]
     },
     {
@@ -521,8 +521,8 @@ footer{
         }
       },
       sheets: [
-        { labelFr: "Kael Shadow-Thread (Niv. 3)", labelEn: "Kael Shadow-Thread (Lv 3)", href: "./fiches/groupes/groupe-03-frontiere/03-roublard-kael-shadow-thread.html" },
-        { labelFr: "Brutus Kneecapper (Malfrat Niv. 3)", labelEn: "Brutus Kneecapper (Ruffian Lv 3)", href: "./fiches/groupes/groupe-04-compagnie-equilibree/02-roublard-brutus-kneecapper.html" }
+        { labelFr: "Kael Shadow-Thread (Niv. 3)", labelEn: "Kael Shadow-Thread (Lv 3)", href: "../fiches/groupes/groupe-03-frontiere/03-roublard-kael-shadow-thread.html" },
+        { labelFr: "Brutus Kneecapper (Malfrat Niv. 3)", labelEn: "Brutus Kneecapper (Ruffian Lv 3)", href: "../fiches/groupes/groupe-04-compagnie-equilibree/02-roublard-brutus-kneecapper.html" }
       ]
     },
     {
@@ -617,8 +617,8 @@ footer{
         }
       },
       sheets: [
-        { labelFr: "Kaoru Tiger-Claw (Tigre Niv. 3)", labelEn: "Kaoru Tiger-Claw (Tiger Lv 3)", href: "./fiches/groupes/groupe-04-compagnie-equilibree/05-moine-kaoru-tiger-claw.html" },
-        { labelFr: "Tetsuo Unmoving-Rock (Montagne Niv. 3)", labelEn: "Tetsuo Unmoving-Rock (Mountain Lv 3)", href: "./fiches/groupes/groupe-02-mur-acier-foi/03-moine-tetsuo-unmoving-rock.html" }
+        { labelFr: "Kaoru Tiger-Claw (Tigre Niv. 3)", labelEn: "Kaoru Tiger-Claw (Tiger Lv 3)", href: "../fiches/groupes/groupe-04-compagnie-equilibree/05-moine-kaoru-tiger-claw.html" },
+        { labelFr: "Tetsuo Unmoving-Rock (Montagne Niv. 3)", labelEn: "Tetsuo Unmoving-Rock (Mountain Lv 3)", href: "../fiches/groupes/groupe-02-mur-acier-foi/03-moine-tetsuo-unmoving-rock.html" }
       ]
     }
   ];
@@ -794,12 +794,12 @@ footer{
     document.getElementById("root").innerHTML = `
       <header class="topbar no-print">
         <div class="topbar-in">
-          <a class="brand" href="./index.html" title="${L("Retour à l'accueil", "Back to Home")}">
+          <a class="brand" href="../index.html" title="${L("Retour à l'accueil", "Back to Home")}">
             <span class="logo-p2">P2</span>
             <span>⚔ ${L("Guide des Strikers (PF2e Remaster)", "Strikers Guide (PF2e Remaster)")}</span>
           </a>
           <div class="top-actions">
-            <a class="btn" href="./fiches/fiche-type-expliquee.html">ⓘ ${L("Fiche Type", "Template Sheet")}</a>
+            <a class="btn" href="../fiches/fiche-type-expliquee.html">ⓘ ${L("Fiche Type", "Template Sheet")}</a>
             <a class="btn" href="./guide_des_pf2e.html">🎲 ${L("Guide des Dés", "Dice Guide")}</a>
             <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
             <button type="button" class="btn" id="langBtn">${en ? "🌐 EN" : "🌐 FR"}</button>

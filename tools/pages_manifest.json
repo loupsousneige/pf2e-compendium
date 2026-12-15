@@ -1,0 +1,115 @@
+{
+  "pages": [
+    {
+      "id": "encyclopedia",
+      "src": "outils/ultimate_pathfinder_2e_encyclopedia_en.html",
+      "standalone": "ultimate_pathfinder_2e_encyclopedia_standalone.html",
+      "group": "nav",
+      "fr": "Encyclopédie & Builds",
+      "en": "Encyclopedia & Builds"
+    },
+    {
+      "id": "builder",
+      "src": "outils/constructeur_personnage_pf2e.html",
+      "standalone": "constructeur_personnage_standalone.html",
+      "group": "tools",
+      "fr": "🛠 Constructeur de Personnage (Pathbuilder)",
+      "en": "🛠 Character Builder (Pathbuilder-style)"
+    },
+    {
+      "id": "oneshots",
+      "src": "outils/bibliotheque_oneshots_pf2e.html",
+      "standalone": "bibliotheque_oneshots_standalone.html",
+      "group": "tools",
+      "fr": "🔒 Bibliothèque de One-Shots (MJ)",
+      "en": "🔒 One-Shots Library (GM)"
+    },
+    {
+      "id": "dict_ascendances",
+      "src": "dictionnaires/dictionnaire_ascendances_pf2e.html",
+      "standalone": "dictionnaire_ascendances_standalone.html",
+      "group": "guides",
+      "fr": "Dictionnaire Ascendances (54 + 18)",
+      "en": "Ancestries Dictionary (54 + 18)"
+    },
+    {
+      "id": "dict_historiques",
+      "src": "dictionnaires/dictionnaire_historiques_pf2e.html",
+      "standalone": "dictionnaire_historiques_standalone.html",
+      "group": "guides",
+      "fr": "Dictionnaire Historiques (166)",
+      "en": "Backgrounds Dictionary (166)"
+    },
+    {
+      "id": "dict_mj",
+      "src": "dictionnaires/dictionnaire_mj_pf2e.html",
+      "standalone": "dictionnaire_mj_standalone.html",
+      "group": "guides",
+      "fr": "Dictionnaire MJ",
+      "en": "GM Dictionary"
+    },
+    {
+      "id": "guide_complet_mj",
+      "src": "guides/guide_complet_mj_pf2e.html",
+      "standalone": "guide_complet_mj_standalone.html",
+      "group": "guides",
+      "fr": "Guide Complet du MJ",
+      "en": "Complete New GM Manual"
+    },
+    {
+      "id": "guide_nouveau_mj",
+      "src": "guides/guide_nouveau_mj_pf2e.html",
+      "standalone": "guide_nouveau_mj_standalone.html",
+      "group": "guides",
+      "fr": "Guide Nouveau MJ (6 Piliers)",
+      "en": "New GM Guide (6 Pillars)"
+    },
+    {
+      "id": "guide_classes",
+      "src": "guides/guide_classes_subclasses_pf2e.html",
+      "standalone": "guide_classes_subclasses_standalone.html",
+      "group": "guides",
+      "fr": "25 Classes & 147 Sous-classes",
+      "en": "25 Classes & 147 Subclasses"
+    },
+    {
+      "id": "guide_bestiary",
+      "src": "guides/guide_bestiary_pf2e.html",
+      "standalone": "guide_bestiary_standalone.html",
+      "group": "guides",
+      "fr": "Bestiaire & Monstres",
+      "en": "Bestiary & Monsters"
+    },
+    {
+      "id": "guide_traits",
+      "src": "guides/guide_traits_pf2e.html",
+      "standalone": "guide_traits_standalone.html",
+      "group": "guides",
+      "fr": "561 Traits PF2e",
+      "en": "561 PF2e Traits"
+    },
+    {
+      "id": "guide_rk",
+      "src": "guides/guide_recall_knowledge_cantrips_pf2e.html",
+      "standalone": "guide_recall_knowledge_cantrips_standalone.html",
+      "group": "guides",
+      "fr": "Test de connaissance & Tours",
+      "en": "Recall Knowledge & Cantrips"
+    },
+    {
+      "id": "guide_fiends",
+      "src": "guides/guide_demons_daemons_diables_pf2e.html",
+      "standalone": "guide_demons_daemons_diables_standalone.html",
+      "group": "guides",
+      "fr": "Démons, Daemons & Diables",
+      "en": "Demons, Daemons & Devils"
+    }
+  ],
+  "staticHtml": [
+    "index.html",
+    "guides/guide_des_pf2e.html",
+    "guides/guide_strikers_pf2e.html",
+    "guides/guide_mj_jets_pf2e.html",
+    "fiches/index.html"
+  ]
+}

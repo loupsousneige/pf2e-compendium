@@ -2,10 +2,10 @@
 """
 Unified Build & Integrity Verifier for pf2e_compendium:
 1. Regenerates data/traits_all.js (561 AoN traits) from sources/ + data/compendium.js
-2. Compiles assets/pf2e-offline.css
-3. Builds all 5 100%-offline bundles in dist/*_standalone.html
+2. Compiles assets/pf2e-offline.css across all folders (root, guides/, dictionnaires/, outils/, assets/)
+3. Builds all 100%-offline bundles in dist/*_standalone.html from tools/pages_manifest.json
 4. Runs `node --check` on every JS file in assets/ and data/
-5. Verifies trait purity (strictly 561 AoN traits), DOM/asset references, and zero external URLs in dist/
+5. Verifies trait purity, ALL relative HTML/asset links across the entire repo, and zero external URLs in dist/
 """
 import glob
 import json
@@ -15,32 +15,14 @@ import subprocess
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-ROOT_HTMLS = [
-    "ultimate_pathfinder_2e_encyclopedia_en.html",
-    "guide_bestiary_pf2e.html",
-    "guide_classes_subclasses_pf2e.html",
-    "guide_recall_knowledge_cantrips_pf2e.html",
-    "guide_traits_pf2e.html",
-    "guide_complet_mj_pf2e.html",
-    "guide_nouveau_mj_pf2e.html",
-    "dictionnaire_mj_pf2e.html",
-    "guide_demons_daemons_diables_pf2e.html",
-]
-
-STANDALONE_HTMLS = [
-    "dist/ultimate_pathfinder_2e_encyclopedia_standalone.html",
-    "dist/guide_bestiary_standalone.html",
-    "dist/guide_classes_subclasses_standalone.html",
-    "dist/guide_recall_knowledge_cantrips_standalone.html",
-    "dist/guide_traits_standalone.html",
-    "dist/guide_complet_mj_standalone.html",
-    "dist/guide_nouveau_mj_standalone.html",
-    "dist/dictionnaire_mj_standalone.html",
-    "dist/guide_demons_daemons_diables_standalone.html",
-]
+MANIFEST_PATH = os.path.join(BASE, "tools", "pages_manifest.json")
 
 EXCLUDED_NON_AON = {"area", "burst", "cone", "emanation", "line", "echoing", "lingering", "mishap", "lich", "liquid"}
+
+
+def load_manifest():
+    with open(MANIFEST_PATH, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def run_step(label, cmd):
@@ -54,7 +36,7 @@ def run_step(label, cmd):
 
 
 def check_data():
-    print("==> Checking compendium.js, creatures.js, bestiary_guide_lore.js & traits_all.js...")
+    print("==> Checking compendium.js, traits_all.js, ancestries_data.js, backgrounds_data.js & builder_data.js...")
     with open(os.path.join(BASE, "data", "compendium.js"), encoding="utf-8") as f:
         comp_txt = f.read()
     m = "window.PF2E_DATA.TRAITS_DATA = "
@@ -74,21 +56,39 @@ def check_data():
     missing_url = [tr["name"] for tr in all_traits if not tr.get("aonId") or "Traits.aspx?ID=" not in tr.get("url", "")]
     assert not missing_url, f"Traits missing AoN ID/URL: {missing_url[:5]}"
     detailed_count = sum(1 for tr in all_traits if tr.get("hasDetails"))
-    print(f"    OK: {len(comp_traits)} core traits in compendium.js | {len(all_traits)} AoN traits in traits_all.js ({detailed_count} detailed)")
+    print(f"    OK: {len(comp_traits)} core traits | {len(all_traits)} AoN traits ({detailed_count} detailed)")
 
 
 def check_html_and_dist():
-    print("==> Auditing HTML cross-links, local assets & 100%-offline standalone bundles...")
-    for fname in ROOT_HTMLS:
+    print("==> Auditing HTML cross-links across all folders & 100%-offline standalone bundles...")
+    manifest = load_manifest()
+    source_htmls = [pg["src"] for pg in manifest["pages"]] + manifest.get("staticHtml", [])
+    # Also audit fiches/ and oneshots/ top-level HTML files
+    extra_htmls = [
+        os.path.relpath(p, BASE).replace(os.sep, "/")
+        for p in sorted(
+            glob.glob(os.path.join(BASE, "fiches", "*.html"))
+            + glob.glob(os.path.join(BASE, "oneshots", "*", "*.html"))
+            + glob.glob(os.path.join(BASE, "oneshots", "*", "equipes", "*", "*.html"))
+        )
+    ]
+    all_htmls = sorted(set(source_htmls + extra_htmls))
+
+    for fname in all_htmls:
         path = os.path.join(BASE, fname)
-        assert os.path.isfile(path), f"Missing root HTML: {fname}"
+        assert os.path.isfile(path), f"Missing HTML: {fname}"
         with open(path, encoding="utf-8") as f:
             html = f.read()
-        for rel in re.findall(r'(?:src|href)="(\./[^"#?]+)', html):
-            target = os.path.normpath(os.path.join(BASE, rel))
-            assert os.path.exists(target), f"{fname} references missing local path: {rel}"
+        for rel in re.findall(r'(?:src|href)="(\.\.?/[^"#?]+)"', html):
+            if "${" in rel:
+                continue
+            target = os.path.normpath(os.path.join(os.path.dirname(path), rel))
+            assert os.path.exists(target), f"{fname} references missing local path: {rel} -> {target}"
 
-    for rel_out in STANDALONE_HTMLS:
+    standalone_files = [f"dist/{pg['standalone']}" for pg in manifest["pages"]]
+    source_basenames = [os.path.basename(pg["src"]) for pg in manifest["pages"]]
+
+    for rel_out in standalone_files:
         path = os.path.join(BASE, rel_out)
         assert os.path.isfile(path), f"Missing standalone build: {rel_out}"
         with open(path, encoding="utf-8") as f:
@@ -97,9 +97,11 @@ def check_html_and_dist():
         assert "fonts.gstatic.com" not in html, f"{rel_out} still preconnects Google Fonts!"
         assert not re.search(r'<link[^>]+rel="stylesheet"', html), f"{rel_out} still has external <link rel=stylesheet>"
         assert not re.search(r'<script\s+src=', html), f"{rel_out} still has external <script src=...>"
-        for mod_html in ROOT_HTMLS:
-            assert mod_html not in html, f"{rel_out} still contains non-standalone link to {mod_html}"
-    print(f"    OK: All {len(ROOT_HTMLS)} root HTMLs and all {len(STANDALONE_HTMLS)} standalone bundles verified offline-clean.")
+        # Verify no direct non-standalone href links remain in HTML attributes
+        for mod_base in source_basenames:
+            bad = re.findall(rf'href="[^"]*{re.escape(mod_base)}', html)
+            assert not bad, f"{rel_out} still contains non-standalone link to {mod_base}: {bad[:2]}"
+    print(f"    OK: All {len(all_htmls)} HTML files across all folders and all {len(standalone_files)} standalone bundles verified offline-clean.")
 
 
 def main():

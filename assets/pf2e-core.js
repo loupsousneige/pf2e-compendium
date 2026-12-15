@@ -531,38 +531,62 @@
   }
 
   const GUIDE_MENU_ITEMS = [
-    { group: "nav", href: "./index.html", fr: "Accueil Hub", en: "Hub Home" },
-    { group: "nav", href: "./ultimate_pathfinder_2e_encyclopedia_en.html", fr: "Encyclopédie & Builds", en: "Encyclopedia & Builds" },
-    { group: "guides", href: "./guide_complet_mj_pf2e.html", fr: "Guide Complet du MJ", en: "Complete New GM Manual" },
-    { group: "guides", href: "./guide_nouveau_mj_pf2e.html", fr: "Guide Nouveau MJ (6 Piliers)", en: "New GM Guide (6 Pillars)" },
-    { group: "guides", href: "./guide_mj_jets_pf2e.html", fr: "Guide Jets de Dés MJ", en: "GM Dice Rolls Guide" },
-    { group: "guides", href: "./dictionnaire_mj_pf2e.html", fr: "Dictionnaire MJ", en: "GM Dictionary" },
-    { group: "guides", href: "./guide_classes_subclasses_pf2e.html", fr: "25 Classes & 147 Sous-classes", en: "25 Classes & 147 Subclasses" },
-    { group: "guides", href: "./guide_bestiary_pf2e.html", fr: "Bestiaire & Monstres", en: "Bestiary & Monsters" },
-    { group: "guides", href: "./guide_traits_pf2e.html", fr: "561 Traits PF2e", en: "561 PF2e Traits" },
-    { group: "guides", href: "./guide_recall_knowledge_cantrips_pf2e.html", fr: "Test de connaissance & Tours", en: "Recall Knowledge & Cantrips" },
-    { group: "guides", href: "./guide_demons_daemons_diables_pf2e.html", fr: "Démons, Daemons & Diables", en: "Demons, Daemons & Devils" },
-    { group: "tools", href: "./guide_des_pf2e.html", fr: "Dés & Probabilités", en: "Dice & Probabilities" },
-    { group: "tools", href: "./guide_strikers_pf2e.html", fr: "Comparatif Strikers", en: "Striker Comparison" },
-    { group: "tools", href: "./fiches/index.html", fr: "Fiches Expliquées", en: "Explained Sheets" }
+    { group: "nav", path: "index.html", fr: "Accueil Hub", en: "Hub Home" },
+    { group: "nav", path: "outils/ultimate_pathfinder_2e_encyclopedia_en.html", standalone: "ultimate_pathfinder_2e_encyclopedia_standalone.html", fr: "Encyclopédie & Builds", en: "Encyclopedia & Builds" },
+    { group: "guides", path: "guides/guide_complet_mj_pf2e.html", standalone: "guide_complet_mj_standalone.html", fr: "Guide Complet du MJ", en: "Complete New GM Manual" },
+    { group: "guides", path: "guides/guide_nouveau_mj_pf2e.html", standalone: "guide_nouveau_mj_standalone.html", fr: "Guide Nouveau MJ (6 Piliers)", en: "New GM Guide (6 Pillars)" },
+    { group: "guides", path: "guides/guide_mj_jets_pf2e.html", fr: "Guide Jets de Dés MJ", en: "GM Dice Rolls Guide" },
+    { group: "guides", path: "dictionnaires/dictionnaire_mj_pf2e.html", standalone: "dictionnaire_mj_standalone.html", fr: "Dictionnaire MJ", en: "GM Dictionary" },
+    { group: "guides", path: "dictionnaires/dictionnaire_ascendances_pf2e.html", standalone: "dictionnaire_ascendances_standalone.html", fr: "Dictionnaire Ascendances (54 + 18)", en: "Ancestries Dictionary (54 + 18)" },
+    { group: "guides", path: "dictionnaires/dictionnaire_historiques_pf2e.html", standalone: "dictionnaire_historiques_standalone.html", fr: "Dictionnaire Historiques (166)", en: "Backgrounds Dictionary (166)" },
+    { group: "guides", path: "guides/guide_classes_subclasses_pf2e.html", standalone: "guide_classes_subclasses_standalone.html", fr: "25 Classes & 147 Sous-classes", en: "25 Classes & 147 Subclasses" },
+    { group: "guides", path: "guides/guide_bestiary_pf2e.html", standalone: "guide_bestiary_standalone.html", fr: "Bestiaire & Monstres", en: "Bestiary & Monsters" },
+    { group: "guides", path: "guides/guide_traits_pf2e.html", standalone: "guide_traits_standalone.html", fr: "561 Traits PF2e", en: "561 PF2e Traits" },
+    { group: "guides", path: "guides/guide_recall_knowledge_cantrips_pf2e.html", standalone: "guide_recall_knowledge_cantrips_standalone.html", fr: "Test de connaissance & Tours", en: "Recall Knowledge & Cantrips" },
+    { group: "guides", path: "guides/guide_demons_daemons_diables_pf2e.html", standalone: "guide_demons_daemons_diables_standalone.html", fr: "Démons, Daemons & Diables", en: "Demons, Daemons & Devils" },
+    { group: "tools", path: "outils/constructeur_personnage_pf2e.html", standalone: "constructeur_personnage_standalone.html", fr: "🛠 Constructeur de Personnage (Pathbuilder)", en: "🛠 Character Builder (Pathbuilder-style)" },
+    { group: "tools", path: "outils/bibliotheque_oneshots_pf2e.html", standalone: "bibliotheque_oneshots_standalone.html", fr: "🔒 Bibliothèque de One-Shots (MJ)", en: "🔒 One-Shots Library (GM)" },
+    { group: "tools", path: "guides/guide_des_pf2e.html", fr: "Dés & Probabilités", en: "Dice & Probabilities" },
+    { group: "tools", path: "guides/guide_strikers_pf2e.html", fr: "Comparatif Strikers", en: "Striker Comparison" },
+    { group: "tools", path: "fiches/index.html", fr: "Fiches Expliquées", en: "Explained Sheets" }
   ];
+
+  function getRootPrefix() {
+    const p = ((global.location && global.location.pathname) || "").replace(/\\/g, "/");
+    if (/\/oneshots\/[^/]+\/equipes\/[^/]+\//.test(p)) return "../../../../";
+    if (/\/oneshots\/[^/]+\//.test(p)) return "../../";
+    if (/\/(?:guides|dictionnaires|outils|dist|fiches)\//.test(p)) return "../";
+    return "./";
+  }
+
+  function isStandalonePage() {
+    const p = ((global.location && global.location.pathname) || "").replace(/\\/g, "/");
+    return p.includes("_standalone.html") || /\/dist\//.test(p);
+  }
+
+  function resolveMenuHref(item) {
+    const standalone = isStandalonePage();
+    if (standalone && item.standalone) return "./" + item.standalone;
+    return getRootPrefix() + item.path;
+  }
 
   function renderGuidesDropdown(lang) {
     const isEn = lang === "en";
-    const currentFile = (global.location && global.location.pathname || "").split("/").pop() || "";
+    const currentFile = ((global.location && global.location.pathname) || "").split("/").pop() || "";
     const groups = [
       { id: "nav", fr: "Navigation", en: "Navigation" },
-      { id: "guides", fr: "Guides Règles & Référence", en: "Rules & Reference Guides" },
-      { id: "tools", fr: "Outils & Fiches", en: "Tools & Sheets" }
+      { id: "guides", fr: "Guides Règles & Dictionnaires", en: "Rules Guides & Dictionaries" },
+      { id: "tools", fr: "Outils, Fiches & One-Shots", en: "Tools, Sheets & One-Shots" }
     ];
     let itemsHtml = "";
     groups.forEach((g) => {
       itemsHtml += `<div class="pf2e-guides-group">${escapeHtml(isEn ? g.en : g.fr)}</div>`;
       GUIDE_MENU_ITEMS.filter((it) => it.group === g.id).forEach((it) => {
-        const fileName = it.href.split("/").pop();
-        const isCurrent = currentFile && (fileName === currentFile || fileName.replace("_pf2e.html", "_standalone.html") === currentFile);
+        const fileName = it.path.split("/").pop();
+        const isCurrent = currentFile && (fileName === currentFile || (it.standalone && it.standalone === currentFile));
         const label = isEn ? it.en : it.fr;
-        itemsHtml += `<a href="${escapeHtml(it.href)}" class="pf2e-guides-item${isCurrent ? " is-current" : ""}"><span>${escapeHtml(label)}</span><span>${isCurrent ? "●" : "↗"}</span></a>`;
+        const href = resolveMenuHref(it);
+        itemsHtml += `<a href="${escapeHtml(href)}" class="pf2e-guides-item${isCurrent ? " is-current" : ""}"><span>${escapeHtml(label)}</span><span>${isCurrent ? "●" : "↗"}</span></a>`;
       });
     });
     return `<details class="pf2e-guides-drop"><summary class="pf2e-guides-btn">📚 Guides ▾</summary><div class="pf2e-guides-panel" role="menu">${itemsHtml}</div></details>`;

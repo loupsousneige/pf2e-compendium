@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliothèque de One-Shots &amp; Carnet MJ — Pathfinder 2e Remaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/pf2e-offline.css">
+  <link rel="stylesheet" href="../assets/pf2e-theme.css">
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Spoiler-Free Player Pitch Modal -->
+  <div id="pitchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="pitchModalTitle">
+    <div class="bg-[#161b26] border border-[#d4af37]/65 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 relative">
+      <button id="closePitchBtn" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#283044] transition">✕</button>
+      <div class="pr-8">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-600/60 text-emerald-300 text-[10.5px] font-bold uppercase tracking-wider" data-en="Spoiler-Free Player Handout">Pitch Joueurs • 100 % Sans Spoil</span>
+        <h3 id="pitchModalTitle" class="font-serif text-xl sm:text-2xl font-bold text-white mt-1.5"></h3>
+        <div id="pitchModalMeta" class="text-xs text-[#eab308] font-mono mt-0.5"></div>
+      </div>
+      <div id="pitchModalBody" class="rounded-xl bg-[#0d1017] border border-[#283044] p-4 text-sm text-[#e6e9f0] leading-relaxed whitespace-pre-line"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#283044]">
+        <div id="pitchExtraLinks" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-2">
+          <button id="copyPitchBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/60 text-xs font-bold text-[#eab308] hover:border-[#eab308] transition" data-en="📋 Copy Pitch">📋 Copier le pitch</button>
+          <button id="okPitchBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#d4af37] text-[#0d1017] text-xs font-bold hover:bg-[#eab308] transition">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit One-Shot Modal -->
+  <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="bg-[#161b26] border border-[#d4af37]/65 rounded-2xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl space-y-4 relative my-6">
+      <button id="closeEditorBtn" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg text-[#94a3b8] hover:text-white hover:bg-[#283044] transition">✕</button>
+      <h3 id="editorModalTitle" class="font-serif text-xl font-bold text-[#d4af37]" data-en="New Personal One-Shot">Nouveau One-Shot Personnel</h3>
+
+      <form id="oneshotForm" class="space-y-3.5 text-xs">
+        <input type="hidden" id="osId">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <label class="sm:col-span-6 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Title *">Titre du One-Shot *</span>
+            <input id="osTitle" type="text" required placeholder="Ex: La Crypte de l'Éclipse" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-sm text-white focus:outline-none">
+          </label>
+          <label class="sm:col-span-2 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Level">Niveau</span>
+            <input id="osLevel" type="number" min="1" max="20" value="3" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-sm text-white font-mono">
+          </label>
+          <label class="sm:col-span-2 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Players">Joueurs</span>
+            <input id="osPlayers" type="number" min="2" max="8" value="4" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-sm text-white font-mono">
+          </label>
+          <label class="sm:col-span-2 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Duration">Durée</span>
+            <input id="osDuration" type="text" value="3–4h" placeholder="3–4h" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-sm text-white">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <label class="sm:col-span-4 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Status">Statut</span>
+            <select id="osStatus" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white">
+              <option value="ready" data-en="Ready to Run">Prêt à jouer</option>
+              <option value="prep" data-en="In Prep">En préparation</option>
+              <option value="played" data-en="Played">Déjà joué</option>
+            </select>
+          </label>
+          <label class="sm:col-span-4 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Tags / Mood">Tags / Ambiance</span>
+            <input id="osTags" type="text" placeholder="Enquête, Donjon, Sombre..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white">
+          </label>
+          <label class="sm:col-span-4 space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Optional Link / URL">Lien externe / fichier (optionnel)</span>
+            <input id="osLink" type="text" placeholder="https://... ou ./mon_dossier/..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white">
+          </label>
+        </div>
+
+        <!-- Auto PF2e Calibration Helper -->
+        <div id="osCalibrationBox" class="rounded-xl bg-[#0d1017] border border-sky-700/45 px-3.5 py-2.5 text-[11.5px] text-sky-200"></div>
+
+        <label class="block space-y-1">
+          <span class="font-bold uppercase text-[10.5px] text-emerald-300" data-en="👁 Spoiler-Free Player Pitch (safe to share)">👁 Pitch Joueurs (100 % sans spoil — partageable)</span>
+          <textarea id="osPitch" rows="3" placeholder="L'accroche lue aux joueurs avant la session pour présenter la mission et l'ambiance sans révéler les secrets..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-emerald-700/45 text-white focus:border-emerald-400 focus:outline-none"></textarea>
+        </label>
+
+        <label class="block space-y-1">
+          <span class="font-bold uppercase text-[10.5px] text-[#eab308]" data-en="🔒 GM Synopsis &amp; Twist">🔒 Synopsis &amp; Secrets MJ (Twist, antagoniste)</span>
+          <textarea id="osSynopsis" rows="3" placeholder="Ce qui se passe réellement en coulisses, l'objectif de l'antagoniste, les rebondissements..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Acts / Scenes">Actes / Scènes clés</span>
+            <textarea id="osScenes" rows="4" placeholder="Acte 1 : Accroche & enquête&#10;Acte 2 : Voyage & péril&#10;Acte 3 : Climax & épilogue" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+          </label>
+          <label class="block space-y-1">
+            <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Encounters, NPCs &amp; Treasure">Rencontres, PNJ &amp; Trésors</span>
+            <textarea id="osEncounters" rows="4" placeholder="- Rencontre Modérée (80 XP) : ...&#10;- PNJ clés : ...&#10;- Récompenses / Objets : ..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+          </label>
+        </div>
+
+        <label class="block space-y-1">
+          <span class="font-bold uppercase text-[10.5px] text-[#94a3b8]" data-en="Session Notes / Debrief">Notes MJ / Retours de table</span>
+          <textarea id="osNotes" rows="2" placeholder="Timing réel, idées d'improvisation, suites possibles..." class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white focus:border-[#d4af37] focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#283044]">
+          <button id="cancelEditorBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-[#e6e9f0] font-semibold" data-en="Cancel">Annuler</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] font-bold" data-en="💾 Save One-Shot">💾 Sauvegarder le One-Shot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-3 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-en="One-Shots Library &amp; GM Notebook">Bibliothèque de One-Shots &amp; Carnet MJ</div>
+          <div class="text-[11px] text-[#94a3b8]" data-en="Pathfinder 2e Remaster • Ready Packs, Spoiler-Free Pitches &amp; Personal Scenarios">Pathfinder 2e Remaster • Packs Complets, Pitchs Sans Spoil &amp; Carnet Perso</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span data-guides-menu></span>
+        <a href="./constructeur_personnage_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🛠 Builder">🛠 Constructeur</a>
+        <button id="osPrintBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
+        <button id="osLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-en="🔒 Game Master Area • Personal One-Shot Vault">
+          🔒 Espace Maître du Jeu • Bibliothèque Personnelle de One-Shots
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs no-print">
+          <button id="newOneShotBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#d4af37] hover:bg-[#eab308] text-[#0d1017] font-bold transition shadow" data-en="+ New One-Shot">+ Nouveau One-Shot</button>
+          <button id="exportLibBtn" type="button" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="⬇ Export JSON">⬇ Exporter JSON</button>
+          <label class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition cursor-pointer">
+            <span data-en="⬆ Import JSON">⬆ Importer JSON</span>
+            <input id="importLibInput" type="file" accept="application/json" class="hidden">
+          </label>
+        </div>
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight" data-en-html="Library of <span class='text-[#d4af37]'>One-Shots</span> &amp; GM Notebook">
+        Bibliothèque de <span class="text-[#d4af37]">One-Shots</span> &amp; Carnet MJ
+      </h1>
+      <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed" data-en="Centralize all your Pathfinder 2e Remaster one-shots in one place: launch your complete interactive packs (starting with “The Missing Second Prince”), share spoiler-free player pitches in one click, and draft your own upcoming one-shots with automatic PF2e XP budgets and level-based DCs.">
+        Centralise tous tes one-shots Pathfinder 2e Remaster au même endroit : lance tes packs interactifs complets (dont « Le Second Prince Disparu »), partage un <strong>Pitch Joueurs sans spoil</strong> en un clic, et prépare tes futurs one-shots personnels dans ton carnet avec calcul automatique des budgets XP et DD par niveau.
+      </p>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between no-print">
+      <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0d1017] border border-[#283044] focus-within:border-[#d4af37]">
+        <span class="text-[#d4af37] text-sm font-bold">⌕</span>
+        <input id="libSearch" type="text" placeholder="Rechercher un one-shot, tag, PNJ, ambiance..." data-en-ph="Search a one-shot, tag, NPC, mood..." class="flex-1 bg-transparent text-sm text-white placeholder-[#94a3b8] focus:outline-none">
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <select id="libStatusFilter" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-[#e6e9f0] font-semibold">
+          <option value="all" data-en="All statuses">Tous statuts</option>
+          <option value="ready" data-en="Ready to Run">Prêt à jouer</option>
+          <option value="prep" data-en="In Prep">En préparation</option>
+          <option value="played" data-en="Played">Déjà joué</option>
+        </select>
+        <span id="libCountBadge" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/40 text-[#eab308] font-mono font-bold">1 one-shot</span>
+      </div>
+    </section>
+
+    <!-- Built-in Featured Pack + Personal One-Shots List -->
+    <section id="libContainer" class="space-y-5"></section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 pt-4 text-center text-xs text-[#94a3b8] border-t border-[#283044]">
+    <span data-en="Your personal one-shots and GM notes are saved automatically on this device (localStorage) and can be backed up via Export JSON.">Tes one-shots personnels et notes MJ sont sauvegardés automatiquement sur cet appareil (localStorage) et exportables en JSON.</span>
+  </footer>
+
+  <script src="../assets/pf2e-core.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const core = window.PF2ECore;
+      const esc = core ? core.escapeHtml : (s) => String(s ?? "");
+      const STORAGE_KEY = "pf2e-oneshots-notebook-v1";
+      const PACK_STATE_KEY = "pf2e-oneshots-pack-state-v1";
+
+      const LEVEL_DC = (core && core.LEVEL_DC) || {
+        "1": 15, "2": 16, "3": 18, "4": 19, "5": 20, "6": 22, "7": 23, "8": 24, "9": 26, "10": 27,
+        "11": 28, "12": 30, "13": 31, "14": 32, "15": 34, "16": 35, "17": 36, "18": 38, "19": 39, "20": 40
+      };
+
+      const STATUS_META = {
+        ready: { fr: "Prêt à jouer", en: "Ready to Run", cls: "bg-emerald-950/60 text-emerald-300 border-emerald-700/60" },
+        prep: { fr: "En préparation", en: "In Prep", cls: "bg-amber-950/60 text-amber-300 border-amber-700/60" },
+        played: { fr: "Déjà joué", en: "Played", cls: "bg-sky-950/60 text-sky-300 border-sky-700/60" }
+      };
+
+      const BUILTIN_PACK = {
+        id: "builtin-noble-disparu",
+        builtin: true,
+        titleFr: "Le Second Prince Disparu",
+        titleEn: "The Missing Second Prince",
+        level: 3,
+        players: "4–5",
+        duration: "3–5h",
+        tags: ["Enquête", "Dark Fantasy", "5 Actes", "Poursuite", "Boss Céleste", "Thyméens"],
+        pitchFr: "Depuis trois jours, le Second Prince Cassien a disparu de ses appartements royaux sans laisser de rançon ni de trace de lutte. Pour éviter une panique politique à la Cour, le capitaine Lucian Vance mandate discrètement un groupe d'aventuriers humains fiables afin de suivre la piste du prince jusqu'aux confins ruraux du royaume — et de le ramener vivant avant que la rumeur n'éclate.",
+        pitchEn: "For three days, Second Prince Cassien has vanished from his royal quarters with no ransom note and no sign of forced entry. To prevent political panic at court, Captain Lucian Vance discreetly hires a reliable human adventuring squad to trace the prince's trail into the rural borderlands—and bring him home alive before rumors ignite.",
+        synopsisFr: "Pack MJ interactif complet en 5 Actes : enquête au Palais (4 indices à traquer), village vidé de Clairbois, traque du Grand Déchu au sac à dos avec compteur de Poursuite, rituel païen caché autour d'un Solar Déchu et Mourant (3 Entraves), et lien avec l'ascendance homebrew des Thyméens. Inclut 5 équipes de prétirés 100 % Humains niveau 3 (23 fiches sans spoil), 4 fiches PNJ/Ennemis live, la fiche Boss 4 calibrages et le mémo MJ ±10.",
+        synopsisEn: "Complete 5-Act interactive GM pack: Palace investigation (4 clues), empty village of Clairbois, Great Fallen backpack chase tracker, hidden pagan ritual binding a Fallen & Dying Solar (3 Restraints), and the homebrew Thymeans ancestry. Includes 5 Level-3 Human-only spoiler-free parties (23 sheets), 4 live NPC/Enemy sheets, 4-calibration Boss dossier, and a GM ±10 turn cheat sheet.",
+        playerPortalHref: "../oneshots/noble_disparu/equipes_joueurs.html",
+        modules: [
+          { href: "../oneshots/noble_disparu/index.html", fr: "🏠 Portail Index du One-Shot (Joueurs + MJ)", en: "🏠 One-Shot Index Hub (Players + GM)", badge: "Index" },
+          { href: "../oneshots/noble_disparu/scenario_noble_disparu.html", fr: "📜 Scénario MJ (5 Actes & Trackers)", en: "📜 GM Scenario (5 Acts & Trackers)", badge: "MJ" },
+          { href: "../oneshots/noble_disparu/equipes_joueurs.html", fr: "🧙 Équipes Joueurs (5 Équipes • 23 Fiches)", en: "🧙 Player Parties (5 Parties • 23 Sheets)", badge: "Sans Spoil" },
+          { href: "../oneshots/noble_disparu/fiches_pnj_oneshot.html", fr: "🎭 Fiches PNJ & Ennemis (4 Fiches Live)", en: "🎭 NPC & Enemy Sheets (4 Live Sheets)", badge: "MJ" },
+          { href: "../oneshots/noble_disparu/boss_solar_agonisant.html", fr: "☀ Boss : Solar Déchu et Mourant", en: "☀ Boss: Fallen & Dying Solar", badge: "Boss" },
+          { href: "../oneshots/noble_disparu/ascendance_thymeens.html", fr: "✦ Ascendance : Les Thyméens (5 Stades)", en: "✦ Ancestry: The Thymeans (5 Stages)", badge: "Lore" },
+          { href: "../oneshots/noble_disparu/memo_tour_mj.html", fr: "🎲 Mémo MJ : Tour & Jets ±10", en: "🎲 GM Turn & ±10 Cheat Sheet", badge: "Table" }
+        ]
+      };
+
+      let lang = core ? core.getLang() : "fr";
+
+      function loadPersonal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) { return []; }
+      }
+      function savePersonal(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+      }
+      function loadPackState() {
+        try { return JSON.parse(localStorage.getItem(PACK_STATE_KEY)) || { status: "ready", notes: "" }; }
+        catch (_) { return { status: "ready", notes: "" }; }
+      }
+      function savePackState(st) {
+        try { localStorage.setItem(PACK_STATE_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+
+      let personalList = loadPersonal();
+      let packState = loadPackState();
+
+      function calcXpLine(level, players, isEn) {
+        const lv = Math.max(1, Math.min(20, parseInt(level, 10) || 3));
+        const pc = Math.max(2, Math.min(8, parseInt(players, 10) || 4));
+        const delta = pc - 4;
+        const dc = LEVEL_DC[String(lv)] || 18;
+        const low = 60 + delta * 15;
+        const mod = 80 + delta * 20;
+        const sev = 120 + delta * 30;
+        const ext = 160 + delta * 40;
+        return isEn
+          ? `PF2e Remaster Calibration (Lv ${lv}, ${pc} PCs): Standard DC ${dc} • XP Budgets → Low ${low} | Moderate ${mod} | Severe ${sev} | Extreme ${ext}`
+          : `Calibrage PF2e Remaster (Niv. ${lv}, ${pc} PJ) : DD standard ${dc} • Budgets XP → Faible ${low} | Modérée ${mod} | Sérieuse ${sev} | Extrême ${ext}`;
+      }
+
+      // Pitch Modal
+      const pitchModal = document.getElementById("pitchModal");
+      let activePitchText = "";
+
+      function openPitch(title, meta, text, playerUrl) {
+        activePitchText = text || "";
+        document.getElementById("pitchModalTitle").textContent = title;
+        document.getElementById("pitchModalMeta").textContent = meta;
+        document.getElementById("pitchModalBody").textContent = text || (lang === "en" ? "(No player pitch written yet.)" : "(Aucun pitch joueurs rédigé pour l'instant.)");
+        const extra = document.getElementById("pitchExtraLinks");
+        extra.innerHTML = playerUrl
+          ? `<a href="${esc(playerUrl)}" class="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-600/60 text-emerald-300 text-xs font-bold hover:border-emerald-400 transition">${lang === "en" ? "🧙 Open Player Parties (Spoiler-Free) ↗" : "🧙 Ouvrir les Équipes Joueurs (Sans Spoil) ↗"}</a>`
+          : "";
+        pitchModal.classList.remove("hidden");
+        pitchModal.classList.add("flex");
+      }
+      function closePitch() {
+        pitchModal.classList.add("hidden");
+        pitchModal.classList.remove("flex");
+      }
+      document.getElementById("closePitchBtn").addEventListener("click", closePitch);
+      document.getElementById("okPitchBtn").addEventListener("click", closePitch);
+      document.getElementById("copyPitchBtn").addEventListener("click", () => {
+        if (navigator.clipboard && activePitchText) {
+          navigator.clipboard.writeText(activePitchText).catch(() => {});
+          const btn = document.getElementById("copyPitchBtn");
+          const prev = btn.textContent;
+          btn.textContent = lang === "en" ? "✓ Copied!" : "✓ Copié !";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        }
+      });
+
+      // Editor Modal
+      const editorModal = document.getElementById("editorModal");
+      const form = document.getElementById("oneshotForm");
+
+      function refreshCalibrationBox() {
+        const box = document.getElementById("osCalibrationBox");
+        if (box) box.textContent = calcXpLine(document.getElementById("osLevel").value, document.getElementById("osPlayers").value, lang === "en");
+      }
+      document.getElementById("osLevel").addEventListener("input", refreshCalibrationBox);
+      document.getElementById("osPlayers").addEventListener("input", refreshCalibrationBox);
+
+      function openEditor(item) {
+        const isEn = lang === "en";
+        document.getElementById("editorModalTitle").textContent = item
+          ? (isEn ? "Edit Personal One-Shot" : "Modifier le One-Shot Personnel")
+          : (isEn ? "New Personal One-Shot" : "Nouveau One-Shot Personnel");
+        document.getElementById("osId").value = item ? item.id : "";
+        document.getElementById("osTitle").value = item ? item.title : "";
+        document.getElementById("osLevel").value = item ? item.level : 3;
+        document.getElementById("osPlayers").value = item ? item.players : 4;
+        document.getElementById("osDuration").value = item ? item.duration : "3–4h";
+        document.getElementById("osStatus").value = item ? item.status : "prep";
+        document.getElementById("osTags").value = item ? (item.tags || []).join(", ") : "";
+        document.getElementById("osLink").value = item ? (item.link || "") : "";
+        document.getElementById("osPitch").value = item ? (item.pitch || "") : "";
+        document.getElementById("osSynopsis").value = item ? (item.synopsis || "") : "";
+        document.getElementById("osScenes").value = item ? (item.scenes || "") : "";
+        document.getElementById("osEncounters").value = item ? (item.encounters || "") : "";
+        document.getElementById("osNotes").value = item ? (item.notes || "") : "";
+        refreshCalibrationBox();
+        editorModal.classList.remove("hidden");
+        editorModal.classList.add("flex");
+      }
+      function closeEditor() {
+        editorModal.classList.add("hidden");
+        editorModal.classList.remove("flex");
+      }
+      document.getElementById("newOneShotBtn").addEventListener("click", () => openEditor(null));
+      document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
+      document.getElementById("cancelEditorBtn").addEventListener("click", closeEditor);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("osId").value || ("os-" + Date.now());
+        const entry = {
+          id,
+          title: document.getElementById("osTitle").value.trim(),
+          level: Math.max(1, Math.min(20, parseInt(document.getElementById("osLevel").value, 10) || 3)),
+          players: Math.max(2, Math.min(8, parseInt(document.getElementById("osPlayers").value, 10) || 4)),
+          duration: document.getElementById("osDuration").value.trim() || "3–4h",
+          status: document.getElementById("osStatus").value || "prep",
+          tags: document.getElementById("osTags").value.split(",").map((s) => s.trim()).filter(Boolean),
+          link: document.getElementById("osLink").value.trim(),
+          pitch: document.getElementById("osPitch").value.trim(),
+          synopsis: document.getElementById("osSynopsis").value.trim(),
+          scenes: document.getElementById("osScenes").value.trim(),
+          encounters: document.getElementById("osEncounters").value.trim(),
+          notes: document.getElementById("osNotes").value.trim(),
+          updatedAt: new Date().toISOString().slice(0, 10)
+        };
+        const idx = personalList.findIndex((x) => x.id === id);
+        if (idx >= 0) personalList[idx] = entry;
+        else personalList.unshift(entry);
+        savePersonal(personalList);
+        closeEditor();
+        render();
+      });
+
+      function render() {
+        const isEn = lang === "en";
+        const q = (document.getElementById("libSearch").value || "").trim().toLowerCase();
+        const stFilter = document.getElementById("libStatusFilter").value;
+        const host = document.getElementById("libContainer");
+
+        const cards = [];
+
+        // 1. Built-in Pack: Le Second Prince Disparu
+        const pStatus = packState.status || "ready";
+        const matchPackStatus = stFilter === "all" || stFilter === pStatus;
+        const packHay = [BUILTIN_PACK.titleFr, BUILTIN_PACK.titleEn, BUILTIN_PACK.pitchFr, BUILTIN_PACK.synopsisFr, BUILTIN_PACK.tags.join(" "), packState.notes || ""].join(" ").toLowerCase();
+        if (matchPackStatus && (!q || packHay.includes(q))) {
+          const sm = STATUS_META[pStatus] || STATUS_META.ready;
+          cards.push(`
+            <article class="bg-[#161b26] border-2 border-[#d4af37]/65 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-red-950/80 border border-[#d4af37]/50 text-[#eab308] text-[10.5px] font-bold uppercase tracking-wider">${isEn ? "Complete Interactive Pack" : "Pack Complet Interactif"}</span>
+                    <span class="px-2.5 py-0.5 rounded-full border text-[10.5px] font-bold uppercase ${sm.cls}">${esc(isEn ? sm.en : sm.fr)}</span>
+                    <span class="text-xs font-mono text-[#94a3b8]">${isEn ? "Lv" : "Niv."} ${BUILTIN_PACK.level} • ${BUILTIN_PACK.players} ${isEn ? "PCs" : "PJ"} • ${BUILTIN_PACK.duration}</span>
+                  </div>
+                  <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-white">${esc(isEn ? BUILTIN_PACK.titleEn : BUILTIN_PACK.titleFr)}</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs no-print">
+                  <button type="button" id="openBuiltinPitchBtn" class="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-600/60 hover:border-emerald-400 text-emerald-300 font-bold transition">${isEn ? "👁 Spoiler-Free Pitch" : "👁 Pitch Joueurs (Sans Spoil)"}</button>
+                  <select id="builtinStatusSel" class="px-2.5 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white font-semibold">
+                    <option value="ready"${pStatus === "ready" ? " selected" : ""}>${isEn ? "Ready to Run" : "Prêt à jouer"}</option>
+                    <option value="prep"${pStatus === "prep" ? " selected" : ""}>${isEn ? "In Prep" : "En préparation"}</option>
+                    <option value="played"${pStatus === "played" ? " selected" : ""}>${isEn ? "Played" : "Déjà joué"}</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${BUILTIN_PACK.tags.map((t) => `<span class="px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[11px] text-[#cbd5e1]">#${esc(t)}</span>`).join("")}
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${esc(isEn ? BUILTIN_PACK.synopsisEn : BUILTIN_PACK.synopsisFr)}</p>
+
+              <!-- 6 Pack Modules Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${BUILTIN_PACK.modules.map((m) => `
+                  <a href="${esc(m.href)}" class="flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-white transition">
+                    <span>${esc(isEn ? m.en : m.fr)}</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded bg-[#161b26] border border-[#d4af37]/40 text-[10px] font-bold text-[#eab308]">${esc(m.badge)} ↗</span>
+                  </a>
+                `).join("")}
+              </div>
+
+              <!-- Personal GM Table Notes for this pack -->
+              <div class="pt-2 border-t border-[#283044]/80 space-y-1.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-[#94a3b8]" for="builtinNotesInput">${isEn ? "My GM Table Notes (auto-saved)" : "Mes notes MJ de table (sauvegarde auto)"}</label>
+                <textarea id="builtinNotesInput" rows="2" placeholder="${isEn ? "Date played, party chosen, house twists, debrief..." : "Date de session, équipe choisie par les joueurs, adaptations, suite prévue..."}" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-xs text-white focus:outline-none">${esc(packState.notes || "")}</textarea>
+              </div>
+            </article>
+          `);
+        }
+
+        // 2. Personal One-Shots from Notebook
+        const filteredPers = personalList.filter((item) => {
+          if (stFilter !== "all" && item.status !== stFilter) return false;
+          if (!q) return true;
+          const hay = [item.title, (item.tags || []).join(" "), item.pitch, item.synopsis, item.scenes, item.encounters, item.notes].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        filteredPers.forEach((item) => {
+          const sm = STATUS_META[item.status] || STATUS_META.prep;
+          cards.push(`
+            <article class="bg-[#161b26] border border-[#283044] hover:border-[#d4af37]/60 rounded-2xl p-5 space-y-4 transition">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-purple-950/60 border border-purple-700/60 text-purple-300 text-[10.5px] font-bold uppercase">${isEn ? "Personal Notebook" : "Carnet Perso"}</span>
+                    <span class="px-2.5 py-0.5 rounded-full border text-[10.5px] font-bold uppercase ${sm.cls}">${esc(isEn ? sm.en : sm.fr)}</span>
+                    <span class="text-xs font-mono text-[#94a3b8]">${isEn ? "Lv" : "Niv."} ${item.level} • ${item.players} ${isEn ? "PCs" : "PJ"} • ${esc(item.duration)}</span>
+                  </div>
+                  <h2 class="font-serif text-lg sm:text-xl font-bold text-white">${esc(item.title)}</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs no-print">
+                  <button type="button" data-os-pitch="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-600/60 text-emerald-300 font-bold">👁 ${isEn ? "Pitch" : "Pitch"}</button>
+                  <button type="button" data-os-edit="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold">✏ ${isEn ? "Edit" : "Éditer"}</button>
+                  <button type="button" data-os-del="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-[#0d1017] border border-red-800/60 text-red-300 font-semibold">🗑</button>
+                </div>
+              </div>
+
+              ${(item.tags || []).length ? `<div class="flex flex-wrap gap-1.5">${item.tags.map((t) => `<span class="px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[11px] text-[#cbd5e1]">#${esc(t)}</span>`).join("")}</div>` : ""}
+
+              <div class="rounded-xl bg-[#0d1017] border border-sky-700/35 px-3.5 py-2 text-[11.5px] font-mono text-sky-200">${esc(calcXpLine(item.level, item.players, isEn))}</div>
+
+              ${item.synopsis ? `<p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed whitespace-pre-line">${esc(item.synopsis)}</p>` : ""}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                ${item.scenes ? `<div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5"><div class="font-bold uppercase text-[10.5px] text-[#d4af37] mb-1">${isEn ? "Acts / Scenes" : "Actes / Scènes"}</div><div class="text-[#cbd5e1] whitespace-pre-line leading-relaxed">${esc(item.scenes)}</div></div>` : ""}
+                ${item.encounters ? `<div class="rounded-xl bg-[#0d1017] border border-[#283044] p-3.5"><div class="font-bold uppercase text-[10.5px] text-[#d4af37] mb-1">${isEn ? "Encounters, NPCs & Treasure" : "Rencontres, PNJ & Trésors"}</div><div class="text-[#cbd5e1] whitespace-pre-line leading-relaxed">${esc(item.encounters)}</div></div>` : ""}
+              </div>
+
+              ${item.notes ? `<div class="rounded-xl bg-[#0d1017] border border-[#283044] px-3.5 py-2.5 text-xs text-[#94a3b8] whitespace-pre-line"><strong class="text-white">${isEn ? "GM Notes:" : "Notes MJ :"}</strong> ${esc(item.notes)}</div>` : ""}
+              ${item.link ? `<div class="flex justify-end"><a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#eab308] hover:underline">${isEn ? "Open Linked Resource ↗" : "Ouvrir la ressource liée ↗"}</a></div>` : ""}
+            </article>
+          `);
+        });
+
+        // Empty hint for adding personal oneshots
+        if (!personalList.length && !q) {
+          cards.push(`
+            <div class="rounded-2xl bg-[#161b26] border border-dashed border-[#d4af37]/45 p-6 text-center space-y-3 no-print">
+              <div class="font-serif text-base font-bold text-[#d4af37]">${isEn ? "Your Personal One-Shot Notebook is Ready" : "Ton Carnet Personnel de One-Shots est prêt"}</div>
+              <p class="text-xs text-[#94a3b8] max-w-xl mx-auto">${isEn ? "Click “+ New One-Shot” to draft your next adventure with spoiler-free player pitch, scenes, NPCs, automatic PF2e XP budgets, and JSON backup." : "Clique sur « + Nouveau One-Shot » pour préparer ta prochaine aventure avec pitch joueurs sans spoil, scènes, PNJ, budgets XP PF2e automatiques et sauvegarde JSON."}</p>
+              <button type="button" id="emptyNewBtn" class="px-4 py-2 rounded-xl bg-[#d4af37] text-[#0d1017] text-xs font-bold hover:bg-[#eab308] transition">${isEn ? "+ Create My First Personal One-Shot" : "+ Créer mon premier One-Shot personnel"}</button>
+            </div>
+          `);
+        }
+
+        const totalShown = (matchPackStatus && (!q || packHay.includes(q)) ? 1 : 0) + filteredPers.length;
+        document.getElementById("libCountBadge").textContent = isEn
+          ? `${totalShown} one-shot${totalShown !== 1 ? "s" : ""}`
+          : `${totalShown} one-shot${totalShown > 1 ? "s" : ""}`;
+
+        host.innerHTML = cards.length
+          ? cards.join("")
+          : `<div class="rounded-2xl bg-[#161b26] border border-[#283044] p-8 text-center text-sm text-[#94a3b8]">${isEn ? "No one-shot matches this search." : "Aucun one-shot ne correspond à cette recherche."}</div>`;
+
+        // Bind dynamic listeners
+        document.getElementById("openBuiltinPitchBtn")?.addEventListener("click", () => {
+          openPitch(
+            isEn ? BUILTIN_PACK.titleEn : BUILTIN_PACK.titleFr,
+            `${isEn ? "Level" : "Niveau"} ${BUILTIN_PACK.level} • ${BUILTIN_PACK.players} ${isEn ? "PCs" : "PJ"} • ${BUILTIN_PACK.duration}`,
+            isEn ? BUILTIN_PACK.pitchEn : BUILTIN_PACK.pitchFr,
+            BUILTIN_PACK.playerPortalHref
+          );
+        });
+        document.getElementById("builtinStatusSel")?.addEventListener("change", (e) => {
+          packState.status = e.target.value;
+          savePackState(packState);
+          render();
+        });
+        document.getElementById("builtinNotesInput")?.addEventListener("input", (e) => {
+          packState.notes = e.target.value;
+          savePackState(packState);
+        });
+        document.getElementById("emptyNewBtn")?.addEventListener("click", () => openEditor(null));
+      }
+
+      document.getElementById("libContainer").addEventListener("click", (ev) => {
+        const pBtn = ev.target.closest("[data-os-pitch]");
+        if (pBtn) {
+          const it = personalList.find((x) => x.id === pBtn.getAttribute("data-os-pitch"));
+          if (it) openPitch(it.title, `${lang === "en" ? "Level" : "Niveau"} ${it.level} • ${it.players} ${lang === "en" ? "PCs" : "PJ"} • ${it.duration}`, it.pitch, "");
+          return;
+        }
+        const eBtn = ev.target.closest("[data-os-edit]");
+        if (eBtn) {
+          const it = personalList.find((x) => x.id === eBtn.getAttribute("data-os-edit"));
+          if (it) openEditor(it);
+          return;
+        }
+        const dBtn = ev.target.closest("[data-os-del]");
+        if (dBtn) {
+          const id = dBtn.getAttribute("data-os-del");
+          personalList = personalList.filter((x) => x.id !== id);
+          savePersonal(personalList);
+          render();
+        }
+      });
+
+      document.getElementById("libSearch").addEventListener("input", render);
+      document.getElementById("libStatusFilter").addEventListener("change", render);
+
+      document.getElementById("exportLibBtn").addEventListener("click", () => {
+        const payload = { version: 1, packState, personalOneShots: personalList };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "pf2e-bibliotheque-oneshots.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+
+      document.getElementById("importLibInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (Array.isArray(data.personalOneShots)) {
+              personalList = data.personalOneShots;
+              savePersonal(personalList);
+            }
+            if (data.packState) {
+              packState = data.packState;
+              savePackState(packState);
+            }
+            render();
+          } catch (_) {}
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      function applyLang(nextLang) {
+        lang = nextLang === "en" ? "en" : "fr";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en"
+          ? "One-Shots Library & GM Notebook — Pathfinder 2e Remaster"
+          : "Bibliothèque de One-Shots & Carnet MJ — Pathfinder 2e Remaster";
+        if (core) {
+          core.applyBilingualDom(lang);
+          core.updateLangButtons(lang);
+          core.updateThemeButtons(core.getTheme());
+        }
+        render();
+      }
+
+      document.getElementById("osPrintBtn").addEventListener("click", () => window.print());
+      document.getElementById("osLangBtn").addEventListener("click", () => { if (core) core.setLang(lang === "fr" ? "en" : "fr"); });
+      if (core) core.onLangChange((next) => { if (next !== lang) applyLang(next); });
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>

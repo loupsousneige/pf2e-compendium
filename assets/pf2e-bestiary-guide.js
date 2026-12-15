@@ -942,7 +942,7 @@
             <div class="flex flex-wrap gap-1.5 text-xs">
               <button data-bg-add-enc="${c.id}" class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-emerald-800/70 hover:border-emerald-400 text-emerald-300 font-semibold transition">${t("addEncLbl")}</button>
               <button data-print-article class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] hover:text-[#eab308] transition">${t("printLbl")}</button>
-              <a href="./ultimate_pathfinder_2e_encyclopedia_en.html#creature-${c.id}" class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">${t("encJumpLbl")}</a>
+              <a href="../outils/ultimate_pathfinder_2e_encyclopedia_en.html#creature-${c.id}" class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-sky-800/60 hover:border-sky-400 text-sky-300 font-semibold transition">${t("encJumpLbl")}</a>
               <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#0d1017] border border-[#d4af37]/40 hover:border-[#eab308] text-[#eab308] font-semibold transition">${t("aonLbl")}</a>
             </div>
           </div>

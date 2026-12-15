@@ -1,63 +1,73 @@
 #!/usr/bin/env python3
 """
 Standalone Single-File HTML Bundler for pf2e_compendium.
-Inlines ./assets/*.css, ./assets/*.js, and ./data/*.js into portable standalone HTMLs in dist/.
+Reads tools/pages_manifest.json and inlines local CSS/JS into portable 100%-offline
+HTML bundles in dist/.
 """
+import json
 import os
 import re
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(BASE, "dist")
+MANIFEST_PATH = os.path.join(BASE, "tools", "pages_manifest.json")
 
 
-def inline_html(filename, out_name):
-    src_path = os.path.join(BASE, filename)
+def load_manifest():
+    with open(MANIFEST_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def inline_html(src_rel, out_name, manifest):
+    src_path = os.path.join(BASE, src_rel)
+    src_dir = os.path.dirname(src_path)
     with open(src_path, encoding="utf-8") as f:
         html = f.read()
 
     # Strip external Google Fonts links so dist/* bundles stay 100% offline with zero network calls
     html = re.sub(r'^[ \t]*<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>[ \t]*\r?\n?', '', html, flags=re.M)
 
-    # Inline local stylesheets
+    # Inline local stylesheets (./ or ../)
     def replace_css(m):
         rel = m.group(1)
-        p = os.path.normpath(os.path.join(BASE, rel))
+        p = os.path.normpath(os.path.join(src_dir, rel))
         with open(p, encoding="utf-8") as cf:
-            return f"<style>\n/* Inlined: {rel} */\n{cf.read()}\n</style>"
+            return f"<style>\n/* Inlined: {os.path.relpath(p, BASE)} */\n{cf.read()}\n</style>"
 
-    html = re.sub(r'<link\s+rel="stylesheet"\s+href="(\./[^"]+)">', replace_css, html)
+    html = re.sub(r'<link\s+rel="stylesheet"\s+href="(\.\.?/[^"]+)">', replace_css, html)
 
-    # Inline local scripts
+    # Inline local scripts (./ or ../)
     def replace_js(m):
         rel = m.group(1)
-        p = os.path.normpath(os.path.join(BASE, rel))
+        p = os.path.normpath(os.path.join(src_dir, rel))
         with open(p, encoding="utf-8") as jf:
             code = jf.read().replace("</script>", "<\\/script>")
-            return f"<script>\n/* Inlined: {rel} */\n{code}\n</script>"
+            return f"<script>\n/* Inlined: {os.path.relpath(p, BASE)} */\n{code}\n</script>"
 
-    html = re.sub(r'<script\s+src="(\./[^"]+)"></script>', replace_js, html)
+    html = re.sub(r'<script\s+src="(\.\.?/[^"]+)"></script>', replace_js, html)
 
-    # Point home and root-only asset/tool links from dist/ back to root
-    html = html.replace('href="./index.html"', 'href="../index.html"')
-    html = html.replace('"./index.html"', '"../index.html"')
-    for root_rel in ("guide_des_pf2e.html", "guide_strikers_pf2e.html", "guide_mj_jets_pf2e.html", "fiches/index.html"):
-        html = html.replace(f'href="./{root_rel}"', f'href="../{root_rel}"')
-        html = html.replace(f'"./{root_rel}"', f'"../{root_rel}"')
+    # Rewrite links to standalone pages (whether referenced as ./file.html or ../dir/file.html)
+    for pg in manifest["pages"]:
+        pg_src = pg["src"]
+        pg_base = os.path.basename(pg_src)
+        standalone_name = pg["standalone"]
+        for variant in (
+            f"../{pg_src}",
+            f"./{pg_src}",
+            f"./{pg_base}",
+        ):
+            html = html.replace(variant, f"./{standalone_name}")
 
-    # Update cross-links between standalone HTMLs (with or without leading ./)
-    for src_name, standalone_name in [
-        ("guide_recall_knowledge_cantrips_pf2e.html", "guide_recall_knowledge_cantrips_standalone.html"),
-        ("guide_classes_subclasses_pf2e.html", "guide_classes_subclasses_standalone.html"),
-        ("guide_bestiary_pf2e.html", "guide_bestiary_standalone.html"),
-        ("guide_traits_pf2e.html", "guide_traits_standalone.html"),
-        ("guide_complet_mj_pf2e.html", "guide_complet_mj_standalone.html"),
-        ("guide_nouveau_mj_pf2e.html", "guide_nouveau_mj_standalone.html"),
-        ("dictionnaire_mj_pf2e.html", "dictionnaire_mj_standalone.html"),
-        ("guide_demons_daemons_diables_pf2e.html", "guide_demons_daemons_diables_standalone.html"),
-        ("ultimate_pathfinder_2e_encyclopedia_en.html", "ultimate_pathfinder_2e_encyclopedia_standalone.html"),
-    ]:
-        html = html.replace(f"./{src_name}", f"./{standalone_name}")
-        html = re.sub(rf'(?<!\./){re.escape(src_name)}', standalone_name, html)
+    # Rewrite links to static non-standalone pages / folders relative to dist/
+    for static_rel in manifest.get("staticHtml", []) + ["oneshots/"]:
+        base = os.path.basename(static_rel) if not static_rel.endswith("/") else ""
+        html = html.replace(f'href="./{static_rel}"', f'href="../{static_rel}"')
+        html = html.replace(f'"./{static_rel}', f'"../{static_rel}')
+        if base and "/" in static_rel:
+            # Same-folder link from guides/guide_*.html -> guides/guide_des_pf2e.html becomes ../guides/guide_des_pf2e.html in dist/
+            if os.path.dirname(src_rel) == os.path.dirname(static_rel):
+                html = html.replace(f'href="./{base}"', f'href="../{static_rel}"')
+                html = html.replace(f'"./{base}"', f'"../{static_rel}"')
 
     os.makedirs(DIST, exist_ok=True)
     out_path = os.path.join(DIST, out_name)
@@ -67,15 +77,9 @@ def inline_html(filename, out_name):
 
 
 def main():
-    inline_html("ultimate_pathfinder_2e_encyclopedia_en.html", "ultimate_pathfinder_2e_encyclopedia_standalone.html")
-    inline_html("guide_recall_knowledge_cantrips_pf2e.html", "guide_recall_knowledge_cantrips_standalone.html")
-    inline_html("guide_classes_subclasses_pf2e.html", "guide_classes_subclasses_standalone.html")
-    inline_html("guide_bestiary_pf2e.html", "guide_bestiary_standalone.html")
-    inline_html("guide_traits_pf2e.html", "guide_traits_standalone.html")
-    inline_html("guide_complet_mj_pf2e.html", "guide_complet_mj_standalone.html")
-    inline_html("guide_nouveau_mj_pf2e.html", "guide_nouveau_mj_standalone.html")
-    inline_html("dictionnaire_mj_pf2e.html", "dictionnaire_mj_standalone.html")
-    inline_html("guide_demons_daemons_diables_pf2e.html", "guide_demons_daemons_diables_standalone.html")
+    manifest = load_manifest()
+    for pg in manifest["pages"]:
+        inline_html(pg["src"], pg["standalone"], manifest)
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ body{
   backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
 }
 .topbar-in{
-  max-width:1040px; margin:0 auto; padding:11px 16px;
+  max-width:1080px; margin:0 auto; padding:11px 16px;
   display:flex; align-items:center; justify-content:space-between; gap:10px;
 }
 .brand{
@@ -61,27 +61,49 @@ body{
 .btn:hover{border-color:var(--gold); color:var(--gold-bright)}
 .btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
 
-main{max-width:1040px; margin:0 auto; padding:20px 16px 56px}
+main{max-width:1080px; margin:0 auto; padding:20px 16px 56px}
 
 .hero{
   background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 62%, var(--gold-soft) 100%);
   border:1px solid var(--gold-border); border-radius:16px;
-  padding:20px 22px; box-shadow:var(--shadow); margin-bottom:22px;
+  padding:20px 22px; box-shadow:var(--shadow); margin-bottom:18px;
 }
 h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.5rem,4.5vw,2.15rem); color:var(--ink-strong)}
-.hero p{margin:7px 0 0; color:var(--ink-soft); font-size:14px; max-width:740px}
+.hero p{margin:7px 0 0; color:var(--ink-soft); font-size:14px; max-width:760px}
 
+.search-row{
+  margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+}
+.search-box{
+  flex:1; min-width:230px; display:flex; align-items:center; gap:8px;
+  padding:8px 13px; border-radius:11px; background:var(--bg-deep); border:1px solid var(--border);
+}
+.search-box:focus-within{border-color:var(--gold)}
+.search-box input{
+  flex:1; background:transparent; border:0; outline:0; color:var(--ink-strong); font:14px/1.3 inherit;
+}
+.quick-nav{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.quick-pill{
+  font:600 12px/1.2 inherit; padding:5px 11px; border-radius:999px;
+  background:var(--card); border:1px solid var(--border); color:var(--ink-soft);
+  text-decoration:none; transition:.15s;
+}
+.quick-pill:hover{border-color:var(--gold); color:var(--gold-bright)}
+
+.sec-block{margin-top:24px}
+.sec-block.is-hidden{display:none}
 .sec-title{
   font-family:Cinzel,Georgia,serif; font-size:1.12rem; font-weight:700; color:var(--gold);
-  border-bottom:1px solid var(--border); padding-bottom:6px; margin:24px 0 12px;
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 12px;
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
 }
-.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:12px}
 .nav-card{
   display:flex; flex-direction:column; justify-content:space-between; gap:8px;
   padding:15px 16px; border-radius:13px; background:var(--card); border:1px solid var(--border);
   box-shadow:var(--shadow); text-decoration:none; color:var(--ink); transition:.15s;
 }
+.nav-card.is-hidden{display:none}
 .nav-card:hover{border-color:var(--gold); transform:translateY(-2px)}
 .nav-card.featured{border-color:var(--gold-border); background:linear-gradient(135deg, var(--card), var(--gold-soft))}
 .nav-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
@@ -98,6 +120,10 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.5rem,4.5vw,2.15
   background:var(--card); border:1px dashed var(--gold-border); border-radius:14px;
   padding:16px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
   box-shadow:var(--shadow);
+}
+.empty-msg{
+  display:none; margin-top:18px; padding:24px; border-radius:14px; text-align:center;
+  background:var(--card); border:1px solid var(--border); color:var(--mute); font-size:14px;
 }
 footer{
   margin-top:34px; text-align:center; font-size:12px; color:var(--mute);
@@ -118,83 +144,130 @@ footer{
 
 <main>
   <section class="hero">
-    <h1 data-en="Compendium, Guides &amp; Character Sheets">Compendium, Guides &amp; Fiches</h1>
-    <p data-en="Quick access optimized for mobile &amp; tablet. All your preferences (Parchment / Slate theme, language, Hit Points, spells, and notes) are saved automatically on this device.">Accès rapide optimisé mobile &amp; tablette. Toutes tes préférences (thème Parchemin / Ardoise, langue, Points de vie, sorts et notes) sont sauvegardées automatiquement sur cet appareil.</p>
+    <h1 data-en="Compendium, Builder &amp; Character Sheets">Compendium, Constructeur &amp; Fiches</h1>
+    <p data-en="Organized by table workflow (Players, Dictionaries, GM Guides &amp; One-Shots). All preferences (Parchment / Slate theme, language, characters, and notes) save automatically on this device.">Organisé par usage de table (Joueurs, Dictionnaires, Guides MJ &amp; One-Shots). Tes préférences (thème Parchemin / Ardoise, langue, personnages et notes) sont sauvegardées automatiquement sur cet appareil.</p>
+
+    <div class="search-row">
+      <div class="search-box">
+        <span style="color:var(--gold);font-weight:800">⌕</span>
+        <input id="hubSearch" type="text" placeholder="Filtrer un outil, guide ou dictionnaire (ex: Pathbuilder, Ascendances, Dés, Bestiaire, Traits...)" data-en-ph="Filter any tool, guide, or dictionary (e.g., Pathbuilder, Ancestries, Dice, Bestiary, Traits...)">
+        <button type="button" id="hubClearBtn" class="btn" style="display:none;padding:4px 9px;font-size:11px" data-en="Clear">Effacer</button>
+      </div>
+      <span class="pill pill-gold" id="hubCountPill">17 modules</span>
+    </div>
+
+    <div class="quick-nav">
+      <a class="quick-pill" href="#sec-joueurs" data-en="🧙 Players &amp; Builder">🧙 Joueurs &amp; Création</a>
+      <a class="quick-pill" href="#sec-dictionnaires" data-en="📖 Dictionaries &amp; Atlas">📖 Dictionnaires &amp; Atlas</a>
+      <a class="quick-pill" href="#sec-mj" data-en="🎲 GM Guides">🎲 Guides MJ</a>
+      <a class="quick-pill" href="#sec-oneshots" data-en="🔒 GM One-Shots">🔒 One-Shots MJ</a>
+    </div>
   </section>
 
-  <h2 class="sec-title"><span data-en="🧙 Character Sheets (62 ready-to-play sheets)">🧙 Fiches de Personnages (62 fiches prêtes à jouer)</span></h2>
-  <div class="grid">
-    <a class="nav-card featured" href="./fiches/index.html" style="grid-column:1 / -1">
-      <div class="nav-head">
-        <span class="nav-title" data-en="⚔ Portal of 12 Parties (4–5 players) + Goblin Squad">⚔ Portail des 12 Groupes (4–5 joueurs) + Équipe Gobelins</span>
-        <span class="pill pill-gold" data-en="62 sheets • Level 3">62 fiches • Niveau 3</span>
-      </div>
-      <p class="nav-desc" data-en="Filter by difficulty (Easy, Intermediate, Advanced, Hard) or jump straight to the 6 custom Goblins. Every sheet includes Full Words / Abbreviations mode, clickable rules popups, and a spoiler-locked Turn Loop tab.">Filtre par difficulté (Facile, Intermédiaire, Avancé, Difficile) ou accède directement à l'équipe des 6 Gobelins personnalisés. Chaque fiche dispose du mode Mots complets / Abréviations, des popups de règles et de l'onglet Boucle de tour protégé.</p>
-    </a>
-  </div>
-  <div class="goblin-row">
-    <a class="btn btn-gold" href="./fiches/fiche-type-expliquee.html" data-en="ⓘ Annotated Template Sheet (Definitions)">ⓘ Fiche Type Annotée (Définitions)</a>
-    <a class="btn btn-gold" href="./guide_des_pf2e.html" data-en="🎲 Dice &amp; Rolls Guide">🎲 Guide des Dés &amp; Jets</a>
-    <a class="btn btn-gold" href="./guide_strikers_pf2e.html" data-en="⚔ Strikers Guide (4 Classes)">⚔ Guide des Strikers (4 Classes)</a>
-    <a class="btn" href="./fiches/fiche-berserker.html" data-en="Berserker (Barbarian)">Berserker (Barbare)</a>
-    <a class="btn" href="./fiches/fiche-croqueacier.html" data-en="Croqueacier (Fighter)">Croqueacier (Guerrier)</a>
-    <a class="btn" href="./fiches/fiche-danceguerre.html" data-en="Danceguerre (Bard)">Danceguerre (Barde)</a>
-    <a class="btn" href="./fiches/fiche-forgelame.html" data-en="Forgelame (Runesmith)">Forgelame (Runesmith)</a>
-    <a class="btn" href="./fiches/fiche-pyrochaman.html" data-en="Pyrochaman (Oracle)">Pyrochaman (Oracle)</a>
-    <a class="btn" href="./fiches/fiche-traqueur.html" data-en="Traqueur (Ranger)">Traqueur (Rôdeur)</a>
-  </div>
+  <div id="hubEmpty" class="empty-msg" data-en="No module matches this search.">Aucun module ne correspond à cette recherche.</div>
 
-  <h2 class="sec-title"><span data-en="📚 Encyclopedia &amp; Reference Guides">📚 Encyclopédie &amp; Guides de Référence</span></h2>
-  <div class="grid">
-    <a class="nav-card featured" href="./ultimate_pathfinder_2e_encyclopedia_en.html">
-      <div class="nav-head"><span class="nav-title" data-en="Complete Encyclopedia">Encyclopédie Complète</span><span class="pill pill-gold" data-en="Main">Principal</span></div>
-      <p class="nav-desc" data-en="Rules, ±10 Simulator, Party Builder, 162 PCs, 40 creatures, Combat Tracker, and GM Tools.">Règles, Simulateur ±10, Party Builder, 162 PJ, 40 créatures, Tracker de combat et Outils MJ.</p>
-    </a>
-    <a class="nav-card featured" href="./guide_des_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="🎲 Dice &amp; Rolls Guide">🎲 Guide des Dés &amp; Jets</span><span class="pill pill-gold" data-en="d20 • d4–d12">d20 • d4–d12</span></div>
-      <p class="nav-desc" data-en="Which die to roll, reading 2d8+16 &amp; MAP, ±10 checker, crits (Deadly/Fatal), basic saves, flat checks &amp; practice roller.">Quel dé lancer, lire 2d8+16 &amp; PAM, testeur ±10, critiques (Mortelle/Fatale), sauvegardes basiques, jets nus &amp; lanceur de test.</p>
-    </a>
-    <a class="nav-card featured" href="./guide_strikers_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="⚔ Strikers Guide (Martial 'Spellbook')">⚔ Guide des Strikers (Le « Grimoire » Martial)</span><span class="pill pill-gold" data-en="4 Classes">4 Classes</span></div>
-      <p class="nav-desc" data-en="Spell equivalents for martials, 4-zone sheet reading method, and interactive X-Ray + Turn Visualizer for Fighter, Barbarian, Rogue &amp; Monk.">Équivalents des sorts pour les martiaux, lecture d'une fiche en 4 zones, et comparateur interactif + boucle de tour (Guerrier, Barbare, Roublard, Moine).</p>
-    </a>
-    <a class="nav-card featured" href="./guide_complet_mj_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="Complete New GM Manual">Guide Complet du Nouveau MJ</span><span class="pill pill-gold" data-en="9 Chapters • AoN">9 Chapitres • AoN</span></div>
-      <p class="nav-desc" data-en="Sourced FR/EN manual: 3 Modes, ±10, 3 Actions, XP Builder, Conditions, Stealth, Dying/Hero Points, Hazards, Exploration &amp; Social.">Manuel complet et sourcé AoN : 3 Modes, ±10, 3 Actions, Budget XP, Conditions, Discrétion, Dying/Héroïsme, Périls, Exploration &amp; Social.</p>
-    </a>
-    <a class="nav-card featured" href="./guide_mj_jets_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="🎲 New GM Guide: Dice Rolls &amp; Adjudication">🎲 Guide Nouveau MJ : Jets de Dés &amp; Arbitrage</span><span class="pill pill-gold" data-en="14 Scenarios • Lv 1–3">14 Situations • Niv. 1–3</span></div>
-      <p class="nav-desc" data-en="Live ±10 &amp; DC Finder tools, Counteract helper, Flat Checks memo, and 14 step-by-step table examples (Combat, Magic, Secret Checks, Aid, Dying).">Résolveur ±10 &amp; Sélecteur de DD live, outil Counteract, mémo Jets nus et 14 situations pas à pas (Combat, Magie, Jets secrets, Aider, Mourant).</p>
-    </a>
-    <a class="nav-card" href="./guide_nouveau_mj_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="New GM Guide">Guide du Nouveau MJ</span><span class="pill" data-en="5 Pillars">5 Piliers</span></div>
-      <p class="nav-desc" data-en="±10, 3 Actions &amp; MAP, XP Budget, Bonuses/Conditions, and Healing/Dying with built-in simulators.">±10, 3 Actions &amp; MAP, Budget XP, Bonus/Conditions et Soins/Dying avec simulateurs intégrés.</p>
-    </a>
-    <a class="nav-card" href="./dictionnaire_mj_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="GM Dictionary">Dictionnaire du MJ</span><span class="pill">FR / EN</span></div>
-      <p class="nav-desc" data-en="Instant glossary of Pathfinder 2e Remaster terms, abbreviations, and core rules.">Lexique instantané des termes, sigles et règles Pathfinder 2e Remaster.</p>
-    </a>
-    <a class="nav-card" href="./guide_traits_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="561 Traits Guide">Guide des 561 Traits</span><span class="pill">AoN</span></div>
-      <p class="nav-desc" data-en="All official Archives of Nethys traits with instant search and examples.">Tous les traits officiels Archives of Nethys avec recherche instantanée et exemples.</p>
-    </a>
-    <a class="nav-card" href="./guide_classes_subclasses_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="25 Classes &amp; Subclasses">25 Classes &amp; Sous-classes</span><span class="pill">Builds</span></div>
-      <p class="nav-desc" data-en="Comparator of all 25 Pathfinder 2e Remaster classes, roles, and synergies.">Comparateur des 25 classes Pathfinder 2e Remaster, rôles et synergies.</p>
-    </a>
-    <a class="nav-card" href="./guide_bestiary_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="Bestiary Guide">Guide du Bestiaire</span><span class="pill" data-en="40 Monsters">40 Monstres</span></div>
-      <p class="nav-desc" data-en="XP encounter builder, Weak/Elite templates, and detailed creature dossiers.">Constructeur de rencontres XP, templates Weak/Elite et fiches de créatures.</p>
-    </a>
-    <a class="nav-card" href="./guide_recall_knowledge_cantrips_pf2e.html">
-      <div class="nav-head"><span class="nav-title">Recall Knowledge &amp; Cantrips</span><span class="pill" data-en="Tactics">Tactique</span></div>
-      <p class="nav-desc" data-en="Cantrip scaling calculator, identification skills, and roll simulator.">Calculateur de tours de magie, compétences d'identification et simulateur de jets.</p>
-    </a>
-    <a class="nav-card" href="./guide_demons_daemons_diables_pf2e.html">
-      <div class="nav-head"><span class="nav-title" data-en="Demon, Daemon &amp; Devil">Démon, Daemon &amp; Diable</span><span class="pill" data-en="Fiends">Fiélons</span></div>
-      <p class="nav-desc" data-en="Cosmological comparison, Remaster weaknesses, and interactive quiz on the 3 fiend families.">Comparatif cosmologique, faiblesses Remaster et quiz interactif des 3 familles de fiélons.</p>
-    </a>
-  </div>
+  <!-- SECTION 1: JOUEURS & CREATION -->
+  <section id="sec-joueurs" class="sec-block" data-section>
+    <h2 class="sec-title"><span data-en="🧙 Players, Character Builder &amp; Ready Sheets">🧙 Joueurs, Création de Personnage &amp; Fiches Prêtes</span></h2>
+    <div class="grid">
+      <a class="nav-card featured" href="./outils/constructeur_personnage_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="🛠 Character Builder (Pathbuilder-style)">🛠 Constructeur de Personnage</span><span class="pill pill-gold" data-en="Lv 1–20 • Math">Niv. 1–20 • Formules</span></div>
+        <p class="nav-desc" data-en="Pathbuilder-inspired assistant (54 ancestries, 166 backgrounds, 29 classes) with detailed transparent formulas for AC, HP, Attacks, Saves, Skills &amp; Spells.">Assistant inspiré de Pathbuilder (54 ascendances, 166 historiques, 29 classes) avec formules détaillées pour CA, PV, Attaques, Sauvegardes, Compétences &amp; Sorts.</p>
+      </a>
+      <a class="nav-card featured" href="./fiches/index.html">
+        <div class="nav-head"><span class="nav-title" data-en="⚔ Portal of 12 Parties + Goblin Squad">⚔ Portail des 12 Groupes + Équipe Gobelins</span><span class="pill pill-gold" data-en="62 sheets • Lv 3">62 fiches • Niv. 3</span></div>
+        <p class="nav-desc" data-en="Filter by difficulty (Easy to Hard) or jump straight to the 6 custom Goblins, with clickable rules popups and spoiler-locked Turn Loop.">Filtre par difficulté (Facile à Difficile) ou accède aux 6 Gobelins personnalisés, avec popups de règles et boucle de tour protégée.</p>
+      </a>
+      <a class="nav-card" href="./fiches/fiche-type-expliquee.html">
+        <div class="nav-head"><span class="nav-title" data-en="ⓘ Annotated Template Sheet">ⓘ Fiche Type Annotée</span><span class="pill" data-en="Beginner">Débutant</span></div>
+        <p class="nav-desc" data-en="Learn how to read every number, modifier, proficiency rank, and box on a PF2e character sheet.">Apprends à lire chaque chiffre, modificateur, rang de maîtrise et encadré d'une fiche de personnage PF2e.</p>
+      </a>
+      <a class="nav-card" href="./guides/guide_des_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="🎲 Dice &amp; Rolls Guide">🎲 Guide des Dés &amp; Jets</span><span class="pill" data-en="d20 • d4–d12">d20 • d4–d12</span></div>
+        <p class="nav-desc" data-en="Which die to roll, reading 2d8+16 &amp; MAP, ±10 checker, crits (Deadly/Fatal), basic saves, flat checks &amp; practice roller.">Quel dé lancer, lire 2d8+16 &amp; PAM, testeur ±10, critiques (Mortelle/Fatale), sauvegardes basiques, jets nus &amp; lanceur de test.</p>
+      </a>
+      <a class="nav-card" href="./guides/guide_strikers_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="⚔ Strikers Guide (Martial 'Spellbook')">⚔ Guide des Strikers (Grimoire Martial)</span><span class="pill" data-en="4 Classes">4 Classes</span></div>
+        <p class="nav-desc" data-en="Spell equivalents for martials, 4-zone sheet reading, and interactive X-Ray + Turn Visualizer (Fighter, Barbarian, Rogue, Monk).">Équivalents des sorts pour les martiaux, lecture en 4 zones et comparateur interactif (Guerrier, Barbare, Roublard, Moine).</p>
+      </a>
+    </div>
+    <div class="goblin-row">
+      <a class="btn" href="./fiches/fiche-berserker.html" data-en="Berserker (Barbarian)">Berserker (Barbare)</a>
+      <a class="btn" href="./fiches/fiche-croqueacier.html" data-en="Croqueacier (Fighter)">Croqueacier (Guerrier)</a>
+      <a class="btn" href="./fiches/fiche-danceguerre.html" data-en="Danceguerre (Bard)">Danceguerre (Barde)</a>
+      <a class="btn" href="./fiches/fiche-forgelame.html" data-en="Forgelame (Runesmith)">Forgelame (Runesmith)</a>
+      <a class="btn" href="./fiches/fiche-pyrochaman.html" data-en="Pyrochaman (Oracle)">Pyrochaman (Oracle)</a>
+      <a class="btn" href="./fiches/fiche-traqueur.html" data-en="Traqueur (Ranger)">Traqueur (Rôdeur)</a>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DICTIONNAIRES & ATLAS -->
+  <section id="sec-dictionnaires" class="sec-block" data-section>
+    <h2 class="sec-title"><span data-en="📖 Dictionaries, Atlas &amp; Encyclopedia">📖 Dictionnaires, Atlas &amp; Encyclopédie</span></h2>
+    <div class="grid">
+      <a class="nav-card featured" href="./dictionnaires/dictionnaire_ascendances_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="🧬 Ancestries &amp; Heritages Dictionary">🧬 Dictionnaire des Ascendances</span><span class="pill pill-gold" data-en="54 + 18 VH • AoN">54 + 18 HP • AoN</span></div>
+        <p class="nav-desc" data-en="All 54 official PF2e ancestries, 18 versatile heritages &amp; 336 heritages with verified AoN stats, filters, lore &amp; GM tips.">Les 54 ascendances officielles, 18 héritages polyvalents &amp; 336 héritages avec stats AoN, filtres, lore &amp; conseils MJ.</p>
+      </a>
+      <a class="nav-card featured" href="./dictionnaires/dictionnaire_historiques_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="📜 Backgrounds Dictionary">📜 Dictionnaire des Historiques</span><span class="pill pill-gold" data-en="166 Rulebooks • AoN">166 Livres • AoN</span></div>
+        <p class="nav-desc" data-en="166 official PF2e Remaster rulebook backgrounds filterable by attribute boost, skill, feat, rarity &amp; sourcebook.">166 historiques officiels PF2e Remaster filtrables par attribut, compétence, don, rareté et livre source.</p>
+      </a>
+      <a class="nav-card" href="./dictionnaires/dictionnaire_mj_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="GM Dictionary">Dictionnaire du MJ</span><span class="pill">FR / EN</span></div>
+        <p class="nav-desc" data-en="Instant glossary of Pathfinder 2e Remaster terms, abbreviations, conditions, and core rules.">Lexique instantané des termes, sigles, états et règles Pathfinder 2e Remaster.</p>
+      </a>
+      <a class="nav-card" href="./guides/guide_classes_subclasses_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="25 Classes &amp; Subclasses">25 Classes &amp; Sous-classes</span><span class="pill">Builds</span></div>
+        <p class="nav-desc" data-en="Comparator of Pathfinder 2e Remaster classes, 147 subclasses, roles, and party synergies.">Comparateur des classes Pathfinder 2e Remaster, 147 sous-classes, rôles et synergies.</p>
+      </a>
+      <a class="nav-card" href="./guides/guide_traits_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="561 Traits Guide">Guide des 561 Traits</span><span class="pill">AoN</span></div>
+        <p class="nav-desc" data-en="All official Archives of Nethys traits with instant search, mechanics, and examples.">Tous les traits officiels Archives of Nethys avec recherche instantanée, mécaniques et exemples.</p>
+      </a>
+      <a class="nav-card featured" href="./outils/ultimate_pathfinder_2e_encyclopedia_en.html">
+        <div class="nav-head"><span class="nav-title" data-en="Complete Encyclopedia">Encyclopédie Complète</span><span class="pill pill-gold" data-en="All-in-One">Complet</span></div>
+        <p class="nav-desc" data-en="Rules, ±10 Simulator, Party Builder, 162 PCs, 40 creatures, Combat Tracker, and GM Tools.">Règles, Simulateur ±10, Party Builder, 162 PJ, 40 créatures, Tracker de combat et Outils MJ.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SECTION 3: GUIDES & OUTILS MJ -->
+  <section id="sec-mj" class="sec-block" data-section>
+    <h2 class="sec-title"><span data-en="🎲 Game Master Guides &amp; Adjudication">🎲 Guides Maître du Jeu &amp; Arbitrage</span></h2>
+    <div class="grid">
+      <a class="nav-card featured" href="./guides/guide_complet_mj_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="Complete New GM Manual">Guide Complet du Nouveau MJ</span><span class="pill pill-gold" data-en="9 Chapters • AoN">9 Chapitres • AoN</span></div>
+        <p class="nav-desc" data-en="Sourced FR/EN manual: 3 Modes, ±10, 3 Actions, XP Builder, Conditions, Stealth, Dying/Hero Points, Hazards, Exploration &amp; Social.">Manuel complet et sourcé AoN : 3 Modes, ±10, 3 Actions, Budget XP, Conditions, Discrétion, Dying/Héroïsme, Périls, Exploration &amp; Social.</p>
+      </a>
+      <a class="nav-card featured" href="./guides/guide_mj_jets_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="🎲 GM Dice Rolls &amp; Adjudication">🎲 Guide MJ : Jets de Dés &amp; Arbitrage</span><span class="pill pill-gold" data-en="14 Scenarios • Lv 1–3">14 Situations • Niv. 1–3</span></div>
+        <p class="nav-desc" data-en="Live ±10 &amp; DC Finder tools, Counteract helper, Flat Checks memo, and 14 step-by-step table examples.">Résolveur ±10 &amp; Sélecteur de DD live, outil Counteract, mémo Jets nus et 14 situations pas à pas.</p>
+      </a>
+      <a class="nav-card" href="./guides/guide_nouveau_mj_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="New GM Guide">Guide du Nouveau MJ</span><span class="pill" data-en="6 Pillars">6 Piliers</span></div>
+        <p class="nav-desc" data-en="±10, 3 Actions &amp; MAP, XP Budget, Bonuses/Conditions, and Healing/Dying with built-in simulators.">±10, 3 Actions &amp; MAP, Budget XP, Bonus/Conditions et Soins/Dying avec simulateurs intégrés.</p>
+      </a>
+      <a class="nav-card" href="./guides/guide_bestiary_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="Bestiary Guide">Guide du Bestiaire</span><span class="pill" data-en="40 Monsters">40 Monstres</span></div>
+        <p class="nav-desc" data-en="XP encounter builder, Weak/Elite templates, and detailed creature dossiers.">Constructeur de rencontres XP, templates Weak/Elite et fiches de créatures.</p>
+      </a>
+      <a class="nav-card" href="./guides/guide_recall_knowledge_cantrips_pf2e.html">
+        <div class="nav-head"><span class="nav-title">Recall Knowledge &amp; Cantrips</span><span class="pill" data-en="Tactics">Tactique</span></div>
+        <p class="nav-desc" data-en="Cantrip scaling calculator, identification skills, and roll simulator.">Calculateur de tours de magie, compétences d'identification et simulateur de jets.</p>
+      </a>
+      <a class="nav-card" href="./guides/guide_demons_daemons_diables_pf2e.html">
+        <div class="nav-head"><span class="nav-title" data-en="Demon, Daemon &amp; Devil">Démon, Daemon &amp; Diable</span><span class="pill" data-en="Fiends">Fiélons</span></div>
+        <p class="nav-desc" data-en="Cosmological comparison, Remaster weaknesses, and interactive quiz on the 3 fiend families.">Comparatif cosmologique, faiblesses Remaster et quiz interactif des 3 familles de fiélons.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ESPACE MJ ONE-SHOTS (ANTI-SPOIL) -->
+  <section id="sec-oneshots" class="sec-block">
+    <h2 class="sec-title"><span data-en="🔒 GM Area — One-Shots Library">🔒 Espace Maître du Jeu — Bibliothèque de One-Shots</span></h2>
+    <div id="gmArea"></div>
+  </section>
 
   <footer data-en="Pathfinder 2e Remaster Compendium • Mobile tip: open your browser menu → “Add to Home Screen”.">Pathfinder 2e Remaster Compendium • Astuce mobile : ouvre le menu du navigateur → « Ajouter à l'écran d'accueil ».</footer>
 </main>
@@ -234,6 +307,57 @@ footer{
     updateThemeBtn(clean);
   };
 
+  let gmUnlocked = false;
+  function renderGm() {
+    const el = document.getElementById("gmArea");
+    if (!el) return;
+    const en = lang === "en";
+    if (!gmUnlocked) {
+      el.innerHTML = `
+        <div class="gm-gate">
+          <div>
+            <strong style="color:var(--ink-strong)">${en ? "Game Master Only Content — One-Shots Library (anti-spoiler)" : "Contenu réservé au Maître du Jeu — Bibliothèque de One-Shots (anti-spoil)"}</strong>
+            <div style="font-size:13px;color:var(--mute)">${en ? "Hidden by default in case your players visit this home page." : "Masqué par défaut si tes joueurs visitent cette page d'accueil."}</div>
+          </div>
+          <button type="button" class="btn btn-gold" id="unlockGmBtn">${en ? "🔒 Open One-Shots Library" : "🔒 Ouvrir la Bibliothèque de One-Shots"}</button>
+        </div>`;
+      document.getElementById("unlockGmBtn").addEventListener("click", () => { gmUnlocked = true; renderGm(); });
+      return;
+    }
+    el.innerHTML = `
+      <div class="grid">
+        <a class="nav-card featured" href="./outils/bibliotheque_oneshots_pf2e.html" style="grid-column:1 / -1">
+          <div class="nav-head"><span class="nav-title">${en ? "📚 One-Shots Library &amp; Personal GM Notebook" : "📚 Bibliothèque de One-Shots &amp; Carnet Perso MJ"}</span><span class="pill pill-gold">${en ? "Hub + Notebook" : "Portail + Carnet"}</span></div>
+          <p class="nav-desc">${en ? "Manage your personal one-shots (auto XP budgets, DCs, spoiler-free player pitches, JSON export) and access all your One-Shot hubs (including “The Missing Second Prince”)." : "Gère tes one-shots personnels (budgets XP, DD automatiques, pitchs joueurs sans spoil, export JSON) et accède à tous tes portails One-Shots (dont « Le Second Prince Disparu »)."}</p>
+        </a>
+      </div>
+      <div style="margin-top:10px"><button type="button" class="btn" id="lockGmBtn">${en ? "🙈 Close GM Area" : "🙈 Refermer l'espace MJ"}</button></div>`;
+    document.getElementById("lockGmBtn").addEventListener("click", () => { gmUnlocked = false; renderGm(); });
+  }
+
+  function applyFilter() {
+    const inp = document.getElementById("hubSearch");
+    const clr = document.getElementById("hubClearBtn");
+    const q = (inp.value || "").trim().toLowerCase();
+    clr.style.display = q ? "inline-flex" : "none";
+
+    let shown = 0;
+    document.querySelectorAll("[data-section]").forEach((sec) => {
+      let secShown = 0;
+      sec.querySelectorAll(".nav-card").forEach((card) => {
+        const hay = (card.textContent + " " + Array.from(card.querySelectorAll("[data-en]")).map(x => x.dataset.en || "").join(" ")).toLowerCase();
+        const ok = !q || hay.includes(q);
+        card.classList.toggle("is-hidden", !ok);
+        if (ok) { secShown++; shown++; }
+      });
+      sec.classList.toggle("is-hidden", secShown === 0);
+    });
+    document.getElementById("hubEmpty").style.display = shown === 0 ? "block" : "none";
+    document.getElementById("hubCountPill").textContent = lang === "en"
+      ? `${shown} module${shown !== 1 ? "s" : ""}`
+      : `${shown} module${shown > 1 ? "s" : ""}`;
+  }
+
   function applyLang(next) {
     lang = next === "en" ? "en" : "fr";
     document.documentElement.lang = lang;
@@ -251,13 +375,26 @@ footer{
       if (el.dataset.fr === undefined) el.dataset.fr = el.textContent;
       el.textContent = lang === "en" ? el.dataset.en : el.dataset.fr;
     });
+    document.querySelectorAll("[data-en-ph]").forEach(el => {
+      if (el.dataset.frPh === undefined) el.dataset.frPh = el.placeholder;
+      el.placeholder = lang === "en" ? el.dataset.enPh : el.dataset.frPh;
+    });
     updateThemeBtn(getTheme());
+    renderGm();
+    applyFilter();
   }
 
   applyTheme(getTheme());
   applyLang(lang);
   document.getElementById("themeBtn").addEventListener("click", () => applyTheme(getTheme() === "dark" ? "light" : "dark"));
   document.getElementById("langBtn").addEventListener("click", () => applyLang(lang === "en" ? "fr" : "en"));
+  document.getElementById("hubSearch").addEventListener("input", applyFilter);
+  document.getElementById("hubClearBtn").addEventListener("click", () => {
+    const inp = document.getElementById("hubSearch");
+    inp.value = "";
+    inp.focus();
+    applyFilter();
+  });
   window.addEventListener("storage", (e) => {
     if (e.key === THEME_KEY) applyTheme(e.newValue === "light" ? "light" : "dark");
     if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) applyLang(e.newValue);

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mémo MJ — Déroulé d'un Tour &amp; Jets de Dés (Pathfinder 2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --solar:#b45309; --solar-soft:rgba(180,83,9,.11); --solar-bd:rgba(180,83,9,.42);
+  --ok:#047857; --ok-soft:rgba(4,120,87,.10); --ok-bd:rgba(4,120,87,.38);
+  --danger:#b91c1c; --danger-soft:rgba(185,28,28,.10); --danger-bd:rgba(185,28,28,.40);
+  --info:#0369a1; --info-soft:rgba(3,105,161,.09); --info-bd:rgba(3,105,161,.38);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --solar:#f59e0b; --solar-soft:rgba(245,158,11,.15); --solar-bd:rgba(245,158,11,.45);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --danger:#f87171; --danger-soft:rgba(248,113,113,.13); --danger-bd:rgba(248,113,113,.42);
+  --info:#38bdf8; --info-soft:rgba(56,189,248,.13); --info-bd:rgba(56,189,248,.40);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1080px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15px; text-decoration:none; transition:opacity .15s}
+.brand:hover{opacity:.88; color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.btn-xs{font-size:11px; padding:4px 8px; border-radius:6px}
+input[type=number]{
+  font:700 14px/1.2 inherit; color:var(--ink-strong); background:var(--card);
+  border:1px solid var(--border); border-radius:8px; padding:6px 8px; width:76px; text-align:center;
+}
+
+main{max-width:1080px; margin:0 auto; padding:20px 16px 60px}
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 60%, var(--gold-soft) 100%);
+  border:1px solid var(--gold-border); border-radius:16px;
+  padding:20px 22px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.55rem,3.3vw,2.15rem); color:var(--ink-strong)}
+.hero p{margin:7px 0 0; color:var(--ink-soft); font-size:14px; max-width:860px}
+
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:17px 19px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.12rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 12px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
+.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+@media (max-width:860px){.grid-2,.grid-4{grid-template-columns:1fr}}
+
+.box{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
+  padding:12px 14px; display:flex; flex-direction:column; gap:6px;
+}
+.box.ok{border-color:var(--ok-bd); background:var(--ok-soft)}
+.box.info{border-color:var(--info-bd); background:var(--info-soft)}
+.box.solar{border-color:var(--solar-bd); background:var(--solar-soft)}
+.box.danger{border-color:var(--danger-bd); background:var(--danger-soft)}
+.box-title{font-weight:800; font-size:14px; color:var(--ink-strong)}
+.entry{margin:0; font-size:13px; color:var(--ink-soft); line-height:1.52}
+.pf-act{
+  display:inline-flex; align-items:center; justify-content:center;
+  font:800 11px/1 ui-monospace,Consolas,monospace;
+  padding:2px 6px; border-radius:5px;
+  background:var(--gold-soft); border:1px solid var(--gold-border); color:var(--gold-bright);
+  margin-right:3px;
+}
+.pill{
+  display:inline-flex; align-items:center; font-size:11px; font-weight:700;
+  padding:3px 9px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
+}
+.pill-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright)}
+
+.tbl-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:12.8px}
+th,td{padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top}
+th{font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); background:var(--card-alt)}
+
+.example-box{
+  margin:0; padding:13px 15px; border-left:4px solid var(--gold);
+  background:var(--card-alt); border-radius:0 11px 11px 0;
+  font-size:13.2px; color:var(--ink-soft); line-height:1.6;
+}
+.calc-row{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-bottom:10px}
+.calc-field label{display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--mute); margin-bottom:4px}
+.calc-result{padding:11px 14px; border-radius:11px; font-size:13.5px; font-weight:700; border:1px solid var(--border)}
+
+@media print{
+  @page{margin:10mm; size:A4}
+  body{background:#fff !important; color:#111 !important; font-size:9.8pt}
+  .topbar,.no-print{display:none !important}
+  main{max-width:100%; padding:0}
+  .hero,.card,.box,.example-box{background:#fff !important; color:#111 !important; border:1px solid #bbb !important; box-shadow:none !important; break-inside:avoid}
+  h1,.box-title{color:#000 !important}
+  .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "dark";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(getTheme());
+
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const applyLang = mode => {
+    const clean = mode === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(getLang());
+
+  let die = 14, bonus = 10, targetDc = 16, offGuard = false, frightened = false;
+
+  function evalDegree(d20, mod, dc) {
+    const total = d20 + mod;
+    let deg = total >= dc + 10 ? 3 : (total >= dc ? 2 : (total <= dc - 10 ? 0 : 1));
+    let natNote = "";
+    if (d20 === 20 && deg < 3) { deg += 1; natNote = "nat20"; }
+    else if (d20 === 1 && deg > 0) { deg -= 1; natNote = "nat1"; }
+    return { total, deg, natNote };
+  }
+
+  function render() {
+    const lang = getLang();
+    const en = lang === "en";
+    document.title = en
+      ? "GM Cheat Sheet — Turn Walkthrough & Dice Rolls (Pathfinder 2e Remaster)"
+      : "Mémo MJ — Déroulé d'un Tour & Jets de Dés (Pathfinder 2e Remaster)";
+
+    const isDark = getTheme() === "dark";
+    const themeLabel = en ? (isDark ? "☀ Parchment" : "🌙 Slate") : (isDark ? "☀ Parchemin" : "🌙 Ardoise");
+
+    const effDc = targetDc - (offGuard ? 2 : 0) - (frightened ? 1 : 0);
+    const res = evalDegree(die, bonus, effDc);
+    const degLabels = en
+      ? [
+          { name: "CRITICAL FAILURE", cls: "danger", atk: "Miss (special effect only if listed)", save: "Double damage / worst effect" },
+          { name: "FAILURE", cls: "solar", atk: "Miss (no damage)", save: "Full damage / normal effect" },
+          { name: "SUCCESS", cls: "info", atk: "Hit! Normal damage", save: "Half damage (rounded down)" },
+          { name: "CRITICAL SUCCESS", cls: "ok", atk: "CRIT! Roll damage & ×2!", save: "0 damage / no effect" }
+        ]
+      : [
+          { name: "ÉCHEC CRITIQUE", cls: "danger", atk: "Raté (effet spécial uniquement si écrit)", save: "Doubles dégâts / pire effet" },
+          { name: "ÉCHEC", cls: "solar", atk: "Raté (aucun dégât)", save: "Pleins dégâts / effet normal" },
+          { name: "SUCCÈS", cls: "info", atk: "Touché ! Dégâts normaux", save: "Demi-dégâts (arrondi à l'inférieur)" },
+          { name: "SUCCÈS CRITIQUE", cls: "ok", atk: "CRITIQUE ! Lance les dégâts et ×2 !", save: "0 dégât / aucun effet" }
+        ];
+    const degObj = degLabels[res.deg];
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <a class="brand" href="../../index.html" title="${en ? "Back to Home" : "Retour à l'accueil"}"><span class="logo-p2">P2</span><span>${en ? "🎲 GM Cheat Sheet — Combat Turn &amp; Rolls" : "🎲 Mémo MJ — Déroulé d'un Tour &amp; Jets"}</span></a>
+          <div class="top-actions">
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn" title="${en ? "Passer en français" : "Switch to English"}">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <a class="btn btn-xs" href="./scenario_noble_disparu.html">${en ? "📜 GM Scenario ↗" : "📜 Scénario MJ ↗"}</a>
+            <a class="btn btn-xs" href="./fiches_pnj_oneshot.html">${en ? "🎭 NPC Sheets ↗" : "🎭 Fiches PNJ ↗"}</a>
+            <a class="btn btn-xs" href="../../guides/guide_nouveau_mj_pf2e.html">${en ? "5 GM Pillars ↗" : "5 Piliers MJ ↗"}</a>
+            <button type="button" class="btn btn-gold" id="printBtn">${en ? "🖨 Print A4" : "🖨 Imprimer A4"}</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <h1>${en ? "GM Combat Turn Walkthrough &amp; Dice Rolls" : "Mémo MJ — Déroulé d'un Tour &amp; Jets de Dés"}</h1>
+          <p>${en
+            ? `Your quick table reference for running every player's turn smoothly in <strong>Pathfinder 2e Remaster</strong>: who rolls what, ±10 criticals, MAP, Saves vs. Spell DC, combat maneuvers, and end-of-turn checks.`
+            : `Ton aide-mémoire de table pour gérer chaque tour de joueur avec fluidité dans <strong>Pathfinder 2e Remaster</strong> : qui lance quoi, règle du ±10, MAP, Sauvegardes contre DD de sort, manœuvres et fin de tour.`}</p>
+        </section>
+
+        <!-- 0 & 1 : Initiative & Début de tour -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>${en ? "0. Start of Combat &amp; 1. Start of a Player's Turn" : "0. Début du Combat &amp; 1. Début du Tour d'un Joueur"}</span>
+            <span class="pill pill-gold">~5 sec</span>
+          </h2>
+          <div class="grid-2">
+            <div class="box info">
+              <div class="box-title">${en ? "0. Initiative (Once per Combat)" : "0. Initiative (Une fois au début du combat)"}</div>
+              <p class="entry">
+                • ${en ? "Everyone rolls <strong>1d20 + Perception</strong> (or Stealth if ambushing)." : "Tout le monde lance <strong>1d20 + Perception</strong> (ou Discrétion en embuscade)."}<br>
+                • ${en ? "Sort highest to lowest. <strong>Ties:</strong> the monster goes before the PC." : "Tu classes du plus haut au plus bas. <strong>Égalité :</strong> le monstre passe avant le PJ."}
+              </p>
+            </div>
+            <div class="box ok">
+              <div class="box-title">${en ? "1. Start of the Player's Turn" : "1. Début du Tour du Joueur"}</div>
+              <p class="entry">
+                • ${en ? "Announce: <em>“Your turn [Name]! You have 3 actions and 1 reaction.”</em>" : "Tu annonces : <em>« À toi [Nom] ! Tu as 3 actions et 1 réaction. »</em>"}<br>
+                • ${en ? "Check conditions: <strong>Slowed 1</strong> → only 2 actions • <strong>Prone</strong> → Standing up costs <span class='pf-act'>[1]</span>." : "Vérifie ses états : <strong>Ralenti 1</strong> → 2 actions seulement • <strong>À terre</strong> → se relever coûte <span class='pf-act'>[1]</span>."}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2 : Les 4 cas de jets -->
+        <section class="card">
+          <h2 class="sec-title">
+            <span>${en ? "2. During the Turn — The 4 Roll Cases (Who Rolls What?)" : "2. Pendant le Tour — Les 4 Cas de Jets (Qui lance quoi ?)"}</span>
+            <span class="pill pill-gold">${en ? "±10 Rule" : "Règle du ±10"}</span>
+          </h2>
+          <div class="grid-2">
+            <article class="box">
+              <div class="box-title">${en ? "Case A — Attack Roll (Weapon Strike or Spell Attack)" : "Cas A — Attaque (Frappe d'arme ou Sort d'attaque)"}</div>
+              <p class="entry">
+                • <strong>${en ? "Player rolls:" : "Le joueur lance :"}</strong> <code>1d20 + Bonus</code> ${en ? "(apply <strong>MAP</strong>: <code>0 / −5 / −10</code>, or <code>0 / −4 / −8</code> if Agile)." : "(avec son <strong>MAP</strong> : <code>0 / −5 / −10</code>, ou <code>0 / −4 / −8</code> si arme Agile)."}<br>
+                • <strong>${en ? "GM compares to Monster AC" : "Toi (MJ), tu compares à la CA du monstre"}</strong> ${en ? "(remember <strong>−2 AC</strong> if Flanked/Prone/Off-Guard, <strong>−1 AC</strong> if Frightened 1):" : "(pense à <strong>−2 CA</strong> si Tenaille/À terre/Pris par surprise, <strong>−1 CA</strong> si Effrayé 1) :"}<br>
+                &nbsp;&nbsp;— <strong>≥ AC + 10 :</strong> ${en ? "<strong>Critical Success</strong> (roll damage &amp; <strong>×2</strong>!)" : "<strong>Succès critique</strong> (lance les dégâts et <strong>×2</strong> !)"}<br>
+                &nbsp;&nbsp;— <strong>≥ AC :</strong> ${en ? "<strong>Success</strong> (normal damage)" : "<strong>Succès</strong> (dégâts normaux)"}<br>
+                &nbsp;&nbsp;— <strong>&lt; AC :</strong> ${en ? "<strong>Failure</strong> (miss)" : "<strong>Échec</strong> (raté)"}<br>
+                • <strong>${en ? "Nat 20 / Nat 1:" : "20 nat / 1 nat :"}</strong> ${en ? "Shifts degree by <strong>+1</strong> (Nat 20) or <strong>−1</strong> (Nat 1). Apply Monster <strong>Resistance (−X)</strong> or <strong>Weakness (+X)</strong> before subtracting HP!" : "décale le degré de <strong>+1</strong> (20 nat) ou <strong>−1</strong> (1 nat). Applique <strong>Résistance (−X)</strong> ou <strong>Faiblesse (+X)</strong> avant de retirer les PV !"}
+              </p>
+            </article>
+
+            <article class="box solar">
+              <div class="box-title">${en ? "Case B — Saving Throw Spell (Electric Arc, Fear, Fireball…)" : "Cas B — Sort à Jet de Sauvegarde (Arc électrique, Terreur…)"}</div>
+              <p class="entry">
+                • <strong>${en ? "Player does NOT roll a d20:" : "Le joueur NE lance PAS de d20 :"}</strong> ${en ? "they just tell you their <strong>Spell DC</strong> (e.g., DC 19)." : "il te donne son <strong>DD de Sort</strong> (ex. DD 19)."}<br>
+                • <strong>${en ? "YOU (GM) roll:" : "TOI (MJ), tu lances :"}</strong> <code>1d20 + Fort / Ref / Will</code> ${en ? "of the monster vs. Spell DC!" : "du monstre contre ce DD !"}<br>
+                • <strong>${en ? "Basic Save results:" : "Résultats sur Sauvegarde basique :"}</strong><br>
+                &nbsp;&nbsp;— <strong>≥ DC + 10 (Crit) :</strong> ${en ? "<strong>0 damage</strong>" : "<strong>0 dégât</strong>"}<br>
+                &nbsp;&nbsp;— <strong>≥ DC (Success) :</strong> ${en ? "<strong>Half damage</strong> (round down)" : "<strong>Demi-dégâts</strong> (arrondi à l'inférieur)"}<br>
+                &nbsp;&nbsp;— <strong>&lt; DC (Failure) :</strong> ${en ? "<strong>Full damage</strong>" : "<strong>Pleins dégâts</strong>"}<br>
+                &nbsp;&nbsp;— <strong>≤ DC − 10 (Crit Fail) :</strong> ${en ? "<strong>Double damage</strong>" : "<strong>Doubles dégâts</strong>"}
+              </p>
+            </article>
+
+            <article class="box info">
+              <div class="box-title">${en ? "Case C — Combat Maneuvers &amp; Skills (DC = 10 + Monster Mod)" : "Cas C — Manœuvres &amp; Compétences (DD = 10 + Mod. Monstre)"}</div>
+              <p class="entry">
+                • <strong>${en ? "Grapple / Shove" : "Empoigner / Pousser"}</strong> <span class="pf-act">[1]</span> <em>(MAP!)</em> : ${en ? "PC rolls <strong>Athletics</strong> vs <code>10 + Fortitude</code>." : "PJ lance <strong>Athlétisme</strong> vs <code>10 + Vigueur</code>."}<br>
+                • <strong>${en ? "Trip" : "Croc-en-jambe"}</strong> <span class="pf-act">[1]</span> <em>(MAP!)</em> : ${en ? "PC rolls <strong>Athletics</strong> vs <code>10 + Reflex</code>." : "PJ lance <strong>Athlétisme</strong> vs <code>10 + Réflexes</code>."}<br>
+                • <strong>${en ? "Demoralize" : "Démoraliser"}</strong> <span class="pf-act">[1]</span> <em>(${en ? "no MAP" : "sans MAP"})</em> : ${en ? "PC rolls <strong>Intimidation</strong> vs <code>10 + Will</code> (Frightened 1 / Crit 2)." : "PJ lance <strong>Intimidation</strong> vs <code>10 + Volonté</code> (Effrayé 1 / Crit 2)."}<br>
+                • <strong>${en ? "Feint" : "Feinter"}</strong> <span class="pf-act">[1]</span> <em>(${en ? "no MAP" : "sans MAP"})</em> : ${en ? "PC rolls <strong>Deception</strong> vs <code>10 + Perception</code> (Off-Guard)." : "PJ lance <strong>Duperie</strong> vs <code>10 + Perception</code> (Pris par surprise)."}<br>
+                • <strong>${en ? "Recall Knowledge" : "Se souvenir"}</strong> <span class="pf-act">[1]</span> : <strong>${en ? "SECRET Roll!" : "Jet SECRET !"}</strong> ${en ? "YOU roll <code>1d20 + PC skill</code> behind screen vs creature DC (Success = 1 true fact, Crit = 2, Crit Fail = 1 false clue)." : "TOI tu lances <code>1d20 + compétence du PJ</code> derrière l'écran vs DD du monstre (Succès = 1 info vraie, Crit = 2, Échec crit = 1 fausse piste)."}
+              </p>
+            </article>
+
+            <article class="box danger">
+              <div class="box-title">${en ? "Case D — Monster Reactions &amp; End of Turn" : "Cas D — Réactions des Monstres &amp; Fin du Tour"}</div>
+              <p class="entry">
+                • <strong>${en ? "Monster Reactions:" : "Réactions des monstres :"}</strong> ${en ? "In PF2e, most monsters do NOT have Reactive Strike—trigger a reaction ONLY if written on their sheet (e.g. Cavern Guard's <em>Protect the Song [R]</em> or Great Fallen's <em>Survival Flinch [R]</em>)." : "dans PF2e, très peu de monstres ont une Frappe réactive — déclenche une réaction UNIQUEMENT si elle figure sur leur fiche (ex. Garde Cultiste <em>Protéger le Chant [R]</em>, Grand Déchu <em>Sursaut de Survie [R]</em>)."}<br>
+                • <strong>${en ? "End of Player's Turn:" : "Fin du tour du joueur :"}</strong><br>
+                &nbsp;&nbsp;1. <strong>${en ? "Persistent Damage:" : "Dégâts persistants :"}</strong> ${en ? "PC takes the damage, then rolls a flat <strong>1d20 (DC 15)</strong> to stop it." : "le PJ subit les dégâts, puis lance <strong>1d20 pur (DD 15)</strong> pour arrêter."}<br>
+                &nbsp;&nbsp;2. <strong>${en ? "Frightened:" : "Effrayé :"}</strong> ${en ? "Drops automatically by <strong>−1</strong>." : "diminue automatiquement de <strong>−1</strong>."}<br>
+                &nbsp;&nbsp;3. <strong>${en ? "Hidden Timer (Act V):" : "Minuteur Caché (Acte V) :"}</strong> ${en ? "Advance at the end of Cassien's turn if his music wasn't stopped!" : "avance à la fin du tour de Cassien si sa musique n'a pas été interrompue !"}
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Mini Calculateur ±10 Live -->
+        <section class="card no-print">
+          <h2 class="sec-title">
+            <span>${en ? "⚡ 2-Second ±10 Instant Resolver" : "⚡ Vérificateur Express ±10 (2 secondes)"}</span>
+            <button type="button" class="btn btn-xs btn-gold" id="rollD20Btn">🎲 ${en ? "Roll d20" : "Lancer 1d20"}</button>
+          </h2>
+          <div class="calc-row">
+            <div class="calc-field"><label for="cDie">d20</label><input id="cDie" type="number" min="1" max="20" value="${die}"></div>
+            <div class="calc-field"><label for="cMod">${en ? "Bonus" : "Bonus"}</label><input id="cMod" type="number" min="-10" max="45" value="${bonus}"></div>
+            <div class="calc-field"><label for="cDc">${en ? "Target AC / DC" : "CA / DD Cible"}</label><input id="cDc" type="number" min="1" max="60" value="${targetDc}"></div>
+            <label style="display:flex;align-items:center;gap:5px;font-size:12.5px;cursor:pointer"><input id="cOg" type="checkbox" ${offGuard ? "checked" : ""}> ${en ? "Flanked / Off-Guard (−2 AC)" : "Tenaille / Surpris (−2 CA)"}</label>
+            <label style="display:flex;align-items:center;gap:5px;font-size:12.5px;cursor:pointer"><input id="cFr" type="checkbox" ${frightened ? "checked" : ""}> ${en ? "Frightened 1 (−1)" : "Effrayé 1 (−1)"}</label>
+          </div>
+          <div class="calc-result box ${degObj.cls}">
+            <div>
+              ${en ? "Roll" : "Jet"} : <code>${die}</code> + <code>${bonus >= 0 ? "+" + bonus : bonus}</code> = <strong>${res.total}</strong> vs ${en ? "Effective AC/DC" : "CA/DD effectif"} <strong>${effDc}</strong>
+              (${res.total - effDc >= 0 ? "+" : ""}${res.total - effDc})${res.natNote === "nat20" ? (en ? " • Nat 20 (+1 degree!)" : " • 20 nat (+1 degré !)") : (res.natNote === "nat1" ? (en ? " • Nat 1 (−1 degree!)" : " • 1 nat (−1 degré !)") : "")}
+              → <span style="text-decoration:underline">${degObj.name}</span>
+            </div>
+            <div style="font-weight:500;font-size:12.5px">
+              ⚔ ${en ? "If Attack:" : "Si Attaque :"} <strong>${degObj.atk}</strong> &nbsp;•&nbsp; ✨ ${en ? "If Monster Basic Save:" : "Si Sauvegarde Monstre :"} <strong>${degObj.save}</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Exemple complet à table -->
+        <section class="card">
+          <h2 class="sec-title"><span>${en ? "🎭 Live Table Example (15 Seconds)" : "🎭 Exemple Complet à Table (15 Secondes)"}</span></h2>
+          <div class="example-box">
+            ${en
+              ? `<strong>Player (Fighter):</strong> “Action 1: I move behind the Cultist to Flank with the Rogue. Action 2: I Strike!”<br>
+                 <strong>GM:</strong> <em>(Mentally drops Cultist AC 16 → <strong>AC 14</strong> from Flanking/Off-Guard.)</em> “Roll your attack!”<br>
+                 <strong>Player:</strong> “14 + 12 = <strong>26</strong>!”<br>
+                 <strong>GM:</strong> “26 vs AC 14 is <strong>+12 over (≥ +10)</strong> → <strong>Critical Success!</strong> Roll damage and double it!”<br>
+                 <strong>Player:</strong> “9 × 2 = <strong>18 slashing</strong>! Action 3: I Raise my Shield (+2 AC).”<br>
+                 <strong>GM:</strong> <em>(Cultist resists Fire 1, not Slashing → takes 18, drops to 0 HP.)</em> “Your axe cuts him clean down! Next in initiative!”`
+              : `<strong>Joueur (Guerrier) :</strong> « Action 1 : je contourne le Cultiste pour le prendre en Tenaille avec le Roublard. Action 2 : je Frappe ! »<br>
+                 <strong>Toi (MJ) :</strong> <em>(Tu passes mentalement le Cultiste de CA 16 → <strong>CA 14</strong> grâce à la Tenaille.)</em> « Vas-y, lance ton attaque ! »<br>
+                 <strong>Joueur :</strong> « 14 + 12 = <strong>26</strong> ! »<br>
+                 <strong>Toi (MJ) :</strong> « 26 contre CA 14, c'est <strong>+12 au-dessus (≥ +10)</strong> → <strong>Succès critique !</strong> Lance tes dégâts et double ! »<br>
+                 <strong>Joueur :</strong> « 9 × 2 = <strong>18 tranchant</strong> ! Action 3 : je Lève mon bouclier (+2 CA). »<br>
+                 <strong>Toi (MJ) :</strong> <em>(Le Cultiste résiste Feu 1, pas Tranchant → perd 18 PV et tombe à 0.)</em> « Ton coup l'abat net ! Au suivant dans l'Initiative ! »`}
+          </div>
+        </section>
+      </main>
+    `;
+
+    document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(getTheme() === "dark" ? "light" : "dark"); render(); });
+    document.getElementById("langBtn").addEventListener("click", () => { applyLang(getLang() === "en" ? "fr" : "en"); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("rollD20Btn").addEventListener("click", () => { die = Math.floor(Math.random() * 20) + 1; render(); });
+    document.getElementById("cDie").addEventListener("input", e => { die = Math.max(1, Math.min(20, Number(e.target.value) || 1)); render(); });
+    document.getElementById("cMod").addEventListener("input", e => { bonus = Number(e.target.value) || 0; render(); });
+    document.getElementById("cDc").addEventListener("input", e => { targetDc = Number(e.target.value) || 10; render(); });
+    document.getElementById("cOg").addEventListener("change", e => { offGuard = e.target.checked; render(); });
+    document.getElementById("cFr").addEventListener("change", e => { frightened = e.target.checked; render(); });
+  }
+
+  window.addEventListener("storage", e => {
+    if (e.key === THEME_KEY) { applyTheme(e.newValue === "light" ? "light" : "dark"); render(); }
+    if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) { applyLang(e.newValue); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

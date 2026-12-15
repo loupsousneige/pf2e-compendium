@@ -435,7 +435,13 @@ def compile_utility(util):
 
 
 def extract_tokens():
-    files = glob.glob(f"{BASE}/*.html") + glob.glob(f"{BASE}/assets/*.js")
+    files = (
+        glob.glob(f"{BASE}/*.html")
+        + glob.glob(f"{BASE}/guides/*.html")
+        + glob.glob(f"{BASE}/dictionnaires/*.html")
+        + glob.glob(f"{BASE}/outils/*.html")
+        + glob.glob(f"{BASE}/assets/*.js")
+    )
     tokens = set()
     for fp in files:
         with open(fp, encoding="utf-8") as f:

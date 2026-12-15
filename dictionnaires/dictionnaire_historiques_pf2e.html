@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dictionnaire des Historiques (Backgrounds) — PF2e Remaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/pf2e-offline.css">
+  <link rel="stylesheet" href="../assets/pf2e-theme.css">
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-3 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-en="Backgrounds Dictionary (EN / FR)">Dictionnaire des Historiques (FR / EN)</div>
+          <div class="text-[11px] text-[#94a3b8]" data-en="Pathfinder 2e Remaster • 166 Official Rulebooks Backgrounds (AoN)">Pathfinder 2e Remaster • 166 Historiques Officiels des Livres de Règles (AoN)</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span data-guides-menu></span>
+        <a href="./dictionnaire_ascendances_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🧬 Ancestries">🧬 Ascendances</a>
+        <button id="bgPrintBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
+        <button id="bgLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-en="Verified Archives of Nethys Reference • 10 Rulebooks">
+        Référentiel Vérifié Archives of Nethys • 10 Livres de Règles
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight" data-en-html="Dictionary of <span class='text-[#d4af37]'>Backgrounds</span> (PF2e Remaster)">
+        Dictionnaire des <span class="text-[#d4af37]">Historiques</span> (PF2e Remaster)
+      </h1>
+      <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed" data-en="All 166 general &amp; rare backgrounds from Pathfinder 2e Remaster core &amp; major rulebooks (Player Core, Player Core 2, Guns &amp; Gears, Secrets of Magic, Battlecry!, Rage of Elements, Book of the Dead, Feybound, Dark Archive). Filter instantly by attribute boost, skill, feat, rarity, or sourcebook.">
+        Les 166 historiques généraux et rares des livres de règles Pathfinder 2e Remaster (Player Core, Player Core 2, Guns &amp; Gears, Secrets of Magic, Battlecry!, Rage of Elements, Book of the Dead, Feybound, Dark Archive). Filtre instantanément par attribut, compétence, don, rareté ou ouvrage source.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs">
+        <div class="rounded-xl bg-[#0d1017]/90 border border-[#d4af37]/35 px-4 py-3 text-[#e6e9f0]/90">
+          <strong class="text-[#eab308]" data-en="Standard Background Formula:">Formule standard d'un Historique :</strong>
+          <span data-en="2 Attribute Boosts (1 chosen from 2 listed attributes + 1 Free), Trained in 1 Skill + 1 Lore skill, and 1 Skill Feat."><strong>2 améliorations d'attribut</strong> (1 au choix parmi 2 attributs listés + 1 Libre), <strong>Entraîné</strong> dans 1 Compétence + 1 Connaissance (Lore), et <strong>1 Don de compétence</strong>.</span>
+        </div>
+        <div class="rounded-xl bg-[#0d1017]/90 border border-purple-700/45 px-4 py-3 text-[#e6e9f0]/90">
+          <strong class="text-purple-300" data-en="Rare Backgrounds (GM Approval):">Historiques Rares (accord du MJ) :</strong>
+          <span data-en="Often replace the standard skill feat — or even a boost/skill — with a unique action, reaction, innate spell, or story hook (Amnesiac, Blessed, Cursed, Feral Child, Returned...).">Remplacent souvent le don de compétence — voire un boost ou une compétence — par une capacité unique, une réaction, un sort inné ou une accroche de campagne (Amnésique, Béni, Maudit, Enfant sauvage...).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 sm:p-5 space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0d1017] border border-[#283044] focus-within:border-[#d4af37]">
+          <span class="text-[#d4af37] text-sm font-bold">⌕</span>
+          <input id="bgSearchInput" type="text" placeholder="Rechercher FR/EN : Médecin de terrain, Battle Medicine, Discrétion, Lore, Martial Disciple, Rare..." data-en-ph="Search EN/FR: Field Medic, Battle Medicine, Stealth, Lore, Martial Disciple, Rare..." class="flex-1 bg-transparent text-sm text-white placeholder-[#94a3b8] focus:outline-none">
+          <button id="bgClearBtn" type="button" class="hidden text-xs px-2 py-0.5 rounded bg-[#283044] text-[#e6e9f0] hover:text-white" data-en="Clear">Effacer</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="bgCountBadge" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#d4af37]/40 text-[#eab308] font-mono font-bold">166</span>
+          <button id="bgViewBtn" type="button" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="☰ Table View">☰ Vue Tableau</button>
+          <button id="bgResetBtn" type="button" class="px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-[#94a3b8] hover:text-white font-semibold transition" data-en="↺ Reset">↺ Réinitialiser</button>
+        </div>
+      </div>
+
+      <!-- Quick Attribute Boost Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs" id="bgAttrBar">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#94a3b8] mr-1" data-en="Attribute Boost:">Attribut :</span>
+        <button type="button" data-attr="all" class="bg-attr-btn px-2.5 py-1 rounded-lg bg-[#d4af37] text-[#0d1017] border border-[#eab308] font-bold transition" data-en="All">Tous</button>
+        <button type="button" data-attr="STR" class="bg-attr-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="STR">FOR</button>
+        <button type="button" data-attr="DEX" class="bg-attr-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="DEX">DEX</button>
+        <button type="button" data-attr="CON" class="bg-attr-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="CON">CON</button>
+        <button type="button" data-attr="INT" class="bg-attr-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="INT">INT</button>
+        <button type="button" data-attr="WIS" class="bg-attr-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="WIS">SAG</button>
+        <button type="button" data-attr="CHA" class="bg-attr-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="CHA">CHA</button>
+        <button type="button" data-attr="SPECIAL" class="bg-attr-btn px-2.5 py-1 rounded-lg bg-[#0d1017] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] font-semibold transition" data-en="Special / Deity">Spécial / Divinité</button>
+      </div>
+
+      <!-- Detailed Select Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+        <label class="space-y-1">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Trained Skill">Compétence entraînée</span>
+          <select id="bgSkillFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="All skills">Toutes compétences</option>
+          </select>
+        </label>
+
+        <label class="space-y-1">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Rarity">Rareté</span>
+          <select id="bgRarityFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="All rarities">Toutes raretés</option>
+            <option value="common" data-en="Common">Courant</option>
+            <option value="uncommon" data-en="Uncommon">Peu courant</option>
+            <option value="rare" data-en="Rare">Rare</option>
+          </select>
+        </label>
+
+        <label class="space-y-1">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Theme / Role">Catégorie thématique</span>
+          <select id="bgCatFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="All categories">Toutes catégories</option>
+            <option value="combat" data-en="Combat &amp; War">Combat &amp; Guerre</option>
+            <option value="magie" data-en="Magic, Occult &amp; Faith">Magie, Occulte &amp; Foi</option>
+            <option value="social" data-en="Social, Court &amp; Lore">Social, Cour &amp; Savoir</option>
+            <option value="nature" data-en="Nature, Survival &amp; Medicine">Nature, Survie &amp; Soin</option>
+            <option value="furtivite" data-en="Stealth, Crime &amp; Intrigue">Furtivité, Crime &amp; Intrigue</option>
+            <option value="artisanat" data-en="Crafting, Tech &amp; Trade">Artisanat, Tech &amp; Métiers</option>
+            <option value="rare" data-en="Rare &amp; Supernatural">Rares &amp; Surnaturels</option>
+          </select>
+        </label>
+
+        <label class="space-y-1">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Sourcebook">Livre source</span>
+          <select id="bgBookFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="All rulebooks">Tous les ouvrages</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Results Container -->
+    <section class="space-y-4">
+      <div id="bgEmptyMsg" class="hidden rounded-2xl bg-[#161b26] border border-[#283044] p-8 text-center text-sm text-[#94a3b8]" data-en="No backgrounds match these filters. Try another keyword or click Reset.">
+        Aucun historique ne correspond à ces filtres. Essaie un autre mot-clé ou clique sur « Réinitialiser ».
+      </div>
+      <div id="bgGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="bgTableWrap" class="hidden overflow-x-auto rounded-2xl bg-[#161b26] border border-[#283044]">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-[#0d1017] border-b border-[#283044] text-[11px] uppercase tracking-wider text-[#d4af37]">
+            <tr>
+              <th class="px-4 py-3" data-en="Background">Historique</th>
+              <th class="px-3 py-3" data-en="Boosts">Attributs</th>
+              <th class="px-3 py-3" data-en="Skill &amp; Lore">Compétence &amp; Connaissance</th>
+              <th class="px-3 py-3" data-en="Feat / Special">Don / Capacité</th>
+              <th class="px-3 py-3" data-en="Source">Source</th>
+            </tr>
+          </thead>
+          <tbody id="bgTableBody" class="divide-y divide-[#283044]/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 pt-4 text-center text-xs text-[#94a3b8] border-t border-[#283044]">
+    <span data-en="Data verified against Archives of Nethys (2e.aonprd.com) — Pathfinder 2e Remaster Rulebooks.">Données vérifiées sur Archives of Nethys (2e.aonprd.com) — Livres de règles Pathfinder 2e Remaster.</span>
+  </footer>
+
+  <script src="../assets/pf2e-core.js"></script>
+  <script src="../data/backgrounds_data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const core = window.PF2ECore;
+      const escapeHtml = core ? core.escapeHtml : (s) => String(s ?? "");
+      const DATA = (window.PF2E_DATA && window.PF2E_DATA.BACKGROUNDS_DICT) || { backgrounds: [], meta: { books: [] } };
+
+      const TITLE_FR = "Dictionnaire des Historiques (Backgrounds) — PF2e Remaster";
+      const TITLE_EN = "Backgrounds Dictionary — PF2e Remaster";
+
+      const RARITY_META = {
+        common: { fr: "Courant", en: "Common", cls: "bg-emerald-950/60 text-emerald-300 border-emerald-700/60" },
+        uncommon: { fr: "Peu courant", en: "Uncommon", cls: "bg-amber-950/60 text-amber-300 border-amber-700/60" },
+        rare: { fr: "Rare", en: "Rare", cls: "bg-purple-950/60 text-purple-300 border-purple-700/60" }
+      };
+      const ATTR_FR = { STR: "FOR", DEX: "DEX", CON: "CON", INT: "INT", WIS: "SAG", CHA: "CHA", ANY: "Libre/MJ", DEITY: "Divinité" };
+      const ATTR_EN = { STR: "STR", DEX: "DEX", CON: "CON", INT: "INT", WIS: "WIS", CHA: "CHA", ANY: "Free/GM", DEITY: "Deity" };
+      const SKILL_FR = {
+        Acrobatics: "Acrobaties", Arcana: "Arcanes", Athletics: "Athlétisme", Crafting: "Artisanat",
+        Deception: "Duperie", Diplomacy: "Diplomatie", Intimidation: "Intimidation", Medicine: "Médecine",
+        Nature: "Nature", Occultism: "Occultisme", Performance: "Représentation", Religion: "Religion",
+        Society: "Société", Stealth: "Discrétion", Survival: "Survie", Thievery: "Larcin"
+      };
+
+      let lang = core ? core.getLang() : "fr";
+      let activeAttr = "all";
+      let tableMode = false;
+
+      const searchInput = document.getElementById("bgSearchInput");
+      const clearBtn = document.getElementById("bgClearBtn");
+      const countBadge = document.getElementById("bgCountBadge");
+      const viewBtn = document.getElementById("bgViewBtn");
+      const resetBtn = document.getElementById("bgResetBtn");
+      const attrBar = document.getElementById("bgAttrBar");
+      const skillSel = document.getElementById("bgSkillFilter");
+      const raritySel = document.getElementById("bgRarityFilter");
+      const catSel = document.getElementById("bgCatFilter");
+      const bookSel = document.getElementById("bgBookFilter");
+      const grid = document.getElementById("bgGrid");
+      const tableWrap = document.getElementById("bgTableWrap");
+      const tableBody = document.getElementById("bgTableBody");
+      const emptyMsg = document.getElementById("bgEmptyMsg");
+      const printBtn = document.getElementById("bgPrintBtn");
+      const langBtn = document.getElementById("bgLangBtn");
+
+      function populateDynamicFilters() {
+        const prevSkill = skillSel.value || "all";
+        const isEn = lang === "en";
+        const skills = Object.keys(SKILL_FR).sort((a, b) => {
+          const la = isEn ? a : SKILL_FR[a];
+          const lb = isEn ? b : SKILL_FR[b];
+          return la.localeCompare(lb, isEn ? "en" : "fr");
+        });
+        skillSel.innerHTML = `<option value="all">${isEn ? "All skills" : "Toutes compétences"}</option>` +
+          skills.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(isEn ? s : `${SKILL_FR[s]} (${s})`)}</option>`).join("");
+        skillSel.value = prevSkill;
+
+        if (bookSel.options.length <= 1) {
+          const books = (DATA.meta && DATA.meta.books) || [];
+          books.forEach((bk) => {
+            const opt = document.createElement("option");
+            opt.value = bk;
+            opt.textContent = bk;
+            bookSel.appendChild(opt);
+          });
+        }
+      }
+
+      function render() {
+        const isEn = lang === "en";
+        const q = (searchInput.value || "").trim().toLowerCase();
+        clearBtn.classList.toggle("hidden", !q);
+        const skVal = skillSel.value;
+        const rarVal = raritySel.value;
+        const catVal = catSel.value;
+        const bkVal = bookSel.value;
+
+        const list = DATA.backgrounds.filter((b) => {
+          if (rarVal !== "all" && b.rarity !== rarVal) return false;
+          if (catVal !== "all" && b.category !== catVal) return false;
+          if (bkVal !== "all" && b.sourceBook !== bkVal) return false;
+          if (skVal !== "all" && !(b.skills || []).includes(skVal)) return false;
+          if (activeAttr !== "all") {
+            if (activeAttr === "SPECIAL") {
+              if (!(b.boosts.includes("ANY") || b.boosts.includes("DEITY") || b.boosts.length !== 2)) return false;
+            } else {
+              if (!b.boosts.includes(activeAttr)) return false;
+            }
+          }
+          if (!q) return true;
+          const hay = [
+            b.name, b.nameFr, b.source, b.sourceBook, b.boostRuleFr, b.boostRuleEn,
+            b.summaryFr, b.summaryEn, b.specialFr, b.specialEn,
+            (b.skills || []).join(" "), (b.skillsFr || []).join(" "),
+            (b.loresEn || []).join(" "), (b.loresFr || []).join(" "),
+            (b.featsEn || []).join(" "), (b.featsFr || []).join(" "),
+            (b.synergies || []).join(" ")
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        list.sort((a, b) => {
+          const na = isEn ? a.name : a.nameFr;
+          const nb = isEn ? b.name : b.nameFr;
+          return na.localeCompare(nb, isEn ? "en" : "fr");
+        });
+
+        countBadge.textContent = isEn
+          ? `${list.length} / ${DATA.backgrounds.length} backgrounds`
+          : `${list.length} / ${DATA.backgrounds.length} historiques`;
+        emptyMsg.classList.toggle("hidden", list.length > 0);
+
+        viewBtn.textContent = tableMode
+          ? (isEn ? "▦ Card View" : "▦ Vue Cartes")
+          : (isEn ? "☰ Table View" : "☰ Vue Tableau");
+
+        grid.classList.toggle("hidden", tableMode || list.length === 0);
+        tableWrap.classList.toggle("hidden", !tableMode || list.length === 0);
+
+        if (tableMode) {
+          tableBody.innerHTML = list.map((b) => {
+            const rm = RARITY_META[b.rarity] || RARITY_META.common;
+            const title = isEn ? b.name : b.nameFr;
+            const sub = isEn ? b.nameFr : b.name;
+            const sk = isEn ? (b.skills || []).join(", ") : (b.skillsFr || []).join(", ");
+            const lr = isEn ? (b.loresEn || []).join(", ") : (b.loresFr || []).join(", ");
+            const ft = isEn ? (b.featsEn || []).join(", ") : (b.featsFr || []).join(", ");
+            const sp = isEn ? b.specialEn : b.specialFr;
+            return `
+              <tr class="hover:bg-[#0d1017]/60 transition">
+                <td class="px-4 py-2.5">
+                  <div class="font-bold text-white">${escapeHtml(title)}</div>
+                  <div class="text-[11px] text-[#94a3b8]">${escapeHtml(sub)} <span class="ml-1 px-1.5 py-0.5 rounded border text-[9px] font-bold uppercase ${rm.cls}">${escapeHtml(isEn ? rm.en : rm.fr)}</span></div>
+                </td>
+                <td class="px-3 py-2.5 text-[#eab308] font-semibold">${escapeHtml(isEn ? b.boostRuleEn : b.boostRuleFr)}</td>
+                <td class="px-3 py-2.5">
+                  ${sk ? `<div class="text-white font-semibold">${escapeHtml(sk)}</div>` : ""}
+                  ${lr ? `<div class="text-[11px] text-[#94a3b8]">${escapeHtml(lr)}</div>` : ""}
+                </td>
+                <td class="px-3 py-2.5">
+                  ${ft ? `<div class="text-emerald-300 font-semibold">${escapeHtml(ft)}</div>` : ""}
+                  ${sp ? `<div class="text-[11px] text-purple-300">${escapeHtml(sp)}</div>` : ""}
+                </td>
+                <td class="px-3 py-2.5 whitespace-nowrap">
+                  <div class="text-[11px] text-[#94a3b8]">${escapeHtml(b.sourceBook)}</div>
+                  <a href="${escapeHtml(b.aonUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#eab308] hover:underline">AoN ↗</a>
+                </td>
+              </tr>
+            `;
+          }).join("");
+          return;
+        }
+
+        grid.innerHTML = list.map((b) => {
+          const rm = RARITY_META[b.rarity] || RARITY_META.common;
+          const title = isEn ? b.name : b.nameFr;
+          const sub = isEn ? ("FR: " + b.nameFr) : ("EN: " + b.name);
+
+          const boostPills = (b.boosts || []).map((a) => {
+            const lbl = isEn ? (ATTR_EN[a] || a) : (ATTR_FR[a] || a);
+            return `<span class="px-2 py-0.5 rounded border text-[11px] font-bold bg-emerald-950/60 text-emerald-300 border-emerald-700/60">+${escapeHtml(lbl)}</span>`;
+          }).join("");
+
+          const skList = isEn ? (b.skills || []) : (b.skillsFr || []);
+          const loreList = isEn ? (b.loresEn || []) : (b.loresFr || []);
+          const featList = isEn ? (b.featsEn || []) : (b.featsFr || []);
+          const specText = isEn ? b.specialEn : b.specialFr;
+
+          return `
+            <article class="bg-[#161b26] border border-[#283044] hover:border-[#d4af37]/60 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="font-serif text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(title)}</h2>
+                    <div class="text-[11px] font-mono text-[#eab308]">${escapeHtml(sub)} • <span class="text-[#94a3b8]">${escapeHtml(b.source)}</span></div>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${rm.cls}">${escapeHtml(isEn ? rm.en : rm.fr)}</span>
+                </div>
+
+                <!-- Boosts -->
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  ${boostPills}
+                  <span class="text-[11px] text-[#94a3b8]">${escapeHtml(isEn ? b.boostRuleEn : b.boostRuleFr)}</span>
+                </div>
+
+                <!-- Mechanical Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div class="rounded-lg bg-[#0d1017] border border-[#283044] px-3 py-2">
+                    <div class="text-[10px] uppercase font-bold text-sky-300">${isEn ? "Trained Skill &amp; Lore" : "Compétence &amp; Connaissance"}</div>
+                    <div class="text-white font-semibold mt-0.5">${skList.length ? escapeHtml(skList.join(" / ")) : `<span class="text-[#94a3b8] font-normal">${isEn ? "See special rules" : "Voir règle spéciale"}</span>`}</div>
+                    ${loreList.length ? `<div class="text-[11px] text-[#94a3b8] mt-0.5">📚 ${escapeHtml(loreList.join(" • "))}</div>` : ""}
+                  </div>
+                  <div class="rounded-lg bg-[#0d1017] border border-[#283044] px-3 py-2">
+                    <div class="text-[10px] uppercase font-bold text-[#eab308]">${isEn ? "Skill Feat Granted" : "Don de compétence accordé"}</div>
+                    <div class="text-emerald-300 font-semibold mt-0.5">${featList.length ? escapeHtml(featList.join(" / ")) : `<span class="text-purple-300 font-semibold">${isEn ? "Unique Special Ability" : "Capacité spéciale unique"}</span>`}</div>
+                  </div>
+                </div>
+
+                ${specText ? `
+                  <div class="rounded-lg bg-purple-950/30 border border-purple-700/45 px-3 py-2 text-xs text-purple-100 leading-snug">
+                    <strong class="text-purple-300">${isEn ? "Special Rule:" : "Règle spéciale :"}</strong> ${escapeHtml(specText)}
+                  </div>
+                ` : ""}
+
+                <p class="text-xs text-[#e6e9f0]/90 leading-relaxed">${escapeHtml(isEn ? b.summaryEn : b.summaryFr)}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#283044]/80 text-xs">
+                <div class="flex flex-wrap items-center gap-1">
+                  ${(b.synergies || []).slice(0, 4).map((c) => `<span class="px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[10.5px] text-[#cbd5e1]">${escapeHtml(c)}</span>`).join("")}
+                </div>
+                <a href="${escapeHtml(b.aonUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#eab308] hover:underline shrink-0">Archives of Nethys ↗</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function applyLang(nextLang) {
+        lang = nextLang === "en" ? "en" : "fr";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en" ? TITLE_EN : TITLE_FR;
+        if (core) {
+          core.applyBilingualDom(lang);
+          core.updateLangButtons(lang);
+          core.updateThemeButtons(core.getTheme());
+        }
+        populateDynamicFilters();
+        render();
+      }
+
+      attrBar.addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".bg-attr-btn");
+        if (!btn) return;
+        activeAttr = btn.getAttribute("data-attr") || "all";
+        attrBar.querySelectorAll(".bg-attr-btn").forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("bg-[#d4af37]", on);
+          b.classList.toggle("text-[#0d1017]", on);
+          b.classList.toggle("border-[#eab308]", on);
+          b.classList.toggle("font-bold", on);
+          b.classList.toggle("bg-[#0d1017]", !on);
+          b.classList.toggle("text-[#e6e9f0]", !on);
+          b.classList.toggle("border-[#283044]", !on);
+          b.classList.toggle("font-semibold", !on);
+        });
+        render();
+      });
+
+      [searchInput, skillSel, raritySel, catSel, bookSel].forEach((el) => {
+        el.addEventListener(el.tagName === "INPUT" ? "input" : "change", render);
+      });
+      clearBtn.addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); render(); });
+      viewBtn.addEventListener("click", () => { tableMode = !tableMode; render(); });
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        activeAttr = "all";
+        skillSel.value = "all";
+        raritySel.value = "all";
+        catSel.value = "all";
+        bookSel.value = "all";
+        const allBtn = attrBar.querySelector('[data-attr="all"]');
+        if (allBtn) allBtn.click();
+        else render();
+      });
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+      if (langBtn && core) {
+        langBtn.addEventListener("click", () => core.setLang(lang === "fr" ? "en" : "fr"));
+      }
+      if (core) {
+        core.onLangChange((next) => { if (next !== lang) applyLang(next); });
+      }
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>

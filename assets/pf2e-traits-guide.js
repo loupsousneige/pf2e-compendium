@@ -165,7 +165,7 @@
     if (!cs.length && !acts.length) return "";
     if (compact) {
       const chips = [
-        ...acts.slice(0, 2).map(a => `<a href="./ultimate_pathfinder_2e_encyclopedia_en.html#actions-map" class="px-1.5 py-0.5 rounded bg-[#0d1017] border border-sky-800/60 text-sky-300 hover:border-sky-400">${escapeHtml(a.name)}</a>`),
+        ...acts.slice(0, 2).map(a => `<a href="../outils/ultimate_pathfinder_2e_encyclopedia_en.html#actions-map" class="px-1.5 py-0.5 rounded bg-[#0d1017] border border-sky-800/60 text-sky-300 hover:border-sky-400">${escapeHtml(a.name)}</a>`),
         ...cs.slice(0, 2).map(c => `<a href="./guide_bestiary_pf2e.html#bg-creature-${c.id}" class="px-1.5 py-0.5 rounded bg-[#0d1017] border border-red-800/60 text-red-300 hover:border-red-400">${escapeHtml(c.enName || c.name)} (Lv ${c.level})</a>`)
       ];
       const rem = acts.length + cs.length - chips.length;
@@ -183,7 +183,7 @@
         ${acts.length ? `
           <div class="flex flex-wrap gap-1.5 items-center">
             <span class="text-[11px] text-[#94a3b8]">${fr ? "Actions :" : "Actions:"}</span>
-            ${acts.map(a => `<a href="./ultimate_pathfinder_2e_encyclopedia_en.html#actions-map" class="px-2 py-0.5 rounded bg-[#161b26] border border-sky-800/60 text-sky-300 hover:border-sky-400 text-[11px]">${escapeHtml(a.name)} (${escapeHtml(a.cost)}) ↗</a>`).join("")}
+            ${acts.map(a => `<a href="../outils/ultimate_pathfinder_2e_encyclopedia_en.html#actions-map" class="px-2 py-0.5 rounded bg-[#161b26] border border-sky-800/60 text-sky-300 hover:border-sky-400 text-[11px]">${escapeHtml(a.name)} (${escapeHtml(a.cost)}) ↗</a>`).join("")}
           </div>
         ` : ""}
         ${cs.length ? `

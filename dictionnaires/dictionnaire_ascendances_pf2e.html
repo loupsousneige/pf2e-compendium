@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dictionnaire des Ascendances &amp; Héritages Polyvalents — PF2e Remaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/pf2e-offline.css">
+  <link rel="stylesheet" href="../assets/pf2e-theme.css">
+</head>
+<body class="bg-[#0d1017] text-[#e6e9f0] font-sans antialiased selection:bg-yellow-600/40 selection:text-yellow-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0a0d13]/95 backdrop-blur border-b border-[#283044] no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-3 hover:opacity-90 transition" title="Retour à l'accueil / Back to Home">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-600 to-red-900 border border-[#d4af37]/50 flex items-center justify-center font-serif font-extrabold text-white shadow">P2</div>
+        <div>
+          <div class="font-serif font-bold text-sm sm:text-base text-[#d4af37] leading-tight" data-en="Ancestries &amp; Versatile Heritages Dictionary">Dictionnaire des Ascendances &amp; Héritages</div>
+          <div class="text-[11px] text-[#94a3b8]" data-en="Pathfinder 2e Remaster • 54 Ancestries, 18 Versatile Heritages &amp; 336 Heritages (AoN)">Pathfinder 2e Remaster • 54 Ascendances, 18 Héritages Polyvalents &amp; 336 Héritages (AoN)</div>
+        </div>
+      </a>
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span data-guides-menu></span>
+        <a href="./dictionnaire_historiques_pf2e.html" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="📜 Backgrounds">📜 Historiques</a>
+        <button id="ancPrintBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#e6e9f0] font-semibold transition" data-en="🖨 Print">🖨 Imprimer</button>
+        <button id="ancLangBtn" type="button" class="pf2e-lang-toggle px-2.5 py-1.5 rounded-lg bg-[#161b26] border border-[#d4af37]/60 hover:border-[#eab308] text-[#eab308] font-bold transition">🌐 FR</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#161b26] via-[#121620] to-[#261215] border border-[#d4af37]/50 p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-[#d4af37]/45 text-[#eab308] text-xs font-semibold uppercase tracking-wider" data-en="Verified Archives of Nethys Reference • PF2e Remaster">
+        Référentiel Vérifié Archives of Nethys • PF2e Remaster
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white tracking-tight" data-en-html="Dictionary of <span class='text-[#d4af37]'>Ancestries</span> &amp; <span class='text-[#d4af37]'>Versatile Heritages</span>">
+        Dictionnaire des <span class="text-[#d4af37]">Ascendances</span> &amp; <span class="text-[#d4af37]">Héritages Polyvalents</span>
+      </h1>
+      <p class="text-sm text-[#e6e9f0]/90 max-w-4xl leading-relaxed" data-en="Every official Pathfinder 2e ancestry (Common, Uncommon, Rare) and all 18 Versatile Heritages with verified AoN stats: Hit Points, Size, Speed, Attribute Boosts/Flaws, Vision, Languages, Special Abilities, Heritages, class synergies, and GM tips.">
+        Toutes les ascendances officielles de Pathfinder 2e (Courantes, Peu courantes, Rares) ainsi que les 18 Héritages polyvalents avec leurs statistiques exactes Archives of Nethys : Points de vie, Taille, Vitesse, Améliorations/Défauts, Vision, Langues, Capacités spéciales, Héritages, synergies de classes et conseils MJ.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs">
+        <div class="rounded-xl bg-[#0d1017]/90 border border-[#d4af37]/35 px-4 py-3 text-[#e6e9f0]/90">
+          <strong class="text-[#eab308]" data-en="Remaster Rule — Alternative Attribute Boosts:">Règle Remaster — Améliorations alternatives :</strong>
+          <span data-en="Any ancestry can replace its standard boosts and flaw with two Free Attribute Boosts (just like Humans), with no flaw.">Toute ascendance peut remplacer ses améliorations et son défaut par <strong>deux améliorations libres</strong> (sans aucun défaut), comme un Humain.</span>
+        </div>
+        <div class="rounded-xl bg-[#0d1017]/90 border border-sky-700/45 px-4 py-3 text-[#e6e9f0]/90">
+          <strong class="text-sky-300" data-en="Versatile Heritages:">Héritages polyvalents :</strong>
+          <span data-en="Chosen at level 1 instead of a standard ancestry heritage. Applies to almost any ancestry (e.g., an Aiuvarin Dwarf, a Dragonblood Goblin, or a Nephilim Orc).">Choisis au niveau 1 à la place d'un héritage d'ascendance classique. S'appliquent à presque n'importe quelle ascendance (ex. Nain Aiuvarin, Gobelin Sang-de-Dragon, Orc Néphilim).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Mode Tabs -->
+    <section class="flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="flex flex-wrap gap-2">
+        <button id="tabAncestries" type="button" class="px-4 py-2.5 rounded-xl bg-[#d4af37] text-[#0d1017] border border-[#eab308] text-xs sm:text-sm font-bold transition shadow">
+          <span data-en="🧬 54 Ancestries">🧬 54 Ascendances</span>
+        </button>
+        <button id="tabVersatile" type="button" class="px-4 py-2.5 rounded-xl bg-[#161b26] text-[#e6e9f0] border border-[#283044] hover:border-[#d4af37] text-xs sm:text-sm font-semibold transition">
+          <span data-en="✨ 18 Versatile Heritages">✨ 18 Héritages Polyvalents</span>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="ancCountBadge" class="px-3 py-2 rounded-xl bg-[#161b26] border border-[#d4af37]/40 text-[#eab308] font-mono font-bold">54</span>
+        <button id="ancResetBtn" type="button" class="px-3 py-2 rounded-xl bg-[#161b26] border border-[#283044] hover:border-[#d4af37] text-[#94a3b8] hover:text-white font-semibold transition" data-en="↺ Reset">↺ Réinitialiser</button>
+      </div>
+    </section>
+
+    <!-- Search & Advanced Filters -->
+    <section class="bg-[#161b26] border border-[#283044] rounded-2xl p-4 sm:p-5 space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0d1017] border border-[#283044] focus-within:border-[#d4af37]">
+          <span class="text-[#d4af37] text-sm font-bold">⌕</span>
+          <input id="ancSearchInput" type="text" placeholder="Rechercher FR/EN : Nain, Elf, Centaur, Darkvision, Néphilim, Swim, Claws, Player Core..." data-en-ph="Search EN/FR: Dwarf, Elf, Centaur, Darkvision, Nephilim, Swim, Claws, Player Core..." class="flex-1 bg-transparent text-sm text-white placeholder-[#94a3b8] focus:outline-none">
+          <button id="ancClearBtn" type="button" class="hidden text-xs px-2 py-0.5 rounded bg-[#283044] text-[#e6e9f0] hover:text-white" data-en="Clear">Effacer</button>
+        </div>
+        <select id="ancSortSelect" aria-label="Tri" class="px-3 py-2.5 rounded-xl bg-[#0d1017] border border-[#283044] text-xs text-[#e6e9f0] font-semibold focus:border-[#d4af37] focus:outline-none">
+          <option value="name" data-en="Sort: A → Z">Tri : A → Z</option>
+          <option value="rarity" data-en="Sort: Rarity (Common first)">Tri : Rareté (Courantes d'abord)</option>
+          <option value="hp" data-en="Sort: Hit Points (High → Low)">Tri : PV (Élevés → Bas)</option>
+          <option value="speed" data-en="Sort: Speed (Fast → Slow)">Tri : Vitesse (Rapides → Lentes)</option>
+        </select>
+      </div>
+
+      <!-- Filter Rows -->
+      <div id="ancFiltersWrap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+        <label class="space-y-1">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Rarity">Rareté</span>
+          <select id="ancRarityFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="All rarities">Toutes raretés</option>
+            <option value="common" data-en="Common (Core)">Courante (Core)</option>
+            <option value="uncommon" data-en="Uncommon">Peu courante</option>
+            <option value="rare" data-en="Rare">Rare</option>
+          </select>
+        </label>
+
+        <label class="space-y-1 anc-only-filter">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Attribute Boost">Amélioration d'attribut</span>
+          <select id="ancBoostFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="Any boost">Toutes améliorations</option>
+            <option value="STR" data-en="Strength (STR)">Force (FOR)</option>
+            <option value="DEX" data-en="Dexterity (DEX)">Dextérité (DEX)</option>
+            <option value="CON" data-en="Constitution (CON)">Constitution (CON)</option>
+            <option value="INT" data-en="Intelligence (INT)">Intelligence (INT)</option>
+            <option value="WIS" data-en="Wisdom (WIS)">Sagesse (SAG)</option>
+            <option value="CHA" data-en="Charisma (CHA)">Charisme (CHA)</option>
+            <option value="TWO_FREE" data-en="Two Free (No flaw)">2 Libres (Sans défaut)</option>
+            <option value="NO_FLAW" data-en="No Flaw">Sans défaut</option>
+          </select>
+        </label>
+
+        <label class="space-y-1 anc-only-filter">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Size">Taille</span>
+          <select id="ancSizeFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="All sizes">Toutes tailles</option>
+            <option value="Tiny" data-en="Tiny">Très petite (Tiny)</option>
+            <option value="Small" data-en="Small">Petite (Small)</option>
+            <option value="Medium" data-en="Medium">Moyenne (Medium)</option>
+            <option value="Large" data-en="Large">Grande (Large)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1 anc-only-filter">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Vision">Vision</span>
+          <select id="ancVisionFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="All visions">Toutes visions</option>
+            <option value="Darkvision" data-en="Darkvision">Vision dans le noir</option>
+            <option value="Low-Light Vision" data-en="Low-Light Vision">Vision nocturne</option>
+            <option value="Normal" data-en="Normal">Normale</option>
+          </select>
+        </label>
+
+        <label class="space-y-1 anc-only-filter">
+          <span class="text-[11px] font-semibold text-[#94a3b8] uppercase tracking-wider" data-en="Base Hit Points">PV d'ascendance</span>
+          <select id="ancHpFilter" class="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#283044] text-[#e6e9f0] focus:border-[#d4af37] focus:outline-none">
+            <option value="all" data-en="All HP">Tous les PV</option>
+            <option value="10" data-en="10 HP (Sturdy)">10 PV (Robuste)</option>
+            <option value="8" data-en="8 HP (Standard)">8 PV (Standard)</option>
+            <option value="6" data-en="6 HP (Agile/Small)">6 PV (Agile / Petit)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Results Grid -->
+    <section class="space-y-4">
+      <div id="ancEmptyMsg" class="hidden rounded-2xl bg-[#161b26] border border-[#283044] p-8 text-center text-sm text-[#94a3b8]" data-en="No entry matches these filters. Try clearing your search or resetting filters.">
+        Aucune entrée ne correspond à ces filtres. Essaie d'effacer la recherche ou clique sur « Réinitialiser ».
+      </div>
+      <div id="ancGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 pt-4 text-center text-xs text-[#94a3b8] border-t border-[#283044]">
+    <span data-en="Data verified against Archives of Nethys (2e.aonprd.com) — Pathfinder 2e Remaster.">Données vérifiées sur Archives of Nethys (2e.aonprd.com) — Pathfinder 2e Remaster.</span>
+  </footer>
+
+  <script src="../assets/pf2e-core.js"></script>
+  <script src="../data/ancestries_data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const core = window.PF2ECore;
+      const escapeHtml = core ? core.escapeHtml : (s) => String(s ?? "");
+      const DATA = (window.PF2E_DATA && window.PF2E_DATA.ANCESTRIES_DICT) || { ancestries: [], versatileHeritages: [] };
+
+      const TITLE_FR = "Dictionnaire des Ascendances & Héritages Polyvalents — PF2e Remaster";
+      const TITLE_EN = "Ancestries & Versatile Heritages Dictionary — PF2e Remaster";
+
+      const RARITY_META = {
+        common: { fr: "Courante", en: "Common", cls: "bg-emerald-950/60 text-emerald-300 border-emerald-700/60", rank: 0 },
+        uncommon: { fr: "Peu courante", en: "Uncommon", cls: "bg-amber-950/60 text-amber-300 border-amber-700/60", rank: 1 },
+        rare: { fr: "Rare", en: "Rare", cls: "bg-sky-950/60 text-sky-300 border-sky-700/60", rank: 2 }
+      };
+      const ATTR_FR = { STR: "FOR", DEX: "DEX", CON: "CON", INT: "INT", WIS: "SAG", CHA: "CHA", FREE: "Libre" };
+      const ATTR_EN = { STR: "STR", DEX: "DEX", CON: "CON", INT: "INT", WIS: "WIS", CHA: "CHA", FREE: "Free" };
+      const SIZE_FR = { Tiny: "Très petite", Small: "Petite", Medium: "Moyenne", Large: "Grande" };
+      const VISION_FR = { "Darkvision": "Vision dans le noir", "Low-Light Vision": "Vision nocturne", "Normal": "Normale" };
+
+      let lang = core ? core.getLang() : "fr";
+      let mode = "ancestries"; // "ancestries" | "versatile"
+
+      const tabAnc = document.getElementById("tabAncestries");
+      const tabVh = document.getElementById("tabVersatile");
+      const searchInput = document.getElementById("ancSearchInput");
+      const clearBtn = document.getElementById("ancClearBtn");
+      const sortSelect = document.getElementById("ancSortSelect");
+      const raritySel = document.getElementById("ancRarityFilter");
+      const boostSel = document.getElementById("ancBoostFilter");
+      const sizeSel = document.getElementById("ancSizeFilter");
+      const visionSel = document.getElementById("ancVisionFilter");
+      const hpSel = document.getElementById("ancHpFilter");
+      const countBadge = document.getElementById("ancCountBadge");
+      const resetBtn = document.getElementById("ancResetBtn");
+      const grid = document.getElementById("ancGrid");
+      const emptyMsg = document.getElementById("ancEmptyMsg");
+      const printBtn = document.getElementById("ancPrintBtn");
+      const langBtn = document.getElementById("ancLangBtn");
+
+      function setTabStyle(btn, active) {
+        btn.classList.toggle("bg-[#d4af37]", active);
+        btn.classList.toggle("text-[#0d1017]", active);
+        btn.classList.toggle("border-[#eab308]", active);
+        btn.classList.toggle("font-bold", active);
+        btn.classList.toggle("bg-[#161b26]", !active);
+        btn.classList.toggle("text-[#e6e9f0]", !active);
+        btn.classList.toggle("border-[#283044]", !active);
+        btn.classList.toggle("font-semibold", !active);
+      }
+
+      function updateModeUi() {
+        setTabStyle(tabAnc, mode === "ancestries");
+        setTabStyle(tabVh, mode === "versatile");
+        document.querySelectorAll(".anc-only-filter").forEach((el) => {
+          el.classList.toggle("hidden", mode !== "ancestries");
+        });
+        sortSelect.classList.toggle("hidden", mode !== "ancestries");
+      }
+
+      function renderAncestries() {
+        const isEn = lang === "en";
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const rar = raritySel.value;
+        const bst = boostSel.value;
+        const sz = sizeSel.value;
+        const vis = visionSel.value;
+        const hpVal = hpSel.value;
+        const sortBy = sortSelect.value;
+
+        let list = DATA.ancestries.filter((a) => {
+          if (rar !== "all" && a.rarity !== rar) return false;
+          if (sz !== "all" && !(a.sizes || []).includes(sz)) return false;
+          if (vis !== "all" && a.vision !== vis) return false;
+          if (hpVal !== "all" && String(a.hp) !== hpVal) return false;
+          if (bst !== "all") {
+            if (bst === "TWO_FREE") {
+              if (!(a.boosts.length === 2 && a.boosts[0] === "FREE" && a.boosts[1] === "FREE")) return false;
+            } else if (bst === "NO_FLAW") {
+              if (a.flaw) return false;
+            } else {
+              if (!a.boosts.includes(bst)) return false;
+            }
+          }
+          if (!q) return true;
+          const hay = [
+            a.name, a.nameFr, a.source, a.loreFr, a.loreEn, a.tipFr, a.tipEn,
+            a.vision, a.speedEn, a.speedFr,
+            (a.traits || []).join(" "),
+            (a.languages || []).join(" "),
+            (a.synergies || []).join(" "),
+            (a.specials || []).map((s) => s.name + " " + s.text).join(" "),
+            (a.heritages || []).map((h) => h.name).join(" ")
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        list.sort((a, b) => {
+          if (sortBy === "rarity") {
+            const ra = (RARITY_META[a.rarity] || RARITY_META.common).rank;
+            const rb = (RARITY_META[b.rarity] || RARITY_META.common).rank;
+            if (ra !== rb) return ra - rb;
+          } else if (sortBy === "hp") {
+            const ha = typeof a.hp === "number" ? a.hp : 8;
+            const hb = typeof b.hp === "number" ? b.hp : 8;
+            if (hb !== ha) return hb - ha;
+          } else if (sortBy === "speed") {
+            const sa = a.speedLand || 0;
+            const sb = b.speedLand || 0;
+            if (sb !== sa) return sb - sa;
+          }
+          const na = isEn ? a.name : a.nameFr;
+          const nb = isEn ? b.name : b.nameFr;
+          return na.localeCompare(nb, isEn ? "en" : "fr");
+        });
+
+        countBadge.textContent = isEn
+          ? `${list.length} / ${DATA.ancestries.length} ancestries`
+          : `${list.length} / ${DATA.ancestries.length} ascendances`;
+        emptyMsg.classList.toggle("hidden", list.length > 0);
+
+        grid.innerHTML = list.map((a) => {
+          const rm = RARITY_META[a.rarity] || RARITY_META.common;
+          const title = isEn ? a.name : a.nameFr;
+          const sub = isEn ? ("FR: " + a.nameFr) : ("EN: " + a.name);
+          const sizeStr = (a.sizes || []).map((s) => isEn ? s : (SIZE_FR[s] || s)).join(" / ");
+          const visStr = isEn ? a.vision : (VISION_FR[a.vision] || a.vision);
+          const spdStr = isEn ? a.speedEn : a.speedFr;
+
+          const boostPills = (a.boosts || []).map((b) => {
+            const lbl = isEn ? (ATTR_EN[b] || b) : (ATTR_FR[b] || b);
+            const cls = b === "FREE"
+              ? "bg-sky-950/60 text-sky-300 border-sky-700/60"
+              : "bg-emerald-950/60 text-emerald-300 border-emerald-700/60";
+            return `<span class="px-2 py-0.5 rounded border text-[11px] font-bold ${cls}">+${escapeHtml(lbl)}</span>`;
+          }).join("");
+
+          const flawPill = a.flaw
+            ? `<span class="px-2 py-0.5 rounded border text-[11px] font-bold bg-red-950/60 text-red-300 border-red-700/60">−${escapeHtml(isEn ? ATTR_EN[a.flaw] : ATTR_FR[a.flaw])}</span>`
+            : `<span class="px-2 py-0.5 rounded border text-[11px] font-semibold bg-[#0d1017] text-[#94a3b8] border-[#283044]">${isEn ? "No Flaw" : "Sans défaut"}</span>`;
+
+          const traitsHtml = (a.traits || []).map((t) =>
+            `<span class="px-2 py-0.5 rounded bg-red-950/50 border border-[#d4af37]/30 text-[10px] font-bold uppercase tracking-wider text-[#eab308]">${escapeHtml(t)}</span>`
+          ).join("");
+
+          const specialsHtml = (a.specials || []).length
+            ? `<div class="space-y-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#d4af37]">${isEn ? "Ancestry Special Abilities" : "Capacités spéciales"}</div>
+                <div class="space-y-1">${a.specials.map((s) =>
+                  `<div class="text-xs rounded-lg bg-[#0d1017] border border-[#283044] px-2.5 py-1.5 text-[#cbd5e1]"><strong class="text-white">${escapeHtml(s.name)} :</strong> ${escapeHtml(s.text)}</div>`
+                ).join("")}</div>
+              </div>`
+            : "";
+
+          const heritages = a.heritages || [];
+          const heritagesHtml = heritages.length
+            ? `<details class="rounded-xl bg-[#0d1017] border border-[#283044] px-3 py-2 text-xs">
+                <summary class="cursor-pointer font-bold text-[#eab308] select-none flex items-center justify-between gap-2">
+                  <span>${isEn ? `Official Heritages (${heritages.length})` : `Héritages officiels (${heritages.length})`}</span>
+                  <span class="text-[10px] text-[#94a3b8]">▾</span>
+                </summary>
+                <div class="mt-2.5 space-y-2 max-h-[16rem] overflow-y-auto pr-1">
+                  ${heritages.map((h) => `
+                    <div class="border-t border-[#283044]/70 pt-2 first:border-t-0 first:pt-0">
+                      <div class="flex items-center justify-between gap-2">
+                        <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-300 hover:underline">${escapeHtml(h.name)} ↗</a>
+                        <span class="text-[10px] text-[#94a3b8]">${escapeHtml(h.source)}</span>
+                      </div>
+                      <p class="text-[11px] text-[#94a3b8] mt-0.5 leading-snug">${escapeHtml(h.summary)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </details>`
+            : "";
+
+          return `
+            <article class="bg-[#161b26] border border-[#283044] hover:border-[#d4af37]/60 rounded-2xl p-5 flex flex-col justify-between gap-3.5 transition">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">${escapeHtml(title)}</h2>
+                    <div class="text-[11px] font-mono text-[#eab308]">${escapeHtml(sub)} • <span class="text-[#94a3b8]">${escapeHtml(a.source)}</span></div>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${rm.cls}">${escapeHtml(isEn ? rm.en : rm.fr)}</span>
+                </div>
+
+                <!-- Core Stats Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <div class="rounded-lg bg-[#0d1017] border border-[#283044] px-2.5 py-1.5">
+                    <div class="text-[10px] uppercase text-[#94a3b8] font-semibold">${isEn ? "HP" : "PV"}</div>
+                    <div class="font-bold text-white">${escapeHtml(a.hp)} ${isEn ? "HP" : "PV"}</div>
+                  </div>
+                  <div class="rounded-lg bg-[#0d1017] border border-[#283044] px-2.5 py-1.5">
+                    <div class="text-[10px] uppercase text-[#94a3b8] font-semibold">${isEn ? "Size" : "Taille"}</div>
+                    <div class="font-bold text-white">${escapeHtml(sizeStr)}</div>
+                  </div>
+                  <div class="rounded-lg bg-[#0d1017] border border-[#283044] px-2.5 py-1.5">
+                    <div class="text-[10px] uppercase text-[#94a3b8] font-semibold">${isEn ? "Speed" : "Vitesse"}</div>
+                    <div class="font-bold text-white">${escapeHtml(spdStr)}</div>
+                  </div>
+                  <div class="rounded-lg bg-[#0d1017] border border-[#283044] px-2.5 py-1.5">
+                    <div class="text-[10px] uppercase text-[#94a3b8] font-semibold">${isEn ? "Vision" : "Vision"}</div>
+                    <div class="font-bold text-white">${escapeHtml(visStr)}</div>
+                  </div>
+                </div>
+
+                <!-- Boosts & Flaw -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-semibold text-[#94a3b8] mr-1">${isEn ? "Attributes:" : "Attributs :"}</span>
+                  ${boostPills}
+                  ${flawPill}
+                </div>
+
+                <!-- Traits & Languages -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${traitsHtml}
+                  <span class="text-[11px] text-[#94a3b8] ml-1">🗣 ${escapeHtml((a.languages || []).join(", "))}</span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${escapeHtml(isEn ? a.loreEn : a.loreFr)}</p>
+
+                ${specialsHtml}
+                ${heritagesHtml}
+              </div>
+
+              <div class="space-y-2 pt-3 border-t border-[#283044]/80 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-sky-300">${isEn ? "Class Synergies:" : "Synergies classes :"}</span>
+                  ${(a.synergies || []).map((c) => `<span class="px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[11px] text-[#e6e9f0]">${escapeHtml(c)}</span>`).join("")}
+                </div>
+                <div class="text-emerald-300/95 leading-snug">
+                  <strong>${isEn ? "GM / Table Tip:" : "Réflexe MJ / Table :"}</strong>
+                  <span class="text-[#e6e9f0]/90">${escapeHtml(isEn ? a.tipEn : a.tipFr)}</span>
+                </div>
+                <div class="flex items-center justify-end pt-1">
+                  <a href="${escapeHtml(a.aonUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#eab308] hover:underline">Archives of Nethys ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderVersatile() {
+        const isEn = lang === "en";
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const rar = raritySel.value;
+
+        const list = DATA.versatileHeritages.filter((v) => {
+          if (rar !== "all" && v.rarity !== rar) return false;
+          if (!q) return true;
+          const hay = [v.name, v.nameFr, v.source, v.loreFr, v.loreEn, v.mechFr, v.mechEn, v.tipFr, v.tipEn, (v.traits || []).join(" ")].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        countBadge.textContent = isEn
+          ? `${list.length} / ${DATA.versatileHeritages.length} versatile heritages`
+          : `${list.length} / ${DATA.versatileHeritages.length} héritages polyvalents`;
+        emptyMsg.classList.toggle("hidden", list.length > 0);
+
+        grid.innerHTML = list.map((v) => {
+          const rm = RARITY_META[v.rarity] || RARITY_META.uncommon;
+          const title = isEn ? v.name : v.nameFr;
+          const sub = isEn ? ("FR: " + v.nameFr) : ("EN: " + v.name);
+          return `
+            <article class="bg-[#161b26] border border-[#d4af37]/35 hover:border-[#d4af37] rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">${escapeHtml(title)}</h2>
+                    <div class="text-[11px] font-mono text-[#eab308]">${escapeHtml(sub)} • <span class="text-[#94a3b8]">${escapeHtml(v.source)}</span></div>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider ${rm.cls}">${escapeHtml(isEn ? rm.en : rm.fr)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${escapeHtml(isEn ? v.loreEn : v.loreFr)}</p>
+                <div class="rounded-xl bg-[#0d1017] border border-sky-700/40 px-3.5 py-2.5 text-xs text-[#e6e9f0]">
+                  <strong class="text-sky-300">${isEn ? "Level 1 Mechanics:" : "Effet au niveau 1 :"}</strong>
+                  ${escapeHtml(isEn ? v.mechEn : v.mechFr)}
+                </div>
+              </div>
+              <div class="space-y-2 pt-3 border-t border-[#283044]/80 text-xs">
+                <div class="text-emerald-300/95 leading-snug">
+                  <strong>${isEn ? "GM / Table Tip:" : "Réflexe MJ / Table :"}</strong>
+                  <span class="text-[#e6e9f0]/90">${escapeHtml(isEn ? v.tipEn : v.tipFr)}</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+                  <a href="${escapeHtml(v.heritageUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-sky-300 hover:underline">${isEn ? "Heritage Rules ↗" : "Règle d'héritage ↗"}</a>
+                  <a href="${escapeHtml(v.aonUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#eab308] hover:underline">Archives of Nethys ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function render() {
+        clearBtn.classList.toggle("hidden", !(searchInput.value || "").trim());
+        updateModeUi();
+        if (mode === "ancestries") renderAncestries();
+        else renderVersatile();
+      }
+
+      function applyLang(nextLang) {
+        lang = nextLang === "en" ? "en" : "fr";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.title = lang === "en" ? TITLE_EN : TITLE_FR;
+        if (core) {
+          core.applyBilingualDom(lang);
+          core.updateLangButtons(lang);
+          core.updateThemeButtons(core.getTheme());
+        }
+        render();
+      }
+
+      tabAnc.addEventListener("click", () => { mode = "ancestries"; render(); });
+      tabVh.addEventListener("click", () => { mode = "versatile"; render(); });
+      [searchInput, sortSelect, raritySel, boostSel, sizeSel, visionSel, hpSel].forEach((el) => {
+        el.addEventListener(el.tagName === "INPUT" ? "input" : "change", render);
+      });
+      clearBtn.addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); render(); });
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        raritySel.value = "all";
+        boostSel.value = "all";
+        sizeSel.value = "all";
+        visionSel.value = "all";
+        hpSel.value = "all";
+        sortSelect.value = "name";
+        render();
+      });
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+      if (langBtn && core) {
+        langBtn.addEventListener("click", () => core.setLang(lang === "fr" ? "en" : "fr"));
+      }
+      if (core) {
+        core.onLangChange((next) => { if (next !== lang) applyLang(next); });
+      }
+
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>
