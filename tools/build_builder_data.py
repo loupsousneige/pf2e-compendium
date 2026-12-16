@@ -251,8 +251,11 @@ def parse_class(c):
 
     # Fine-tune special classes whose feature text uses doctrine/choice/unique phrasing (verified AoN Remaster)
     if nm == "Fighter":
-        upgrade("simple", 5, "M"); upgrade("martial", 5, "M"); upgrade("unarmed", 5, "M"); upgrade("firearms", 5, "M"); upgrade("advanced", 5, "E")
-        upgrade("simple", 13, "L"); upgrade("martial", 13, "L"); upgrade("unarmed", 13, "L"); upgrade("firearms", 13, "L"); upgrade("advanced", 13, "M")
+        prog["simple"] = {1: "E", 5: "M", 13: "L"}
+        prog["martial"] = {1: "E", 5: "M", 13: "L"}
+        prog["unarmed"] = {1: "E", 5: "M", 13: "L"}
+        prog["firearms"] = {1: "E", 5: "M", 13: "L"}
+        prog["advanced"] = {1: "T", 5: "E", 13: "M"}
         upgrade("light", 11, "E"); upgrade("medium", 11, "E"); upgrade("heavy", 11, "E"); upgrade("unarmored", 11, "E")
         upgrade("light", 17, "M"); upgrade("medium", 17, "M"); upgrade("heavy", 17, "M"); upgrade("unarmored", 17, "M")
     elif nm == "Gunslinger":
@@ -284,10 +287,12 @@ def parse_class(c):
         upgrade("unarmored", 13, "M"); upgrade("unarmored", 17, "L")
         upgrade("unarmed", 5, "E"); upgrade("simple", 5, "E")
         upgrade("unarmed", 13, "M"); upgrade("simple", 13, "M")
+        prog["classDc"] = {1: "T", 9: "E", 17: "M"}
     elif nm == "Guardian":
-        upgrade("heavy", 5, "E"); upgrade("medium", 5, "E"); upgrade("light", 5, "E"); upgrade("unarmored", 5, "E")
-        upgrade("heavy", 11, "M"); upgrade("medium", 11, "M"); upgrade("light", 11, "M"); upgrade("unarmored", 11, "M")
-        upgrade("heavy", 17, "L"); upgrade("medium", 17, "L"); upgrade("light", 17, "L"); upgrade("unarmored", 17, "L")
+        prog["heavy"] = {1: "T", 5: "E", 11: "M", 15: "L"}
+        prog["medium"] = {1: "T", 5: "E", 11: "M", 17: "L"}
+        prog["light"] = {1: "T", 5: "E", 11: "M", 17: "L"}
+        prog["unarmored"] = {1: "T", 5: "E", 11: "M", 17: "L"}
     elif nm == "Kineticist":
         upgrade("classDc", 7, "E"); upgrade("classDc", 15, "M"); upgrade("classDc", 19, "L")
         prog["spell"] = {1: "T", 7: "E", 15: "M", 19: "L"}
@@ -297,18 +302,26 @@ def parse_class(c):
         upgrade("light", 17, "M"); upgrade("medium", 17, "M"); upgrade("unarmored", 17, "M")
     elif nm == "Summoner":
         upgrade("spell", 9, "E"); upgrade("spell", 17, "M")
+        # Keep Summoner's own proficiencies separate from Eidolon's
+        prog["unarmed"] = {1: "T", 11: "E"}
+        prog["simple"] = {1: "T", 11: "E"}
+        prog["unarmored"] = {1: "T", 13: "E"}
+        wspec_lv = 13
     elif nm == "Exemplar":
         wspec_lv = wspec_lv or 7
         gwspec_lv = gwspec_lv or 15
     elif nm == "Runesmith":
         wspec_lv = wspec_lv or 7
         gwspec_lv = gwspec_lv or 15
+        upgrade("light", 19, "M")
     elif nm == "Alchemist":
         upgrade("light", 13, "E"); upgrade("medium", 13, "E"); upgrade("unarmored", 13, "E")
         upgrade("light", 19, "M"); upgrade("medium", 19, "M"); upgrade("unarmored", 19, "M")
     elif nm in ("Inventor", "Ranger", "Thaumaturge"):
         upgrade("light", 11, "E"); upgrade("medium", 11, "E"); upgrade("unarmored", 11, "E")
         upgrade("light", 19, "M"); upgrade("medium", 19, "M"); upgrade("unarmored", 19, "M")
+        if nm == "Ranger":
+            prog["classDc"] = {1: "T", 9: "E", 17: "M"}
 
     # Convert milestone dicts to sorted [[lv, rank], ...]
     prog_clean = {k: sorted([[int(l), r] for l, r in v.items()]) for k, v in prog.items()}
@@ -545,21 +558,20 @@ def build_spell_tables():
         full4[str(lv)] = s4
         full2[str(lv)] = s2
 
-        # Bounded casting (Magus / Summoner): top 2 ranks, 2 slots each (lv 1: 1 rank1; lv 2-3: 2 rank1; lv 4: 2r1+2r2; etc.)
+        # Bounded casting (Magus / Summoner): Lv 1: 1r1; Lv 2: 2r1; Lv 3: 2r1+1r2; Lv 4: 2r1+2r2; Lv 5+: 2(top-1)+2(top)
         sb = {}
         if lv == 1:
             sb = {"1": 1}
-        elif lv <= 3:
+        elif lv == 2:
             sb = {"1": 2}
+        elif lv == 3:
+            sb = {"1": 2, "2": 1}
         elif lv == 4:
             sb = {"1": 2, "2": 2}
         else:
             top = min(9, (lv + 1) // 2)
             prev = top - 1
-            if lv % 2 == 1 and lv < 19:
-                sb = {str(prev): 2, str(top): 2}
-            else:
-                sb = {str(prev): 2, str(top): 2}
+            sb = {str(prev): 2, str(top): 2}
             if lv >= 19:
                 sb = {"8": 2, "9": 2}
         bounded[str(lv)] = sb

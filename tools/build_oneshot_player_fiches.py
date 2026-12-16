@@ -361,9 +361,9 @@ def customize_sheet_template(tpl):
                     <span>${m.file === B.file ? "●" : "↗"}</span>
                   </a>`).join("")}
                 <div class="nav-drop-group">Compendium</div>
-                <a class="nav-drop-link" href="../../../../../pf2e_compendium/guide_des_pf2e.html"><span>${L("🎲 Guide des Dés", "🎲 Dice Guide")}</span><span>↗</span></a>
-                <a class="nav-drop-link" href="../../../../../pf2e_compendium/fiches/fiche-type-expliquee.html"><span>${L("ⓘ Lire une Fiche", "ⓘ Read a Sheet")}</span><span>↗</span></a>
-                <a class="nav-drop-link" href="../../../../../pf2e_compendium/index.html"><span>${L("📚 Compendium", "📚 Compendium")}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../../../guides/guide_des_pf2e.html"><span>${L("🎲 Guide des Dés", "🎲 Dice Guide")}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../../../fiches/fiche-type-expliquee.html"><span>${L("ⓘ Lire une Fiche", "ⓘ Read a Sheet")}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../../../index.html"><span>${L("📚 Compendium", "📚 Compendium")}</span><span>↗</span></a>
                 <a class="nav-drop-link" href="../../../../index.html"><span>${L("🏠 Sessions MJ", "🏠 GM Sessions")}</span><span>↗</span></a>
               </div>
             </details>
@@ -563,9 +563,9 @@ footer a:hover{text-decoration:underline}
               <summary class="btn btn-xs">📚 Guides ▾</summary>
               <div class="nav-drop-panel" role="menu">
                 <div class="nav-drop-group">${en ? "Player Aids" : "Aides Joueurs"}</div>
-                <a class="nav-drop-link" href="../../../pf2e_compendium/guide_des_pf2e.html"><span>${en ? "🎲 Dice &amp; Rolls Guide" : "🎲 Guide des Dés"}</span><span>↗</span></a>
-                <a class="nav-drop-link" href="../../../pf2e_compendium/fiches/fiche-type-expliquee.html"><span>${en ? "ⓘ How to Read a Sheet" : "ⓘ Lire une Fiche"}</span><span>↗</span></a>
-                <a class="nav-drop-link" href="../../../pf2e_compendium/index.html"><span>${en ? "📚 Compendium" : "📚 Compendium"}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../guides/guide_des_pf2e.html"><span>${en ? "🎲 Dice &amp; Rolls Guide" : "🎲 Guide des Dés"}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../fiches/fiche-type-expliquee.html"><span>${en ? "ⓘ How to Read a Sheet" : "ⓘ Lire une Fiche"}</span><span>↗</span></a>
+                <a class="nav-drop-link" href="../../index.html"><span>${en ? "📚 Compendium" : "📚 Compendium"}</span><span>↗</span></a>
                 <a class="nav-drop-link" href="../../index.html"><span>${en ? "🏠 Sessions Home" : "🏠 Accueil Sessions"}</span><span>↗</span></a>
               </div>
             </details>
@@ -654,7 +654,7 @@ def main():
 
     sheet_tpl = customize_sheet_template(SHEET_TEMPLATE)
     ref_json = json.dumps(REF_DATA, ensure_ascii=False)
-    ref_modal_js = build_ref_modal_js("../../../../../pf2e_compendium/")
+    ref_modal_js = build_ref_modal_js("../../../../")
 
     os.makedirs(EQUIPES_DIR, exist_ok=True)
     portal_parties = []

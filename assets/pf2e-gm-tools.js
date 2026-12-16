@@ -163,7 +163,7 @@
               <li><strong class="text-white">${fr ? "Abri standard (+2 CA/Réf/Disc.) :" : "Standard Cover (+2 AC/Ref/Stealth):"}</strong> ${fr ? "pilier, muret, angle ; permet Hide." : "pillar, low wall, corner; allows Hide."}</li>
               <li><strong class="text-white">${fr ? "Abri important (+4) :" : "Greater Cover (+4):"}</strong> ${fr ? "meurtrière ou Take Cover [1]." : "arrow slit or Take Cover [1]."}</li>
               <li><strong class="text-amber-300">${fr ? "Masqué (Concealed) :" : "Concealed:"}</strong> ${fr ? "jet plat <strong>DD 5</strong>." : "<strong>DC 5</strong> flat check."}</li>
-              <li><strong class="text-red-300">${fr ? "Caché (Hidden) :" : "Hidden:"}</strong> ${fr ? "jet plat <strong>DD 11</strong> + cible Off-Guard (-2 CA)." : "<strong>DC 11</strong> flat check + target is Off-Guard (-2 AC)."}</li>
+              <li><strong class="text-red-300">${fr ? "Caché (Hidden) :" : "Hidden:"}</strong> ${fr ? "jet plat <strong>DD 11</strong> pour cibler la créature cachée ; l'observateur est Off-Guard (-2 CA) face aux attaques de la créature cachée." : "<strong>DC 11</strong> flat check to target the hidden creature; the observer is Off-Guard (-2 AC) against the hidden creature's attacks."}</li>
               <li><strong class="text-purple-300">${fr ? "Chutes :" : "Falling:"}</strong> ${fr ? "dégâts = <strong>moitié de la distance en pieds</strong> (pas de dégâts ≤ 5 ft) + tombe À terre (Prone)." : "damage = <strong>half distance fallen in feet</strong> (0 if ≤ 5 ft) + lands Prone."}</li>
             </ul>
           </div>

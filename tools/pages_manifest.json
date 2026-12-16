@@ -103,6 +103,14 @@
       "group": "guides",
       "fr": "Démons, Daemons & Diables",
       "en": "Demons, Daemons & Devils"
+    },
+    {
+      "id": "guide_stats",
+      "src": "guides/guide_stats_pf2e.html",
+      "standalone": "guide_stats_standalone.html",
+      "group": "guides",
+      "fr": "Guide des Statistiques (Gameplay & Lore)",
+      "en": "Complete Stats Guide (Gameplay & Lore)"
     }
   ],
   "staticHtml": [

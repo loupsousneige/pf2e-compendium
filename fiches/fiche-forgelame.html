@@ -639,8 +639,8 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
         dmgBonusGiant += 6;
         dmgBonusOther += 2;
         notes.push(tx(
-          "Rage active : +6 dégâts arme Grande (+2 autre), +10 ft Vitesse (Foulées furieuses), +5 PV temp",
-          "Rage active: +6 damage Large weapon (+2 other), +10 ft Speed (Furious Footfalls), +5 temp HP"
+          "Rage active : +6/+2 dégâts (÷2 si arme Agile : +3/+1), +10 ft Vitesse (Foulées furieuses), +5 PV temp",
+          "Rage active: +6/+2 damage (halved if Agile: +3/+1), +10 ft Speed (Furious Footfalls), +5 temp HP"
         ));
       } else {
         speedMod += 5;
@@ -721,7 +721,7 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
         <div class="mode-bar ${rOn ? "mode-active" : ""}">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
             <button type="button" class="btn ${rOn ? "btn-accent" : ""}" data-toggle="m_rage">
-              🔥 ${tx("Mode Rage", "Rage Mode")} : ${rOn ? tx("ACTIF (+6 dég. / +10 ft)", "ACTIVE (+6 dmg / +10 ft)") : tx("Inactif", "Inactive")}
+              🔥 ${tx("Mode Rage", "Rage Mode")} : ${rOn ? tx("ACTIF (+3 Agile / +10 ft)", "ACTIVE (+3 Agile / +10 ft)") : tx("Inactif", "Inactive")}
             </button>
             <button type="button" class="btn ${gOn ? "btn-gold" : ""}" data-toggle="m_giant">
               🗡 ${tx("Arme Grande tenue (Clumsy 1)", "Wielding Large Weapon (Clumsy 1)")} : ${gOn ? tx("OUI (-1 CA)", "YES (-1 AC)") : tx("NON", "NO")}
@@ -804,7 +804,8 @@ const REF = {"str": {"cat": "Caractéristique", "cat_en": "Attribute", "title": 
     const weaponsRows = D.weapons.map(w => {
       const baseAtk = P(w.rank) + m(w.ab) + (w.pot || 0) + anthemAtk + (w.ab === "dex" ? clumsyAtk : 0);
       const step = w.agile ? 4 : 5;
-      const rageDmg = (D.specialMode === "rage" && val("m_rage", false)) ? (w.giant ? mods.dmgBonusGiant : mods.dmgBonusOther) : 0;
+      const rawRageDmg = (D.specialMode === "rage" && val("m_rage", false)) ? (w.giant ? mods.dmgBonusGiant : mods.dmgBonusOther) : 0;
+      const rageDmg = w.agile ? Math.floor(rawRageDmg / 2) : rawRageDmg;
       const totDm = (w.dm || 0) + rageDmg + anthemDmg;
       const info = G[baseKey(w.n)] || {};
       const titleDisplay = en

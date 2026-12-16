@@ -5114,11 +5114,11 @@ window.PF2E_DATA.LV3_CLASSES = [
             "rank": "E"
           },
           "Will": {
-            "val": "+5",
-            "rank": "T"
+            "val": "+7",
+            "rank": "E"
           }
         },
-        "savesNote": "Fort (Con +4 + E +7), Ref (Dex +3 + E +7), Will (Wis +0 + T +5)",
+        "savesNote": "Fort (Con +4 + E +7), Ref (Dex +3 + E +7), Will (Wis +0 + E +7)",
         "attacks": [
           {
             "name": "Fire Elemental Blast",
@@ -5253,11 +5253,11 @@ window.PF2E_DATA.LV3_CLASSES = [
             "rank": "E"
           },
           "Will": {
-            "val": "+8",
-            "rank": "T"
+            "val": "+10",
+            "rank": "E"
           }
         },
-        "savesNote": "Fort (Con +4 + E +7), Ref (Dex +1 + E +7), Will (Wis +3 + T +5)",
+        "savesNote": "Fort (Con +4 + E +7), Ref (Dex +1 + E +7), Will (Wis +3 + E +7)",
         "attacks": [
           {
             "name": "Wood/Earth Elemental Blast",
@@ -5392,11 +5392,11 @@ window.PF2E_DATA.LV3_CLASSES = [
             "rank": "E"
           },
           "Will": {
-            "val": "+6",
-            "rank": "T"
+            "val": "+8",
+            "rank": "E"
           }
         },
-        "savesNote": "Fort (Con +4 + E +7), Ref (Dex +3 + E +7), Will (Wis +1 + T +5)",
+        "savesNote": "Fort (Con +4 + E +7), Ref (Dex +3 + E +7), Will (Wis +1 + E +7)",
         "attacks": [
           {
             "name": "Air/Water Elemental Blast",

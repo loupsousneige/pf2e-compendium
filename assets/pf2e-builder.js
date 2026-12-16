@@ -76,13 +76,13 @@
         "<strong>Classe d'Armure (CA) :</strong> <code>10 + min(DEX, Cap DEX armure) + Maîtrise armure + Armure + Rune Puissance (+1/+2/+3) [+ Bouclier levé]</code>. Vise généralement un total <code>Armure + Cap DEX = 5</code> (6 en Harnois).",
         "<strong>Seuil de FOR &amp; Bouclier :</strong> atteindre la FOR requise de l'armure annule son malus de test et réduit sa pénalité de Vitesse de 5 ft. Un bouclier n'ajoute sa CA (+1/+2) que si tu utilises <strong>Lever le bouclier [1]</strong> !",
         "<strong>Frappes, PAM/MAP &amp; Dégâts :</strong> Mêlée = FOR (ou DEX si <em>Finesse</em>) ; Distance = DEX. Le <strong>Malus d'Attaques Multiples</strong> est <code>0 / −5 / −10</code> (ou <code>0 / −4 / −8</code> si arme <em>Agile</em>). Les <strong>Runes de Frappe (Striking)</strong> montent les dés à 2d/3d/4d et la <strong>Spécialisation d'arme</strong> ajoute +2/+3/+4 (puis +4/+6/+8).",
-        "<strong>Runes &amp; Encombrement :</strong> Puissance d'arme (+1 niv. 2, +2 niv. 10, +3 niv. 16) • Frappe (niv. 4/12/19) • Armure (+1 niv. 5, +2 niv. 11, +3 niv. 18) • Résiliente (+1/+2/+3 sauvegardes niv. 8/14/20). Encombré au-delà de <code>5 + FOR</code> (−10 ft Vitesse), max <code>10 + FOR</code>."
+        "<strong>Runes &amp; Encombrement :</strong> Puissance d'arme (+1 niv. 2, +2 niv. 10, +3 niv. 16) • Frappe (niv. 4/12/19) • Armure (+1 niv. 5, +2 niv. 11, +3 niv. 18) • Résiliente (+1/+2/+3 sauvegardes niv. 8/14/20). Encombré au-delà de <code>5 + FOR</code> (<strong>Maladroit 1</strong> &amp; −10 ft Vitesse), max <code>10 + FOR</code>."
       ],
       rulesEn: [
         "<strong>Armor Class (AC):</strong> <code>10 + min(DEX, Armor Dex Cap) + Armor Prof + Armor Bonus + Potency Rune (+1/+2/+3) [+ Raised Shield]</code>. Standard target is <code>Armor + Dex Cap = 5</code> (6 in Full Plate).",
         "<strong>Strength Threshold &amp; Shields:</strong> meeting armor Strength removes the check penalty and cuts Speed penalty by 5 ft. A shield only adds its AC (+1/+2) when you spend <strong>Raise a Shield [1]</strong>!",
         "<strong>Strikes, MAP &amp; Damage:</strong> Melee uses STR (or DEX if <em>Finesse</em>); Ranged uses DEX. <strong>Multiple Attack Penalty</strong> is <code>0 / −5 / −10</code> (or <code>0 / −4 / −8</code> if <em>Agile</em>). <strong>Striking runes</strong> raise weapon dice to 2d/3d/4d and <strong>Weapon Specialization</strong> adds +2/+3/+4 (or +4/+6/+8 Greater).",
-        "<strong>Fundamental Runes &amp; Bulk:</strong> Weapon Potency (Lv 2/10/16) • Striking (Lv 4/12/19) • Armor Potency (Lv 5/11/18) • Resilient (+1/+2/+3 saves Lv 8/14/20). Encumbered above <code>5 + STR</code> (−10 ft Speed), max <code>10 + STR</code>."
+        "<strong>Fundamental Runes &amp; Bulk:</strong> Weapon Potency (Lv 2/10/16) • Striking (Lv 4/12/19) • Armor Potency (Lv 5/11/18) • Resilient (+1/+2/+3 saves Lv 8/14/20). Encumbered above <code>5 + STR</code> (<strong>Clumsy 1</strong> &amp; −10 ft Speed), max <code>10 + STR</code>."
       ]
     },
     feats: {
@@ -382,7 +382,19 @@
     if (toughBonus) hpParts.push(`${isEn ? "Toughness" : "Robustesse"} (+${toughBonus})`);
     const hpFormula = hpParts.join(" + ");
 
-    // 3. ARMOR CLASS & ARMOR PENALTIES
+    // 3. BULK & ENCUMBERED (PF2e Remaster: Encumbered above 5+STR imposes Clumsy 1 AND -10 ft Speed)
+    const weaponBulk = (state.weapons || []).reduce((acc, w) => {
+      const wd = weaponList.find((x) => x.id === w.weaponId);
+      return acc + (wd ? (wd.bulk || 0) : 0);
+    }, 0);
+    const totalBulk = Math.round(((armor.bulk || 0) + (shield.bulk || 0) + weaponBulk + (Number(state.extraBulk) || 0)) * 10) / 10;
+    const bulkEncumbered = 5 + attrMods.STR;
+    const bulkMax = 10 + attrMods.STR;
+    const isEncumbered = totalBulk > bulkEncumbered;
+    const encClumsyPen = isEncumbered ? -1 : 0;
+    const encSpdPen = isEncumbered ? -10 : 0;
+
+    // 4. ARMOR CLASS & ARMOR PENALTIES
     const armorCat = armor.category || "unarmored";
     const armorProfRank = rankAt(cls.prof[armorCat], level);
     const armorProfVal = profBonus(armorProfRank, level, pwl);
@@ -391,12 +403,11 @@
     const dexCap = armor.dexCap !== undefined ? armor.dexCap : 99;
     const dexApplied = Math.min(attrMods.DEX, dexCap);
     const shieldAc = (state.shieldRaised && shield.ac) ? shield.ac : 0;
-    const acTotal = 10 + dexApplied + armorProfVal + (armor.ac || 0) + armorPotency + shieldAc;
+    const acTotal = 10 + dexApplied + armorProfVal + (armor.ac || 0) + armorPotency + shieldAc + encClumsyPen;
 
     const strMet = armor.strReq <= -90 || attrMods.STR >= armor.strReq;
     const checkPenApplied = (!strMet && armor.checkPen) ? armor.checkPen : 0;
     // PF2e Rule: meeting Str reduces Speed penalty by 5 ft (to minimum 0)
-    const rawSpdPen = (armor.speedPen || 0) + (shield.speedPen || 0);
     const armorSpdPen = armor.speedPen ? (strMet ? Math.min(0, armor.speedPen + 5) : armor.speedPen) : 0;
     const totalSpdPen = armorSpdPen + (shield.speedPen || 0);
 
@@ -410,6 +421,11 @@
         ? `Armor Strength req (+${armor.strReq}) not met (STR ${sign(attrMods.STR)}): Check penalty ${checkPenApplied} on STR/DEX skills & full Speed penalty (${armor.speedPen} ft).`
         : `FOR insuffisante pour ${armor.nameFr} (requis +${armor.strReq}, actuel ${sign(attrMods.STR)}) : malus ${checkPenApplied} aux compétences FOR/DEX et pénalité de Vitesse complète (${armor.speedPen} ft).`);
     }
+    if (isEncumbered) {
+      warnings.push(isEn
+        ? `Encumbered (${totalBulk}/${bulkEncumbered} Bulk): Clumsy 1 (−1 AC, Reflex, DEX checks/attacks) and −10 ft Speed.`
+        : `Encombré (${totalBulk}/${bulkEncumbered} Encombrement) : Maladroit 1 (−1 CA, Réflexes, tests/attaques DEX) et −10 ft Vitesse.`);
+    }
 
     const acParts = [
       "Base 10",
@@ -419,21 +435,12 @@
     ];
     if (armorPotency) acParts.push(`${isEn ? "Potency Rune" : "Rune Puissance"} (+${armorPotency})`);
     if (shieldAc) acParts.push(`${isEn ? "Shield Raised" : "Bouclier levé"} (+${shieldAc})`);
+    if (encClumsyPen) acParts.push(`${isEn ? "Encumbered / Clumsy 1" : "Encombré / Maladroit 1"} (−1)`);
     const acFormula = acParts.join(" + ");
 
-    // 4. SPEED
+    // 4b. SPEED
     const baseSpeed = anc.speedLand || 25;
     const fleetBonus = state.featFleet ? 5 : 0;
-    // Bulk check
-    const weaponBulk = (state.weapons || []).reduce((acc, w) => {
-      const wd = weaponList.find((x) => x.id === w.weaponId);
-      return acc + (wd ? (wd.bulk || 0) : 0);
-    }, 0);
-    const totalBulk = Math.round(((armor.bulk || 0) + (shield.bulk || 0) + weaponBulk + (Number(state.extraBulk) || 0)) * 10) / 10;
-    const bulkEncumbered = 5 + attrMods.STR;
-    const bulkMax = 10 + attrMods.STR;
-    const isEncumbered = totalBulk > bulkEncumbered;
-    const encSpdPen = isEncumbered ? -10 : 0;
     const speedFinal = Math.max(5, baseSpeed + totalSpdPen + fleetBonus + encSpdPen);
     const speedMeters = String(Math.round(speedFinal * 0.3 * 10) / 10).replace(".", ",");
     const speedParts = [`${isEn ? "Ancestry" : "Ascendance"} (${baseSpeed} ft)`];
@@ -459,12 +466,14 @@
       const attrKey = sk === "fort" ? "CON" : sk === "ref" ? "DEX" : "WIS";
       const rk = applyCanny(sk, rankAt(cls.prof[sk], level));
       const pVal = profBonus(rk, level, pwl);
-      const total = attrMods[attrKey] + pVal + armorResilient;
+      const saveClumsy = (sk === "ref" && encClumsyPen) ? encClumsyPen : 0;
+      const total = attrMods[attrKey] + pVal + armorResilient + saveClumsy;
       const parts = [
         `${isEn ? attrKey : ATTR_FR[attrKey]} (${sign(attrMods[attrKey])})`,
         profFormula(rk, level, pwl, isEn)
       ];
       if (armorResilient) parts.push(`${isEn ? "Resilient" : "Résiliente"} (+${armorResilient})`);
+      if (saveClumsy) parts.push(`${isEn ? "Clumsy 1" : "Maladroit 1"} (−1)`);
       let note = "";
       if (sk === "ref" && hasBulwark) {
         const bulwarkTotal = 3 + pVal + armorResilient;
@@ -534,12 +543,16 @@
       };
     }
 
-    // 7. SKILLS (Auto-trained from Background + Class, free trained budget, Skill Increases budget)
+    // 7. SKILLS (Auto-trained from Background + Class; PF2e duplicate overlap grants +1 free Trained skill!)
     const autoTrained = new Set();
+    let autoOverlap = 0;
     (bg.skills || []).forEach((s) => autoTrained.add(s));
-    (cls.fixedSkills || []).forEach((s) => autoTrained.add(s));
-    // Trained budget: class extraSkills + INT mod (at level 1+, PF2e adds +1 trained skill whenever INT mod increases)
-    const freeTrainedBudget = Math.max(0, (cls.extraSkills || 2) + attrMods.INT);
+    (cls.fixedSkills || []).forEach((s) => {
+      if (autoTrained.has(s)) autoOverlap += 1;
+      autoTrained.add(s);
+    });
+    // Trained budget: class extraSkills + INT mod + overlap replacements
+    const freeTrainedBudget = Math.max(0, (cls.extraSkills || 2) + attrMods.INT + autoOverlap);
     // Skill increases budget by level
     let skillIncBudget = 0;
     for (let lv = 2; lv <= level; lv++) {
@@ -565,13 +578,15 @@
       const pVal = profBonus(effRank, level, pwl);
       const itemB = parseInt((state.skillItemBonus && state.skillItemBonus[sk.id]) || 0, 10) || 0;
       const pen = sk.armorPen ? checkPenApplied : 0;
-      const total = attrMods[sk.attr] + pVal + itemB + pen;
+      const dexClumsy = (sk.attr === "DEX" && encClumsyPen) ? encClumsyPen : 0;
+      const total = attrMods[sk.attr] + pVal + itemB + pen + dexClumsy;
       const parts = [
         `${isEn ? sk.attr : ATTR_FR[sk.attr]} (${sign(attrMods[sk.attr])})`,
         profFormula(effRank, level, pwl, isEn)
       ];
       if (itemB) parts.push(`${isEn ? "Item" : "Objet"} (+${itemB})`);
       if (pen) parts.push(`${isEn ? "Armor Pen" : "Malus Arm."} (${pen})`);
+      if (dexClumsy) parts.push(`${isEn ? "Clumsy 1" : "Maladroit 1"} (−1)`);
 
       return {
         ...sk,
@@ -608,8 +623,14 @@
 
       // Determine exact proficiency rank for this weapon
       let wRank = "U";
-      if (cls.name === "Gunslinger" && w.isGunslingerSpec) {
-        wRank = rankAt(cls.prof.firearms, level);
+      if (cls.name === "Gunslinger") {
+        if (w.isGunslingerSpec) {
+          wRank = w.category === "advanced" ? rankAt(cls.prof.advanced, level) : rankAt(cls.prof.firearms, level);
+        } else if (w.category === "advanced") {
+          wRank = "U"; // Gunslinger is only proficient in advanced firearms & crossbows
+        } else {
+          wRank = rankAt(cls.prof[w.category] || cls.prof.simple, level);
+        }
       } else {
         wRank = rankAt(cls.prof[w.category] || cls.prof.simple, level);
       }
@@ -622,7 +643,8 @@
       if (isRanged) atkAttr = "DEX";
       else if (isFinesse && attrMods.DEX > attrMods.STR) atkAttr = "DEX";
 
-      const atkTotal = attrMods[atkAttr] + wProf + potency;
+      const atkClumsy = (atkAttr === "DEX" && encClumsyPen) ? encClumsyPen : 0;
+      const atkTotal = attrMods[atkAttr] + wProf + potency + atkClumsy;
       const mapStep = isAgile ? 4 : 5;
       const mapStr = `${sign(atkTotal)} / ${sign(atkTotal - mapStep)} / ${sign(atkTotal - mapStep * 2)}`;
 
@@ -631,6 +653,7 @@
         profFormula(wRank, level, pwl, isEn)
       ];
       if (potency) atkParts.push(`${isEn ? "Potency" : "Puissance"} (+${potency})`);
+      if (atkClumsy) atkParts.push(`${isEn ? "Clumsy 1" : "Maladroit 1"} (−1)`);
 
       // Damage calculation
       let dmgAttrBonus = 0;
@@ -653,9 +676,19 @@
         wspecBonus = wRank === "L" ? 4 : wRank === "M" ? 3 : wRank === "E" ? 2 : 0;
       }
 
+      // Two-Hand dX trait support
+      let effDie = w.die;
+      if (slot.twoHand) {
+        const thTrait = traits.find((t) => /^Two-Hand\s+d(\d+)/i.test(t));
+        if (thTrait) {
+          const mDie = thTrait.match(/d(\d+)/i);
+          if (mDie) effDie = parseInt(mDie[1], 10);
+        }
+      }
+
       const flatDmg = dmgAttrBonus + wspecBonus;
-      const dmgFormulaShort = `${striking}d${w.die}${flatDmg > 0 ? "+" + flatDmg : flatDmg < 0 ? flatDmg : ""} ${w.dmgType}`;
-      const dmgParts = [`${striking}d${w.die}${striking > 1 ? ` (${isEn ? "Striking" : "Frappe"})` : ""}`];
+      const dmgFormulaShort = `${striking}d${effDie}${flatDmg > 0 ? "+" + flatDmg : flatDmg < 0 ? flatDmg : ""} ${w.dmgType}`;
+      const dmgParts = [`${striking}d${effDie}${striking > 1 ? ` (${isEn ? "Striking" : "Frappe"})` : ""}`];
       if (dmgAttrLabel) dmgParts.push(dmgAttrLabel);
       if (wspecBonus) dmgParts.push(`${isEn ? (hasGreater ? "Greater W.Spec" : "W.Spec") : (hasGreater ? "Spéc. Sup." : "Spéc. Arme")} (+${wspecBonus})`);
 
@@ -675,9 +708,9 @@
       };
     }).filter(Boolean);
 
-    // 9. FEAT SLOTS UNLOCKED FROM LEVEL 1 TO CURRENT LEVEL
+    // 9. FEAT SLOTS UNLOCKED FROM LEVEL 1 TO CURRENT LEVEL (Alchemist gets Lv 1 class feat; Magus & Summoner do NOT)
     const featSlots = [];
-    const martialLv1ClassFeat = !["Alchemist", "Animist", "Bard", "Cleric", "Druid", "Necromancer", "Oracle", "Psychic", "Sorcerer", "Witch", "Wizard"].includes(cls.name);
+    const martialLv1ClassFeat = !["Animist", "Bard", "Cleric", "Druid", "Magus", "Necromancer", "Oracle", "Psychic", "Sorcerer", "Summoner", "Witch", "Wizard"].includes(cls.name);
     for (let lv = 1; lv <= level; lv++) {
       if ([1, 5, 9, 13, 17].includes(lv)) {
         featSlots.push({ key: `anc-${lv}`, lv, type: "anc", labelFr: `Don d'Ascendance (Niv. ${lv})`, labelEn: `Ancestry Feat (Lv ${lv})` });

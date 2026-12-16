@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide Complet des Statistiques — Gameplay &amp; Lore (Pathfinder 2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --ok:#047857; --ok-soft:rgba(4,120,87,.10); --ok-bd:rgba(4,120,87,.38);
+  --warn:#b45309; --warn-soft:rgba(180,83,9,.11); --warn-bd:rgba(180,83,9,.40);
+  --danger:#b91c1c; --danger-soft:rgba(185,28,28,.10); --danger-bd:rgba(185,28,28,.40);
+  --info:#0369a1; --info-soft:rgba(3,105,161,.10); --info-bd:rgba(3,105,161,.38);
+  --purple:#6d28d9; --purple-soft:rgba(109,40,217,.10); --purple-bd:rgba(109,40,217,.36);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --warn:#fbbf24; --warn-soft:rgba(251,191,36,.13); --warn-bd:rgba(251,191,36,.42);
+  --danger:#f87171; --danger-soft:rgba(248,113,113,.13); --danger-bd:rgba(248,113,113,.42);
+  --info:#38bdf8; --info-soft:rgba(56,189,248,.13); --info-bd:rgba(56,189,248,.40);
+  --purple:#c084fc; --purple-soft:rgba(192,132,252,.13); --purple-bd:rgba(192,132,252,.40);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; font-weight:700;
+  background:var(--bg-deep); border:1px solid var(--border); padding:1px 6px; border-radius:5px; color:var(--ink-strong);
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1120px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15px; text-decoration:none}
+.brand:hover{color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-gold,.btn.active{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+
+main{max-width:1120px; margin:0 auto; padding:20px 16px 68px}
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 62%, var(--gold-soft) 100%);
+  border:1px solid var(--gold-border); border-radius:16px;
+  padding:20px 22px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.45rem,3.2vw,2.1rem); color:var(--ink-strong)}
+.hero p{margin:8px 0 0; color:var(--ink-soft); font-size:14px; max-width:900px}
+
+.toolbar{
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+  margin-top:14px; padding-top:12px; border-top:1px solid var(--border);
+}
+.search-wrap{
+  flex:1; min-width:220px; display:flex; align-items:center; gap:8px;
+  background:var(--card); border:1px solid var(--border); border-radius:10px; padding:6px 11px;
+}
+.search-wrap:focus-within{border-color:var(--gold)}
+.search-wrap input{
+  flex:1; border:0; outline:0; background:transparent; color:var(--ink-strong); font:13.5px inherit;
+}
+.tabs{display:flex; flex-wrap:wrap; gap:6px}
+
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:18px 20px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.15rem; font-weight:800; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:7px; margin:0 0 13px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.sec-sub{font-size:12px; font-family:Inter,system-ui,sans-serif; font-weight:600; color:var(--mute)}
+
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+@media (max-width:900px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+.stat-card{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:13px;
+  padding:14px 15px; display:flex; flex-direction:column; gap:9px;
+  transition:border-color .15s, transform .15s;
+}
+.stat-card:hover{border-color:var(--gold-border)}
+.stat-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.stat-badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; height:32px; padding:0 9px; border-radius:8px;
+  font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13px;
+  background:var(--gold-soft); border:1px solid var(--gold-border); color:var(--gold-bright);
+  flex-shrink:0;
+}
+.stat-badge.ok{background:var(--ok-soft); border-color:var(--ok-bd); color:var(--ok)}
+.stat-badge.info{background:var(--info-soft); border-color:var(--info-bd); color:var(--info)}
+.stat-badge.warn{background:var(--warn-soft); border-color:var(--warn-bd); color:var(--warn)}
+.stat-badge.danger{background:var(--danger-soft); border-color:var(--danger-bd); color:var(--danger)}
+.stat-badge.purple{background:var(--purple-soft); border-color:var(--purple-bd); color:var(--purple)}
+
+.stat-name{font-family:Cinzel,Georgia,serif; font-weight:800; font-size:1.03rem; color:var(--ink-strong); line-height:1.25}
+.stat-en{font-size:11.5px; color:var(--mute); font-weight:600}
+
+.formula-pill{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; font-weight:700;
+  background:var(--card); border:1px solid var(--border); border-radius:8px;
+  padding:6px 9px; color:var(--ink-strong);
+}
+.split-block{display:grid; grid-template-columns:1fr; gap:8px}
+.panel{
+  border-radius:9px; padding:9px 11px; font-size:13px; line-height:1.52;
+  border:1px solid var(--border); background:var(--card);
+}
+.panel.gameplay{border-left:3.5px solid var(--info)}
+.panel.lore{border-left:3.5px solid var(--gold)}
+.panel-label{
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;
+  margin-bottom:4px;
+}
+.panel.gameplay .panel-label{color:var(--info)}
+.panel.lore .panel-label{color:var(--gold)}
+
+.tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:2px}
+.tag{
+  font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px;
+  background:var(--bg-deep); border:1px solid var(--border); color:var(--ink-soft);
+}
+.aon-link{font-size:11.5px; color:var(--info); text-decoration:none; font-weight:600}
+.aon-link:hover{text-decoration:underline}
+
+/* Scale simulator */
+.scale-bar{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.scale-btn{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; font-weight:800;
+  padding:7px 13px; border-radius:9px; cursor:pointer;
+  background:var(--card-alt); border:1px solid var(--border); color:var(--ink);
+  transition:.15s;
+}
+.scale-btn:hover{border-color:var(--gold)}
+.scale-btn.active{background:var(--gold); border-color:var(--gold); color:#fff}
+html[data-theme="dark"] .scale-btn.active{color:#121418}
+
+.scale-out{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px;
+  background:var(--card-alt); border:1px solid var(--gold-border); border-radius:12px; padding:14px;
+}
+@media (max-width:760px){.scale-out{grid-template-columns:1fr}}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:11px}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th,td{padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top}
+th{background:var(--bg-deep); font-weight:800; color:var(--ink-strong); font-size:12px; text-transform:uppercase; letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+tr:nth-child(even) td{background:var(--card-alt)}
+
+.callout{
+  background:var(--gold-soft); border:1px solid var(--gold-border); border-radius:11px;
+  padding:11px 13px; font-size:13px; color:var(--ink-soft); margin-bottom:12px;
+}
+.callout strong{color:var(--ink-strong)}
+
+.hidden-item{display:none!important}
+.empty-msg{display:none; text-align:center; padding:26px; color:var(--mute); font-weight:600}
+
+@media print{
+  .topbar,.toolbar,.scale-bar{display:none!important}
+  body{background:#fff; color:#111; font-size:11.5pt}
+  .card,.stat-card,.hero{box-shadow:none; break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">
+      <span class="logo-p2">P2</span>
+      <span data-fr="Guide des Statistiques — Gameplay &amp; Lore" data-en="Complete Stats Guide — Gameplay &amp; Lore">Guide des Statistiques — Gameplay &amp; Lore</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn" href="../index.html" data-fr="← Portail" data-en="← Portal">← Portail</a>
+      <a class="btn" href="../outils/constructeur_personnage_pf2e.html" data-fr="🛠 Constructeur" data-en="🛠 Builder">🛠 Constructeur</a>
+      <a class="btn" href="../fiches/fiche-type-expliquee.html" data-fr="ⓘ Fiche Annotée" data-en="ⓘ Annotated Sheet">ⓘ Fiche Annotée</a>
+      <a class="btn" href="./guide_des_pf2e.html" data-fr="🎲 Dés &amp; Jets" data-en="🎲 Dice &amp; Rolls">🎲 Dés &amp; Jets</a>
+      <button type="button" id="langBtn" class="btn btn-gold">🌐 FR / EN</button>
+      <button type="button" id="themeBtn" class="btn">🌓</button>
+      <button type="button" onclick="window.print()" class="btn" data-fr="🖨 Imprimer" data-en="🖨 Print">🖨 Imprimer</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-fr="Toutes les Statistiques de Pathfinder 2e Remaster : Gameplay &amp; Lore" data-en="Every Pathfinder 2e Remaster Statistic: Gameplay &amp; Lore">Toutes les Statistiques de Pathfinder 2e Remaster : Gameplay &amp; Lore</h1>
+    <p data-fr="Comprendre chaque chiffre d'une fiche de personnage Pathfinder 2e Remaster (Player Core) sur deux plans : son <strong>rôle exact dans les règles</strong> (formules, seuils ±10, synergies tactiques) et sa <strong>réalité dans l'univers de Golarion</strong> (comment incarner et décrire chaque statistique en jeu de rôle)." data-en="Understand every single number on a Pathfinder 2e Remaster (Player Core) character sheet on two layers: its <strong>exact mechanical role</strong> (formulas, ±10 breakpoints, tactical synergies) and its <strong>in-world Golarion reality</strong> (how to portray and roleplay each stat at the table).">Comprendre chaque chiffre d'une fiche de personnage Pathfinder 2e Remaster (Player Core) sur deux plans : son <strong>rôle exact dans les règles</strong> (formules, seuils ±10, synergies tactiques) et sa <strong>réalité dans l'univers de Golarion</strong> (comment incarner et décrire chaque statistique en jeu de rôle).</p>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span style="color:var(--gold);font-weight:800">⌕</span>
+        <input id="statSearch" type="text" placeholder="Rechercher une stat, compétence ou règle (ex. Force, CA, Perception, Volonté, Bulk, TEML, Focalisation...)" data-fr-ph="Rechercher une stat, compétence ou règle (ex. Force, CA, Perception, Volonté, Bulk, TEML, Focalisation...)" data-en-ph="Search any stat, skill, or rule (e.g. Strength, AC, Perception, Will, Bulk, TEML, Focus...)">
+      </div>
+      <div class="tabs" id="catTabs">
+        <button type="button" class="btn active" data-cat="all" data-fr="Tout voir" data-en="Show All">Tout voir</button>
+        <button type="button" class="btn" data-cat="attrs" data-fr="6 Attributs" data-en="6 Attributes">6 Attributs</button>
+        <button type="button" class="btn" data-cat="combat" data-fr="Combat &amp; Défenses" data-en="Combat &amp; Defenses">Combat &amp; Défenses</button>
+        <button type="button" class="btn" data-cat="prof" data-fr="Maîtrises &amp; Compétences" data-en="Proficiency &amp; Skills">Maîtrises &amp; Compétences</button>
+        <button type="button" class="btn" data-cat="resources" data-fr="Magie &amp; Ressources" data-en="Magic &amp; Resources">Magie &amp; Ressources</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="emptySearch" class="empty-msg" data-fr="Aucune statistique ne correspond à cette recherche." data-en="No statistic matches your search.">Aucune statistique ne correspond à cette recherche.</div>
+
+  <!-- INTERACTIVE ATTRIBUTE SCALE -->
+  <section class="card" data-sec="attrs">
+    <h2 class="sec-title">
+      <span data-fr="⚖ Échelle Interactive des Modificateurs d'Attribut (−1 à +7)" data-en="⚖ Interactive Attribute Modifier Scale (−1 to +7)">⚖ Échelle Interactive des Modificateurs d'Attribut (−1 à +7)</span>
+      <span class="sec-sub" data-fr="Règles PF2e Remaster (Player Core) — Fin des scores 10–18 !" data-en="PF2e Remaster Rules (Player Core) — Direct Modifiers, no 10–18 scores!">Règles PF2e Remaster (Player Core) — Fin des scores 10–18 !</span>
+    </h2>
+    <div class="callout" data-fr="<strong>Mécanique Remaster :</strong> Tous les attributs commencent à <code>+0</code>. Au niveau 1, tu reçois <strong>9 améliorations nettes</strong> en 4 étapes (Ascendance, Historique, Attribut Clé de Classe, puis 4 choix libres distincts), plafonnées à <strong>+4</strong>. Aux niveaux <strong>5, 10, 15 et 20</strong>, tu gagnes 4 nouvelles améliorations : en dessous de +4 elles donnent <code>+1</code> immédiatement ; à partir de <code>+4</code>, il faut <strong>2 demi-améliorations</strong> pour gagner <code>+1</code>. Au niveau 17+, un <strong>objet Apex</strong> ajoute encore <code>+1</code> (ou monte à +4), permettant d'atteindre <code>+7</code> au niveau 20." data-en="<strong>Remaster Mechanics:</strong> Every attribute starts at <code>+0</code>. At Level 1 you gain <strong>9 net boosts</strong> across 4 steps (Ancestry, Background, Class Key Attribute, and 4 distinct Free boosts), capped at <strong>+4</strong>. At Levels <strong>5, 10, 15, and 20</strong>, you gain 4 more boosts: below +4 each adds <code>+1</code> immediately; at <code>+4</code> or higher it takes <strong>2 partial boosts</strong> to gain <code>+1</code>. At Level 17+, an <strong>Apex item</strong> adds another <code>+1</code> (or raises to +4), reaching up to <code>+7</code> at Level 20."><strong>Mécanique Remaster :</strong> Tous les attributs commencent à <code>+0</code>. Au niveau 1, tu reçois <strong>9 améliorations nettes</strong> en 4 étapes (Ascendance, Historique, Attribut Clé de Classe, puis 4 choix libres distincts), plafonnées à <strong>+4</strong>. Aux niveaux <strong>5, 10, 15 et 20</strong>, tu gagnes 4 nouvelles améliorations : en dessous de +4 elles donnent <code>+1</code> immédiatement ; à partir de <code>+4</code>, il faut <strong>2 demi-améliorations</strong> pour gagner <code>+1</code>. Au niveau 17+, un <strong>objet Apex</strong> ajoute encore <code>+1</code> (ou monte à +4), permettant d'atteindre <code>+7</code> au niveau 20.</div>
+    <div class="scale-bar" id="scaleBar"></div>
+    <div class="scale-out" id="scaleOut"></div>
+  </section>
+
+  <!-- SECTION 1: 6 CORE ATTRIBUTES -->
+  <section class="card" data-sec="attrs">
+    <h2 class="sec-title">
+      <span data-fr="1. Les 6 Attributs de Base (Attribute Modifiers)" data-en="1. The 6 Core Attributes (Attribute Modifiers)">1. Les 6 Attributs de Base (Attribute Modifiers)</span>
+      <span class="sec-sub" data-fr="Le socle physique, mental et spirituel du personnage" data-en="The physical, mental, and spiritual foundation of your character">Le socle physique, mental et spirituel du personnage</span>
+    </h2>
+    <div class="grid-2" id="attrsGrid"></div>
+  </section>
+
+  <!-- SECTION 2: COMBAT & DEFENSES -->
+  <section class="card" data-sec="combat">
+    <h2 class="sec-title">
+      <span data-fr="2. Statistiques de Combat, Défenses &amp; Mouvement" data-en="2. Combat, Defense &amp; Movement Statistics">2. Statistiques de Combat, Défenses &amp; Mouvement</span>
+      <span class="sec-sub" data-fr="Les chiffres calculés à partir de tes attributs, maîtrises et équipement" data-en="Derived numbers built from your attributes, proficiencies, and gear">Les chiffres calculés à partir de tes attributs, maîtrises et équipement</span>
+    </h2>
+    <div class="grid-2" id="combatGrid"></div>
+  </section>
+
+  <!-- SECTION 3: TEML PROFICIENCY & SKILLS -->
+  <section class="card" data-sec="prof">
+    <h2 class="sec-title">
+      <span data-fr="3. Maîtrises (Échelle TEML), Bonus &amp; 16 Compétences" data-en="3. Proficiencies (TEML Ladder), Bonus Types &amp; 16 Skills">3. Maîtrises (Échelle TEML), Bonus &amp; 16 Compétences</span>
+      <span class="sec-sub" data-fr="Ce que ton personnage sait faire et jusqu'où il peut repousser les limites" data-en="What your character knows how to do and how far they can push reality">Ce que ton personnage sait faire et jusqu'où il peut repousser les limites</span>
+    </h2>
+    <div id="temlWrap" style="margin-bottom:14px"></div>
+    <div class="grid-2" id="bonusWrap" style="margin-bottom:14px"></div>
+    <h3 style="font-family:Cinzel,Georgia,serif;color:var(--ink-strong);margin:14px 0 8px;font-size:1rem" data-fr="Les 16 Compétences Officielles + Connaissances (Lore)" data-en="The 16 Official Skills + Lore">Les 16 Compétences Officielles + Connaissances (Lore)</h3>
+    <div class="tbl-wrap" id="skillsTableWrap"></div>
+  </section>
+
+  <!-- SECTION 4: MAGIC, RESOURCES & LOGISTICS -->
+  <section class="card" data-sec="resources">
+    <h2 class="sec-title">
+      <span data-fr="4. Magie, Focalisation, Points d'Héroïsme &amp; Encombrement" data-en="4. Spellcasting, Focus, Hero Points &amp; Bulk">4. Magie, Focalisation, Points d'Héroïsme &amp; Encombrement</span>
+      <span class="sec-sub" data-fr="Ressources stratégiques, Essences magiques de Golarion et survie" data-en="Strategic resources, Golarion's magical Essences, and logistics">Ressources stratégiques, Essences magiques de Golarion et survie</span>
+    </h2>
+    <div class="grid-2" id="resourcesGrid"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  let lang = localStorage.getItem("pf2e_guide_lang") || "fr";
+  let activeCat = "all";
+  let activeScale = "+4";
+
+  const SCALE_LEVELS = [
+    {
+      mod: "−1",
+      tierFr: "Faiblesse marquée (Défaut d'ascendance)",
+      tierEn: "Marked Weakness (Ancestry Flaw)",
+      gameFr: "Provient d'un défaut d'ascendance (ex. Elfe −1 CON, Gobelin −1 SAG, Nain −1 CHA) non compensé. Pénalise de −1 les tests, sauvegardes ou PV liés — gérable sur une stat secondaire, risqué en CON ou SAG.",
+      gameEn: "Comes from an uncompensated ancestry flaw (e.g. Elf −1 CON, Goblin −1 WIS, Dwarf −1 CHA). Applies −1 to linked checks, saves, or HP — fine on a dump stat, risky on CON or WIS.",
+      loreFr: "Une fragilité visible dans ton histoire : un elfe ascétique à la constitution frêle, un gobelin impulsif qui fonce sans réfléchir, ou un vétéran bourru qui met les gens mal à l'aise dès qu'il ouvre la bouche.",
+      loreEn: "A visible trait in your story: an ascetic elf with a fragile frame, an impulsive goblin who leaps before looking, or a gruff veteran who puts everyone on edge the moment they speak."
+    },
+    {
+      mod: "+0",
+      tierFr: "Moyenne d'un citoyen ordinaire",
+      tierEn: "Ordinary Citizen Average",
+      gameFr: "Point de départ universel de tous les attributs en PF2e Remaster. Aucun bonus ni malus ; parfaitement viable pour 1 ou 2 stats non prioritaires.",
+      gameEn: "Universal starting baseline for all attributes in PF2e Remaster. Neither bonus nor penalty; totally fine for 1 or 2 non-priority stats.",
+      loreFr: "Le niveau d'un habitant moyen d'Absalom ou d'un village de Varisie : ni faible ni exceptionnel, tu te reposes sur ton entraînement plutôt que sur un don inné dans ce domaine.",
+      loreEn: "The baseline of an average citizen of Absalom or a Varisian village: neither weak nor gifted, relying on training rather than raw natural talent here."
+    },
+    {
+      mod: "+1",
+      tierFr: "Au-dessus de la moyenne",
+      tierEn: "Above Average",
+      gameFr: "Bon investissement tertiaire au niveau 1 (ex. +1 SAG pour la Perception/Volonté, +1 CON pour les PV, ou +1 INT pour une compétence et une langue bonus).",
+      gameEn: "Solid tertiary stat at Level 1 (e.g. +1 WIS for Perception/Will, +1 CON for HP, or +1 INT for a bonus trained skill and language).",
+      loreFr: "On remarque ton aisance : un artisan robuste, un voyageur débrouillard, un soldat plus vif ou plus cultivé que ses camarades de chambrée.",
+      loreEn: "People notice your edge: a sturdy crafter, a resourceful traveler, or a soldier sharper and quicker than their bunkmates."
+    },
+    {
+      mod: "+2",
+      tierFr: "Professionnel aguerri",
+      tierEn: "Seasoned Professional",
+      gameFr: "Excellente statistique secondaire au niveau 1 (ex. +2 CON pour tenir le front, +2 DEX pour remplir le plafond d'une armure moyenne, ou +2 CHA pour Démoraliser).",
+      gameEn: "Strong secondary stat at Level 1 (e.g. +2 CON for frontline staying power, +2 DEX to cap medium armor, or +2 CHA to Demoralize).",
+      loreFr: "Tu surpasses nettement le commun des mortels : force d'un forgeron chevronné, vivacité d'un acrobate de troupe, esprit d'un érudit universitaire ou aplomb d'un diplomate.",
+      loreEn: "Clearly above common folk: a veteran smith's strength, a troupe acrobat's agility, a university scholar's intellect, or a career envoy's poise."
+    },
+    {
+      mod: "+3",
+      tierFr: "Talent d'élite / Spécialiste",
+      tierEn: "Elite Talent / Specialist",
+      gameFr: "Solide statistique secondaire majeure (ex. Magus +4 FOR / +3 INT, Champion +4 FOR / +3 CHA) ou stat principale d'un build très polyvalent (mais +4 reste recommandé pour l'attribut clé).",
+      gameEn: "Major secondary stat (e.g. Magus +4 STR / +3 INT, Champion +4 STR / +3 CHA), or main stat of a split build (though +4 is strongly recommended for your key attribute).",
+      loreFr: "Tu figures parmi les meilleurs d'une cité entière : capitaine de garde redouté, prodige d'une académie de magie, chirurgien de campagne renommé ou espion quasi insaisissable.",
+      loreEn: "Among the finest in an entire city: a feared guard captain, a magical academy prodigy, a renowned field surgeon, or an almost untouchable spy."
+    },
+    {
+      mod: "+4",
+      tierFr: "Sommet du potentiel de Niveau 1 (Plafond)",
+      tierEn: "Peak Level-1 Potential (Starting Cap)",
+      gameFr: "<strong>Cible d'or au niveau 1</strong> pour ton Attribut Clé ! Comme chaque +1 augmente à la fois tes chances de succès ET de coup critique (+10), démarrer à +4 maximise ta précision et tes DD.",
+      gameEn: "<strong>Gold standard at Level 1</strong> for your Key Attribute! Because every +1 boosts both success AND critical success (+10), starting at +4 maximizes accuracy and DCs.",
+      loreFr: "Un génie ou un phénomène physique naturel : ta réputation te précède avant même ta première grande quête. À partir de ce seuil, progresser encore demande un entraînement surhumain (2 demi-améliorations).",
+      loreEn: "A natural prodigy or physical marvel: your gift already sets you apart before your first major quest. Pushing past this threshold requires superhuman effort (2 partial boosts)."
+    },
+    {
+      mod: "+5",
+      tierFr: "Héros d'envergure nationale (Niv. 10+)",
+      tierEn: "Realm-Renowned Hero (Lv 10+)",
+      gameFr: "Atteint au <strong>niveau 10</strong> (après la demi-amélioration du niv. 5 + la complétion au niv. 10). Marque le passage dans les tiers héroïques supérieurs.",
+      gameEn: "Reached at <strong>Level 10</strong> (partial boost at Lv 5 + completion at Lv 10). Marks entry into upper heroic tiers.",
+      loreFr: "Tu dépasses les limites ordinaires de ton ascendance : tu soulèves des herses de fer, lis un champ de bataille en un clin d'œil ou fais vaciller des démons majeurs par ta seule volonté.",
+      loreEn: "You surpass ordinary mortal limits: lifting iron portcullises, reading an entire battlefield in a heartbeat, or shaking major fiends by sheer force of will."
+    },
+    {
+      mod: "+6",
+      tierFr: "Parangon mythique (Niv. 17–20)",
+      tierEn: "Mythic Paragon (Lv 17–20)",
+      gameFr: "Atteint au <strong>niveau 17</strong> grâce à un <strong>objet Apex</strong> (+1 sur un +5), ou naturellement au <strong>niveau 20</strong> (demi-amélioration niv. 15 + complétion niv. 20).",
+      gameEn: "Reached at <strong>Level 17</strong> via an <strong>Apex item</strong> (+1 on a +5), or naturally at <strong>Level 20</strong> (partial at Lv 15 + completion at Lv 20).",
+      loreFr: "Ton nom entre dans les chroniques de Golarion. Des souverains, archimages et seigneurs planaires connaissent tes exploits ; ton corps ou ton esprit flirte avec le légendaire.",
+      loreEn: "Your name enters Golarion's chronicles. Monarchs, archmages, and planar lords know your deeds; your body or mind borders on the legendary."
+    },
+    {
+      mod: "+7",
+      tierFr: "Apogée quasi-divin (Niv. 20 + Objet Apex)",
+      tierEn: "Near-Divine Apex (Lv 20 + Apex Item)",
+      gameFr: "Plafond absolu d'un PJ niveau 20 combinant 4 étapes Niv. 1 (+4), les 4 paliers Niv. 5/10/15/20 (+6) et un <strong>objet Apex</strong> (+7).",
+      gameEn: "Absolute ceiling of a Level 20 PC combining Lv 1 (+4), all four Lv 5/10/15/20 milestones (+6), and an <strong>Apex item</strong> (+7).",
+      loreFr: "L'incarnation vivante d'un idéal : tu rivalises avec les hérauts des dieux, les anciens dragons et les archifiélons. Ta force fend la pierre, ton esprit perce les lois mêmes de l'univers.",
+      loreEn: "A living incarnation of an ideal: rivaling heralds of the gods, ancient dragons, and archfiends. Your strength shatters stone; your mind grasps the laws of reality itself."
+    }
+  ];
+
+  const CORE_ATTRS = [
+    {
+      codeFr: "FOR", codeEn: "STR", badge: "danger",
+      nameFr: "Force", nameEn: "Strength",
+      formulaFr: "Mêlée (Attaque & Dégâts) • Athlétisme • Seuil d'Armure • Encombrement (5+FOR / 10+FOR)",
+      formulaEn: "Melee (Attack & Damage) • Athletics • Armor Str Req • Bulk (5+STR / 10+STR)",
+      gameplayFr: "Régente les jets d'attaque et les <strong>dégâts au corps à corps</strong> (y compris les armes de jet <em>Thrown</em>, et la moitié arrondie à l'inférieur sur les arcs <em>Propulsive</em>). Indispensable pour les manœuvres d'<strong>Athlétisme</strong> (Agripper, Croc-en-jambe, Pousser, Désarmer) qui ciblent Vigueur ou Réflexes. Atteindre la FOR requise d'une armure annule son malus de test et réduit de 5 ft sa pénalité de Vitesse. Augmente ta capacité de port (Encombrement).",
+      gameplayEn: "Governs <strong>melee attack and damage rolls</strong> (plus full damage on <em>Thrown</em> weapons and half rounded down on <em>Propulsive</em> bows). Drives <strong>Athletics</strong> combat maneuvers (Grapple, Trip, Shove, Disarm) targeting Fortitude or Reflex. Meeting armor Strength requirements removes the armor check penalty and reduces its Speed penalty by 5 ft. Also expands your Bulk carrying limit.",
+      loreFr: "Ta puissance musculaire, ta carrure et ta capacité à imposer ta masse au monde physique : briser des chaînes, retenir une porte contre un troll, porter un harnois complet sans faiblir. Un personnage à +0 FOR n'est pas « handicapé » : il se bat simplement par la technique, la vitesse ou la magie plutôt que par la force brute.",
+      loreEn: "Your muscular power, physical stature, and ability to impose force on the material world: snapping chains, bracing a door against a troll, or wearing full plate effortlessly. A +0 STR character isn't frail—they simply rely on skill, speed, or magic instead of raw brawn.",
+      tagsFr: ["Attribut Clé : Barbare, Champion, Gardien, Guerrier, Moine, Magus, Rôdeur, Exemplaire, Roublard (Ruffian)", "Compétence : Athlétisme"],
+      tagsEn: ["Key Stat: Barbarian, Champion, Guardian, Fighter, Monk, Magus, Ranger, Exemplar, Rogue (Ruffian)", "Skill: Athletics"],
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2063"
+    },
+    {
+      codeFr: "DEX", codeEn: "DEX", badge: "ok",
+      nameFr: "Dextérité", nameEn: "Dexterity",
+      formulaFr: "CA (≤ Cap DEX) • Réflexes • Distance & Finesse • Acrobaties, Discrétion, Larcin",
+      formulaEn: "AC (≤ Dex Cap) • Reflex Saves • Ranged & Finesse • Acrobatics, Stealth, Thievery",
+      gameplayFr: "Améliore ta <strong>Classe d'Armure</strong> (jusqu'au plafond de DEX de ton armure) et tes <strong>Jets de Réflexes</strong> (contre explosions, pièges et souffles). Régit toutes les <strong>attaques à distance</strong> et les attaques mêlée avec le trait <em>Finesse</em> — attention : en PF2e, la DEX ne s'ajoute <strong>pas aux dégâts</strong> (sauf Roublard <em>Voleur / Thief</em> !). Pilote 3 compétences majeures : Acrobaties, Discrétion et Larcin.",
+      gameplayEn: "Boosts <strong>Armor Class</strong> (up to your armor's Dex Cap) and <strong>Reflex saves</strong> (against fireballs, traps, and breath weapons). Powers all <strong>ranged attacks</strong> and melee attacks with the <em>Finesse</em> trait—note that in PF2e, DEX is <strong>not added to damage</strong> (except for the <em>Thief</em> Rogue!). Drives Acrobatics, Stealth, and Thievery.",
+      loreFr: "Agilité, équilibre, réflexes nerveux et précision manuelle : glisser sur une poutre étroite, décocher une flèche dans l'œil d'un dragon, crocheter une serrure complexe ou se fondre dans l'ombre. Une faible DEX évoque quelqu'un de massif, rigide ou engoncé dans un harnois d'acier.",
+      loreEn: "Agility, balance, reflexes, and fine motor precision: darting across narrow rafters, threading an arrow through a dragon's eye, picking a masterwork lock, or melting into shadow. Low DEX evokes someone heavy-footed, stiff, or encased in heavy plate.",
+      tagsFr: ["Attribut Clé : Pistolero, Roublard, Bretteur, Rôdeur, Guerrier, Moine, Magus", "Compétences : Acrobaties, Discrétion, Larcin"],
+      tagsEn: ["Key Stat: Gunslinger, Rogue, Swashbuckler, Ranger, Fighter, Monk, Magus", "Skills: Acrobatics, Stealth, Thievery"],
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2064"
+    },
+    {
+      codeFr: "CON", codeEn: "CON", badge: "warn",
+      nameFr: "Constitution", nameEn: "Constitution",
+      formulaFr: "PV (+CON/niveau) • Vigueur • Souffle (5+CON rounds) • Se hâter (CON×10 min) • Kinétiste",
+      formulaEn: "HP (+CON/level) • Fortitude Saves • Breath (5+CON rounds) • Hustle (CON×10 min) • Kineticist",
+      gameplayFr: "Ajoute <code>+CON</code> à tes <strong>Points de Vie à chaque niveau</strong> (cumulatif ! +2 CON au niv. 10 = +20 PV) et renforce tes <strong>Jets de Vigueur</strong> (poisons, maladies, mort, effets physiques et lutte). C'est l'<strong>Attribut Clé du Kinétiste</strong> (Attaque & DD d'impulsion). <em>Point clé PF2e :</em> la Constitution ne régit aucune compétence — c'est une pure statistique de survie (et de puissance pour le Kinétiste).",
+      gameplayEn: "Adds <code>+CON</code> to your <strong>Hit Points every single level</strong> (cumulative: +2 CON at Lv 10 = +20 HP) and powers <strong>Fortitude saves</strong> (poisons, diseases, death effects, and Grapple/Shove). Serves as the <strong>Kineticist's Key Attribute</strong> (Impulse Attack & DC). <em>Key PF2e note:</em> Constitution governs zero skills—it is pure survivability (plus offense for Kineticists).",
+      loreFr: "Vitalité, endurance cardio-vasculaire, système immunitaire et tolérance à la douleur : marcher trois jours dans le blizzard de l'Irrisen, encaisser un venin de vouivre ou canaliser l'énergie brute des plans élémentaires à travers son propre corps sans se consumer.",
+      loreEn: "Vitality, stamina, immune resilience, and pain tolerance: marching three days through Irrisen blizzards, shrugging off wyvern venom, or channeling raw elemental plane energy through your body without burning out.",
+      tagsFr: ["Attribut Clé : Kinétiste", "Aucune compétence liée • Vital pour TOUTES les classes"],
+      tagsEn: ["Key Stat: Kineticist", "No linked skills • Crucial secondary for ALL classes"],
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2065"
+    },
+    {
+      codeFr: "INT", codeEn: "INT", badge: "info",
+      nameFr: "Intelligence", nameEn: "Intelligence",
+      formulaFr: "+1 Compétence Entraînée & +1 Langue par +1 INT • Arcanes, Artisanat, Occultisme, Société, Lore",
+      formulaEn: "+1 Trained Skill & +1 Language per +1 INT • Arcana, Crafting, Occultism, Society, Lore",
+      gameplayFr: "Chaque <code>+1</code> permanent en INT (au niveau 1 OU plus tard aux niveaux 5/10/15/20 !) t'accorde <strong>+1 compétence Entraînée</strong> et <strong>+1 Langue</strong> supplémentaires. Pilote 4 compétences de savoir/technique (Arcanes, Artisanat, Occultisme, Société) et tous les <strong>Tests de Connaissance (Recall Knowledge)</strong> associés, ainsi que la magie ou les inventions de nombreuses classes techniques.",
+      gameplayEn: "Every permanent <code>+1</code> in INT (at Lv 1 OR later at Lv 5/10/15/20!) grants <strong>+1 Trained skill</strong> and <strong>+1 extra Language</strong>. Drives 4 knowledge/technical skills (Arcana, Crafting, Occultism, Society) plus all <strong>Lore</strong> checks and Recall Knowledge, as well as prepared arcane/occult casting and tactical/crafting features.",
+      loreFr: "Capacité de raisonnement logique, mémoire, érudition académique et génie analytique : déchiffrer des runes thassiloniennes, concevoir un alchimique complexe ou anticiper la faille d'une formation ennemie. Indépendant de la Sagesse : un savant génial peut être parfaitement distrait ou naïf !",
+      loreEn: "Analytical reasoning, memory, academic learning, and deduction: deciphering Thassilonian runes, formulating alchemical elixirs, or spotting a tactical flaw in an enemy formation. Distinct from Wisdom: a brilliant scholar can still be oblivious or gullible!",
+      tagsFr: ["Attribut Clé : Magicien, Sorcier (Witch), Alchimiste, Inventeur, Enquêteur, Commandant, Forgerune, Psychique, Roublard (Cerveau)", "Compétences : Arcanes, Artisanat, Occultisme, Société, Lore"],
+      tagsEn: ["Key Stat: Wizard, Witch, Alchemist, Inventor, Investigator, Commander, Runesmith, Psychic, Rogue (Mastermind)", "Skills: Arcana, Crafting, Occultism, Society, Lore"],
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2066"
+    },
+    {
+      codeFr: "SAG", codeEn: "WIS", badge: "purple",
+      nameFr: "Sagesse", nameEn: "Wisdom",
+      formulaFr: "Perception (Initiative par défaut) • Volonté • Médecine, Nature, Religion, Survie",
+      formulaEn: "Perception (Default Initiative) • Will Saves • Medicine, Nature, Religion, Survival",
+      gameplayFr: "Sans doute la <strong>statistique défensive la plus universelle</strong> du jeu : elle alimente à la fois ta <strong>Perception</strong> (donc ton Initiative par défaut, repérer les pièges et les créatures cachées) ET tes <strong>Jets de Volonté</strong> (contre la peur, la confusion, le contrôle mental et les illusions). Pilote Médecine (indispensable pour <em>Soigner les blessures</em> entre combats), Nature, Religion et Survie.",
+      gameplayEn: "Arguably the <strong>most universally valuable defensive stat</strong> in PF2e: it fuels both <strong>Perception</strong> (default Initiative, spotting traps, Seeking hidden foes) AND <strong>Will saves</strong> (resisting fear, confusion, mind control, and illusions). Governs Medicine (essential for between-fight <em>Treat Wounds</em>), Nature, Religion, and Survival.",
+      loreFr: "Intuition, bon sens de terrain, acuité des cinq sens, sang-froid et lien spirituel avec le monde. Là où l'Intelligence sait que la tomate est un fruit, la Sagesse sait qu'on ne la met pas dans une salade de fruits — et sent le prédateur tapi dans les fourrés avant qu'il ne bondisse.",
+      loreEn: "Intuition, street smarts, keen senses, composure, and spiritual attunement. Intelligence knows a tomato is a fruit; Wisdom knows not to put it in a fruit salad—and senses the ambush in the treeline half a second before the bowstrings snap.",
+      tagsFr: ["Attribut Clé : Clerc, Druide, Animiste (et Sorts de Ki du Moine)", "Compétences : Médecine, Nature, Religion, Survie"],
+      tagsEn: ["Key Stat: Cleric, Druid, Animist (plus Monk Qi Spells)", "Skills: Medicine, Nature, Religion, Survival"],
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2067"
+    },
+    {
+      codeFr: "CHA", codeEn: "CHA", badge: "gold",
+      nameFr: "Charisme", nameEn: "Charisma",
+      formulaFr: "Diplomatie, Duperie (Feint), Intimidation (Demoralize), Représentation • Magie spontanée",
+      formulaEn: "Diplomacy, Deception (Feint), Intimidation (Demoralize), Performance • Spontaneous Magic",
+      gameplayFr: "Cœur des interactions sociales ET d'actions de combat redoutables à 1 action : <strong>Démoraliser</strong> (Intimidation → Effrayé 1/2, soit −1/−2 à TOUT chez l'ennemi !), <strong>Feinter</strong> (Duperie → Pris au dépourvu) et <strong>Bon Mot</strong> (Diplomatie → −2/−3 Volonté). Attribut d'incantation du Barde, de l'Ensorceleur, de l'Oracle, de l'Invocateur et du Champion. <em>Note Remaster :</em> la Fontaine divine du Clerc ne dépend <strong>plus</strong> du CHA !",
+      gameplayEn: "Drives social encounters AND powerhouse 1-action combat debuffs: <strong>Demoralize</strong> (Intimidation → Frightened 1/2, penalizing ALL enemy stats!), <strong>Feint</strong> (Deception → Off-Guard), and <strong>Bon Mot</strong> (Diplomacy → −2/−3 Will). Casting stat for Bard, Sorcerer, Oracle, Summoner, and Champion. <em>Remaster note:</em> Cleric Divine Font is <strong>no longer</strong> tied to CHA!",
+      loreFr: "Force de personnalité, présence scénique, magnétisme ou aura de terreur. Un haut Charisme ne veut pas forcément dire « beau visage » : un inquisiteur implacable, un chef de guerre couvert de cicatrices ou un oracle habité par les étoiles possède un Charisme écrasant qui force les autres à l'écouter.",
+      loreEn: "Force of personality, presence, magnetism, or sheer dread. High Charisma does not only mean conventional beauty: a relentless inquisitor, a scarred warlord, or a star-touched oracle commands a room through unmistakable force of spirit.",
+      tagsFr: ["Attribut Clé : Barde, Ensorceleur, Oracle, Invocateur, Thaumaturge, Psychique, Roublard (Scoundrel)", "Compétences : Diplomatie, Duperie, Intimidation, Représentation"],
+      tagsEn: ["Key Stat: Bard, Sorcerer, Oracle, Summoner, Thaumaturge, Psychic, Rogue (Scoundrel)", "Skills: Diplomacy, Deception, Intimidation, Performance"],
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2068"
+    }
+  ];
+
+  const COMBAT_STATS = [
+    {
+      codeFr: "PV", codeEn: "HP", badge: "danger",
+      nameFr: "Points de Vie (Hit Points) & Agonie", nameEn: "Hit Points (HP) & Dying",
+      formulaFr: "PV Ascendance (6–12) + Niveau × (PV Classe [6–12] + CON) [+ Robustesse]",
+      formulaEn: "Ancestry HP (6–12) + Level × (Class HP [6–12] + CON) [+ Toughness]",
+      gameplayFr: "Mesure ta capacité à encaisser avant de tomber <strong>Inconscient</strong> à 0 PV. À 0 PV, tu passes <strong>Mourant 1</strong> (+ Blessé ; +2 si coup critique). Au début de chaque tour en Agonie, jet nu <code>d20 ≥ 10 + Mourant</code> : à <strong>Mourant 4</strong>, le personnage meurt. Les <strong>PV temporaires</strong> absorbent les dégâts en premier mais ne se cumulent jamais entre eux.",
+      gameplayEn: "Measures how much punishment you can endure before dropping <strong>Unconscious</strong> at 0 HP. At 0 HP you gain <strong>Dying 1</strong> (+ Wounded; +2 on a crit). At the start of each Dying turn, roll a flat check <code>d20 ≥ 10 + Dying</code>: at <strong>Dying 4</strong>, you die. <strong>Temporary HP</strong> absorb damage first but never stack.",
+      loreFr: "Les PV ne sont pas uniquement « combien de coups d'épée tu prends dans le ventre » : ils représentent un mélange de résistance physique, de souffle, d'esquives in extremis, de volonté de vivre et de chance héroïque. Seul le coup qui te fait tomber à 0 PV inflige véritablement la blessure incapacitante.",
+      loreEn: "HP is not purely 'how many sword stabs your organs survive': it blends physical toughness, stamina, narrow parries, grit, and heroic luck. Often only the blow that drops you to 0 HP delivers the truly incapacitating wound.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2301"
+    },
+    {
+      codeFr: "CA", codeEn: "AC", badge: "info",
+      nameFr: "Classe d'Armure (Armor Class)", nameEn: "Armor Class (AC)",
+      formulaFr: "10 + min(DEX, Cap DEX) + Maîtrise Armure + Armure + Rune Puissance [+ Bouclier / Abri]",
+      formulaEn: "10 + min(DEX, Dex Cap) + Armor Prof + Armor + Potency Rune [+ Shield / Cover]",
+      gameplayFr: "Le DD que les ennemis doivent égaler pour te toucher — et <strong>+10 au-dessus pour un coup critique</strong> ! À cause de la règle ±10, <strong>+1 en CA</strong> (ou +2 en levant ton bouclier <code>[1]</code>, ou −2 si <em>Pris au dépourvu / Off-Guard</em>) a un impact énorme : il réduit à la fois les touches normales ET les critiques dévastateurs. Vise toujours <code>Armure + DEX appliquée = 5</code> (6 en Harnois).",
+      gameplayEn: "The DC enemies must meet to hit you—and <strong>beat by 10 to critically hit</strong>! Because of the ±10 rule, every <strong>+1 AC</strong> (or +2 from Raise a Shield <code>[1]</code>, or −2 while <em>Off-Guard</em>) has double value: it cuts both hits AND crits. Standard build target: <code>Armor + Applied DEX = 5</code> (6 in Full Plate).",
+      loreFr: "La synthèse de ta garde de combat : la souplesse avec laquelle tu esquives (DEX), l'entraînement qui te permet de dévier les coups (Maîtrise), l'épaisseur de ton acier ou de tes runes (Armure) et la protection active de ton bouclier ou du terrain (Abri).",
+      loreEn: "The totality of your defensive guard: slipping blows aside (DEX), trained parries and footwork (Proficiency), forged steel or protective runes (Armor), and active defense with shield or cover.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2161"
+    },
+    {
+      codeFr: "PERC", codeEn: "PERC", badge: "purple",
+      nameFr: "Perception & Initiative", nameEn: "Perception & Initiative",
+      formulaFr: "SAG + Maîtrise Perception [+ Bonus d'objet / Circonstance]",
+      formulaEn: "WIS + Perception Proficiency [+ Item / Circumstance Bonus]",
+      gameplayFr: "<strong>Statistique dédiée (ce n'est pas une compétence !).</strong> Elle sert par défaut à l'<strong>Initiative</strong>, à repérer pièges et portes secrètes (<em>Fouiller</em>), à détecter les mensonges (DD de Perception contre Duperie/Feinte) et à localiser un ennemi caché (<em>Chercher [1]</em>). Si tu fais une autre activité avant le combat (ex. <em>Passer inaperçu</em>), tu peux lancer Discrétion ou une autre compétence pour l'Initiative !",
+      gameplayEn: "<strong>A standalone stat (not a skill!).</strong> Used by default for <strong>Initiative</strong>, spotting traps and secret doors (<em>Search</em>), resisting lies/Feints (Perception DC), and locating hidden foes (<em>Seek [1]</em>). Depending on your Exploration activity (like <em>Avoid Notice</em>), you can roll Stealth or another fitting skill for Initiative instead!",
+      loreFr: "Ton sixième sens d'aventurier : entendre le craquement d'une dalle piégée sous la poussière, capter un frémissement suspect dans la voix d'un noble ou réagir une fraction de seconde avant que l'embuscade ne se referme.",
+      loreEn: "Your adventurer's sixth sense: catching the faint click of a pressure plate beneath dust, reading a flicker of deceit in a noble's voice, or drawing steel a split second before an ambush closes.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2405"
+    },
+    {
+      codeFr: "SAUV", codeEn: "SAVES", badge: "ok",
+      nameFr: "Les 3 Jets de Sauvegarde (Vig / Réf / Vol)", nameEn: "The 3 Saving Throws (Fort / Ref / Will)",
+      formulaFr: "Attribut (CON / DEX / SAG) + Maîtrise Sauvegarde + Rune Résiliente (+1/+2/+3)",
+      formulaEn: "Attribute (CON / DEX / WIS) + Save Proficiency + Resilient Rune (+1/+2/+3)",
+      gameplayFr: "Tes défenses actives contre les sorts, poisons, pièges et manœuvres. <strong>Vigueur (CON)</strong> contre venins, maladies, nécrose, Pousser/Agripper ; <strong>Réflexes (DEX)</strong> contre explosions, souffles, Croc-en-jambe (trait d'armure <em>Rempart / Bulwark</em> = +3 au lieu de DEX contre les dégâts !) ; <strong>Volonté (SAG)</strong> contre peur, charme et illusions. Sur une <em>Sauvegarde basique</em> : Crit Succès = 0 dégât, Succès = ½, Échec = 1×, Crit Échec = 2×.",
+      gameplayEn: "Your active defenses against spells, poisons, traps, and maneuvers. <strong>Fortitude (CON)</strong> resists venom, disease, void, Shove/Grapple; <strong>Reflex (DEX)</strong> dodges blasts, breaths, and Trip (<em>Bulwark</em> armor gives +3 instead of DEX vs damaging effects!); <strong>Will (WIS)</strong> resists fear, charm, and mental domination. On a <em>Basic Save</em>: Crit Success = 0, Success = half, Fail = full, Crit Fail = double.",
+      loreFr: "Les trois piliers de ta survie face à l'extraordinaire : la résistance organique de ta chair (Vigueur), l'instinct fulgurant de ton corps (Réflexes) et la forteresse inébranlable de ton esprit (Volonté).",
+      loreEn: "The three pillars of survival against the supernatural: the resilience of your flesh (Fortitude), the lightning instinct of your body (Reflex), and the citadel of your mind (Will).",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2296"
+    },
+    {
+      codeFr: "ATK", codeEn: "ATK", badge: "danger",
+      nameFr: "Attaque, Dégâts & PAM (MAP)", nameEn: "Strike, Damage & MAP",
+      formulaFr: "Attaque = Attribut + Maîtrise Arme + Puissance | PAM : 0 / −5 / −10 (Agile : 0 / −4 / −8)",
+      formulaEn: "Attack = Attribute + Weapon Prof + Potency | MAP: 0 / −5 / −10 (Agile: 0 / −4 / −8)",
+      gameplayFr: "Chaque attaque supplémentaire dans le même tour subit la <strong>Pénalité d'Attaques Multiples (PAM / MAP)</strong> : <code>−5</code> à la 2e, <code>−10</code> à la 3e (ou <code>−4 / −8</code> avec une arme <em>Agile</em>). Les manœuvres (Agripper, Croc-en-jambe, etc.) ont le trait <em>Attaque</em> et font aussi monter la PAM ! Les dégâts grandissent grâce aux <strong>Runes de Frappe (Striking)</strong> (2d/3d/4d) et à la <strong>Spécialisation d'arme</strong> (+2/+3/+4 puis +4/+6/+8).",
+      gameplayEn: "Each extra Attack in the same turn suffers the <strong>Multiple Attack Penalty (MAP)</strong>: <code>−5</code> on the 2nd, <code>−10</code> on the 3rd (<code>−4 / −8</code> with an <em>Agile</em> weapon). Combat maneuvers (Grapple, Trip, etc.) carry the <em>Attack</em> trait and advance MAP too! Damage scales via <strong>Striking runes</strong> (2d/3d/4d) and <strong>Weapon Specialization</strong> (+2/+3/+4, Greater +4/+6/+8).",
+      loreFr: "Dans un round de 6 secondes, enchaîner trois frappes à l'aveugle te déséquilibre et rend tes coups prévisibles (la PAM). Les grands combattants varient leur rythme : une frappe précise, une feinte, un pas de côté ou lever le bouclier.",
+      loreEn: "Within a 6-second round, swinging three times recklessly throws off your balance and telegraphs your strikes (MAP). True warriors mix rhythm: a decisive blow, a feint, footwork, or raising a guard.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2289"
+    },
+    {
+      codeFr: "DD", codeEn: "DC", badge: "gold",
+      nameFr: "DD de Classe & Attaque / DD de Sort", nameEn: "Class DC & Spell Attack / DC",
+      formulaFr: "DD = 10 + Attribut Clé + Maîtrise (Classe ou Sorts) | Attaque de Sort = Attribut + Maîtrise",
+      formulaEn: "DC = 10 + Key Attribute + Proficiency (Class or Spell) | Spell Attack = Attribute + Prof",
+      gameplayFr: "Le <strong>DD de Classe</strong> fixe la difficulté de tes capacités spéciales (spécialisations critiques d'armes, poisons d'Alchimiste, impulsions du Kinétiste, exploits du Bretteur). Le <strong>DD de Sort</strong> est la cible que les ennemis doivent égaler sur leurs jets de sauvegarde contre ta magie ; l'<strong>Attaque de Sort</strong> sert pour les sorts ciblant la CA (<em>Embrasement</em>, <em>Lance divine</em>). En Remaster, tous les lanceurs progressent sur une maîtrise de sort unifiée.",
+      gameplayEn: "<strong>Class DC</strong> sets the difficulty of special class techniques (weapon critical specializations, Alchemist items, Kineticist impulses, Swashbuckler finishers). <strong>Spell DC</strong> is what enemies roll saves against; <strong>Spell Attack</strong> targets AC (<em>Ignition</em>, <em>Divine Lance</em>). In Remaster, spell proficiency is unified across traditions.",
+      loreFr: "L'intensité de ton empreinte sur la réalité : la brutalité imparable d'une botte secrète martiale ou la densité arcanique, divine, occulte ou primordiale de tes incantations.",
+      loreEn: "The weight of your signature on reality: the unstoppable pressure of a signature martial technique or the raw arcane, divine, occult, or primal intensity of your spells.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2221"
+    },
+    {
+      codeFr: "VIT", codeEn: "SPD", badge: "ok",
+      nameFr: "Vitesse (Speed) & Mobilité", nameEn: "Speed & Movement",
+      formulaFr: "Vitesse Ascendance (20–30 ft) − Malus Armure/Bouclier + Bonus (Vélocité, Moine, Barbare) [−10 ft si Encombré]",
+      formulaEn: "Ancestry Speed (20–30 ft) − Armor/Shield Penalty + Bonuses (Fleet, Monk, Barbarian) [−10 ft if Encumbered]",
+      gameplayFr: "Distance parcourue par une action <strong>Marcher rapide (Stride) [1]</strong> (5 ft = 1 case = 1,5 m). En PF2e, la Vitesse est une arme tactique majeure : forcer un boss lent à dépenser 1 ou 2 actions pour te rejoindre lui fait perdre ses attaques ! Atteindre la FOR requise d'une armure réduit sa pénalité de 5 ft. Les vitesses spéciales (Vol, Nage, Escalade, Fouissement) ouvrent la 3D.",
+      gameplayEn: "Distance covered by a single <strong>Stride [1]</strong> action (5 ft = 1 square). In PF2e, Speed is a major tactical weapon: kiting a slow boss so it wastes 1–2 actions just to reach you denies it Strikes! Meeting armor Strength reduces its Speed penalty by 5 ft. Special Speeds (Fly, Swim, Climb, Burrow) unlock vertical tactics.",
+      loreFr: "Ta foulée naturelle, ton jeu de jambes et ta légèreté sur le champ de bataille : de la marche implacable et lourde d'un Nain en harnois (20 ft) à la course quasi surnaturelle d'un Elfe Moine fendant le vent (45+ ft).",
+      loreEn: "Your natural stride, footwork, and battlefield fluidity: from the unstoppable march of an armored Dwarf (20 ft) to the wind-chasing sprint of an Elven Monk (45+ ft).",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2347"
+    },
+    {
+      codeFr: "3 ACT", codeEn: "3 ACT", badge: "warn",
+      nameFr: "Économie d'Actions (3 Actions + 1 Réaction)", nameEn: "Action Economy (3 Actions + 1 Reaction)",
+      formulaFr: "À chaque tour : 3 Actions [1] + 1 Réaction [R] + Actions gratuites [F] illimitées (1 par déclencheur)",
+      formulaEn: "Each turn: 3 Actions [1] + 1 Reaction [R] + Free Actions [F] (max 1 per trigger)",
+      gameplayFr: "Le cœur tactique de PF2e : presque tout coûte 1, 2 ou 3 actions (Frapper = <code>[1]</code>, Se déplacer = <code>[1]</code>, Lancer un sort typique = <code>[2]</code>, Lever le bouclier = <code>[1]</code>). La <strong>Réaction [R]</strong> se recharge au début de ton tour (Frappe réactive, Blocage au bouclier, Aider). Les états <em>Ralenti X</em> / <em>Accéléré</em> retirent ou ajoutent des actions.",
+      gameplayEn: "The tactical heartbeat of PF2e: almost everything costs 1, 2, or 3 actions (Strike = <code>[1]</code>, Stride = <code>[1]</code>, typical Spell = <code>[2]</code>, Raise a Shield = <code>[1]</code>). Your <strong>Reaction [R]</strong> refreshes at the start of your turn (Reactive Strike, Shield Block, Aid). <em>Slowed X</em> / <em>Quickened</em> adjust your action pool.",
+      loreFr: "Le tempo concret d'un échange de 6 secondes : tu ne restes pas figé à frapper en boucle ; tu recules, observes une faille, lèves ton écu, cries un avertissement ou déchaînes une incantation au rythme vivant du duel.",
+      loreEn: "The living tempo of a 6-second exchange: you never stand still trading blows—you sidestep, study an opening, raise your shield, shout a warning, or weave a spell in a fluid duel.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2335"
+    }
+  ];
+
+  const TEML_ROWS = [
+    {
+      rank: "U", nameFr: "Non entraîné", nameEn: "Untrained",
+      bonusFr: "+0 (pas de niveau !)", bonusEn: "+0 (no level!)",
+      lvlFr: "Niv. 1+", lvlEn: "Lv 1+",
+      gameFr: "Uniquement ton modificateur d'attribut. Bloque l'accès aux actions « Entraîné uniquement » (Désarmer, Crocheter, Soigner les blessures, Identifier la magie).",
+      gameEn: "Attribute modifier only. Locks out Trained-only actions (Disarm, Pick a Lock, Treat Wounds, Identify Magic).",
+      loreFr: "Tu tentes ta chance à l'instinct ou au talent pur, comme un amateur qui n'a jamais appris les gestes du métier.",
+      loreEn: "Relying on raw instinct or luck, like an amateur who has never learned the formal fundamentals."
+    },
+    {
+      rank: "T", nameFr: "Entraîné", nameEn: "Trained",
+      bonusFr: "Niveau + 2", bonusEn: "Level + 2",
+      lvlFr: "Niv. 1+", lvlEn: "Lv 1+",
+      gameFr: "Débloque toutes les actions techniques de la compétence et ajoute ton Niveau au jet — ta compétence progresse avec ton expérience.",
+      gameEn: "Unlocks all Trained skill actions and adds your Level—keeping your skill relevant as you adventure.",
+      loreFr: "Un apprenti qualifié, un soldat régulier ou un initié qui maîtrise les bases fiables de sa discipline.",
+      loreEn: "A qualified apprentice, regular soldier, or initiate who reliably knows the fundamentals of their craft."
+    },
+    {
+      rank: "E", nameFr: "Expert", nameEn: "Expert",
+      bonusFr: "Niveau + 4", bonusEn: "Level + 4",
+      lvlFr: "Niv. 3+ (Niv. 2 Roublard/Enquêteur ; Niv. 1 via classe/don)", lvlEn: "Lv 3+ (Lv 2 Rogue/Investigator; Lv 1 via class/feat)",
+      gameFr: "+2 net par rapport à Entraîné. Ouvre les dons de compétence Expert (ex. <em>Soins continus</em>, <em>Intimidating Prowess</em>) et DD 20 en Médecine (+10 PV).",
+      gameEn: "+2 over Trained. Unlocks Expert skill feats (e.g. <em>Continual Recovery</em>, <em>Intimidating Prowess</em>) and DC 20 Treat Wounds (+10 HP).",
+      loreFr: "Un vétéran reconnu, un maître artisan de guilde ou un duelliste respecté dont la technique fait référence.",
+      loreEn: "A recognized veteran, guild artisan, or respected duelist whose technique sets the local standard."
+    },
+    {
+      rank: "M", nameFr: "Maître", nameEn: "Master",
+      bonusFr: "Niveau + 6", bonusEn: "Level + 6",
+      lvlFr: "Niv. 7+", lvlEn: "Lv 7+",
+      gameFr: "+4 par rapport à Entraîné. Débloque les dons de Maître (ex. <em>Lutteur de titans</em> jusqu'à Très Grande, <em>Kip Up</em> gratuit, DD 30 Médecine +30 PV).",
+      gameEn: "+4 over Trained. Unlocks Master feats (e.g. <em>Titan Wrestler</em> up to Huge, free-action <em>Kip Up</em>, DC 30 Treat Wounds +30 HP).",
+      loreFr: "Une sommité à l'échelle d'une nation : tu accomplis sans effort ce que d'autres jugent suicidaire ou miraculeux.",
+      loreEn: "A nationally renowned authority: effortlessly pulling off feats others deem suicidal or miraculous."
+    },
+    {
+      rank: "L", nameFr: "Légendaire", nameEn: "Legendary",
+      bonusFr: "Niveau + 8", bonusEn: "Level + 8",
+      lvlFr: "Niv. 15+", lvlEn: "Lv 15+",
+      gameFr: "Sommet absolu du jeu ! Ouvre les dons Légendaires quasi-surnaturels : <em>Cloud Jump</em> (saut triple), <em>Scare to Death</em>, <em>Legendary Sneak</em>, <em>Legendary Thief</em> (voler un objet équipé !).",
+      gameEn: "Absolute pinnacle! Unlocks near-supernatural Legendary feats: <em>Cloud Jump</em> (triple jump), <em>Scare to Death</em>, <em>Legendary Sneak</em>, <em>Legendary Thief</em> (stealing worn gear!).",
+      loreFr: "Un mythe vivant de Golarion. Sans même utiliser de magie, ta maîtrise flirte avec le merveilleux : tu tues d'un regard terrifiant, disparais en plein jour ou sautes par-dessus une muraille.",
+      loreEn: "A living myth of Golarion. Even without magic, your mastery bends belief: killing with a terrifying glare, vanishing in plain sight, or vaulting city walls."
+    }
+  ];
+
+  const SKILLS_17 = [
+    { nameFr: "Acrobaties", nameEn: "Acrobatics", attrFr: "DEX", attrEn: "DEX", gameFr: "Traverser un espace ennemi (<em>Tumble Through</em>), Garder l'équilibre, S'échapper, Manœuvrer en vol.", gameEn: "Move through enemy spaces (<em>Tumble Through</em>), Balance, Escape, Maneuver in Flight.", loreFr: "Souplesse, grâce aérienne, parkour urbain et aisance de funambule.", loreEn: "Nimbleness, aerial grace, urban parkour, and tightrope poise." },
+    { nameFr: "Arcanes", nameEn: "Arcana", attrFr: "INT", attrEn: "INT", gameFr: "Identifier magie/objets arcaniques, Emprunter un sort, <em>Recall Knowledge</em> (dragons, créatures arcaniques, créatures artificielles, bêtes).", gameEn: "Identify arcane magic, Borrow a Spell, <em>Recall Knowledge</em> (dragons, arcane/construct/beast creatures).", loreFr: "Science rigoureuse des lois magiques, des glyphes et des plans de matière et d'esprit.", loreEn: "Rigorous study of magical laws, runes, and the planes of matter and mind." },
+    { nameFr: "Artisanat", nameEn: "Crafting", attrFr: "INT", attrEn: "INT", gameFr: "Réparer un bouclier (crucial après <em>Shield Block</em> !), fabriquer objets/runes/potions, <em>Recall Knowledge</em> (constructs, matériaux).", gameEn: "Repair shields (crucial after <em>Shield Block</em>!), craft gear/runes/potions, <em>Recall Knowledge</em> (constructs, materials).", loreFr: "Savoir-faire de forge, d'alchimie, d'ingénierie et d'architecture.", loreEn: "Hands-on mastery of smithing, alchemy, engineering, and architecture." },
+    { nameFr: "Athlétisme", nameEn: "Athletics", attrFr: "FOR", attrEn: "STR", gameFr: "Roi du contrôle mêlée : <strong>Agripper, Croc-en-jambe, Pousser, Repositionner, Désarmer</strong> + Escalader, Nager, Sauter, Forcer.", gameEn: "King of melee control: <strong>Grapple, Trip, Shove, Reposition, Disarm</strong> + Climb, Swim, Jump, Force Open.", loreFr: "Prouesses sportives, lutte au corps à corps et puissance brute maîtrisée.", loreEn: "Athletic prowess, grappling technique, and disciplined physical might." },
+    { nameFr: "Connaissance (Lore)", nameEn: "Lore (Specific)", attrFr: "INT", attrEn: "INT", gameFr: "Savoir spécialisé (ex. <em>Connaissance : Morts-vivants, Guerre, Absalom</em>) qui <strong>réduit le DD de Recall Knowledge de −2 à −5</strong> !", gameEn: "Hyper-focused field (e.g. <em>Undead Lore, Warfare Lore, Absalom Lore</em>) that <strong>lowers Recall Knowledge DC by −2 to −5</strong>!", loreFr: "Ton vécu concret avant l'aventure : ton ancien métier, ta patrie ou ton obsession personnelle.", loreEn: "Your lived background before adventuring: your former trade, homeland, or personal obsession." },
+    { nameFr: "Diplomatie", nameEn: "Diplomacy", attrFr: "CHA", attrEn: "CHA", gameFr: "Faire bonne impression, Requérir, Recueillir des informations, <em>Bon Mot</em> (−2/−3 Volonté en combat !).", gameEn: "Make an Impression, Request, Gather Information, <em>Bon Mot</em> (−2/−3 Will in combat!).", loreFr: "Éloquence, étiquette, médiation et art de rallier les cœurs sans tirer l'épée.", loreEn: "Eloquence, etiquette, mediation, and winning allies without drawing steel." },
+    { nameFr: "Discrétion", nameEn: "Stealth", attrFr: "DEX", attrEn: "DEX", gameFr: "<em>Passer inaperçu</em> (Initiative en Discrétion !), <em>Se cacher [1]</em> (Caché), <em>Se faufiler [1]</em> (Indétecté → ennemis Off-Guard !).", gameEn: "<em>Avoid Notice</em> (Stealth Initiative!), <em>Hide [1]</em> (Hidden), <em>Sneak [1]</em> (Undetected → foes Off-Guard!).", loreFr: "Art du silence, du camouflage, des ombres et de l'embuscade.", loreEn: "The craft of silence, camouflage, shadows, and ambush." },
+    { nameFr: "Duperie", nameEn: "Deception", attrFr: "CHA", attrEn: "CHA", gameFr: "<strong>Feinter [1]</strong> (Off-Guard en mêlée), Créer une diversion (Caché), Mentir, Se déguiser.", gameEn: "<strong>Feint [1]</strong> (melee Off-Guard), Create a Diversion (Hidden), Lie, Impersonate.", loreFr: "Ruse, bluff, comédie, infiltration et manipulation subtile.", loreEn: "Cunning, bluffing, acting, infiltration, and subtle misdirection." },
+    { nameFr: "Intimidation", nameEn: "Intimidation", attrFr: "CHA", attrEn: "CHA", gameFr: "<strong>Démoraliser [1]</strong> (Effrayé 1/2 sans PAM !), Contraindre hors combat.", gameEn: "<strong>Demoralize [1]</strong> (Frightened 1/2 with no MAP!), Coerce out of combat.", loreFr: "Aura menaçante, autorité écrasante et guerre psychologique.", loreEn: "Menacing presence, crushing authority, and psychological warfare." },
+    { nameFr: "Larcin", nameEn: "Thievery", attrFr: "DEX", attrEn: "DEX", gameFr: "<strong>Désamorcer un piège</strong>, Crocheter une serrure, Escamoter, Voler à la tire.", gameEn: "<strong>Disable a Device/Trap</strong>, Pick a Lock, Palm an Object, Steal.", loreFr: "Doigts de fée, mécanique fine des serrures et ingéniosité des bas-fonds.", loreEn: "Sleight of hand, intricate lock mechanisms, and underworld ingenuity." },
+    { nameFr: "Médecine", nameEn: "Medicine", attrFr: "SAG", attrEn: "WIS", gameFr: "<strong>Soigner les blessures</strong> (soins gratuits 10 min entre combats !), <em>Battle Medicine [1]</em>, Premiers secours, Traiter poison/maladie.", gameEn: "<strong>Treat Wounds</strong> (free 10-min between-fight healing!), <em>Battle Medicine [1]</em>, Administer First Aid, Treat Poison/Disease.", loreFr: "Anatomie, chirurgie de campagne, herboristerie et sang-froid face à l'hémorragie.", loreEn: "Anatomy, field surgery, herbalism, and steady hands amid bloodshed." },
+    { nameFr: "Nature", nameEn: "Nature", attrFr: "SAG", attrEn: "WIS", gameFr: "Commander un animal, Identifier magie primordiale, <em>Recall Knowledge</em> (animaux, bêtes, fées, plantes, champignons).", gameEn: "Command an Animal, Identify primal magic, <em>Recall Knowledge</em> (animals, beasts, fey, plants, fungi).", loreFr: "Compréhension des écosystèmes, du cycle vivant et des esprits sauvages.", loreEn: "Deep kinship with ecosystems, living cycles, and primal spirits." },
+    { nameFr: "Occultisme", nameEn: "Occultism", attrFr: "INT", attrEn: "INT", gameFr: "Identifier magie occulte, <em>Recall Knowledge</em> (aberrations, vases, esprits, ombres, plan astral/éthéré).", gameEn: "Identify occult magic, <em>Recall Knowledge</em> (aberrations, oozes, spirits, shadow, astral/ethereal).", loreFr: "Savoir ésotérique, mystères interdits, plans mentaux et réalités étranges.", loreEn: "Esoteric lore, forbidden mysteries, psychic realms, and eldritch truths." },
+    { nameFr: "Religion", nameEn: "Religion", attrFr: "SAG", attrEn: "WIS", gameFr: "Identifier magie divine, <em>Recall Knowledge</em> (morts-vivants, fiélons, célestes, veilleurs, esprits).", gameEn: "Identify divine magic, <em>Recall Knowledge</em> (undead, fiends, celestials, monitors, spirits).", loreFr: "Théologie de Golarion, cultes des divinités, rites funéraires et cosmologie.", loreEn: "Golarion theology, divine faiths, funerary rites, and planar cosmology." },
+    { nameFr: "Représentation", nameEn: "Performance", attrFr: "CHA", attrEn: "CHA", gameFr: "Sorts de composition du Barde (<em>Contre-représentation</em>, <em>Lingering Composition</em>), Gagner sa vie, Impressionner une foule.", gameEn: "Bard compositions (<em>Counter Performance</em>, <em>Lingering Composition</em>), Earn Income, sway crowds.", loreFr: "Musique, danse, théâtre, oratoire et art vivant qui façonne les émotions.", loreEn: "Music, dance, theater, oratory, and living art that shapes emotion." },
+    { nameFr: "Société", nameEn: "Society", attrFr: "INT", attrEn: "INT", gameFr: "Déchiffrer un texte, Contrefaçon, <em>Recall Knowledge</em> (humanoïdes, lois, noblesse, histoire, factions), <em>Subsist</em> en ville.", gameEn: "Decipher Writing, Create Forgery, <em>Recall Knowledge</em> (humanoids, laws, nobility, history), urban <em>Subsist</em>.", loreFr: "Culture géopolitique, héraldique, langues mortes et rouages des civilisations.", loreEn: "Geopolitics, heraldry, dead scripts, and the machinery of civilizations." },
+    { nameFr: "Survie", nameEn: "Survival", attrFr: "SAG", attrEn: "WIS", gameFr: "Pister une proie, S'orienter, Couvrir ses traces, Subsister dans la nature.", gameEn: "Track prey, Sense Direction, Cover Tracks, Subsist in the wilds.", loreFr: "Instinct de pisteur, lecture des étoiles, météo et art de vivre hors des murs.", loreEn: "Tracker's instinct, reading stars and weather, and thriving beyond city walls." }
+  ];
+
+  const RESOURCE_STATS = [
+    {
+      codeFr: "SORTS", codeEn: "SPELLS", badge: "purple",
+      nameFr: "Emplacements de Sorts & Tours de Magie", nameEn: "Spell Slots & Cantrips",
+      formulaFr: "Rangs 1 à 10 • Tours de magie auto-intensifiés au rang ⌈Niveau / 2⌉",
+      formulaEn: "Ranks 1 to 10 • Cantrips auto-heighten to rank ⌈Level / 2⌉",
+      gameplayFr: "Les <strong>Tours de magie (Cantrips)</strong> sont illimités et montent automatiquement en puissance tous les 2 niveaux (Rang 1 au niv. 1, Rang 2 au niv. 3...). Les <strong>Emplacements de sorts</strong> sont limités par jour : <em>Préparés</em> (Clerc, Druide, Magicien, Sorcier : chaque emplacement est fixé le matin), <em>Spontanés</em> (Barde, Ensorceleur, Oracle : flexibilité sur un répertoire) ou <em>Limités / Bounded</em> (Magus, Invocateur : 4 emplacements max aux 2 plus hauts rangs).",
+      gameplayEn: "<strong>Cantrips</strong> are unlimited and auto-heighten every 2 levels (Rank 1 at Lv 1, Rank 2 at Lv 3...). <strong>Spell Slots</strong> are daily resources: <em>Prepared</em> (Cleric, Druid, Wizard, Witch: assign each slot daily), <em>Spontaneous</em> (Bard, Sorcerer, Oracle: flexible casting from a repertoire), or <em>Bounded</em> (Magus, Summoner: up to 4 slots of your top 2 ranks).",
+      loreFr: "Dans Golarion, toute magie découle de <strong>4 Essences</strong> qui forment les 4 Traditions : <strong>Arcane</strong> (Matière + Esprit), <strong>Divine</strong> (Esprit + Vie), <strong>Occulte</strong> (Esprit + Mental) et <strong>Primordiale</strong> (Matière + Vie). Tes emplacements représentent la charge métaphysique que ton esprit ou ton corps peut canaliser avant le repos.",
+      loreEn: "Across Golarion, all magic flows from <strong>4 Essences</strong> forming the 4 Traditions: <strong>Arcane</strong> (Matter + Mind), <strong>Divine</strong> (Spirit + Life), <strong>Occult</strong> (Spirit + Mind), and <strong>Primal</strong> (Matter + Life). Spell slots reflect how much raw metaphysical strain you can channel before resting.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2221"
+    },
+    {
+      codeFr: "FOCAL", codeEn: "FOCUS", badge: "info",
+      nameFr: "Points de Focalisation (Focus Points)", nameEn: "Focus Points & Refocus",
+      formulaFr: "Réserve : 1 à 3 pts max • Sorts focalisés au rang ⌈Niveau / 2⌉ • Refocaliser : 10 min (+1 pt, répétable !)",
+      formulaEn: "Pool: 1 to 3 pts max • Focus spells at rank ⌈Level / 2⌉ • Refocus: 10 min (+1 pt, repeatable!)",
+      gameplayFr: "Alimentent tes <strong>Sorts focalisés</strong> (pouvoirs de domaine, serments du Champion, sorts de Ki du Moine, hexes du Sorcier, amplifications du Psychique). <strong>Amélioration majeure du Remaster :</strong> tu peux désormais utiliser <em>Refocaliser</em> (10 min) plusieurs fois d'affilée entre deux combats pour recharger <strong>toute ta réserve</strong> (jusqu'à 3 points) !",
+      gameplayEn: "Fuel your <strong>Focus Spells</strong> (domain powers, Champion devotion, Monk Qi spells, Witch hexes, Psychic Amps). <strong>Major Remaster upgrade:</strong> you can now <em>Refocus</em> (10 min) repeatedly between encounters to refill your <strong>entire Focus Pool</strong> (up to 3 points)!",
+      loreFr: "Une magie intime, ancrée dans ton identité plutôt que dans un grimoire : la prière d'un clerc, le souffle méditatif d'un moine, la communion avec un esprit familier ou la résonance d'un serment sacré. Dix minutes de recueillement suffisent à recentrer cette étincelle.",
+      loreEn: "Intimate magic rooted in who you are rather than a spellbook: a cleric's devotion, a monk's breath, communion with a familiar, or a champion's sacred oath. Ten minutes of centering restores that spark.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2228"
+    },
+    {
+      codeFr: "HÉRO", codeEn: "HERO", badge: "gold",
+      nameFr: "Points d'Héroïsme (Hero Points)", nameEn: "Hero Points",
+      formulaFr: "Départ : 1 pt/session (max 3) • 1 pt = Relancer un d20 (Fortune) • Tous = Stabiliser à 0 PV",
+      formulaEn: "Start: 1 pt/session (max 3) • 1 pt = Reroll a d20 (Fortune) • All = Stabilize at 0 HP",
+      gameplayFr: "Filet de sécurité anti-malchance remis à zéro à chaque session (1 au départ, le MJ en distribue environ 1 par heure de jeu pour les beaux gestes). Deux usages : <strong>(1)</strong> dépenser 1 point pour relancer un d20 raté (tu gardes le 2e jet, trait <em>Fortune</em>) ; <strong>(2)</strong> dépenser <strong>tous</strong> tes points restants (min. 1) quand ton état <em>Mourant</em> devrait augmenter pour te stabiliser immédiatement à 0 PV <strong>sans augmenter Blessé</strong> !",
+      gameplayEn: "Your anti-bad-luck safety net, reset each session (start with 1; GM awards roughly 1 per hour of play for heroic moments). Two uses: <strong>(1)</strong> spend 1 point to reroll a failed d20 (must keep 2nd roll, <em>Fortune</em> trait); <strong>(2)</strong> spend <strong>all</strong> remaining points (min 1) when Dying would increase to stabilize at 0 HP <strong>without increasing Wounded</strong>!",
+      loreFr: "Le souffle du destin qui sépare les héros légendaires des figurants : cet instant dramatique où la lame dévie d'un millimètre, où un souvenir précieux te raccroche à la vie alors que tout semblait perdu.",
+      loreEn: "The breath of destiny separating legendary heroes from extras: that cinematic heartbeat where a blade misses by a hair or a cherished memory pulls you back from the brink of death.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2333"
+    },
+    {
+      codeFr: "BULK", codeEn: "BULK", badge: "warn",
+      nameFr: "Encombrement (Bulk)", nameEn: "Bulk & Encumbrance",
+      formulaFr: "Encombré au-delà de 5 + FOR (Maladroit 1 & −10 ft Vitesse) • Limite absolue : 10 + FOR",
+      formulaEn: "Encumbered above 5 + STR (Clumsy 1 & −10 ft Speed) • Absolute Maximum: 10 + STR",
+      gameplayFr: "Remplace le calcul fastidieux en livres/kilos par des unités simples : <code>10 L (Léger) = 1 Encombrement</code>, <code>—</code> = négligeable. Si tu dépasses <code>5 + FOR</code>, tu deviens <strong>Encombré</strong> : tu subis à la fois <strong>Maladroit 1</strong> (−1 CA, Réflexes, attaques/compétences DEX) ET <strong>−10 ft à toutes tes Vitesses</strong> ! Impossible de porter plus de <code>10 + FOR</code>.",
+      gameplayEn: "Replaces tedious pound-counting with abstract units: <code>10 L (Light) = 1 Bulk</code>, <code>—</code> = negligible. Exceeding <code>5 + STR</code> makes you <strong>Encumbered</strong>: you suffer BOTH <strong>Clumsy 1</strong> (−1 AC, Reflex, DEX attacks/skills) AND <strong>−10 ft to all Speeds</strong>! You cannot carry more than <code>10 + STR</code>.",
+      loreFr: "L'Encombrement mesure autant la forme malcommode et le volume d'un objet que son poids réel : une échelle de 3 mètres pèse peu mais gêne énormément tes mouvements, alors qu'un sac bien sanglé épouse tes épaules.",
+      loreEn: "Bulk captures awkward shape and volume as much as weight: a 10-foot ladder isn't terribly heavy, yet it throws off your balance far more than a tightly strapped expedition pack.",
+      aon: "https://2e.aonprd.com/Rules.aspx?ID=2152"
+    }
+  ];
+
+  function renderScale() {
+    const fr = lang === "fr";
+    const bar = document.getElementById("scaleBar");
+    const out = document.getElementById("scaleOut");
+    bar.innerHTML = SCALE_LEVELS.map(s => `
+      <button type="button" class="scale-btn ${s.mod === activeScale ? "active" : ""}" data-mod="${s.mod}">${s.mod}</button>
+    `).join("");
+    const cur = SCALE_LEVELS.find(s => s.mod === activeScale) || SCALE_LEVELS[5];
+    out.innerHTML = `
+      <div class="panel gameplay">
+        <div class="panel-label">⚙ ${fr ? "Impact Gameplay" : "Gameplay Impact"} — ${cur.mod} (${fr ? cur.tierFr : cur.tierEn})</div>
+        <div>${fr ? cur.gameFr : cur.gameEn}</div>
+      </div>
+      <div class="panel lore">
+        <div class="panel-label">📜 ${fr ? "Réalité Lore &amp; Roleplay" : "Lore &amp; Roleplay Meaning"}</div>
+        <div>${fr ? cur.loreFr : cur.loreEn}</div>
+      </div>
+    `;
+    bar.querySelectorAll(".scale-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeScale = btn.dataset.mod;
+        renderScale();
+      });
+    });
+  }
+
+  function renderStatCard(item, cat) {
+    const fr = lang === "fr";
+    const code = fr ? item.codeFr : item.codeEn;
+    const name = fr ? item.nameFr : item.nameEn;
+    const sub = fr ? item.nameEn : item.nameFr;
+    const tags = (fr ? item.tagsFr : item.tagsEn) || [];
+    const searchBlob = [item.codeFr, item.codeEn, item.nameFr, item.nameEn, item.formulaFr, item.formulaEn, item.gameplayFr, item.loreFr, ...tags].join(" ").toLowerCase();
+    return `
+      <article class="stat-card" data-item data-cat="${cat}" data-search="${searchBlob.replace(/"/g, "&quot;")}">
+        <div class="stat-head">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="stat-badge ${item.badge || ""}">${code}</span>
+            <div>
+              <div class="stat-name">${name}</div>
+              <div class="stat-en">${sub}</div>
+            </div>
+          </div>
+          <a class="aon-link" href="${item.aon}" target="_blank" rel="noopener">AoN ↗</a>
+        </div>
+        <div class="formula-pill">${fr ? item.formulaFr : item.formulaEn}</div>
+        <div class="split-block">
+          <div class="panel gameplay">
+            <div class="panel-label">⚙ ${fr ? "Utilité Gameplay &amp; Règles" : "Gameplay &amp; Rules Utility"}</div>
+            <div>${fr ? item.gameplayFr : item.gameplayEn}</div>
+          </div>
+          <div class="panel lore">
+            <div class="panel-label">📜 ${fr ? "Sens dans le Lore &amp; Roleplay" : "Lore &amp; Roleplay Meaning"}</div>
+            <div>${fr ? item.loreFr : item.loreEn}</div>
+          </div>
+        </div>
+        ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>` : ""}
+      </article>
+    `;
+  }
+
+  function renderAll() {
+    const fr = lang === "fr";
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+
+    document.querySelectorAll("[data-fr][data-en]").forEach(el => {
+      el.innerHTML = fr ? el.dataset.fr : el.dataset.en;
+    });
+    const inp = document.getElementById("statSearch");
+    inp.placeholder = fr ? inp.dataset.frPh : inp.dataset.enPh;
+
+    renderScale();
+
+    document.getElementById("attrsGrid").innerHTML = CORE_ATTRS.map(x => renderStatCard(x, "attrs")).join("");
+    document.getElementById("combatGrid").innerHTML = COMBAT_STATS.map(x => renderStatCard(x, "combat")).join("");
+    document.getElementById("resourcesGrid").innerHTML = RESOURCE_STATS.map(x => renderStatCard(x, "resources")).join("");
+
+    // TEML Table
+    document.getElementById("temlWrap").innerHTML = `
+      <div class="tbl-wrap" data-item data-cat="prof" data-search="teml maitrise proficiency untrained trained expert master legendary niveau level">
+        <table>
+          <thead>
+            <tr>
+              <th>${fr ? "Rang" : "Rank"}</th>
+              <th>${fr ? "Formule" : "Formula"}</th>
+              <th>${fr ? "Accès" : "Level Access"}</th>
+              <th>${fr ? "⚙ Utilité Gameplay" : "⚙ Gameplay Utility"}</th>
+              <th>${fr ? "📜 Réalité Lore" : "📜 Lore Reality"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${TEML_ROWS.map(r => `
+              <tr>
+                <td><strong>${r.rank}</strong> — ${fr ? r.nameFr : r.nameEn}</td>
+                <td><code>${fr ? r.bonusFr : r.bonusEn}</code></td>
+                <td>${fr ? r.lvlFr : r.lvlEn}</td>
+                <td>${fr ? r.gameFr : r.gameEn}</td>
+                <td>${fr ? r.loreFr : r.loreEn}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // Bonus Types callout cards
+    document.getElementById("bonusWrap").innerHTML = `
+      <div class="stat-card" data-item data-cat="prof" data-search="bonus malus circonstance statut objet circumstance status item stacking cumul">
+        <div class="stat-name">${fr ? "Les 3 Types de Bonus &amp; Malus (Règle de non-cumul)" : "The 3 Bonus &amp; Penalty Types (Stacking Rule)"}</div>
+        <div class="panel gameplay">
+          <div class="panel-label">⚙ ${fr ? "Mécanique stricte PF2e" : "Strict PF2e Rule"}</div>
+          <div>${fr
+            ? "Un bonus de <strong>Circonstance</strong> (Bouclier, Abri, Aider, Flanc), de <strong>Statut</strong> (Sorts comme <em>Bénédiction</em>, <em>Hymne de courage</em>, <em>Effrayé</em>, <em>Maladroit</em>) et d'<strong>Objet</strong> (Runes, outils) se cumulent <strong>entre types différents</strong>, mais jamais au sein d'un même type (seul le plus fort s'applique !). Les malus <em>sans type</em> (comme la PAM) se cumulent toujours."
+            : "<strong>Circumstance</strong> (Shield, Cover, Aid, Flanking), <strong>Status</strong> (<em>Bless</em>, <em>Courageous Anthem</em>, <em>Frightened</em>, <em>Clumsy</em>), and <strong>Item</strong> (Runes, tools) bonuses stack <strong>across different types</strong>, but never within the same type (only the highest applies!). <em>Untyped</em> penalties (like MAP) always stack."}</div>
+        </div>
+        <div class="panel lore">
+          <div class="panel-label">📜 ${fr ? "Logique narrative" : "Narrative Logic"}</div>
+          <div>${fr
+            ? "Deux bénédictions magiques ne transforment pas un apprenti en dieu : la magie (Statut), le placement tactique (Circonstance) et l'équipement de qualité (Objet) récompensent le <strong>travail d'équipe varié</strong> plutôt que l'empilement solitaire."
+            : "Stacking two identical blessings won't turn an apprentice into a god: magic (Status), positioning (Circumstance), and fine gear (Item) reward <strong>diverse teamwork</strong> over solo buff-stacking."}</div>
+      </div>
+      <div class="stat-card" data-item data-cat="prof" data-search="regle +/-10 degres succes critique echec nat 20 nat 1">
+        <div class="stat-name">${fr ? "La Règle d'Or des ±10 (Pourquoi chaque +1 compte)" : "The Golden ±10 Rule (Why Every +1 Matters)"}</div>
+        <div class="panel gameplay">
+          <div class="panel-label">⚙ ${fr ? "4 Degrés de Succès" : "4 Degrees of Success"}</div>
+          <div>${fr
+            ? "<code>≥ DD + 10</code> = <strong>Succès critique</strong> • <code>≥ DD</code> = <strong>Succès</strong> • <code>&lt; DD</code> = <strong>Échec</strong> • <code>≤ DD − 10</code> = <strong>Échec critique</strong>. Un 20 naturel monte d'un cran ; un 1 naturel descend d'un cran. Ainsi, un simple <code>+1</code> (ex. <em>Hymne de courage</em>) ou <code>−2</code> (<em>Off-Guard</em>) convertit autant d'échecs en succès que de succès en <strong>critiques (×2 dégâts)</strong> !"
+            : "<code>≥ DC + 10</code> = <strong>Critical Success</strong> • <code>≥ DC</code> = <strong>Success</strong> • <code>&lt; DC</code> = <strong>Failure</strong> • <code>≤ DC − 10</code> = <strong>Critical Failure</strong>. Natural 20 steps up one degree; natural 1 steps down. Thus a single <code>+1</code> (<em>Courageous Anthem</em>) or <code>−2</code> (<em>Off-Guard</em>) turns misses into hits AND hits into <strong>critical hits (double damage)</strong>!"}</div>
+        </div>
+        <div class="panel lore">
+          <div class="panel-label">📜 ${fr ? "Sens dans le récit" : "Story Meaning"}</div>
+          <div>${fr
+            ? "Un petit geste d'allié — distraire un boss, bénir une lame, faire un croc-en-jambe — fait basculer l'issue dramatique d'un duel. En PF2e, les héros triomphent par la <strong>cohésion du groupe</strong>."
+            : "One small ally setup—distracting a boss, blessing a blade, tripping a brute—tips the dramatic outcome of a duel. In PF2e, heroes triumph through <strong>party synergy</strong>."}</div>
+      </div>
+    `;
+
+    // 16 Skills + Lore Table
+    document.getElementById("skillsTableWrap").innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>${fr ? "Compétence" : "Skill"}</th>
+            <th>${fr ? "Attribut" : "Attr"}</th>
+            <th>${fr ? "⚙ Utilité Gameplay" : "⚙ Gameplay Utility"}</th>
+            <th>${fr ? "📜 Rôle Lore &amp; RP" : "📜 Lore &amp; RP Role"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${SKILLS_17.map(s => {
+            const blob = [s.nameFr, s.nameEn, s.attrFr, s.attrEn, s.gameFr, s.loreFr].join(" ").toLowerCase();
+            return `
+              <tr data-item data-cat="prof" data-search="${blob.replace(/"/g, "&quot;")}">
+                <td><strong>${fr ? s.nameFr : s.nameEn}</strong><div class="stat-en">${fr ? s.nameEn : s.nameFr}</div></td>
+                <td><code>${fr ? s.attrFr : s.attrEn}</code></td>
+                <td>${fr ? s.gameFr : s.gameEn}</td>
+                <td>${fr ? s.loreFr : s.loreEn}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+
+    applyFilter();
+  }
+
+  function applyFilter() {
+    const q = (document.getElementById("statSearch").value || "").trim().toLowerCase();
+    let visibleCount = 0;
+
+    document.querySelectorAll("[data-item]").forEach(el => {
+      const catOk = activeCat === "all" || el.dataset.cat === activeCat;
+      const textOk = !q || (el.dataset.search || "").includes(q);
+      const show = catOk && textOk;
+      el.classList.toggle("hidden-item", !show);
+      if (show) visibleCount++;
+    });
+
+    document.querySelectorAll("section[data-sec]").forEach(sec => {
+      const secCat = sec.dataset.sec;
+      const catOk = activeCat === "all" || secCat === activeCat;
+      const items = sec.querySelectorAll("[data-item]");
+      const anyItem = !items.length || Array.from(items).some(i => !i.classList.contains("hidden-item"));
+      // Hide interactive scale when searching for non-attribute text
+      const isScaleOnly = !items.length;
+      const showSec = catOk && (isScaleOnly ? (!q || "attribut modificateur scale echelle apex".includes(q)) : anyItem);
+      sec.classList.toggle("hidden-item", !showSec);
+    });
+
+    document.getElementById("emptySearch").style.display = visibleCount === 0 ? "block" : "none";
+  }
+
+  // Theme toggle
+  const savedTheme = localStorage.getItem("pf2e_theme") || "light";
+  if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    if (next === "dark") document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    localStorage.setItem("pf2e_theme", next);
+  });
+
+  // Lang toggle
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "fr" ? "en" : "fr";
+    localStorage.setItem("pf2e_guide_lang", lang);
+    renderAll();
+  });
+
+  // Category tabs
+  document.getElementById("catTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll("#catTabs button").forEach(b => b.classList.toggle("active", b === btn));
+    applyFilter();
+  });
+
+  document.getElementById("statSearch").addEventListener("input", applyFilter);
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

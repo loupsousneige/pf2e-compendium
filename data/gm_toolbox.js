@@ -70,8 +70,8 @@ window.PF2E_DATA.GM_TOOLBOX = {
       speedNoteFr: "Demi-vitesse",
       round1: "Continuously scans a 30-ft emanation for magical auras (magical traps, enchanted loot, illusions).",
       round1Fr: "Scanne en continu une émanation de 9 m (30 ft) pour détecter les auras magiques (pièges magiques, butin, illusions).",
-      gmTip: "Warn the caster as soon as a magic trap or cursed item enters 30 ft (Rank 1 detects presence; Rank 3+ gives school/location).",
-      gmTipFr: "Préviens le lanceur dès qu'un piège ou objet magique entre dans 30 ft."
+      gmTip: "Warn the caster as soon as a magic trap or cursed item enters 30 ft (Rank 1 detects presence; Rank 3 gives highest rank/level; Rank 4 pinpoints within a 5-ft cube).",
+      gmTipFr: "Préviens le lanceur dès qu'un piège ou objet magique entre dans 30 ft (Rang 1 présence ; Rang 3 rang/niveau max ; Rang 4 localise à 1,5 m près)."
     },
     {
       id: "investigate",
@@ -122,8 +122,8 @@ window.PF2E_DATA.GM_TOOLBOX = {
       initSkill: "Perception",
       initSkillFr: "Perception",
       initBonus: 0,
-      speedNote: "Double Speed (Con × 10 min max)",
-      speedNoteFr: "Double vitesse (Con × 10 min max)",
+      speedNote: "Double Speed (Con × 10 min, min 10 min)",
+      speedNoteFr: "Double vitesse (Con × 10 min, min 10 min)",
       round1: "Travels twice as fast during time-critical chases/escapes; cannot use Search/Avoid Notice simultaneously.",
       round1Fr: "Avance deux fois plus vite lors de poursuites ou fuites ; empêche Search/Avoid Notice.",
       gmTip: "Useful when a ritual countdown or collapsing cavern demands speed over caution.",
@@ -323,14 +323,14 @@ window.PF2E_DATA.GM_TOOLBOX = {
     titleFr: "Scénario Clé en Main (Niv. 1) : La Crypte du Guet Déchu",
     summary: "A complete 3-room beginner GM adventure calibrated for 4 Level 1 PCs (uses monsters from Chapter 7 and hazards above — 100% ready to load into the XP Builder & Combat Tracker).",
     summaryFr: "Mini-donjon complet en 3 salles calibré pour 4 PJ de Niveau 1 (utilise les créatures du Chapitre 7 et les pièges ci-dessus — prêt à charger en 1 clic dans le Calculateur XP et le Tracker de Combat).",
-    starterPartyIds: ["thrain-lv1", "pippi-lv1", "kael-lv5"],
+    starterPartyIds: ["thrain-lv1", "pippi-lv1", "inventor-1", "monk-1"],
     starterPartyNote: "Tip: Use the Lv 1 PCs from Chapter 4/6 (e.g., Thrain Lv 1, Pippi Lv 1, Gideon Lv 1, Kaoru Lv 1) or any 4 Level 1 sheets!",
     starterPartyNoteFr: "Astuce : utilisez les PJ Niv. 1 des Chapitres 4/6 (ex. Thrain Niv. 1, Pippi Niv. 1, Gideon Niv. 1, Kaoru Niv. 1) !",
     scenes: [
       {
         id: "scene-1",
-        title: "Room 1 — The Guarded Vestibule (Moderate • 70 XP)",
-        titleFr: "Salle 1 — Le Vestibule Piégé (Modérée • 70 XP)",
+        title: "Room 1 — The Guarded Vestibule (Low • 48 XP)",
+        titleFr: "Salle 1 — Le Vestibule Piégé (Faible • 48 XP)",
         setup: "A dusty stone hall with a pressure plate before the inner doors and two ancient Skeleton Guards flanking a broken brazier.",
         setupFr: "Un hall poussiéreux avec une dalle de pression devant la porte intérieure et deux Gardes Squelettes près d'un brasero brisé.",
         gmTip: "Reward PCs using Search (Perception DC 17 spots the Spear Launcher!). Remember Skeletons have Resistance 5 vs piercing/slashing (except bludgeoning!).",
@@ -359,12 +359,12 @@ window.PF2E_DATA.GM_TOOLBOX = {
       },
       {
         id: "scene-3",
-        title: "Room 3 — Sanctum of the Demon-Pact (Severe Boss • 120 XP)",
-        titleFr: "Salle 3 — Sanctuaire du Pacte Démoniaque (Boss Sévère • 120 XP)",
+        title: "Room 3 — Sanctum of the Demon-Pact (Moderate+ Boss • 100 XP)",
+        titleFr: "Salle 3 — Sanctuaire du Pacte Démoniaque (Boss Modéré+ • 100 XP)",
         setup: "A blood-chalk summoning circle where a Cultist (Lv 1), a mischievous Quasit (Lv 1, Cold Iron weakness!), and 1 Skeleton Guard stand ready.",
         setupFr: "Un cercle d'invocation où vous attendent un Cultiste (Niv. 1), un Quasit espiègle (Niv. 1, faiblesse Fer froid !) et 1 Garde Squelette.",
-        gmTip: "Give the party a 10–20 min Treat Wounds / Refocus breather before opening this door! Notice how 1 Boss + 2 allies (120 XP) feels epic without the Solo PL+3 whiff-fest.",
-        gmTipFr: "Laissez le groupe souffler 10–20 min (Soigner les blessures / Refocus) avant d'ouvrir ! 1 Boss + 2 alliés (120 XP) reste épique sans être frustrant.",
+        gmTip: "Give the party a 10–20 min Treat Wounds / Refocus breather before opening this door! Notice how 1 Boss + 2 allies (100 XP) feels epic without the Solo PL+3 whiff-fest.",
+        gmTipFr: "Laissez le groupe souffler 10–20 min (Soigner les blessures / Refocus) avant d'ouvrir ! 1 Boss + 2 alliés (100 XP) reste épique sans être frustrant.",
         creatures: [
           { creatureId: "cultist", template: "normal", count: 1 },
           { creatureId: "quasit", template: "normal", count: 1 },

@@ -1419,8 +1419,8 @@ window.PF2E_DATA.COMBAT_ACTIONS = [
       { name: "Feint", cost: "[1]", traits: ["mental"], desc: "Deception vs. Perception DC (melee reach): Success → target is Off-Guard against your next melee attack this turn; Crit Success → until the end of your next turn.", descFr: "Duperie vs DD Perception (allonge) : Succès → cible Prise au dépourvu (Off-Guard) face à votre prochaine attaque en mêlée ; Succès Crit → jusqu'à fin du prochain tour.", url: "https://2e.aonprd.com/Actions.aspx?ID=2390" },
       { name: "Trip", cost: "[1]", traits: ["attack"], desc: "Athletics vs. Reflex DC (free hand or Trip weapon): Success → target falls Prone; Crit Success → Prone + 1d6 bludgeoning damage; Crit Failure → you fall Prone.", descFr: "Athlétisme vs DD Réflexes (main libre ou arme Croc-en-jambe) : Succès → cible À terre (Prone) ; Crit → +1d6 contondants ; Échec Crit → vous tombez À terre.", url: "https://2e.aonprd.com/Actions.aspx?ID=2382" },
       { name: "Grapple", cost: "[1]", traits: ["attack"], desc: "Athletics vs. Fortitude DC (free hand or Grapple weapon): Success → target is Grabbed until end of your next turn; Crit Success → Restrained.", descFr: "Athlétisme vs DD Vigueur (main libre ou arme Grapple) : Succès → cible Agrippée (Grabbed) jusqu'à fin du prochain tour ; Crit → Entravée (Restrained).", url: "https://2e.aonprd.com/Actions.aspx?ID=2376" },
-      { name: "Shove", cost: "[1]", traits: ["attack"], desc: "Athletics vs. Fortitude DC: Success → push target 5 feet away (and you can Stride after it); Crit Success → push 10 feet.", descFr: "Athlétisme vs DD Vigueur : Succès → repousse la cible de 1,5 m (et vous pouvez la suivre) ; Crit → repousse de 3 m.", url: "https://2e.aonprd.com/Actions.aspx?ID=2380" },
-      { name: "Disarm", cost: "[1]", traits: ["attack"], desc: "Trained Athletics vs. Reflex DC: Success (Remaster) → target takes -2 circumstance penalty to attacks with the item and others get +2 to Disarm it until the start of the target's next turn; Crit Success → item falls to the ground.", descFr: "Athlétisme (Formé) vs DD Réflexes : Succès (Remaster) → -2 circonstance aux attaques avec l'objet et +2 pour la Désarmer ; Crit → l'objet tombe au sol.", url: "https://2e.aonprd.com/Actions.aspx?ID=2383" },
+      { name: "Shove", cost: "[1]", traits: ["attack"], desc: "Athletics vs. Fortitude DC: Success → push target 5 feet away; Crit Success → push 10 feet. In both cases, you can Stride up to the distance pushed to follow it.", descFr: "Athlétisme vs DD Vigueur : Succès → repousse la cible de 1,5 m ; Crit → repousse de 3 m. Dans les deux cas, vous pouvez la suivre d'autant.", url: "https://2e.aonprd.com/Actions.aspx?ID=2380" },
+      { name: "Disarm", cost: "[1]", traits: ["attack"], desc: "Trained Athletics vs. Reflex DC: Success (Remaster) → target takes -2 circumstance penalty to attacks with the item and others get +2 to Disarm it until the target uses an Interact action to adjust its grip; Crit Success → item falls to the ground.", descFr: "Athlétisme (Formé) vs DD Réflexes : Succès (Remaster) → -2 circonstance aux attaques avec l'objet et +2 pour la Désarmer jusqu'à ce qu'elle dépense une action Interagir [1] pour ajuster sa prise ; Crit → l'objet tombe au sol.", url: "https://2e.aonprd.com/Actions.aspx?ID=2383" },
       { name: "Aid", cost: "[1] then [R]", traits: [], desc: "Prepare [1] to help an ally's check, then spend [R] when they roll (standard DC 15): Success → +1 circumstance bonus (+2/+3/+4 on Crit Success depending on your proficiency).", descFr: "Prépare [1] puis dépense [R] au jet de l'allié (DD 15 standard) : Succès → +1 circonstance (+2/+3/+4 sur Crit selon votre maîtrise).", url: "https://2e.aonprd.com/Actions.aspx?ID=2292" },
       { name: "Recall Knowledge", cost: "[1]", traits: ["concentrate", "secret"], desc: "Roll an appropriate skill (Arcana, Nature, Occultism, Religion, Society, Crafting, Lore) to identify a creature's weakest save, immunities, resistances, or special abilities.", descFr: "Jet secret de compétence (Arcane, Nature, Occultisme, Religion, Société, Artisanat, Connaissance) pour identifier la plus faible sauvegarde, faiblesses ou capacités d'un monstre.", url: "https://2e.aonprd.com/Actions.aspx?ID=2367" },
       { name: "Seek", cost: "[1]", traits: ["concentrate", "secret"], desc: "Roll Perception against Stealth DC in a 30-ft cone or 15-ft burst to locate Hidden or Undetected creatures or hidden hazards.", descFr: "Perception vs DD Discrétion (cône 9 m ou zone 4,5 m) pour repérer créatures Cachées/Indétectées ou pièges dissimulés.", url: "https://2e.aonprd.com/Actions.aspx?ID=2301" },
@@ -1432,7 +1432,7 @@ window.PF2E_DATA.COMBAT_ACTIONS = [
 
 window.PF2E_DATA.CANTRIPS_QUICK_REF = [
   { id: "electric-arc", name: "Electric Arc", traditions: ["Arcane", "Primal"], defense: "Réflexes (basique)", defenseEn: "Reflex (basic)", mode: "save", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "30 ft (2 cibles)", summary: "Le roi des cantrips de dégâts multi-cibles ; demi-dégâts même sur sauvegarde réussie.", summaryEn: "Top multi-target damage cantrip; still deals half damage on a successful save." },
-  { id: "frostbite", name: "Frostbite", traditions: ["Arcane", "Primal"], defense: "Vigueur (basique)", defenseEn: "Fortitude (basic)", mode: "save", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "60 ft", summary: "Dégâts de froid + faiblesse au froid (crit fail) ; idéal si les Réflexes de la cible sont forts.", summaryEn: "Cold damage + weakness to bludgeoning/cold on crit fail; great vs high-Reflex foes." },
+  { id: "frostbite", name: "Frostbite", traditions: ["Arcane", "Primal"], defense: "Vigueur (basique)", defenseEn: "Fortitude (basic)", mode: "save", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "60 ft", summary: "Dégâts de froid + faiblesse au contondant (crit fail) ; idéal si les Réflexes de la cible sont forts.", summaryEn: "Cold damage + weakness to bludgeoning on crit fail; great vs high-Reflex foes." },
   { id: "void-warp", name: "Void Warp", traditions: ["Divine", "Occult"], defense: "Vigueur (basique)", defenseEn: "Fortitude (basic)", mode: "save", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 4, action: "[2]", range: "30 ft", summary: "Dégâts de vide contre les créatures vivantes ; cible la Vigueur sur les listes Divine et Occult.", summaryEn: "Void damage vs living foes; targets Fortitude on Divine and Occult lists." },
   { id: "daze", name: "Daze", traditions: ["Arcane", "Divine", "Occult"], defense: "Volonté (basique)", defenseEn: "Will (basic)", mode: "save", baseDice: 1, dicePerRank: 1, stepRanks: 2, dieSize: 6, action: "[2]", range: "60 ft", summary: "Dégâts mentaux non-létaux + Étourdi 1 sur échec critique ; parfait contre brutes à faible Volonté.", summaryEn: "Nonlethal mental damage + Stunned 1 on crit fail; great vs low-Will brutes." },
   { id: "telekinetic-projectile", name: "Telekinetic Projectile", traditions: ["Arcane", "Occult"], defense: "CA (Attaque de sort)", defenseEn: "AC (Spell Attack)", mode: "attack", baseDice: 2, dicePerRank: 1, stepRanks: 1, dieSize: 6, action: "[2]", range: "30 ft", summary: "Choix tranchant/perforant/contondant pour contourner résistances ou exploiter une faiblesse physique.", summaryEn: "Choose B/P/S damage to bypass resistances or trigger physical weaknesses." },
@@ -1518,11 +1518,18 @@ window.PF2E_DATA.CANTRIPS_QUICK_REF = [
   }
 
   /**
-   * Official PF2e Weak / Elite template adjustments.
-   * HP delta by creature base level: <=1 -> 10, 2-4 -> 15, 5-19 -> 20, 20+ -> 30.
+   * Official PF2e Remaster (Monster Core) Weak / Elite template adjustments.
+   * Elite HP delta by starting level: <=1 -> +10, 2-4 -> +15, 5-19 -> +20, 20+ -> +30.
+   * Weak  HP delta by starting level: <=2 -> -10, 3-5 -> -15, 6-20 -> -20, 21+ -> -30.
    */
-  function getTemplateHpDelta(baseLevel) {
+  function getTemplateHpDelta(baseLevel, template = "elite") {
     const lvl = parseInt(baseLevel, 10) || 0;
+    if (template === "weak") {
+      if (lvl <= 2) return 10;
+      if (lvl <= 5) return 15;
+      if (lvl <= 20) return 20;
+      return 30;
+    }
     if (lvl <= 1) return 10;
     if (lvl <= 4) return 15;
     if (lvl <= 19) return 20;
@@ -1539,11 +1546,15 @@ window.PF2E_DATA.CANTRIPS_QUICK_REF = [
 
   function adjustCreatureForTemplate(creature, mode) {
     const template = mode === "weak" || mode === "elite" ? mode : "normal";
-    const lvlDelta = template === "weak" ? -1 : template === "elite" ? 1 : 0;
+    const baseLv = parseInt(creature.level, 10) || 0;
+    // Monster Core: Elite on Lv -1 or 0 increases level by +2; Weak on Lv 1 decreases level by -2
+    let lvlDelta = 0;
+    if (template === "elite") lvlDelta = (baseLv === -1 || baseLv === 0) ? 2 : 1;
+    else if (template === "weak") lvlDelta = baseLv === 1 ? -2 : -1;
     const statDelta = template === "weak" ? -2 : template === "elite" ? 2 : 0;
-    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(creature.level);
+    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(baseLv, template);
 
-    const effLevel = Math.max(-1, creature.level + lvlDelta);
+    const effLevel = Math.max(-1, baseLv + lvlDelta);
     const effAc = statDelta
       ? String(creature.ac).replace(/\d+/g, (m) => String(Math.max(1, parseInt(m, 10) + statDelta)))
       : String(creature.ac);

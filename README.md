@@ -25,6 +25,7 @@ pf2e_compendium/
 │   ├── guide_recall_knowledge_cantrips_pf2e.html
 │   ├── guide_demons_daemons_diables_pf2e.html
 │   ├── guide_des_pf2e.html
+│   ├── guide_stats_pf2e.html
 │   └── guide_strikers_pf2e.html
 ├── fiches/                     # 62 fiches pré-tirées Niveau 3 + 6 Gobelins + Fiche Type Annotée
 ├── oneshots/                   # Packs One-Shots complets

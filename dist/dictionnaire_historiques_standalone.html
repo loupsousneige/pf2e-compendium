@@ -1492,11 +1492,18 @@ html[data-theme="light"] .pf2e-subnav-link {
   }
 
   /**
-   * Official PF2e Weak / Elite template adjustments.
-   * HP delta by creature base level: <=1 -> 10, 2-4 -> 15, 5-19 -> 20, 20+ -> 30.
+   * Official PF2e Remaster (Monster Core) Weak / Elite template adjustments.
+   * Elite HP delta by starting level: <=1 -> +10, 2-4 -> +15, 5-19 -> +20, 20+ -> +30.
+   * Weak  HP delta by starting level: <=2 -> -10, 3-5 -> -15, 6-20 -> -20, 21+ -> -30.
    */
-  function getTemplateHpDelta(baseLevel) {
+  function getTemplateHpDelta(baseLevel, template = "elite") {
     const lvl = parseInt(baseLevel, 10) || 0;
+    if (template === "weak") {
+      if (lvl <= 2) return 10;
+      if (lvl <= 5) return 15;
+      if (lvl <= 20) return 20;
+      return 30;
+    }
     if (lvl <= 1) return 10;
     if (lvl <= 4) return 15;
     if (lvl <= 19) return 20;
@@ -1513,11 +1520,15 @@ html[data-theme="light"] .pf2e-subnav-link {
 
   function adjustCreatureForTemplate(creature, mode) {
     const template = mode === "weak" || mode === "elite" ? mode : "normal";
-    const lvlDelta = template === "weak" ? -1 : template === "elite" ? 1 : 0;
+    const baseLv = parseInt(creature.level, 10) || 0;
+    // Monster Core: Elite on Lv -1 or 0 increases level by +2; Weak on Lv 1 decreases level by -2
+    let lvlDelta = 0;
+    if (template === "elite") lvlDelta = (baseLv === -1 || baseLv === 0) ? 2 : 1;
+    else if (template === "weak") lvlDelta = baseLv === 1 ? -2 : -1;
     const statDelta = template === "weak" ? -2 : template === "elite" ? 2 : 0;
-    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(creature.level);
+    const hpDelta = template === "normal" ? 0 : (template === "weak" ? -1 : 1) * getTemplateHpDelta(baseLv, template);
 
-    const effLevel = Math.max(-1, creature.level + lvlDelta);
+    const effLevel = Math.max(-1, baseLv + lvlDelta);
     const effAc = statDelta
       ? String(creature.ac).replace(/\d+/g, (m) => String(Math.max(1, parseInt(m, 10) + statDelta)))
       : String(creature.ac);

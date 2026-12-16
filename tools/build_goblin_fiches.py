@@ -109,15 +109,15 @@ GLOSSARY = {
         "fr": "Rage",
         "act": "[1]",
         "act_en": "[1]",
-        "desc": "Entre dans une fureur destructrice pendant 1 minute : tu gagnes +5 PV temporaires (Niv + Con), +6 dégâts en mêlée avec ton arme Grande (Instinct Géant ; +2 sinon), +5 pieds de Vitesse (+10 ft avec Foulées furieuses). Tu ne peux pas utiliser d'actions avec le trait Concentration (sauf Chercher / Démoraliser). Remaster : plus de pénalité de -1 CA de base !",
-        "desc_en": "Enter a destructive fury for 1 minute: gain +5 temporary HP (Lv + Con), +6 melee damage with your Large weapon (Giant Instinct; +2 otherwise), and +5 ft Speed (+10 ft with Furious Footfalls). You can't use Concentrate actions (except Seek / Demoralize). Remaster: no base -1 AC penalty!"
+        "desc": "Entre dans une fureur destructrice pendant 1 minute : tu gagnes +5 PV temporaires (Niv + Con), +6 dégâts en mêlée avec une arme Grande non-Agile (+3 seulement si l'arme a le trait Agile comme le Dogslicer ; +2/+1 sinon), et +10 ft de Vitesse (Foulées furieuses). Tu ne peux pas utiliser d'actions avec le trait Concentration (sauf Chercher / Démoraliser). Remaster : plus de pénalité de -1 CA de base !",
+        "desc_en": "Enter a destructive fury for 1 minute: gain +5 temporary HP (Lv + Con), +6 melee damage with a non-agile Large weapon (halved to +3 on Agile weapons like your Dogslicer; +2/+1 otherwise), and +10 ft Speed (Furious Footfalls). You can't use Concentrate actions (except Seek / Demoralize). Remaster: no base -1 AC penalty!"
     },
     "Quick-Tempered": {
         "fr": "Sang chaud",
         "act": "[F]",
         "act_en": "[F]",
-        "desc": "Capacité Remaster du Barbare : quand tu lances l'Initiative (tant que tu n'es pas encombré ni en armure lourde incompatible), tu peux immédiatement entrer en Rage par une action gratuite !",
-        "desc_en": "Remaster Barbarian feature: when you roll Initiative (as long as you aren't encumbered or wearing incompatible heavy armor), you can immediately Rage as a free action!"
+        "desc": "Capacité Remaster du Barbare : quand tu lances l'Initiative, tu peux entrer en Rage par une action gratuite — MAIS impossible si tu es encombré ou portes une armure lourde (ex. Demi-plate, sauf avec le don Invulnerable Rager au niv. 8). En Demi-plate, entre en Rage avec 1 action [1] au Tour 1 !",
+        "desc_en": "Remaster Barbarian feature: when you roll Initiative, you can Rage as a free action — HOWEVER it cannot be used while encumbered or wearing heavy armor (like Half Plate, unless you take Invulnerable Rager at Lv 8). In Half Plate, spend 1 action [1] to Rage on Turn 1!"
     },
     "Giant Instinct": {
         "fr": "Instinct de géant",
@@ -820,8 +820,8 @@ GLOSSARY = {
         "fr": "Vision céleste",
         "act": "[2] Rang 1",
         "act_en": "[2] Rank 1",
-        "tag": "Personnel / Divination",
-        "tag_en": "Self / Divination",
+        "tag": "Personnel / Détection",
+        "tag_en": "Self / Detection",
         "desc": "Tu élèves brièvement ta perception vers le ciel pour observer les environs d'en haut, repérer des ennemis cachés ou anticiper une embuscade.",
         "desc_en": "Briefly lift your sight skyward to survey the surroundings from above, spot hidden foes, or anticipate ambushes."
     },
@@ -984,7 +984,7 @@ CHARACTERS = [
         "tagline": "Un petit gobelin en demi-plate maniant une lame de géant : énorme réserve de PV et dégâts colossaux en Rage.",
         "tagline_en": "A tiny goblin in half plate swinging a giant-sized blade: huge HP pool and colossal Rage damage.",
         "name": "Berserker", "cls": "Barbare", "cls_en": "Barbarian", "L": 3, "anc": "Gobelin", "anc_en": "Goblin", "her": "Hungerseed", "bg": "Cook", "align": "N", "size": "Petite", "size_en": "Small",
-        "ancHP": 6, "clsHP": 12, "hpPerLvl": 0, "hpFlat": 0, "speed": 25, "res": "", "res_en": "",
+        "ancHP": 6, "clsHP": 12, "hpPerLvl": 0, "hpFlat": 0, "speed": 20, "res": "", "res_en": "",
         "ab": {"str": 18, "dex": 14, "con": 14, "int": 10, "wis": 10, "cha": 12},
         "r": {
             "perc": 4, "fort": 4, "ref": 2, "will": 4, "cdc": 2, "armor": 2,
@@ -1000,16 +1000,16 @@ CHARACTERS = [
             {"n": "Hatchet", "n_en": "Hatchet", "rank": 2, "pot": 0, "die": "d6", "t": "tranchants", "t_en": "slashing", "ab": "str", "dm": 4, "agile": True, "giant": False, "traits": "Agile, Sweep, Lancer 10 ft", "traits_en": "Agile, Sweep, Thrown 10 ft"}
         ],
         "specialMode": "rage",
-        "note": "Utilise le bouton « Mode Rage » ci-dessous pour appliquer instantanément tes bonus de Rage (+6 dégâts avec le Dogslicer de taille Grande, +5 PV temp, +10 ft de Vitesse avec Foulées furieuses). Rappel : tenir ton Dogslicer de taille Grande applique Maladroit 1 (-1 CA / -1 Réf).",
-        "note_en": "Use the \"Rage Mode\" button above to apply your Rage bonuses instantly (+6 damage with your Large Dogslicer, +5 temp HP, +10 ft Speed with Furious Footfalls). Reminder: wielding your Large Dogslicer makes you Clumsy 1 (-1 AC / -1 Reflex).",
+        "note": "Utilise le bouton « Mode Rage » ci-dessous pour appliquer instantanément tes bonus de Rage (+3 dégâts avec le Dogslicer de taille Grande — divisé par 2 car Agile ! — +1 avec la Hachette Agile, +5 PV temp, et +10 ft de Vitesse avec Foulées furieuses pour 30 ft malgré la Demi-plate −5 ft). Rappels : la Demi-plate empêche Sang chaud [F] (entre en Rage pour [1]) et le Dogslicer de taille Grande applique Maladroit 1 (−1 CA / −1 Réf).",
+        "note_en": "Use the \"Rage Mode\" button above to apply your Rage bonuses instantly (+3 damage with your Large Dogslicer — halved because it is Agile! — +1 with your Agile Hatchet, +5 temp HP, and +10 ft Speed via Furious Footfalls for 30 ft net despite Half Plate −5 ft). Reminders: Half Plate disables Quick-Tempered [F] (Rage costs [1]), and wielding your Large Dogslicer makes you Clumsy 1 (−1 AC / −1 Reflex).",
         "tactics": [
-            "Début du combat : utilise Sang chaud [F] pour entrer en Rage gratuitement dès l'Initiative !",
-            "Tour d'engagement : Charge soudaine [2] (double déplacement + Frappe) puis une 2e attaque [1] (MAP -4 seulement grâce à Agile) ou Empoigner/Croc-en-jambe avec Lutteur de titans !",
+            "Début du combat : en armure lourde (Demi-plate), Sang chaud [F] est indisponible — dépense [1] pour entrer en Rage, puis Charge soudaine [2] (double déplacement + Frappe) !",
+            "Tour suivant : Frappe + Frappe (MAP −4 seulement grâce à Agile) ou Empoigner/Croc-en-jambe avec Lutteur de titans ! (Astuce : une arme Grande non-Agile comme une Épée longue ou Grande hache donnerait le plein +6 dégâts de Rage.)",
             "Hors de ton tour : garde ta réaction pour Aucune échappatoire [R] si un ennemi tente de fuir."
         ],
         "tactics_en": [
-            "Start of combat: trigger Quick-Tempered [F] to enter Rage for free as soon as you roll Initiative!",
-            "Opening turn: Sudden Charge [2] (double Stride + Strike) followed by a 2nd Strike [1] (only -4 MAP thanks to Agile) or Grapple/Trip with Titan Wrestler!",
+            "Opening turn: heavy armor (Half Plate) disables Quick-Tempered [F] — spend [1] to Rage, then Sudden Charge [2] (double Stride + Strike)!",
+            "Following turns: Strike + Strike (only −4 MAP thanks to Agile) or Grapple/Trip with Titan Wrestler! (Tip: a non-agile Large weapon like a Longsword or Greataxe unlocks the full +6 Giant Rage damage.)",
             "Off-turn: save your reaction for No Escape [R] if an adjacent enemy tries to flee."
         ],
         "feats": [
@@ -1846,8 +1846,8 @@ __REF_MODAL_JS__
         dmgBonusGiant += 6;
         dmgBonusOther += 2;
         notes.push(tx(
-          "Rage active : +6 dégâts arme Grande (+2 autre), +10 ft Vitesse (Foulées furieuses), +5 PV temp",
-          "Rage active: +6 damage Large weapon (+2 other), +10 ft Speed (Furious Footfalls), +5 temp HP"
+          "Rage active : +6/+2 dégâts (÷2 si arme Agile : +3/+1), +10 ft Vitesse (Foulées furieuses), +5 PV temp",
+          "Rage active: +6/+2 damage (halved if Agile: +3/+1), +10 ft Speed (Furious Footfalls), +5 temp HP"
         ));
       } else {
         speedMod += 5;
@@ -1928,7 +1928,7 @@ __REF_MODAL_JS__
         <div class="mode-bar ${rOn ? "mode-active" : ""}">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
             <button type="button" class="btn ${rOn ? "btn-accent" : ""}" data-toggle="m_rage">
-              🔥 ${tx("Mode Rage", "Rage Mode")} : ${rOn ? tx("ACTIF (+6 dég. / +10 ft)", "ACTIVE (+6 dmg / +10 ft)") : tx("Inactif", "Inactive")}
+              🔥 ${tx("Mode Rage", "Rage Mode")} : ${rOn ? tx("ACTIF (+3 Agile / +10 ft)", "ACTIVE (+3 Agile / +10 ft)") : tx("Inactif", "Inactive")}
             </button>
             <button type="button" class="btn ${gOn ? "btn-gold" : ""}" data-toggle="m_giant">
               🗡 ${tx("Arme Grande tenue (Clumsy 1)", "Wielding Large Weapon (Clumsy 1)")} : ${gOn ? tx("OUI (-1 CA)", "YES (-1 AC)") : tx("NON", "NO")}
@@ -2011,7 +2011,8 @@ __REF_MODAL_JS__
     const weaponsRows = D.weapons.map(w => {
       const baseAtk = P(w.rank) + m(w.ab) + (w.pot || 0) + anthemAtk + (w.ab === "dex" ? clumsyAtk : 0);
       const step = w.agile ? 4 : 5;
-      const rageDmg = (D.specialMode === "rage" && val("m_rage", false)) ? (w.giant ? mods.dmgBonusGiant : mods.dmgBonusOther) : 0;
+      const rawRageDmg = (D.specialMode === "rage" && val("m_rage", false)) ? (w.giant ? mods.dmgBonusGiant : mods.dmgBonusOther) : 0;
+      const rageDmg = w.agile ? Math.floor(rawRageDmg / 2) : rawRageDmg;
       const totDm = (w.dm || 0) + rageDmg + anthemDmg;
       const info = G[baseKey(w.n)] || {};
       const titleDisplay = en
