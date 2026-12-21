@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un Délicieux Festin — Portail One-Shot (PF2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2eadc; --bg-deep:#e7dcc7; --card:#fcf9f2; --card-alt:#f6efe2;
+  --topbar-bg:rgba(242,234,220,.95);
+  --border:#cfc0a7; --ink:#2b2118; --ink-strong:#1a130d; --ink-soft:#4a3d30; --mute:#6e5e4d;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:#f5e9dc; --gold-border:#c9a679;
+  --ember:#9a5210; --ember-soft:#f7edd9; --ember-bd:#d4b077;
+  --ok:#1b6647; --ok-soft:#e8f2eb; --ok-bd:#9ec2ac;
+  --shadow:0 3px 12px rgba(60,42,18,.07),0 1px 2px rgba(60,42,18,.05);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ember:#f59e0b; --ember-soft:rgba(245,158,11,.14); --ember-bd:rgba(245,158,11,.45);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background-color .2s ease,color .2s ease}
+.topbar{position:sticky;top:0;z-index:40;background:var(--topbar-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--gold);font-size:15px;text-decoration:none}
+.logo{width:32px;height:32px;border-radius:9px;background:#8c2323;border:1.5px solid #d89a58;color:#fdfbf6;display:inline-flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.btn{font:600 12px/1.2 inherit;padding:7px 12px;border-radius:9px;cursor:pointer;background:var(--card);border:1px solid var(--border);color:var(--ink);transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+.btn-gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright);font-weight:700}
+.btn-ok{background:var(--ok-soft);border-color:var(--ok-bd);color:var(--ok);font-weight:700}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--card) 0%,var(--card-alt) 58%,var(--ember-soft) 100%);border:1px solid var(--ember-bd);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:22px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg-deep);border:1px solid var(--border);color:var(--mute);white-space:nowrap}
+.pill-ember{background:var(--ember-soft);border-color:var(--ember-bd);color:var(--ember)}
+.pill-ok{background:var(--ok-soft);border-color:var(--ok-bd);color:var(--ok)}
+.pill-gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright)}
+h1{margin:0;font-family:Cinzel,Georgia,serif;font-size:clamp(1.55rem,4.5vw,2.2rem);color:var(--ink-strong)}
+.hero-sub{margin:8px 0 0;font-size:14px;color:var(--ink-soft);max-width:780px}
+.pitch-box{margin-top:16px;padding:15px 17px;border-radius:12px;background:var(--card-alt);border:1px solid var(--ok-bd)}
+.pitch-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pitch-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ok)}
+.pitch-text{margin:0;font-size:14px;color:var(--ink);line-height:1.6}
+.sec-title{font-family:Cinzel,Georgia,serif;font-size:1.12rem;font-weight:700;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:6px;margin:26px 0 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.nav-card{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px;border-radius:13px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:.15s}
+.nav-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.nav-card.featured{border-color:var(--gold-border);background:linear-gradient(135deg,var(--card),var(--gold-soft))}
+.nav-card.player{border-color:var(--ok-bd);background:linear-gradient(135deg,var(--card),var(--ok-soft))}
+.nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav-title{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:15px;color:var(--ink-strong)}
+.nav-desc{font-size:13px;color:var(--mute);margin:0;line-height:1.45}
+.gm-gate{background:var(--card);border:1px dashed var(--gold-border);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.checklist{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 16px;box-shadow:var(--shadow)}
+.checklist h3{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-size:14px;color:var(--gold)}
+.chk-item{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:13px;cursor:pointer}
+.chk-item input{width:16px;height:16px;accent-color:var(--gold)}
+.chk-item.done span{text-decoration:line-through;color:var(--mute)}
+.row-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+footer{margin-top:34px;text-align:center;font-size:12px;color:var(--mute);border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../index.html"><span class="logo">P2</span> <span data-en="Back to Compendium">Retour Compendium</span></a>
+    <div class="actions">
+      <a class="btn" href="../../outils/bibliotheque_oneshots_pf2e.html" data-en="📚 One-Shots Library">📚 Bibliothèque One-Shots</a>
+      <button type="button" class="btn" id="langBtn"></button>
+      <button type="button" class="btn" id="themeBtn"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="badges">
+      <span class="pill pill-ember" data-en="Pathfinder 2e Remaster • One-Shot">Pathfinder 2e Remaster • One-Shot</span>
+      <span class="pill pill-ok" data-en="Level 1 • 4–5 Players">Niveau 1 • 4–5 Joueurs</span>
+      <span class="pill" data-en="3–4 Hours • 4 Acts">3–4 Heures • 4 Actes</span>
+      <span class="pill" data-en="6 Young Villagers (Humans)">6 Jeunes Villageois (Humains)</span>
+    </div>
+    <h1 data-en="A Delicious Feast">Un Délicieux Festin</h1>
+    <p class="hero-sub" data-en="Complete One-Shot hub: spoiler-free Player Area at the top for your table, and locked Game Master Dossier below.">Portail complet du One-Shot : Espace Joueurs 100 % sans spoil en haut à partager à ta table, et Dossier Maître du Jeu verrouillé ci-dessous.</p>
+
+    <div class="pitch-box">
+      <div class="pitch-head">
+        <span class="pitch-label" data-en="👁 Spoiler-Free Player Pitch (Safe to Read / Share)">👁 Pitch Joueurs • 100 % Sans Spoil (à lire ou partager)</span>
+        <button type="button" class="btn btn-ok" id="copyPitchBtn" data-en="📋 Copy Pitch">📋 Copier le pitch</button>
+      </div>
+      <p class="pitch-text" id="pitchText" data-en="Over the past two weeks, villagers have been vanishing across the three hamlets of the valley. In their homes, nothing remains except splintered furniture and gruesome, torn-apart remains. Tired of waiting in terror behind bolted doors, you—a band of young villagers—grab your tools, blades, and courage to track down whatever stalks your homes before the next night falls.">Depuis deux semaines, des villageois disparaissent dans les trois hameaux de la vallée. Dans leurs maisons dévastées, on ne retrouve que des meubles broyés et des morceaux de corps déchiquetés. Las d'attendre dans la terreur derrière des portes barricadées, vous — un groupe de jeunes villageois — décidez de prendre vos armes et votre courage pour traquer la créature qui hante vos terres avant qu'elle ne frappe à nouveau.</p>
+    </div>
+  </section>
+
+  <h2 class="sec-title"><span data-en="🧙 Player Area (100% Spoiler-Free)">🧙 Espace Joueurs (100 % Sans Spoil)</span></h2>
+  <div class="grid">
+    <a class="nav-card player" href="./equipes_joueurs.html" style="grid-column:1 / -1">
+      <div class="nav-head">
+        <span class="nav-title" data-en="🧙 Choose Your Young Villager (6 Level-1 Human Sheets)">🧙 Choisir son Jeune Villageois (6 Fiches Humains Niv. 1)</span>
+        <span class="pill pill-ok" data-en="Spoiler-Free">Sans Spoil</span>
+      </div>
+      <p class="nav-desc" data-en="Pick from 6 tailor-made Level-1 young villagers (Blacksmith's Apprentice, Woodcutter, Hamlet Hunter, Clever Youth, Village Healer, Tavern Storyteller), enter your name, and play right on mobile or desktop.">Choisis parmi 6 jeunes villageois Niveau 1 sur-mesure (Apprenti Forgeron, Bûcheron, Chasseur, Dégourdi, Aide-Guérisseur, Conteur de taverne), inscris ton nom et joue sur mobile ou ordinateur.</p>
+    </a>
+  </div>
+  <div class="row-links">
+    <a class="btn" href="../../fiches/fiche-type-expliquee.html" data-en="ⓘ How to Read a PF2e Sheet">ⓘ Lire une fiche PF2e (Annotée)</a>
+    <a class="btn" href="../../guides/guide_des_pf2e.html" data-en="🎲 Dice &amp; Rolls Guide">🎲 Guide des Dés &amp; Jets</a>
+  </div>
+
+  <h2 class="sec-title"><span data-en="🔒 Game Master Dossier (Spoilers)">🔒 Dossier Maître du Jeu (Spoilers)</span></h2>
+  <div id="gmZone"></div>
+
+  <footer data-en="One-Shot “A Delicious Feast” • Pathfinder 2e Remaster Compendium">One-Shot « Un Délicieux Festin » • Compendium Pathfinder 2e Remaster</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const CHK_KEY = "pf2e-oneshot-festin-prep-v1";
+  let theme = (() => { try { const t = localStorage.getItem(THEME_KEY); if (t==="dark"||t==="light") return t; } catch(e){} return "dark"; })();
+  let lang = (() => { try { const l = localStorage.getItem(LANG_KEY); if (l==="en"||l==="fr") return l; } catch(e){} return "fr"; })();
+  let gmOpen = false;
+
+  function loadChk(){ try { return JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch(e){ return {}; } }
+  function saveChk(o){ try { localStorage.setItem(CHK_KEY, JSON.stringify(o)); } catch(e){} }
+
+  function updateThemeBtn(){
+    const b = document.getElementById("themeBtn");
+    if (!b) return;
+    b.textContent = lang==="en" ? (theme==="dark"?"☀ Parchment":"🌙 Slate") : (theme==="dark"?"☀ Parchemin":"🌙 Ardoise");
+  }
+  function applyTheme(m){ theme = m==="dark"?"dark":"light"; document.documentElement.setAttribute("data-theme", theme); try{localStorage.setItem(THEME_KEY,theme);}catch(e){} updateThemeBtn(); }
+
+  function renderGm(){
+    const el = document.getElementById("gmZone");
+    const en = lang === "en";
+    if (!gmOpen) {
+      el.innerHTML = `
+        <div class="gm-gate">
+          <div>
+            <strong style="color:var(--ink-strong)">${en ? "Game Master Only — Scenario, Boar-Thymean Boss &amp; NPCs" : "Réservé au Maître du Jeu — Scénario, Boss Sanglier-Thyméen &amp; PNJ"}</strong>
+            <div style="font-size:13px;color:var(--mute)">${en ? "Hidden by default so players can safely visit this hub." : "Masqué par défaut pour éviter tout spoil si tes joueurs ouvrent cette page."}</div>
+          </div>
+          <button type="button" class="btn btn-gold" id="openGmBtn">${en ? "🔒 Unlock GM Dossier" : "🔒 Ouvrir le Dossier MJ"}</button>
+        </div>`;
+      document.getElementById("openGmBtn").addEventListener("click", () => { gmOpen = true; renderGm(); });
+      return;
+    }
+    const chk = loadChk();
+    const items = en ? [
+      ["p1", "Send the spoiler-free Player Hub (pf2e_sessions) so each player picks 1 of the 6 Level-1 Villagers"],
+      ["p2", "Prepare Act 1 opening: Val-Fougère crime scene & the Veil Stalker's offer (Yes = Ashlead stakes / No = 0 stakes!)"],
+      ["p3", "Pick Boss calibration (Lv 3 Tense w/ stakes vs Lv 2 Beginner-friendly) & check 4 vs 5 player HP toggle"],
+      ["p4", "Keep the Thymeans Lore reference handy for Gluttony & Ashlead mechanics"]
+    ] : [
+      ["p1", "Envoyer le portail Joueurs sans spoil (pf2e_sessions) pour que chacun choisisse 1 des 6 Villageois Niv. 1"],
+      ["p2", "Préparer l'Acte 1 : scène de crime à Val-Fougère & offre de l'homme aux pieux (Oui = Plomb de Cendre / Non = 0 pieu !)"],
+      ["p3", "Choisir le calibrage du Boss (Niv. 3 Tendu avec pieux vs Niv. 2 Débutant) et l'option 4 ou 5 joueurs"],
+      ["p4", "Garder le dossier Les Thyméens sous la main pour la Gourmandise et le Plomb de Cendre"]
+    ];
+    el.innerHTML = `
+      <div class="grid">
+        <a class="nav-card featured" href="./scenario_delicieux_festin.html">
+          <div class="nav-head"><span class="nav-title">${en ? "📜 GM Scenario (4 Acts)" : "📜 Scénario MJ (4 Actes)"}</span><span class="pill pill-gold">MJ</span></div>
+          <p class="nav-desc">${en ? "Val-Fougère, Veil Stalker's Ashlead choice, Combe-Sèche, ravaged Moulin-Cendre, Boss Feast & cinematic epilogue." : "Val-Fougère, offre des pieux en Plomb de Cendre, Combe-Sèche, Moulin-Cendre ravagé, Festin final & épilogue."}</p>
+        </a>
+        <a class="nav-card featured" href="./boss_sanglier_thymeen.html">
+          <div class="nav-head"><span class="nav-title">${en ? "🐗 Boss: Half-Fallen Gluttony Boar" : "🐗 Boss : Sanglier-Thyméen de la Gourmandise"}</span><span class="pill pill-ember">Niv. 2 / 3</span></div>
+          <p class="nav-desc">${en ? "Interactive Level 2/3 scaling, live HP tracker, and 0–3 Ashlead Stakes embedded tracker with tragic quotes." : "Calibrage Niv. 2 / Niv. 3, tracker PV live, compteur interactif 0–3 Pieux en Plomb de Cendre plantés & répliques."}</p>
+        </a>
+        <a class="nav-card" href="./fiches_pnj_festin.html">
+          <div class="nav-head"><span class="nav-title">${en ? "🎭 NPCs &amp; Valley Enemies" : "🎭 Fiches PNJ &amp; Ennemis"}</span><span class="pill">Live HP</span></div>
+          <p class="nav-desc">${en ? "Véran Kael (Veil Stalker), Ash-Crazed Wolves, Weak Boar, Giant Rats, and hamlet witnesses Oldren &amp; Mila." : "Véran Kael (Traqueur du Voile), Loups affolés, Sanglier affaibli, Rats géants et témoins Oldren &amp; Mila."}</p>
+        </a>
+        <a class="nav-card" href="../noble_disparu/ascendance_thymeens.html">
+          <div class="nav-head"><span class="nav-title">${en ? "✦ Lore: The Thymeans" : "✦ Lore : Les Thyméens"}</span><span class="pill">Lore</span></div>
+          <p class="nav-desc">${en ? "Full homebrew reference: Gluttony Facet, Ashlead rules, Secret Society & Fallen Stage 1." : "Référence maison complète : Facette Gourmandise, Plomb de Cendre, Société Secrète & Déchus Stade 1."}</p>
+        </a>
+        <a class="nav-card" href="../noble_disparu/memo_tour_mj.html">
+          <div class="nav-head"><span class="nav-title">${en ? "🎲 GM Turn &amp; ±10 Memo" : "🎲 Mémo Tour MJ &amp; ±10"}</span><span class="pill">Table</span></div>
+          <p class="nav-desc">${en ? "Step-by-step combat flow and quick ±10 degree checker for table adjudication." : "Déroulé d'un tour de combat pas à pas et vérificateur ±10 rapide."}</p>
+        </a>
+      </div>
+      <div class="checklist">
+        <h3>📋 ${en ? "Pre-Session GM Checklist" : "Checklist de préparation MJ"}</h3>
+        ${items.map(([k, txt]) => `
+          <label class="chk-item ${chk[k]?"done":""}">
+            <input type="checkbox" data-chk="${k}" ${chk[k]?"checked":""}>
+            <span>${txt}</span>
+          </label>
+        `).join("")}
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn" id="closeGmBtn">${en ? "🙈 Hide GM Dossier" : "🙈 Refermer le Dossier MJ"}</button></div>`;
+    document.getElementById("closeGmBtn").addEventListener("click", () => { gmOpen = false; renderGm(); });
+    el.querySelectorAll("[data-chk]").forEach(cb => {
+      cb.addEventListener("change", () => { const c = loadChk(); c[cb.dataset.chk] = cb.checked; saveChk(c); renderGm(); });
+    });
+  }
+
+  function applyLang(next){
+    lang = next==="en"?"en":"fr";
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    try { localStorage.setItem(LANG_KEY, lang); } catch(e){}
+    document.getElementById("langBtn").textContent = lang==="en"?"🌐 EN":"🌐 FR";
+    document.querySelectorAll("[data-en]").forEach(el => {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.textContent;
+      el.textContent = lang==="en" ? el.dataset.en : el.dataset.fr;
+    });
+    updateThemeBtn();
+    renderGm();
+  }
+
+  applyTheme(theme);
+  applyLang(lang);
+  document.getElementById("themeBtn").addEventListener("click", () => applyTheme(theme==="dark"?"light":"dark"));
+  document.getElementById("langBtn").addEventListener("click", () => applyLang(lang==="en"?"fr":"en"));
+  document.getElementById("copyPitchBtn").addEventListener("click", () => {
+    const txt = document.getElementById("pitchText").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => {
+      const b = document.getElementById("copyPitchBtn");
+      b.textContent = lang==="en" ? "✓ Copied!" : "✓ Copié !";
+      setTimeout(() => { b.textContent = lang==="en" ? "📋 Copy Pitch" : "📋 Copier le pitch"; }, 1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>

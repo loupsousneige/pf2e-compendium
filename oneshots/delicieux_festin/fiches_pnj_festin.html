@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiches PNJ &amp; Ennemis — Un Délicieux Festin (PF2e Remaster)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2eadc; --bg-deep:#e7dcc7; --card:#fcf9f2; --card-alt:#f6efe2;
+  --topbar-bg:rgba(242,234,220,.95);
+  --border:#cfc0a7; --ink:#2b2118; --ink-strong:#1a130d; --ink-soft:#4a3d30; --mute:#6e5e4d;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:#f5e9dc; --gold-border:#c9a679;
+  --ok:#1b6647; --ok-soft:#e8f2eb; --ok-bd:#9ec2ac;
+  --bad:#a32424; --bad-soft:#f6e8e6; --bad-bd:#d4a3a0;
+  --shadow:0 3px 12px rgba(60,42,18,.07),0 1px 2px rgba(60,42,18,.05);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --bad:#f87171; --bad-soft:rgba(248,113,113,.13); --bad-bd:rgba(248,113,113,.42);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topbar{position:sticky;top:0;z-index:40;background:var(--topbar-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--gold);font-size:15px;text-decoration:none}
+.logo{width:30px;height:30px;border-radius:8px;background:#8c2323;border:1.5px solid #d89a58;color:#fdfbf6;display:inline-flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{font:600 12px/1.2 inherit;padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--card);border:1px solid var(--border);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+.btn-gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright);font-weight:700}
+.btn-bad{background:var(--bad-soft);border-color:var(--bad-bd);color:var(--bad);font-weight:700}
+.btn-ok{background:var(--ok-soft);border-color:var(--ok-bd);color:var(--ok);font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.card.featured{border-color:var(--gold-border)}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.name{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:16px;color:var(--ink-strong);margin:0}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--bg-deep);border:1px solid var(--border);color:var(--mute);white-space:nowrap}
+.pill-gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright)}
+.pill-bad{background:var(--bad-soft);border-color:var(--bad-bd);color:var(--bad)}
+.pill-ok{background:var(--ok-soft);border-color:var(--ok-bd);color:var(--ok)}
+.stat-line{font-size:13px;color:var(--ink-soft);padding:8px 10px;border-radius:9px;background:var(--card-alt);border:1px solid var(--border)}
+.hp-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.desc{font-size:13px;color:var(--ink-soft);margin:0;line-height:1.5}
+@media print{.topbar,.no-print{display:none !important} body{background:#fff;color:#111}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const HP_KEY = "pf2e-pnj-festin-hp-v1";
+  let theme = (() => { try { const t = localStorage.getItem(THEME_KEY); if (t==="dark"||t==="light") return t; } catch(e){} return "dark"; })();
+  let lang = (() => { try { const l = localStorage.getItem(LANG_KEY); if (l==="en"||l==="fr") return l; } catch(e){} return "fr"; })();
+  const applyTheme = m => { theme = m==="dark"?"dark":"light"; document.documentElement.setAttribute("data-theme", theme); try{localStorage.setItem(THEME_KEY,theme);}catch(e){} };
+  const applyLang = m => { lang = m==="en"?"en":"fr"; document.documentElement.lang=lang; document.documentElement.setAttribute("data-lang",lang); try{localStorage.setItem(LANG_KEY,lang);}catch(e){} };
+  applyTheme(theme); applyLang(lang);
+
+  // Verified Monster Core & GM Core Remaster stats
+  const ENTRIES = [
+    {
+      id: "wolf1", featured: false, maxHp: 24,
+      nameFr: "Loup affolé par la cendre", nameEn: "Ash-Crazed Wolf",
+      tagFr: "Acte 2 • Créature Niv. 1 (40 XP)", tagEn: "Act 2 • Creature Lv 1 (40 XP)",
+      statsFr: "CA 15 • PV 24 • Perc +7 (Odorat 30 ft) • Vig +7, Réf +9, Vol +5 • Vit 35 ft",
+      statsEn: "AC 15 • HP 24 • Perc +7 (Scent 30 ft) • Fort +7, Ref +9, Will +5 • Speed 35 ft",
+      atkFr: "Mâchoires ◆ +9 (+4/-1) → 1d6+2 Perforant + Renversement (Knockdown ◆ auto après touche). Attaque en meute : +1d4 dégâts si la cible est à portée de 2 alliés du loup.",
+      atkEn: "Jaws ◆ +9 (+4/-1) → 1d6+2 Piercing + Knockdown (◆ after hit). Pack Attack: +1d4 damage if target is within reach of 2 wolf allies.",
+      noteFr: "Variante Weak (Niv. 0, 30 XP) pour un combat plus doux : CA 13, 14 PV, Mâchoires +7 (1d6 P). Source : Monster Core p. 350.",
+      noteEn: "Weak variant (Lv 0, 30 XP) for an easier fight: AC 13, 14 HP, Jaws +7 (1d6 P). Source: Monster Core p. 350."
+    },
+    {
+      id: "wolf2", featured: false, maxHp: 14,
+      nameFr: "Loup affaibli (Weak)", nameEn: "Weak Wolf",
+      tagFr: "Acte 2 • Créature Niv. 0 (30 XP)", tagEn: "Act 2 • Creature Lv 0 (30 XP)",
+      statsFr: "CA 13 • PV 14 • Perc +5 • Vig +5, Réf +7, Vol +3 • Vit 35 ft",
+      statsEn: "AC 13 • HP 14 • Perc +5 • Fort +5, Ref +7, Will +3 • Speed 35 ft",
+      atkFr: "Mâchoires ◆ +7 (+2/-3) → 1d6 Perforant + Renversement. Fuit dès que son compagnon tombe ou qu'il passe sous 4 PV.",
+      atkEn: "Jaws ◆ +7 (+2/-3) → 1d6 Piercing + Knockdown. Flees once its packmate falls or it drops below 4 HP.",
+      noteFr: "Idéal avec le Loup Niv. 1 pour un budget Modéré propre de 70 XP face à 4 PJ Niv. 1.",
+      noteEn: "Pair with the Lv 1 Wolf for a clean 70 XP Moderate encounter vs 4 Lv 1 PCs."
+    },
+    {
+      id: "boar1", featured: false, maxHp: 20,
+      nameFr: "Sanglier charognard affaibli (Weak Boar)", nameEn: "Weak Scavenger Boar",
+      tagFr: "Acte 3 • Créature Niv. 1 (40 XP)", tagEn: "Act 3 • Creature Lv 1 (40 XP)",
+      statsFr: "CA 16 • PV 20 • Perc +6 (Odorat 30 ft) • Vig +8, Réf +3, Vol +6 • Vit 40 ft",
+      statsEn: "AC 16 • HP 20 • Perc +6 (Scent 30 ft) • Fort +8, Ref +3, Will +6 • Speed 40 ft",
+      atkFr: "Défenses ◆ +8 (+3/-2) → 2d6+2 Perforant (ou 1d8+3 pour éviter un one-shot critique). Charge du sanglier ◆◆ : 2× Déplacement + Défenses à +10 (+2 circ.). Férocité ↺ (reste à 1 PV une fois).",
+      atkEn: "Tusk ◆ +8 (+3/-2) → 2d6+2 Piercing (or 1d8+3 to avoid a crit one-shot). Boar Charge ◆◆: Stride twice + Tusk at +10 (+2 circ.). Ferocity ↺ (stays at 1 HP once).",
+      noteFr: "Template Weak officiel appliqué au Sanglier Niv. 2 (Monster Core) : annonce la thématique porcine juste avant la grange !",
+      noteEn: "Official Weak template applied to the Lv 2 Boar (Monster Core): foreshadows the boar motif right outside the barn!"
+    },
+    {
+      id: "rat1", featured: false, maxHp: 8,
+      nameFr: "Rat géant charognard #1 & #2", nameEn: "Scavenger Giant Rat #1 & #2",
+      tagFr: "Acte 3 • Créature Niv. -1 (10 XP ×2)", tagEn: "Act 3 • Creature Lv -1 (10 XP ×2)",
+      statsFr: "CA 15 • PV 8 chacun • Perc +5 • Vig +6, Réf +7, Vol +3 • Vit 30 ft, Escalade 10 ft",
+      statsEn: "AC 15 • HP 8 each • Perc +5 • Fort +6, Ref +7, Will +3 • Speed 30 ft, Climb 10 ft",
+      atkFr: "Mâchoires ◆ +7 (+3/-1, Agile, Finesse) → 1d6+1 Perforant + Peste putride (Vigueur DD 15).",
+      atkEn: "Jaws ◆ +7 (+3/-1, Agile, Finesse) → 1d6+1 Piercing + Putrid Plague (Fortitude DC 15).",
+      noteFr: "Source : Monster Core p. 288. Ajoute un 3e rat si tu as 5 joueurs.",
+      noteEn: "Source: Monster Core p. 288. Add a 3rd rat for 5 players."
+    },
+    {
+      id: "veran", featured: true, maxHp: 60,
+      nameFr: "Véran Kael — L'Homme aux Pieux", nameEn: "Véran Kael — The Man with Stakes",
+      tagFr: "Acte 1 & Épilogue • Agent du Voile (Niv. 4)", tagEn: "Act 1 & Epilogue • Veil Stalker (Lv 4)",
+      statsFr: "CA 21 • PV 60 • Perc +12 • Vig +10, Réf +13, Vol +11 • Discrétion +13",
+      statsEn: "AC 21 • HP 60 • Perc +12 • Fort +10, Ref +13, Will +11 • Stealth +13",
+      atkFr: "Non-combattant dans ce scénario : si un PJ l'attaque à l'Acte 1, il pare sans blesser, lance une grenade fumigène et s'évanouit dans la brume (et 0 pieu remis !).",
+      atkEn: "Non-combatant in this one-shot: if a PC attacks him in Act 1, he parries without harming them, drops a smoke bomb, and vanishes (0 stakes given!).",
+      noteFr: "Rôle : Traqueur discret de la Société Secrète des Thyméens. Teste la trempe des villageois, surveille de loin et apparaît à l'Épilogue pour nettoyer la scène.",
+      noteEn: "Role: Discreet Stalker of the Thymean Secret Society. Tests the youths' resolve, watches from afar, and returns in the Epilogue to clean up."
+    },
+    {
+      id: "witnesses", featured: false, maxHp: 10,
+      nameFr: "Oldren (Combe-Sèche) & Mila (Moulin-Cendre)", nameEn: "Oldren (Combe-Sèche) & Mila (Moulin-Cendre)",
+      tagFr: "Témoins Villageois • Non-combattants", tagEn: "Villager Witnesses • Non-combatants",
+      statsFr: "Oldren (Meunier âgé, Acte 2) • Mila (Jeune survivante du cellier, Acte 3)",
+      statsEn: "Oldren (Elderly miller, Act 2) • Mila (Teen cellar survivor, Act 3)",
+      atkFr: "Oldren confirme la transformation homme → sanglier et les sanglots affamés. Mila donne 2 Potions de soins mineures (1d8 PV) + l'indice de la gorge lumineuse et du fenil.",
+      atkEn: "Oldren confirms the man-to-boar shift and hungry sobs. Mila gives 2 Minor Healing Potions (1d8 HP) + the glowing throat & hayloft clues.",
+      noteFr: "Récompense sociale : rassurer ces survivants est une occasion idéale pour donner 1 Point d'Héroïsme au Conteur ou à l'Aide-Guérisseur !",
+      noteEn: "Roleplay reward: calming these survivors is a great moment to award 1 Hero Point to the Bard or Healer!"
+    }
+  ];
+
+  function loadHp(){ try { return JSON.parse(localStorage.getItem(HP_KEY) || "{}"); } catch(e){ return {}; } }
+  function saveHp(o){ try { localStorage.setItem(HP_KEY, JSON.stringify(o)); } catch(e){} }
+
+  function render(){
+    const hps = loadHp();
+    const en = lang === "en";
+    const L = (f,e) => en ? e : f;
+    const tLbl = en ? (theme==="dark"?"☀ Parchment":"🌙 Slate") : (theme==="dark"?"☀ Parchemin":"🌙 Ardoise");
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <a class="brand" href="./index.html"><span class="logo">P2</span> <span>${L("🎭 PNJ & Ennemis — Un Délicieux Festin", "🎭 NPCs & Enemies — A Delicious Feast")}</span></a>
+          <div class="actions">
+            <a class="btn" href="./scenario_delicieux_festin.html">${L("📜 Scénario", "📜 Scenario")}</a>
+            <a class="btn btn-gold" href="./boss_sanglier_thymeen.html">${L("🐗 Boss Sanglier", "🐗 Boar Boss")}</a>
+            <button type="button" class="btn" id="resetAllBtn">${L("↺ Réinit. PV", "↺ Reset HP")}</button>
+            <button type="button" class="btn" id="langBtn">${en?"🌐 EN":"🌐 FR"}</button>
+            <button type="button" class="btn" id="themeBtn">${tLbl}</button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <div class="grid">
+          ${ENTRIES.map(e => {
+            const cur = hps[e.id] !== undefined ? hps[e.id] : e.maxHp;
+            return `
+              <article class="card ${e.featured?"featured":""}">
+                <div class="head">
+                  <h2 class="name">${L(e.nameFr, e.nameEn)}</h2>
+                  <span class="pill ${e.featured?"pill-gold":""}">${L(e.tagFr, e.tagEn)}</span>
+                </div>
+                <div class="stat-line"><strong>${L(e.statsFr, e.statsEn)}</strong></div>
+                <div class="hp-row no-print">
+                  <span class="pill ${cur<=0?"pill-ok":"pill-bad"}">PV : ${cur} / ${e.maxHp}</span>
+                  <button type="button" class="btn btn-bad" data-id="${e.id}" data-d="-5">-5</button>
+                  <button type="button" class="btn btn-bad" data-id="${e.id}" data-d="-1">-1</button>
+                  <button type="button" class="btn btn-ok" data-id="${e.id}" data-d="5">+5</button>
+                  <button type="button" class="btn" data-id="${e.id}" data-max="${e.maxHp}">Max</button>
+                </div>
+                <p class="desc">${L(e.atkFr, e.atkEn)}</p>
+                <p class="desc" style="color:var(--mute);font-size:12.3px">${L(e.noteFr, e.noteEn)}</p>
+              </article>`;
+          }).join("")}
+        </div>
+      </main>`;
+
+    document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(theme==="dark"?"light":"dark"); render(); });
+    document.getElementById("langBtn").addEventListener("click", () => { applyLang(lang==="en"?"fr":"en"); render(); });
+    document.getElementById("resetAllBtn").addEventListener("click", () => { saveHp({}); render(); });
+    document.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => {
+      const h = loadHp(); const id = b.dataset.id; const ent = ENTRIES.find(x => x.id === id);
+      const cur = h[id] !== undefined ? h[id] : ent.maxHp;
+      h[id] = Math.max(0, Math.min(ent.maxHp, cur + Number(b.dataset.d))); saveHp(h); render();
+    }));
+    document.querySelectorAll("[data-max]").forEach(b => b.addEventListener("click", () => {
+      const h = loadHp(); h[b.dataset.id] = Number(b.dataset.max); saveHp(h); render();
+    }));
+  }
+  render();
+})();
+</script>
+</body>
+</html>

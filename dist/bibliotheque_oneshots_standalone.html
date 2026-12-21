@@ -7,7 +7,7 @@
   <style>
 /* Inlined: assets/pf2e-offline.css */
 /* Offline Tailwind Preflight & Compiled Utilities */
-*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #283044; }
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: rgb(var(--c-border)); }
 html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
 body { margin: 0; line-height: inherit; }
 h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
@@ -110,7 +110,7 @@ svg { display: block; vertical-align: middle; }
 .bg-sky-950\/60 { background-color: rgb(var(--c-tint-sky) / 0.6); }
 .bg-sky-950\/70 { background-color: rgb(var(--c-tint-sky) / 0.7); }
 .bg-sky-950\/80 { background-color: rgb(var(--c-tint-sky) / 0.8); }
-.bg-slate-800 { background-color: #1e293b; }
+.bg-slate-800 { background-color: rgb(var(--c-tint-slate)); }
 .bg-teal-950 { background-color: rgb(var(--c-tint-teal)); }
 .bg-transparent { background-color: transparent; }
 .bg-yellow-950 { background-color: rgb(var(--c-tint-yellow)); }
@@ -121,7 +121,7 @@ svg { display: block; vertical-align: middle; }
 .bg-yellow-950\/80 { background-color: rgb(var(--c-tint-yellow) / 0.8); }
 .block { display: block; }
 .border { border-width: 1px; }
-.border-\[\#1e293b\] { border-color: #1e293b; }
+.border-\[\#1e293b\] { border-color: rgb(var(--c-border)); }
 .border-\[\#283044\] { border-color: rgb(var(--c-border)); }
 .border-\[\#283044\]\/60 { border-color: rgb(var(--c-border) / 0.6); }
 .border-\[\#283044\]\/70 { border-color: rgb(var(--c-border) / 0.7); }
@@ -330,15 +330,15 @@ svg { display: block; vertical-align: middle; }
 .hover\:bg-\[\#283044\]:hover { background-color: rgb(var(--c-surface-hover)); }
 .hover\:bg-\[\#d4af37\]:hover { background-color: rgb(var(--c-accent)); }
 .hover\:bg-\[\#eab308\]:hover { background-color: rgb(var(--c-accent-strong)); }
-.hover\:bg-amber-900:hover { background-color: #78350f; }
+.hover\:bg-amber-900:hover { background-color: rgb(var(--c-tint-amber)); }
 .hover\:bg-amber-950\/55:hover { background-color: rgb(var(--c-tint-amber) / 0.55); }
-.hover\:bg-emerald-800:hover { background-color: #065f46; }
+.hover\:bg-emerald-800:hover { background-color: rgb(var(--c-tint-emerald)); }
 .hover\:bg-emerald-900:hover { background-color: rgb(var(--c-tint-emerald)); }
 .hover\:bg-indigo-950\/60:hover { background-color: rgb(var(--c-tint-indigo) / 0.6); }
-.hover\:bg-red-900:hover { background-color: #7f1d1d; }
+.hover\:bg-red-900:hover { background-color: rgb(var(--c-tint-red)); }
 .hover\:bg-red-950\/50:hover { background-color: rgb(var(--c-tint-red) / 0.5); }
 .hover\:bg-red-950\/60:hover { background-color: rgb(var(--c-tint-red) / 0.6); }
-.hover\:bg-sky-900:hover { background-color: #0c4a6e; }
+.hover\:bg-sky-900:hover { background-color: rgb(var(--c-tint-sky)); }
 .hover\:bg-sky-950\/50:hover { background-color: rgb(var(--c-tint-sky) / 0.5); }
 .hover\:border-\[\#d4af37\]:hover { border-color: rgb(var(--c-accent)); }
 .hover\:border-\[\#d4af37\]\/60:hover { border-color: rgb(var(--c-accent) / 0.6); }
@@ -539,7 +539,7 @@ svg { display: block; vertical-align: middle; }
 .text-\[\#475569\] { color: #475569; }
 .text-\[\#64748b\] { color: #64748b; }
 .text-\[\#94a3b8\] { color: rgb(var(--c-mute)); }
-.text-\[\#cbd5e1\] { color: #cbd5e1; }
+.text-\[\#cbd5e1\] { color: rgb(var(--c-ink)); }
 .text-\[\#d4af37\] { color: rgb(var(--c-accent)); }
 .text-\[\#e6e9f0\] { color: rgb(var(--c-ink)); }
 .text-\[\#e6e9f0\]\/85 { color: rgb(var(--c-ink) / 0.85); }
@@ -609,7 +609,7 @@ svg { display: block; vertical-align: middle; }
 .to-\[\#161b26\] { --tw-gradient-to: rgb(var(--c-surface)); }
 .to-\[\#261215\] { --tw-gradient-to: rgb(var(--c-hero-crimson)); }
 .to-emerald-900 { --tw-gradient-to: rgb(var(--c-tint-emerald)); }
-.to-red-900 { --tw-gradient-to: #7f1d1d; }
+.to-red-900 { --tw-gradient-to: rgb(var(--c-tint-red)); }
 .top-0 { top: 0px; }
 .top-1\/2 { top: 50%; }
 .top-12 { top: 3rem; }
@@ -1096,9 +1096,9 @@ code {
   gap: 0.35rem;
   padding: 0.375rem 0.65rem;
   border-radius: 0.5rem;
-  background: var(--surface, #161b26);
-  border: 1px solid var(--border, #283044);
-  color: var(--accent, #eab308);
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-border));
+  color: rgb(var(--c-accent));
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1rem;
@@ -1109,8 +1109,9 @@ code {
 .pf2e-guides-btn::-webkit-details-marker { display: none; }
 .pf2e-guides-btn:hover,
 .pf2e-guides-drop[open] .pf2e-guides-btn {
-  border-color: var(--accent-strong, #d4af37);
-  background: var(--surface-alt, #1d2433);
+  border-color: rgb(var(--c-accent));
+  background: rgb(var(--c-surface-alt));
+  color: rgb(var(--c-accent-strong));
 }
 .pf2e-guides-panel {
   position: absolute;
@@ -1121,20 +1122,23 @@ code {
   overflow-y: auto;
   padding: 0.45rem;
   border-radius: 0.75rem;
-  background: var(--surface, #161b26);
-  border: 1px solid var(--border-strong, #394563);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-border));
+  box-shadow: 0 14px 32px rgba(48, 36, 20, 0.18);
   z-index: 60;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
+}
+html[data-theme="dark"] .pf2e-guides-panel {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
 }
 .pf2e-guides-group {
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted, #9ca3af);
+  color: rgb(var(--c-mute));
   padding: 0.35rem 0.5rem 0.2rem;
 }
 .pf2e-guides-item {
@@ -1144,19 +1148,19 @@ code {
   gap: 0.5rem;
   padding: 0.42rem 0.55rem;
   border-radius: 0.5rem;
-  color: var(--text, #e6e9f0);
+  color: rgb(var(--c-ink));
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .pf2e-guides-item:hover {
-  background: rgba(212, 175, 55, 0.12);
-  color: var(--accent, #eab308);
+  background: rgb(var(--c-accent) / 0.12);
+  color: rgb(var(--c-accent));
 }
 .pf2e-guides-item.is-current {
-  background: rgba(212, 175, 55, 0.18);
-  color: var(--accent, #eab308);
+  background: rgb(var(--c-accent) / 0.16);
+  color: rgb(var(--c-accent));
   font-weight: 700;
 }
 .pf2e-subnav {
@@ -1168,8 +1172,8 @@ code {
   margin-bottom: 1.5rem;
   padding: 0.55rem 0.75rem;
   border-radius: 0.75rem;
-  background: var(--surface, #161b26);
-  border: 1px solid var(--border, #283044);
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-border));
 }
 .pf2e-subnav-link {
   display: inline-flex;
@@ -1177,28 +1181,24 @@ code {
   gap: 0.25rem;
   padding: 0.32rem 0.65rem;
   border-radius: 0.5rem;
-  background: var(--bg-soft, #0d1017);
-  border: 1px solid var(--border, #283044);
-  color: var(--text, #e6e9f0);
+  background: rgb(var(--c-surface-alt));
+  border: 1px solid rgb(var(--c-border));
+  color: rgb(var(--c-ink));
   font-size: 0.75rem;
   font-weight: 600;
   text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 .pf2e-subnav-link:hover {
-  border-color: var(--accent-strong, #d4af37);
-  color: var(--accent, #eab308);
+  border-color: rgb(var(--c-accent));
+  color: rgb(var(--c-accent));
+  background: rgb(var(--c-accent) / 0.08);
 }
 .pf2e-subnav-link.is-accent {
-  border-color: rgba(212, 175, 55, 0.45);
-  color: var(--accent, #eab308);
+  border-color: rgb(var(--c-accent) / 0.48);
+  color: rgb(var(--c-accent));
+  background: rgb(var(--c-accent) / 0.1);
   font-weight: 700;
-}
-html[data-theme="light"] .pf2e-guides-panel {
-  box-shadow: 0 14px 32px rgba(31, 41, 55, 0.16);
-}
-html[data-theme="light"] .pf2e-subnav-link {
-  background: #f8f5ec;
 }
 
 /* Hub Focus Mode, Active Navigation & Command Palette */
@@ -2178,30 +2178,55 @@ html[data-theme="light"] .pf2e-subnav-link {
         played: { fr: "Déjà joué", en: "Played", cls: "bg-sky-950/60 text-sky-300 border-sky-700/60" }
       };
 
-      const BUILTIN_PACK = {
-        id: "builtin-noble-disparu",
-        builtin: true,
-        titleFr: "Le Second Prince Disparu",
-        titleEn: "The Missing Second Prince",
-        level: 3,
-        players: "4–5",
-        duration: "3–5h",
-        tags: ["Enquête", "Dark Fantasy", "5 Actes", "Poursuite", "Boss Céleste", "Thyméens"],
-        pitchFr: "Depuis trois jours, le Second Prince Cassien a disparu de ses appartements royaux sans laisser de rançon ni de trace de lutte. Pour éviter une panique politique à la Cour, le capitaine Lucian Vance mandate discrètement un groupe d'aventuriers humains fiables afin de suivre la piste du prince jusqu'aux confins ruraux du royaume — et de le ramener vivant avant que la rumeur n'éclate.",
-        pitchEn: "For three days, Second Prince Cassien has vanished from his royal quarters with no ransom note and no sign of forced entry. To prevent political panic at court, Captain Lucian Vance discreetly hires a reliable human adventuring squad to trace the prince's trail into the rural borderlands—and bring him home alive before rumors ignite.",
-        synopsisFr: "Pack MJ interactif complet en 5 Actes : enquête au Palais (4 indices à traquer), village vidé de Clairbois, traque du Grand Déchu au sac à dos avec compteur de Poursuite, rituel païen caché autour d'un Solar Déchu et Mourant (3 Entraves), et lien avec l'ascendance homebrew des Thyméens. Inclut 5 équipes de prétirés 100 % Humains niveau 3 (23 fiches sans spoil), 4 fiches PNJ/Ennemis live, la fiche Boss 4 calibrages et le mémo MJ ±10.",
-        synopsisEn: "Complete 5-Act interactive GM pack: Palace investigation (4 clues), empty village of Clairbois, Great Fallen backpack chase tracker, hidden pagan ritual binding a Fallen & Dying Solar (3 Restraints), and the homebrew Thymeans ancestry. Includes 5 Level-3 Human-only spoiler-free parties (23 sheets), 4 live NPC/Enemy sheets, 4-calibration Boss dossier, and a GM ±10 turn cheat sheet.",
-        playerPortalHref: "../oneshots/noble_disparu/equipes_joueurs.html",
-        modules: [
-          { href: "../oneshots/noble_disparu/index.html", fr: "🏠 Portail Index du One-Shot (Joueurs + MJ)", en: "🏠 One-Shot Index Hub (Players + GM)", badge: "Index" },
-          { href: "../oneshots/noble_disparu/scenario_noble_disparu.html", fr: "📜 Scénario MJ (5 Actes & Trackers)", en: "📜 GM Scenario (5 Acts & Trackers)", badge: "MJ" },
-          { href: "../oneshots/noble_disparu/equipes_joueurs.html", fr: "🧙 Équipes Joueurs (5 Équipes • 23 Fiches)", en: "🧙 Player Parties (5 Parties • 23 Sheets)", badge: "Sans Spoil" },
-          { href: "../oneshots/noble_disparu/fiches_pnj_oneshot.html", fr: "🎭 Fiches PNJ & Ennemis (4 Fiches Live)", en: "🎭 NPC & Enemy Sheets (4 Live Sheets)", badge: "MJ" },
-          { href: "../oneshots/noble_disparu/boss_solar_agonisant.html", fr: "☀ Boss : Solar Déchu et Mourant", en: "☀ Boss: Fallen & Dying Solar", badge: "Boss" },
-          { href: "../oneshots/noble_disparu/ascendance_thymeens.html", fr: "✦ Ascendance : Les Thyméens (5 Stades)", en: "✦ Ancestry: The Thymeans (5 Stages)", badge: "Lore" },
-          { href: "../oneshots/noble_disparu/memo_tour_mj.html", fr: "🎲 Mémo MJ : Tour & Jets ±10", en: "🎲 GM Turn & ±10 Cheat Sheet", badge: "Table" }
-        ]
-      };
+      const BUILTIN_PACKS = [
+        {
+          id: "builtin-delicieux-festin",
+          builtin: true,
+          titleFr: "Un Délicieux Festin",
+          titleEn: "A Delicious Feast",
+          level: 1,
+          players: "4–5",
+          duration: "3–4h",
+          tags: ["Horreur rurale", "Niveau 1", "4 Actes", "3 Hameaux", "Thyméens", "Gourmandise"],
+          pitchFr: "Depuis deux semaines, des villageois disparaissent dans les trois hameaux de la vallée. Dans leurs maisons dévastées, on ne retrouve que des meubles broyés et des morceaux de corps déchiquetés. Las d'attendre dans la terreur derrière des portes barricadées, vous — un groupe de jeunes villageois — décidez de prendre vos armes et votre courage pour traquer la créature qui hante vos terres avant qu'elle ne frappe à nouveau.",
+          pitchEn: "Over the past two weeks, villagers have been vanishing across the three hamlets of the valley. In their homes, nothing remains except splintered furniture and gruesome, torn-apart remains. Tired of waiting in terror behind bolted doors, you—a band of young villagers—grab your tools, blades, and courage to track down whatever stalks your homes before the next night falls.",
+          synopsisFr: "Pack MJ interactif complet en 4 Actes (Niveau 1) : massacre à Val-Fougère, rencontre pivot avec l'Agent du Voile (Oui → pieux en Plomb de Cendre / Non → 0 pieu !), enquête & meute à Combe-Sèche, 3e hameau Moulin-Cendre entièrement ravagé, et Boss final tragique/horrifique : Gorrak le Dévoré (Thyméen de la Gourmandise à moitié déchu & mi-sanglier géant) avec tracker 0–3 pieux, calibrage Niv. 2/3, 6 pré-tirés jeunes villageois Niv. 1 et épilogue cinématographique.",
+          synopsisEn: "Complete 4-Act interactive GM pack (Level 1): red morning in Val-Fougère, pivotal Veil Stalker choice (Yes → Ashlead stakes / No → 0 stakes!), Combe-Sèche investigation & crazed pack, completely ravaged 3rd hamlet Moulin-Cendre, and tragic/horror final Boss: Gorrak the Devoured (Half-Fallen Gluttony Boar-Thymean) with 0–3 embedded stakes tracker, Lv 2/3 scaling, 6 Level-1 young villager sheets, and cinematic epilogue.",
+          playerPortalHref: "../oneshots/delicieux_festin/equipes_joueurs.html",
+          modules: [
+            { href: "../oneshots/delicieux_festin/index.html", fr: "🏠 Portail Index (Joueurs + MJ)", en: "🏠 One-Shot Index Hub (Players + GM)", badge: "Index" },
+            { href: "../oneshots/delicieux_festin/scenario_delicieux_festin.html", fr: "📜 Scénario MJ (4 Actes & Trackers)", en: "📜 GM Scenario (4 Acts & Trackers)", badge: "MJ" },
+            { href: "../oneshots/delicieux_festin/equipes_joueurs.html", fr: "🧙 6 Jeunes Villageois (Niv. 1)", en: "🧙 6 Young Villagers (Lv 1)", badge: "Sans Spoil" },
+            { href: "../oneshots/delicieux_festin/boss_sanglier_thymeen.html", fr: "🐗 Boss : Sanglier-Thyméen (Niv. 2/3)", en: "🐗 Boss: Gluttony Boar-Thymean (Lv 2/3)", badge: "Boss" },
+            { href: "../oneshots/delicieux_festin/fiches_pnj_festin.html", fr: "🎭 PNJ & Ennemis (PV Live)", en: "🎭 NPCs & Enemies (Live HP)", badge: "MJ" },
+            { href: "../oneshots/noble_disparu/ascendance_thymeens.html", fr: "✦ Lore : Les Thyméens", en: "✦ Lore: The Thymeans", badge: "Lore" }
+          ]
+        },
+        {
+          id: "builtin-noble-disparu",
+          builtin: true,
+          titleFr: "Le Second Prince Disparu",
+          titleEn: "The Missing Second Prince",
+          level: 3,
+          players: "4–5",
+          duration: "3–5h",
+          tags: ["Enquête", "Dark Fantasy", "5 Actes", "Poursuite", "Boss Céleste", "Thyméens"],
+          pitchFr: "Depuis trois jours, le Second Prince Cassien a disparu de ses appartements royaux sans laisser de rançon ni de trace de lutte. Pour éviter une panique politique à la Cour, le capitaine Lucian Vance mandate discrètement un groupe d'aventuriers humains fiables afin de suivre la piste du prince jusqu'aux confins ruraux du royaume — et de le ramener vivant avant que la rumeur n'éclate.",
+          pitchEn: "For three days, Second Prince Cassien has vanished from his royal quarters with no ransom note and no sign of forced entry. To prevent political panic at court, Captain Lucian Vance discreetly hires a reliable human adventuring squad to trace the prince's trail into the rural borderlands—and bring him home alive before rumors ignite.",
+          synopsisFr: "Pack MJ interactif complet en 5 Actes : enquête au Palais (4 indices à traquer), village vidé de Clairbois, traque du Grand Déchu au sac à dos avec compteur de Poursuite, rituel païen caché autour d'un Solar Déchu et Mourant (3 Entraves), et lien avec l'ascendance homebrew des Thyméens. Inclut 5 équipes de prétirés 100 % Humains niveau 3 (23 fiches sans spoil), 4 fiches PNJ/Ennemis live, la fiche Boss 4 calibrages et le mémo MJ ±10.",
+          synopsisEn: "Complete 5-Act interactive GM pack: Palace investigation (4 clues), empty village of Clairbois, Great Fallen backpack chase tracker, hidden pagan ritual binding a Fallen & Dying Solar (3 Restraints), and the homebrew Thymeans ancestry. Includes 5 Level-3 Human-only spoiler-free parties (23 sheets), 4 live NPC/Enemy sheets, 4-calibration Boss dossier, and a GM ±10 turn cheat sheet.",
+          playerPortalHref: "../oneshots/noble_disparu/equipes_joueurs.html",
+          modules: [
+            { href: "../oneshots/noble_disparu/index.html", fr: "🏠 Portail Index du One-Shot (Joueurs + MJ)", en: "🏠 One-Shot Index Hub (Players + GM)", badge: "Index" },
+            { href: "../oneshots/noble_disparu/scenario_noble_disparu.html", fr: "📜 Scénario MJ (5 Actes & Trackers)", en: "📜 GM Scenario (5 Acts & Trackers)", badge: "MJ" },
+            { href: "../oneshots/noble_disparu/equipes_joueurs.html", fr: "🧙 Équipes Joueurs (5 Équipes • 23 Fiches)", en: "🧙 Player Parties (5 Parties • 23 Sheets)", badge: "Sans Spoil" },
+            { href: "../oneshots/noble_disparu/fiches_pnj_oneshot.html", fr: "🎭 Fiches PNJ & Ennemis (4 Fiches Live)", en: "🎭 NPC & Enemy Sheets (4 Live Sheets)", badge: "MJ" },
+            { href: "../oneshots/noble_disparu/boss_solar_agonisant.html", fr: "☀ Boss : Solar Déchu et Mourant", en: "☀ Boss: Fallen & Dying Solar", badge: "Boss" },
+            { href: "../oneshots/noble_disparu/ascendance_thymeens.html", fr: "✦ Ascendance : Les Thyméens (5 Stades)", en: "✦ Ancestry: The Thymeans (5 Stages)", badge: "Lore" },
+            { href: "../oneshots/noble_disparu/memo_tour_mj.html", fr: "🎲 Mémo MJ : Tour & Jets ±10", en: "🎲 GM Turn & ±10 Cheat Sheet", badge: "Table" }
+          ]
+        }
+      ];
 
       let lang = core ? core.getLang() : "fr";
 
@@ -2348,57 +2373,62 @@ html[data-theme="light"] .pf2e-subnav-link {
 
         const cards = [];
 
-        // 1. Built-in Pack: Le Second Prince Disparu
-        const pStatus = packState.status || "ready";
-        const matchPackStatus = stFilter === "all" || stFilter === pStatus;
-        const packHay = [BUILTIN_PACK.titleFr, BUILTIN_PACK.titleEn, BUILTIN_PACK.pitchFr, BUILTIN_PACK.synopsisFr, BUILTIN_PACK.tags.join(" "), packState.notes || ""].join(" ").toLowerCase();
-        if (matchPackStatus && (!q || packHay.includes(q))) {
-          const sm = STATUS_META[pStatus] || STATUS_META.ready;
-          cards.push(`
-            <article class="bg-[#161b26] border-2 border-[#d4af37]/65 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div class="space-y-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-red-950/80 border border-[#d4af37]/50 text-[#eab308] text-[10.5px] font-bold uppercase tracking-wider">${isEn ? "Complete Interactive Pack" : "Pack Complet Interactif"}</span>
-                    <span class="px-2.5 py-0.5 rounded-full border text-[10.5px] font-bold uppercase ${sm.cls}">${esc(isEn ? sm.en : sm.fr)}</span>
-                    <span class="text-xs font-mono text-[#94a3b8]">${isEn ? "Lv" : "Niv."} ${BUILTIN_PACK.level} • ${BUILTIN_PACK.players} ${isEn ? "PCs" : "PJ"} • ${BUILTIN_PACK.duration}</span>
+        // 1. Built-in Packs
+        let builtinShown = 0;
+        BUILTIN_PACKS.forEach((BP) => {
+          const stObj = (packState[BP.id] && typeof packState[BP.id] === "object")
+            ? packState[BP.id]
+            : (BP.id === "builtin-noble-disparu" ? { status: packState.status || "ready", notes: packState.notes || "" } : { status: "ready", notes: "" });
+          const pStatus = stObj.status || "ready";
+          const matchPackStatus = stFilter === "all" || stFilter === pStatus;
+          const packHay = [BP.titleFr, BP.titleEn, BP.pitchFr, BP.synopsisFr, BP.tags.join(" "), stObj.notes || ""].join(" ").toLowerCase();
+          if (matchPackStatus && (!q || packHay.includes(q))) {
+            builtinShown++;
+            const sm = STATUS_META[pStatus] || STATUS_META.ready;
+            cards.push(`
+              <article class="bg-[#161b26] border-2 border-[#d4af37]/65 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-red-950/80 border border-[#d4af37]/50 text-[#eab308] text-[10.5px] font-bold uppercase tracking-wider">${isEn ? "Complete Interactive Pack" : "Pack Complet Interactif"}</span>
+                      <span class="px-2.5 py-0.5 rounded-full border text-[10.5px] font-bold uppercase ${sm.cls}">${esc(isEn ? sm.en : sm.fr)}</span>
+                      <span class="text-xs font-mono text-[#94a3b8]">${isEn ? "Lv" : "Niv."} ${BP.level} • ${BP.players} ${isEn ? "PCs" : "PJ"} • ${BP.duration}</span>
+                    </div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-white">${esc(isEn ? BP.titleEn : BP.titleFr)}</h2>
                   </div>
-                  <h2 class="font-serif text-xl sm:text-2xl font-extrabold text-white">${esc(isEn ? BUILTIN_PACK.titleEn : BUILTIN_PACK.titleFr)}</h2>
+                  <div class="flex flex-wrap items-center gap-2 text-xs no-print">
+                    <button type="button" data-builtin-pitch="${esc(BP.id)}" class="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-600/60 hover:border-emerald-400 text-emerald-300 font-bold transition">${isEn ? "👁 Spoiler-Free Pitch" : "👁 Pitch Joueurs (Sans Spoil)"}</button>
+                    <select data-builtin-status="${esc(BP.id)}" class="px-2.5 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white font-semibold">
+                      <option value="ready"${pStatus === "ready" ? " selected" : ""}>${isEn ? "Ready to Run" : "Prêt à jouer"}</option>
+                      <option value="prep"${pStatus === "prep" ? " selected" : ""}>${isEn ? "In Prep" : "En préparation"}</option>
+                      <option value="played"${pStatus === "played" ? " selected" : ""}>${isEn ? "Played" : "Déjà joué"}</option>
+                    </select>
+                  </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 text-xs no-print">
-                  <button type="button" id="openBuiltinPitchBtn" class="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-600/60 hover:border-emerald-400 text-emerald-300 font-bold transition">${isEn ? "👁 Spoiler-Free Pitch" : "👁 Pitch Joueurs (Sans Spoil)"}</button>
-                  <select id="builtinStatusSel" class="px-2.5 py-2 rounded-xl bg-[#0d1017] border border-[#283044] text-white font-semibold">
-                    <option value="ready"${pStatus === "ready" ? " selected" : ""}>${isEn ? "Ready to Run" : "Prêt à jouer"}</option>
-                    <option value="prep"${pStatus === "prep" ? " selected" : ""}>${isEn ? "In Prep" : "En préparation"}</option>
-                    <option value="played"${pStatus === "played" ? " selected" : ""}>${isEn ? "Played" : "Déjà joué"}</option>
-                  </select>
+
+                <div class="flex flex-wrap gap-1.5">
+                  ${BP.tags.map((t) => `<span class="px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[11px] text-[#cbd5e1]">#${esc(t)}</span>`).join("")}
                 </div>
-              </div>
 
-              <div class="flex flex-wrap gap-1.5">
-                ${BUILTIN_PACK.tags.map((t) => `<span class="px-2 py-0.5 rounded bg-[#0d1017] border border-[#283044] text-[11px] text-[#cbd5e1]">#${esc(t)}</span>`).join("")}
-              </div>
+                <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${esc(isEn ? BP.synopsisEn : BP.synopsisFr)}</p>
 
-              <p class="text-xs sm:text-sm text-[#e6e9f0]/95 leading-relaxed">${esc(isEn ? BUILTIN_PACK.synopsisEn : BUILTIN_PACK.synopsisFr)}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  ${BP.modules.map((m) => `
+                    <a href="${esc(m.href)}" class="flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-white transition">
+                      <span>${esc(isEn ? m.en : m.fr)}</span>
+                      <span class="shrink-0 px-2 py-0.5 rounded bg-[#161b26] border border-[#d4af37]/40 text-[10px] font-bold text-[#eab308]">${esc(m.badge)} ↗</span>
+                    </a>
+                  `).join("")}
+                </div>
 
-              <!-- 6 Pack Modules Grid -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                ${BUILTIN_PACK.modules.map((m) => `
-                  <a href="${esc(m.href)}" class="flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-[#0d1017] border border-[#283044] hover:border-[#d4af37] text-xs font-semibold text-white transition">
-                    <span>${esc(isEn ? m.en : m.fr)}</span>
-                    <span class="shrink-0 px-2 py-0.5 rounded bg-[#161b26] border border-[#d4af37]/40 text-[10px] font-bold text-[#eab308]">${esc(m.badge)} ↗</span>
-                  </a>
-                `).join("")}
-              </div>
-
-              <!-- Personal GM Table Notes for this pack -->
-              <div class="pt-2 border-t border-[#283044]/80 space-y-1.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-[#94a3b8]" for="builtinNotesInput">${isEn ? "My GM Table Notes (auto-saved)" : "Mes notes MJ de table (sauvegarde auto)"}</label>
-                <textarea id="builtinNotesInput" rows="2" placeholder="${isEn ? "Date played, party chosen, house twists, debrief..." : "Date de session, équipe choisie par les joueurs, adaptations, suite prévue..."}" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-xs text-white focus:outline-none">${esc(packState.notes || "")}</textarea>
-              </div>
-            </article>
-          `);
-        }
+                <div class="pt-2 border-t border-[#283044]/80 space-y-1.5">
+                  <label class="text-[11px] font-bold uppercase tracking-wider text-[#94a3b8]">${isEn ? "My GM Table Notes (auto-saved)" : "Mes notes MJ de table (sauvegarde auto)"}</label>
+                  <textarea data-builtin-notes="${esc(BP.id)}" rows="2" placeholder="${isEn ? "Date played, party chosen, house twists, debrief..." : "Date de session, équipe choisie par les joueurs, adaptations, suite prévue..."}" class="w-full px-3 py-2 rounded-xl bg-[#0d1017] border border-[#283044] focus:border-[#d4af37] text-xs text-white focus:outline-none">${esc(stObj.notes || "")}</textarea>
+                </div>
+              </article>
+            `);
+          }
+        });
 
         // 2. Personal One-Shots from Notebook
         const filteredPers = personalList.filter((item) => {
@@ -2456,7 +2486,7 @@ html[data-theme="light"] .pf2e-subnav-link {
           `);
         }
 
-        const totalShown = (matchPackStatus && (!q || packHay.includes(q)) ? 1 : 0) + filteredPers.length;
+        const totalShown = builtinShown + filteredPers.length;
         document.getElementById("libCountBadge").textContent = isEn
           ? `${totalShown} one-shot${totalShown !== 1 ? "s" : ""}`
           : `${totalShown} one-shot${totalShown > 1 ? "s" : ""}`;
@@ -2465,23 +2495,32 @@ html[data-theme="light"] .pf2e-subnav-link {
           ? cards.join("")
           : `<div class="rounded-2xl bg-[#161b26] border border-[#283044] p-8 text-center text-sm text-[#94a3b8]">${isEn ? "No one-shot matches this search." : "Aucun one-shot ne correspond à cette recherche."}</div>`;
 
-        // Bind dynamic listeners
-        document.getElementById("openBuiltinPitchBtn")?.addEventListener("click", () => {
-          openPitch(
-            isEn ? BUILTIN_PACK.titleEn : BUILTIN_PACK.titleFr,
-            `${isEn ? "Level" : "Niveau"} ${BUILTIN_PACK.level} • ${BUILTIN_PACK.players} ${isEn ? "PCs" : "PJ"} • ${BUILTIN_PACK.duration}`,
-            isEn ? BUILTIN_PACK.pitchEn : BUILTIN_PACK.pitchFr,
-            BUILTIN_PACK.playerPortalHref
-          );
+        // Bind dynamic listeners for all built-in packs
+        host.querySelectorAll("[data-builtin-pitch]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const BP = BUILTIN_PACKS.find((x) => x.id === btn.getAttribute("data-builtin-pitch"));
+            if (BP) openPitch(
+              isEn ? BP.titleEn : BP.titleFr,
+              `${isEn ? "Level" : "Niveau"} ${BP.level} • ${BP.players} ${isEn ? "PCs" : "PJ"} • ${BP.duration}`,
+              isEn ? BP.pitchEn : BP.pitchFr,
+              BP.playerPortalHref
+            );
+          });
         });
-        document.getElementById("builtinStatusSel")?.addEventListener("change", (e) => {
-          packState.status = e.target.value;
-          savePackState(packState);
-          render();
+        host.querySelectorAll("[data-builtin-status]").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            const pid = sel.getAttribute("data-builtin-status");
+            packState[pid] = Object.assign({ status: "ready", notes: "" }, packState[pid] || {}, { status: e.target.value });
+            savePackState(packState);
+            render();
+          });
         });
-        document.getElementById("builtinNotesInput")?.addEventListener("input", (e) => {
-          packState.notes = e.target.value;
-          savePackState(packState);
+        host.querySelectorAll("[data-builtin-notes]").forEach((ta) => {
+          ta.addEventListener("input", (e) => {
+            const pid = ta.getAttribute("data-builtin-notes");
+            packState[pid] = Object.assign({ status: "ready", notes: "" }, packState[pid] || {}, { notes: e.target.value });
+            savePackState(packState);
+          });
         });
         document.getElementById("emptyNewBtn")?.addEventListener("click", () => openEditor(null));
       }

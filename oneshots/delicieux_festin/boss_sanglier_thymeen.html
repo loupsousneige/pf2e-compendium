@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boss : Gorrak le Dévoré — Sanglier-Thyméen de la Gourmandise (Niv. 2 / 3)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2eadc; --bg-deep:#e7dcc7; --card:#fcf9f2; --card-alt:#f6efe2;
+  --topbar-bg:rgba(242,234,220,.95);
+  --border:#cfc0a7; --ink:#2b2118; --ink-strong:#1a130d; --ink-soft:#4a3d30; --mute:#6e5e4d;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:#f5e9dc; --gold-border:#c9a679;
+  --ember:#9a5210; --ember-soft:#f7edd9; --ember-bd:#d4b077;
+  --ok:#1b6647; --ok-soft:#e8f2eb; --ok-bd:#9ec2ac;
+  --bad:#a32424; --bad-soft:#f6e8e6; --bad-bd:#d4a3a0;
+  --shadow:0 3px 12px rgba(60,42,18,.07),0 1px 2px rgba(60,42,18,.05);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ember:#f59e0b; --ember-soft:rgba(245,158,11,.14); --ember-bd:rgba(245,158,11,.45);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --bad:#f87171; --bad-soft:rgba(248,113,113,.13); --bad-bd:rgba(248,113,113,.42);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topbar{position:sticky;top:0;z-index:40;background:var(--topbar-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--gold);font-size:15px;text-decoration:none}
+.logo{width:30px;height:30px;border-radius:8px;background:#8c2323;border:1.5px solid #d89a58;color:#fdfbf6;display:inline-flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{font:600 12px/1.2 inherit;padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--card);border:1px solid var(--border);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+.btn.active,.btn-gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright);font-weight:700}
+.btn-bad{background:var(--bad-soft);border-color:var(--bad-bd);color:var(--bad);font-weight:700}
+.btn-ok{background:var(--ok-soft);border-color:var(--ok-bd);color:var(--ok);font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--card) 0%,var(--card-alt) 58%,var(--ember-soft) 100%);border:1px solid var(--ember-bd);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg-deep);border:1px solid var(--border);color:var(--mute)}
+.pill-ember{background:var(--ember-soft);border-color:var(--ember-bd);color:var(--ember)}
+.pill-bad{background:var(--bad-soft);border-color:var(--bad-bd);color:var(--bad)}
+.pill-ok{background:var(--ok-soft);border-color:var(--ok-bd);color:var(--ok)}
+.pill-gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright)}
+.trait{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:4px;background:#7f1d1d;color:#fff8e7;border:1px solid #b48332}
+h1{margin:0;font-family:Cinzel,Georgia,serif;font-size:clamp(1.45rem,4vw,2rem);color:var(--ink-strong)}
+.sub{margin:6px 0 0;color:var(--ink-soft);font-size:13.8px}
+
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px 14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:800px){.grid-2,.grid-4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.card.ember{border-color:var(--ember-bd);background:linear-gradient(135deg,var(--card),var(--ember-soft))}
+.sec-title{font-family:Cinzel,Georgia,serif;font-size:1.05rem;font-weight:700;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:6px;margin:0 0 11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.stat-box{background:var(--card-alt);border:1px solid var(--border);border-radius:11px;padding:10px 12px;text-align:center}
+.stat-k{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mute)}
+.stat-v{font-family:Cinzel,Georgia,serif;font-size:1.4rem;font-weight:800;color:var(--ink-strong)}
+.stat-s{font-size:11.5px;color:var(--mute)}
+
+.hp-bar-wrap{height:12px;border-radius:999px;background:var(--bg-deep);border:1px solid var(--border);overflow:hidden;margin:8px 0}
+.hp-bar{height:100%;background:linear-gradient(90deg,var(--bad),var(--ember));transition:width .2s ease}
+.stake-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+@media (max-width:720px){.stake-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stake-btn{padding:10px;border-radius:11px;border:1.5px solid var(--border);background:var(--card-alt);color:var(--ink);cursor:pointer;text-align:left;transition:.15s}
+.stake-btn:hover{border-color:var(--gold)}
+.stake-btn.on{border-color:var(--ok);background:var(--ok-soft)}
+.stake-btn strong{display:block;font-size:13px;color:var(--ink-strong)}
+.stake-btn span{font-size:11.5px;color:var(--mute)}
+
+.ab-item{padding:10px 12px;border-radius:10px;background:var(--card-alt);border:1px solid var(--border);margin-bottom:8px}
+.ab-item.disabled{opacity:.55;text-decoration:line-through}
+.ab-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.ab-name{font-weight:800;color:var(--ink-strong);font-size:14px}
+.act{font-family:ui-monospace,monospace;font-size:11.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--gold-soft);border:1px solid var(--gold-border);color:var(--gold-bright)}
+.quote{padding:11px 14px;border-left:3px solid var(--ember);background:var(--ember-soft);border-radius:0 10px 10px 0;font-style:italic;font-size:13.5px;color:var(--ink);margin-top:8px}
+
+@media print{.topbar,.no-print{display:none !important} body{background:#fff;color:#111}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const STATE_KEY = "pf2e-boss-festin-v1";
+  let theme = (() => { try { const t = localStorage.getItem(THEME_KEY); if (t==="dark"||t==="light") return t; } catch(e){} return "dark"; })();
+  let lang = (() => { try { const l = localStorage.getItem(LANG_KEY); if (l==="en"||l==="fr") return l; } catch(e){} return "fr"; })();
+  const applyTheme = m => { theme = m==="dark"?"dark":"light"; document.documentElement.setAttribute("data-theme", theme); try{localStorage.setItem(THEME_KEY,theme);}catch(e){} };
+  const applyLang = m => { lang = m==="en"?"en":"fr"; document.documentElement.lang=lang; document.documentElement.setAttribute("data-lang",lang); try{localStorage.setItem(LANG_KEY,lang);}catch(e){} };
+  applyTheme(theme); applyLang(lang);
+
+  // Calibrations verified against PF2e Remaster GM Core Building Creatures (Lv 2 & Lv 3) + Monster Core Boar + Thymeans Lore
+  const PROFILES = {
+    lv3: {
+      level: 3, xp: "120 XP (Sévère vs 4 PJ Niv. 1)", xpEn: "120 XP (Severe vs 4 Lv 1 PCs)",
+      baseAc: 18, baseHp: 52, perc: "+9", fort: "+11", ref: "+7", will: "+6",
+      speed: "30 ft",
+      tuskAtk: 10, tuskDmg: "1d10+4", clawAtk: 10, clawDmg: "1d6+4", fireExtra: "+ 1 Feu", fireExtraEn: "+ 1 Fire",
+      auraDc: 17, echoThp: 6, weakAsh: 5
+    },
+    lv2: {
+      level: 2, xp: "80 XP (Modéré vs 4 PJ Niv. 1)", xpEn: "80 XP (Moderate vs 4 Lv 1 PCs)",
+      baseAc: 17, baseHp: 38, perc: "+8", fort: "+10", ref: "+6", will: "+5",
+      speed: "30 ft",
+      tuskAtk: 9, tuskDmg: "1d8+3", clawAtk: 9, clawDmg: "1d6+3", fireExtra: "+ 1 Feu", fireExtraEn: "+ 1 Fire",
+      auraDc: 15, echoThp: 4, weakAsh: 5
+    }
+  };
+
+  function loadState(){
+    const def = { mode: "lv3", fivePlayers: false, stakes: 0, hp: 52, thp: 0, round: 1, ferocityUsed: false };
+    try { return Object.assign({}, def, JSON.parse(localStorage.getItem(STATE_KEY) || "{}")); } catch(e){ return def; }
+  }
+  function saveState(s){ try { localStorage.setItem(STATE_KEY, JSON.stringify(s)); } catch(e){} }
+
+  function render(){
+    const st = loadState();
+    const P = PROFILES[st.mode] || PROFILES.lv3;
+    const maxHp = P.baseHp + (st.fivePlayers ? 12 : 0);
+    if (st.hp > maxHp) { st.hp = maxHp; saveState(st); }
+    const en = lang === "en";
+    const L = (f,e) => en ? e : f;
+    const tLbl = en ? (theme==="dark"?"☀ Parchment":"🌙 Slate") : (theme==="dark"?"☀ Parchemin":"🌙 Ardoise");
+
+    // Dynamic Ashlead stake modifiers (0 -> 3 stakes)
+    const acPen = st.stakes >= 2 ? 2 : 0;
+    const atkPen = st.stakes >= 2 ? 1 : 0;
+    const effAc = P.baseAc - acPen;
+    const effTusk = P.tuskAtk - atkPen;
+    const effClaw = P.clawAtk - atkPen;
+    const fireOn = st.stakes === 0;
+    const auraRange = st.stakes === 0 ? "10 ft" : (st.stakes === 1 ? "5 ft" : L("Éteinte", "Suppressed"));
+    const echoOn = st.stakes === 0;
+    const pinned = st.stakes >= 3;
+    const pct = Math.max(0, Math.min(100, Math.round((st.hp / maxHp) * 100)));
+
+    const quoteFr = [
+      "« Encore… si faim… l'odeur du sang chaud… UN DÉLICIEUX FESTIN ! » (Grognement bestial mêlé d'une voix brisée.)",
+      "« Aaaargh ! Ce métal gris… ça refroidit ma gorge ! Qui vous a donné du Plomb de Cendre ?! » (La lueur ambrée grésille.)",
+      "« Argh… non… reculez… je ne voulais pas les manger… la faim ne s'arrête jamais… plantez le dernier ! » (Éclair de lucidité humaine.)",
+      "« Merci… le feu s'éteint… ne laissez pas les autres me voir comme ça… » (S'effondre à genoux, forme porcine figée — capturable ou coup de grâce.)"
+    ][st.stakes];
+    const quoteEn = [
+      "“More… so hungry… warm blood… A DELICIOUS FEAST!” (A beastly snarl twisted with a broken human voice.)",
+      "“Aaaargh! That grey metal… it freezes my throat! Who gave you Ashlead?!” (The amber glow hisses and smokes.)",
+      "“No… stay back… I didn't want to eat them… the hunger won't stop… drive the last one in!” (A flash of human lucidity.)",
+      "“Thank you… the furnace is going out… don't let anyone see me like this…” (Collapses to his knees, boar-form locked—capturable or coup de grâce.)"
+    ][st.stakes];
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <a class="brand" href="./index.html"><span class="logo">P2</span> <span>${L("🐗 Boss — Un Délicieux Festin", "🐗 Boss — A Delicious Feast")}</span></a>
+          <div class="actions">
+            <a class="btn" href="./scenario_delicieux_festin.html">${L("📜 Scénario 4 Actes", "📜 4-Act Scenario")}</a>
+            <a class="btn" href="./fiches_pnj_festin.html">${L("🎭 PNJ & Ennemis", "🎭 NPCs & Enemies")}</a>
+            <a class="btn" href="../noble_disparu/ascendance_thymeens.html">${L("✦ Lore Thyméens", "✦ Thymeans Lore")}</a>
+            <button type="button" class="btn" id="langBtn">${en?"🌐 EN":"🌐 FR"}</button>
+            <button type="button" class="btn" id="themeBtn">${tLbl}</button>
+            <button type="button" class="btn btn-gold" id="printBtn">🖨 A4</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="badges">
+            <span class="trait">${L("Unique", "Unique")}</span>
+            <span class="trait">${L("Grande", "Large")}</span>
+            <span class="trait">${L("Humanoïde", "Humanoid")}</span>
+            <span class="trait">${L("Bête", "Beast")}</span>
+            <span class="trait">${L("Thyméen Déchu", "Fallen Thymean")}</span>
+            <span class="pill pill-ember">${L(`Créature Niv. ${P.level}`, `Creature Lv ${P.level}`)} • ${L(P.xp, P.xpEn)}</span>
+          </div>
+          <h1>${L("Gorrak le Dévoré — Sanglier-Thyméen de la Gourmandise", "Gorrak the Devoured — Gluttony Boar-Thymean")}</h1>
+          <p class="sub">${L(
+            "Ancien voyageur Thyméen (Facette Gourmandise — Brasier) ayant raté sa transition Étincelle → Noyau. À moitié transformé en sanglier monstrueux : échine arquée couverte de soies calcinées, défenses fissurées d'ambre incandescent, bras humains démesurés capables de broyer des meubles et gorge brûlante d'une faim insatiable.",
+            "Former Thymean traveler (Gluttony Facet — Furnace) who failed his Spark → Core transition. Half-mutated into a monstrous boar: arched back bristling with charred bristles, ember-cracked tusks, oversized human arms that splinter furniture, and a glowing throat consumed by endless hunger."
+          )}</p>
+        </section>
+
+        <!-- Calibration & Combat Toolbar -->
+        <div class="toolbar no-print">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+            <strong style="font-size:12.5px;color:var(--gold)">${L("Calibrage :", "Scaling:")}</strong>
+            <button type="button" class="btn ${st.mode==="lv3"?"active":""}" data-mode="lv3">${L("🔥 Niv. 3 — Tendu (calibré Pieux)", "🔥 Lv 3 — Tense (Stake-Balanced)")}</button>
+            <button type="button" class="btn ${st.mode==="lv2"?"active":""}" data-mode="lv2">${L("🛡 Niv. 2 — Débutant / Sans Pieux", "🛡 Lv 2 — Beginner / No Stakes")}</button>
+            <button type="button" class="btn ${st.fivePlayers?"active":""}" id="fiveBtn">${L("👥 5 Joueurs (+12 PV)", "👥 5 Players (+12 HP)")}</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+            <span class="pill pill-gold">Round ${st.round}</span>
+            <button type="button" class="btn" id="nextRoundBtn">+1 Round</button>
+            <button type="button" class="btn btn-bad" id="resetBossBtn">${L("↺ Réinit.", "↺ Reset")}</button>
+          </div>
+        </div>
+
+        <!-- Live HP & Ashlead Stakes Tracker -->
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="sec-title">
+              <span>❤️ ${L("Points de Vie & Survie", "Hit Points & Survival")}</span>
+              <span class="pill ${st.hp<=0?"pill-ok":st.hp<=maxHp/2?"pill-ember":"pill-bad"}">${st.hp} / ${maxHp} PV ${st.thp>0?`(+${st.thp} temp)`:""}</span>
+            </h2>
+            <div class="hp-bar-wrap"><div class="hp-bar" style="width:${pct}%"></div></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px" class="no-print">
+              <button type="button" class="btn btn-bad" data-hp="-10">-10</button>
+              <button type="button" class="btn btn-bad" data-hp="-5">-5 (${L("Plomb", "Ashlead")})</button>
+              <button type="button" class="btn btn-bad" data-hp="-1">-1</button>
+              <button type="button" class="btn btn-ok" data-hp="5">+5</button>
+              <button type="button" class="btn btn-ok" id="addThpBtn">+${P.echoThp} ${L("PV temp (Écho)", "temp HP (Echo)")}</button>
+              <button type="button" class="btn ${st.ferocityUsed?"":"btn-gold"}" id="feroBtn">${st.ferocityUsed ? L("✓ Férocité utilisée", "✓ Ferocity Used") : L("⚡ Férocité (reste à 1 PV)", "⚡ Ferocity (stay at 1 HP)")}</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--mute);margin:10px 0 0">
+              <strong>${L("Faiblesse critique :", "Key Weakness:")}</strong> ${L(`Plomb de Cendre ${P.weakAsh} (chaque coup avec un pieu en Plomb de Cendre ajoute +5 dégâts bruts !)`, `Ashlead ${P.weakAsh} (every hit with an Ashlead stake adds +5 raw damage!)`)} • <strong>${L("Résistance :", "Resistance:")}</strong> ${L("Feu 3", "Fire 3")}.
+            </p>
+          </div>
+
+          <div class="card ember">
+            <h2 class="sec-title">
+              <span>🗡 ${L("Pieux en Plomb de Cendre plantés", "Embedded Ashlead Stakes")}</span>
+              <span class="pill pill-ok">${st.stakes} / 3</span>
+            </h2>
+            <div class="stake-row no-print">
+              ${[
+                [0, L("0 Pieu", "0 Stakes"), L("Pleine furie & Aura 10 ft", "Full fury & 10 ft Aura")],
+                [1, L("1 Pieu", "1 Stake"), L("Écho bloqué, 0 feu, Aura 5 ft", "Echo blocked, 0 fire, 5 ft Aura")],
+                [2, L("2 Pieux", "2 Stakes"), L("-2 CA, -1 att., éclairs lucides", "-2 AC, -1 atk, lucid flashes")],
+                [3, L("3 Pieux", "3 Stakes"), L("Entravé & Ralenti 2 (Capture !)", "Restrained & Slowed 2 (Capture!)")]
+              ].map(([n, t, s]) => `
+                <button type="button" class="stake-btn ${st.stakes>=n && n>0 ? "on" : (st.stakes===0 && n===0 ? "on" : "")}" data-stake="${n}">
+                  <strong>${t}</strong>
+                  <span>${s}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="quote">${quoteFr && en ? quoteEn : quoteFr}</div>
+          </div>
+        </div>
+
+        <!-- Core Stats -->
+        <div class="card">
+          <h2 class="sec-title"><span>📊 ${L("Statistiques Actives (ajustées automatiquement selon les Pieux)", "Live Statblock (auto-adjusted by Embedded Stakes)")}</span></h2>
+          <div class="grid-4" style="margin-bottom:12px">
+            <div class="stat-box"><div class="stat-k">${L("CA", "AC")}</div><div class="stat-v">${effAc}</div><div class="stat-s">${acPen ? L(`Base ${P.baseAc} (-2 Pris au dépourvu)`, `Base ${P.baseAc} (-2 Off-Guard)`) : L("Peau épaisse", "Thick hide")}</div></div>
+            <div class="stat-box"><div class="stat-k">${L("Perception / Vitesse", "Perception / Speed")}</div><div class="stat-v">${P.perc}</div><div class="stat-s">${L("Odorat imprécis 30 ft •", "Imprecise Scent 30 ft •")} ${P.speed}</div></div>
+            <div class="stat-box"><div class="stat-k">${L("Sauvegardes", "Saves")}</div><div class="stat-v" style="font-size:1.1rem">${L("Vig", "Fort")} ${P.fort} • ${L("Réf", "Ref")} ${P.ref} • ${L("Vol", "Will")} ${P.will}</div><div class="stat-s">${L("Point faible : Volonté (Terreur / Démoraliser !)", "Weak Save: Will (Fear / Demoralize!)")}</div></div>
+            <div class="stat-box"><div class="stat-k">${L("Aura de Faim", "Hunger Aura")}</div><div class="stat-v" style="font-size:1.15rem">${auraRange}</div><div class="stat-s">${st.stakes < 2 ? L(`DD ${P.auraDc} Volonté ou Effrayé 1`, `DC ${P.auraDc} Will or Frightened 1`) : L("Supprimée par le Plomb", "Suppressed by Ashlead")}</div></div>
+          </div>
+          ${pinned ? `<div style="padding:10px 13px;border-radius:10px;background:var(--ok-soft);border:1px solid var(--ok-bd);color:var(--ok);font-weight:700;font-size:13.5px;margin-bottom:10px">✓ ${L("3 PIEUX ANCRÉS : Gorrak est Entravé et Ralenti 2. Il s'effondre sous forme mi-humaine — les PJ peuvent le capturer vivant pour l'Agent du Voile ou l'achever.", "3 STAKES EMBEDDED: Gorrak is Restrained and Slowed 2. He collapses half-human—PCs can capture him alive for the Veil Agent or finish him.")}</div>` : ""}
+
+          <div class="ab-item">
+            <div class="ab-head"><span class="ab-name">🐗 ${L("Défenses incandescentes (Mêlée)", "Ember Tusks (Melee)")}</span><span class="act">◆</span></div>
+            <div><strong>+${effTusk}</strong> (+${effTusk-5} / +${effTusk-10}) — <strong>${P.tuskDmg} ${L("Perforant", "Piercing")} ${fireOn ? L(P.fireExtra, P.fireExtraEn) : L("(feu éteint)", "(fire suppressed)")}</strong> • ${L("Allonge 5 ft", "Reach 5 ft")}.</div>
+          </div>
+
+          <div class="ab-item">
+            <div class="ab-head"><span class="ab-name">✋ ${L("Griffe / Poing broyeur de meubles (Mêlée, Agile)", "Furniture-Crushing Claw (Melee, Agile)")}</span><span class="act">◆</span></div>
+            <div><strong>+${effClaw}</strong> (+${effClaw-4} / +${effClaw-8}) — <strong>${P.clawDmg} ${L("Tranchant", "Slashing")}</strong> • ${L("Sur coup critique ou s'il fracasse un meuble : projection de 5 ft (Vigueur DD " + P.auraDc + " ou À terre).", "On a critical hit or smashing furniture: pushed 5 ft (Fortitude DC " + P.auraDc + " or Prone).")}</div>
+          </div>
+
+          <div class="ab-item ${pinned?"disabled":""}">
+            <div class="ab-head"><span class="ab-name">💨 ${L("Charge du Sanglier-Brasier", "Furnace Boar Charge")}</span><span class="act">◆◆</span></div>
+            <div>${L(`Marche rapide deux fois (jusqu'à 60 ft) puis Frappe de Défenses avec <strong>+1 circonstance (+${effTusk+1})</strong> s'il a parcouru au moins 20 ft. Peut traverser les tables/tonneaux en les réduisant en éclats !`, `Strides twice (up to 60 ft) and makes a Tusks Strike with <strong>+1 circumstance (+${effTusk+1})</strong> if it moved at least 20 ft. Splinters wooden tables and barrels in its path!`)}</div>
+          </div>
+
+          <div class="ab-item ${!echoOn?"disabled":""}">
+            <div class="ab-head"><span class="ab-name">🔥 ${L("Dévorer l'Écho (Facette Gourmandise)", "Devour Echo (Gluttony Facet)")}</span><span class="act">◆</span></div>
+            <div>${L(`1/round : lorsqu'un PJ tombe à 0 PV à 15 ft ou que Gorrak engloutit un morceau du « festin » sur l'étal, il gagne <strong>+${P.echoThp} PV temporaires</strong> (1 min) et ses défenses s'embrasent. <em>Bloqué dès le 1er pieu en Plomb de Cendre !</em>`, `1/round: when a PC drops to 0 HP within 15 ft or Gorrak gulps from the feast table, he gains <strong>+${P.echoThp} temporary HP</strong> (1 min). <em>Blocked as soon as 1 Ashlead stake is embedded!</em>`)}</div>
+          </div>
+
+          <div class="ab-item ${st.ferocityUsed?"disabled":""}">
+            <div class="ab-head"><span class="ab-name">💢 ${L("Férocité du Sanglier (1/combat)", "Boar Ferocity (1/encounter)")}</span><span class="act">↺</span></div>
+            <div>${L("Déclencheur : Gorrak tombe à 0 PV (sauf si 3 pieux sont plantés). Il évite d'être mis KO et reste à <strong>1 PV</strong>, gagnant <em>Blessé 1</em> pour un ultime sursaut dramatique.", "Trigger: Gorrak drops to 0 HP (unless 3 stakes are embedded). He avoids being knocked out and stays at <strong>1 HP</strong>, gaining <em>Wounded 1</em> for one last dramatic stand.")}</div>
+          </div>
+        </div>
+
+        <!-- Ashlead Stake Rules Card -->
+        <div class="card">
+          <h2 class="sec-title"><span>🗡 ${L("Règle Objet Spécial : Pieu en Plomb de Cendre", "Special Item Rule: Ashlead Stake")}</span><span class="pill pill-gold">${L("Arme Simple • Niv. 0", "Simple Weapon • Lv 0")}</span></h2>
+          <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-soft)">${L(
+            "Pieu de 30 cm en alliage gris mat et froid, gravé d'un discret anneau de la Société Secrète. Si les PJ ont répondu <strong>Oui</strong> à l'homme d'âge moyen à l'Acte 1, ils disposent de <strong>1 pieu par PJ + 1 de réserve</strong>.",
+            "A 1-foot stake of matte-grey cold alloy etched with a subtle Veil ring. If the PCs answered <strong>Yes</strong> to the middle-aged stranger in Act 1, they hold <strong>1 stake per PC + 1 spare</strong>."
+          )}</p>
+          <div class="grid-2">
+            <div class="ab-item" style="margin:0">
+              <div class="ab-head"><span class="ab-name">${L("Frappe / Lancer standard", "Standard Strike / Throw")}</span><span class="act">◆</span></div>
+              <div style="font-size:13px">${L("<strong>Mêlée :</strong> 1d4 Perforant (<em>Agile, Finesse</em>) • <strong>Jet 20 ft :</strong> 1d6 Perforant. Déclenche la <strong>Faiblesse Plomb de Cendre 5</strong> (+5 dégâts directs contre Gorrak !).", "<strong>Melee:</strong> 1d4 Piercing (<em>Agile, Finesse</em>) • <strong>Thrown 20 ft:</strong> 1d6 Piercing. Triggers <strong>Weakness Ashlead 5</strong> (+5 direct damage vs Gorrak!).")}</div>
+            </div>
+            <div class="ab-item" style="margin:0">
+              <div class="ab-head"><span class="ab-name">${L("Planter un Pieu (Ancrage)", "Drive a Stake (Anchor)")}</span><span class="act">◆◆</span></div>
+              <div style="font-size:13px">${L("<strong>Exigence :</strong> Pieu en main au corps à corps. Porte une Frappe de mêlée (FOR ou DEX grâce à Finesse) vs CA de Gorrak. <strong>Succès / Crit :</strong> dégâts normaux +5 (Faiblesse) ET le pieu reste <strong>planté</strong> (+1 au compteur ci-dessus !). <strong>Échec :</strong> le pieu n'est pas perdu.", "<strong>Req:</strong> Stake in hand in melee. Make a melee Strike (STR or DEX via Finesse) vs Gorrak's AC. <strong>Success / Crit:</strong> normal damage +5 (Weakness) AND the stake stays <strong>embedded</strong> (+1 on the tracker above!). <strong>Failure:</strong> stake is not lost.")}</div>
+            </div>
+          </div>
+        </div>
+      </main>`;
+
+    document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(theme==="dark"?"light":"dark"); render(); });
+    document.getElementById("langBtn").addEventListener("click", () => { applyLang(lang==="en"?"fr":"en"); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
+      const s = loadState(); s.mode = b.dataset.mode; s.hp = PROFILES[s.mode].baseHp + (s.fivePlayers ? 12 : 0); saveState(s); render();
+    }));
+    document.getElementById("fiveBtn").addEventListener("click", () => {
+      const s = loadState(); s.fivePlayers = !s.fivePlayers; s.hp = PROFILES[s.mode].baseHp + (s.fivePlayers ? 12 : 0); saveState(s); render();
+    });
+    document.getElementById("nextRoundBtn").addEventListener("click", () => { const s = loadState(); s.round += 1; saveState(s); render(); });
+    document.getElementById("resetBossBtn").addEventListener("click", () => {
+      const s = loadState(); const m = PROFILES[s.mode].baseHp + (s.fivePlayers ? 12 : 0);
+      saveState({ mode: s.mode, fivePlayers: s.fivePlayers, stakes: 0, hp: m, thp: 0, round: 1, ferocityUsed: false }); render();
+    });
+    document.querySelectorAll("[data-hp]").forEach(b => b.addEventListener("click", () => {
+      const s = loadState(); let d = Number(b.dataset.hp);
+      if (d < 0 && s.thp > 0) { const abs = Math.min(s.thp, -d); s.thp -= abs; d += abs; }
+      s.hp = Math.max(0, Math.min(maxHp, s.hp + d)); saveState(s); render();
+    }));
+    document.getElementById("addThpBtn").addEventListener("click", () => { const s = loadState(); s.thp = Math.max(s.thp, P.echoThp); saveState(s); render(); });
+    document.getElementById("feroBtn").addEventListener("click", () => {
+      const s = loadState(); s.ferocityUsed = !s.ferocityUsed; if (s.ferocityUsed && s.hp === 0) s.hp = 1; saveState(s); render();
+    });
+    document.querySelectorAll("[data-stake]").forEach(b => b.addEventListener("click", () => {
+      const s = loadState(); s.stakes = Number(b.dataset.stake); saveState(s); render();
+    }));
+  }
+  render();
+})();
+</script>
+</body>
+</html>

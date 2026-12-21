@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scénario MJ : Un Délicieux Festin (4 Actes — PF2e Remaster Niv. 1)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2eadc; --bg-deep:#e7dcc7; --card:#fcf9f2; --card-alt:#f6efe2;
+  --topbar-bg:rgba(242,234,220,.95);
+  --border:#cfc0a7; --ink:#2b2118; --ink-strong:#1a130d; --ink-soft:#4a3d30; --mute:#6e5e4d;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:#f5e9dc; --gold-border:#c9a679;
+  --ember:#9a5210; --ember-soft:#f7edd9; --ember-bd:#d4b077;
+  --ok:#1b6647; --ok-soft:#e8f2eb; --ok-bd:#9ec2ac;
+  --bad:#a32424; --bad-soft:#f6e8e6; --bad-bd:#d4a3a0;
+  --info:#1c5b82; --info-soft:#e8f1f6; --info-bd:#9dbcd0;
+  --shadow:0 3px 12px rgba(60,42,18,.07),0 1px 2px rgba(60,42,18,.05);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --ember:#f59e0b; --ember-soft:rgba(245,158,11,.14); --ember-bd:rgba(245,158,11,.45);
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.40);
+  --bad:#f87171; --bad-soft:rgba(248,113,113,.13); --bad-bd:rgba(248,113,113,.42);
+  --info:#38bdf8; --info-soft:rgba(56,189,248,.13); --info-bd:rgba(56,189,248,.40);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topbar{position:sticky;top:0;z-index:40;background:var(--topbar-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--gold);font-size:15px;text-decoration:none}
+.logo{width:30px;height:30px;border-radius:8px;background:#8c2323;border:1.5px solid #d89a58;color:#fdfbf6;display:inline-flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{font:600 12px/1.2 inherit;padding:6px 11px;border-radius:8px;cursor:pointer;background:var(--card);border:1px solid var(--border);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright)}
+.btn.active,.btn-gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright);font-weight:700}
+.btn-ok{background:var(--ok-soft);border-color:var(--ok-bd);color:var(--ok);font-weight:700}
+.btn-bad{background:var(--bad-soft);border-color:var(--bad-bd);color:var(--bad);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 64px}
+.hero{background:linear-gradient(135deg,var(--card) 0%,var(--card-alt) 58%,var(--ember-soft) 100%);border:1px solid var(--ember-bd);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg-deep);border:1px solid var(--border);color:var(--mute)}
+.pill-ember{background:var(--ember-soft);border-color:var(--ember-bd);color:var(--ember)}
+.pill-ok{background:var(--ok-soft);border-color:var(--ok-bd);color:var(--ok)}
+.pill-bad{background:var(--bad-soft);border-color:var(--bad-bd);color:var(--bad)}
+.pill-info{background:var(--info-soft);border-color:var(--info-bd);color:var(--info)}
+.pill-gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright)}
+h1{margin:0;font-family:Cinzel,Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem);color:var(--ink-strong)}
+.sub{margin:7px 0 0;color:var(--ink-soft);font-size:14px}
+
+.tracker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media (max-width:820px){.tracker-grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card.ember{border-color:var(--ember-bd);background:linear-gradient(135deg,var(--card),var(--ember-soft))}
+.sec-title{font-family:Cinzel,Georgia,serif;font-size:1.1rem;font-weight:700;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:6px;margin:0 0 11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.read-box{padding:13px 15px;border-left:3.5px solid var(--gold);background:var(--card-alt);border-radius:0 11px 11px 0;font-style:italic;font-size:13.8px;color:var(--ink);margin:10px 0}
+.gm-box{padding:11px 14px;border:1px solid var(--info-bd);background:var(--info-soft);border-radius:11px;font-size:13.3px;color:var(--ink);margin:10px 0}
+.warn-box{padding:11px 14px;border:1px solid var(--bad-bd);background:var(--bad-soft);border-radius:11px;font-size:13.3px;color:var(--ink);margin:10px 0}
+.dc-list{margin:8px 0;padding-left:18px;font-size:13.5px;color:var(--ink-soft);line-height:1.58}
+.dc-list li{margin-bottom:6px}
+.chk{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:13px;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:2px;accent-color:var(--gold)}
+.chk.done span{text-decoration:line-through;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:780px){.grid-3{grid-template-columns:1fr}}
+.mini{background:var(--card-alt);border:1px solid var(--border);border-radius:11px;padding:12px}
+.mini h4{margin:0 0 5px;font-family:Cinzel,Georgia,serif;font-size:14px;color:var(--ink-strong)}
+.mini p{margin:0;font-size:12.8px;color:var(--ink-soft);line-height:1.48}
+@media print{.topbar,.no-print{display:none !important} body{background:#fff;color:#111}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+  const STATE_KEY = "pf2e-scen-festin-v1";
+  let theme = (() => { try { const t = localStorage.getItem(THEME_KEY); if (t==="dark"||t==="light") return t; } catch(e){} return "dark"; })();
+  let lang = (() => { try { const l = localStorage.getItem(LANG_KEY); if (l==="en"||l==="fr") return l; } catch(e){} return "fr"; })();
+  const applyTheme = m => { theme = m==="dark"?"dark":"light"; document.documentElement.setAttribute("data-theme", theme); try{localStorage.setItem(THEME_KEY,theme);}catch(e){} };
+  const applyLang = m => { lang = m==="en"?"en":"fr"; document.documentElement.lang=lang; document.documentElement.setAttribute("data-lang",lang); try{localStorage.setItem(LANG_KEY,lang);}catch(e){} };
+  applyTheme(theme); applyLang(lang);
+
+  let activeAct = "all"; // all | act1 | act2 | act3 | act4
+
+  function loadState(){
+    const def = { tookStakes: "pending", clues: {} };
+    try { return Object.assign({}, def, JSON.parse(localStorage.getItem(STATE_KEY) || "{}")); } catch(e){ return def; }
+  }
+  function saveState(s){ try { localStorage.setItem(STATE_KEY, JSON.stringify(s)); } catch(e){} }
+
+  function render(){
+    const st = loadState();
+    const en = lang === "en";
+    const L = (f,e) => en ? e : f;
+    const tLbl = en ? (theme==="dark"?"☀ Parchment":"🌙 Slate") : (theme==="dark"?"☀ Parchemin":"🌙 Ardoise");
+    const show = id => activeAct === "all" || activeAct === id;
+
+    const clues = [
+      ["c1", L("Val-Fougère : traces de sabots fendus géants + empreintes de bottes humaines côte à côte", "Val-Fougère: giant split-hoof tracks alongside human boot prints")],
+      ["c2", L("Val-Fougère : soies de sanglier calcinées & odeur de suif brûlé / braise sur les meubles broyés", "Val-Fougère: charred boar bristles & burnt tallow/ember smell on splintered furniture")],
+      ["c3", L("Combe-Sèche (Oldren) : la bête avait des bras humains et pleurait entre deux rugissements", "Combe-Sèche (Oldren): the beast had human arms and sobbed between snarls")],
+      ["c4", L("Moulin-Cendre (Mila) : sa gorge brille comme une braise ; elle traîne ses proies vers la grange-pressoir", "Moulin-Cendre (Mila): its throat glows like embers; it drags prey into the press-barn")],
+      ["c5", L("Pieux en Plomb de Cendre : le métal gris absorbe la chaleur et fait grésiller la cendre", "Ashlead Stakes: the matte-grey metal drinks heat and makes ash hiss")]
+    ];
+    const cluesFound = clues.filter(([k]) => st.clues[k]).length;
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <a class="brand" href="./index.html"><span class="logo">P2</span> <span>${L("📜 Scénario MJ — Un Délicieux Festin", "📜 GM Scenario — A Delicious Feast")}</span></a>
+          <div class="actions">
+            <a class="btn btn-gold" href="./boss_sanglier_thymeen.html">${L("🐗 Boss Sanglier-Thyméen", "🐗 Boar-Thymean Boss")}</a>
+            <a class="btn" href="./fiches_pnj_festin.html">${L("🎭 PNJ & Ennemis", "🎭 NPCs & Enemies")}</a>
+            <a class="btn" href="./equipes_joueurs.html">${L("🧙 6 Villageois", "🧙 6 Villagers")}</a>
+            <a class="btn" href="../noble_disparu/ascendance_thymeens.html">${L("✦ Thyméens", "✦ Thymeans")}</a>
+            <button type="button" class="btn" id="langBtn">${en?"🌐 EN":"🌐 FR"}</button>
+            <button type="button" class="btn" id="themeBtn">${tLbl}</button>
+            <button type="button" class="btn" id="printBtn">🖨 A4</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="badges">
+            <span class="pill pill-ember">PF2e Remaster • ${L("Niveau 1", "Level 1")}</span>
+            <span class="pill pill-ok">4–5 ${L("Jeunes Villageois", "Young Villagers")}</span>
+            <span class="pill">4 ${L("Actes • 3–4h", "Acts • 3–4h")}</span>
+            <span class="pill pill-bad">${L("Horreur rurale & Tragédie Thyméenne", "Rural Horror & Thymean Tragedy")}</span>
+          </div>
+          <h1>${L("Un Délicieux Festin", "A Delicious Feast")}</h1>
+          <p class="sub">${L(
+            "La vérité MJ : un voyageur Thyméen de la Facette Gourmandise (Gorrak) a raté son éveil Étincelle → Noyau dans la vallée. À moitié déchu et muté en sanglier géant monstrueux, il dévore les habitants des trois hameaux (Val-Fougère, Combe-Sèche, puis Moulin-Cendre qu'il a entièrement ravagé). Un Traqueur du Voile de la Société Secrète (Véran Kael) teste les jeunes villageois au départ en leur offrant des pieux en Plomb de Cendre — mais uniquement s'ils osent lui répondre oui.",
+            "GM Truth: a Gluttony-Facet Thymean traveler (Gorrak) failed his Spark → Core awakening in the valley. Half-Fallen and half-mutated into a monstrous giant boar, he devours villagers across three hamlets (Val-Fougère, Combe-Sèche, and Moulin-Cendre, now completely ravaged). A Secret Society Veil Stalker (Véran Kael) tests the youths at departure by offering Ashlead stakes—but only if they answer yes."
+          )}</p>
+        </section>
+
+        <!-- Trackers MJ Live -->
+        <div class="tracker-grid no-print">
+          <div class="card ember" style="margin:0">
+            <h2 class="sec-title"><span>🗡 ${L("Décision Acte 1 : L'Homme aux Pieux", "Act 1 Choice: The Stranger's Stakes")}</span></h2>
+            <p style="font-size:12.8px;color:var(--ink-soft);margin:0 0 9px">${L("Question de Véran Kael : « Vous cherchez la créature ? » — S'ils refusent ou mentent : AUCUN pieu !", "Véran Kael's question: “Are you hunting the creature?” — If they refuse or lie: NO stakes!")}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <button type="button" class="btn ${st.tookStakes==="yes"?"btn-ok":""}" data-stakes="yes">${L("✓ Oui → Pieux en Plomb de Cendre remis", "✓ Yes → Ashlead Stakes Given")}</button>
+              <button type="button" class="btn ${st.tookStakes==="no"?"btn-bad":""}" data-stakes="no">${L("✕ Non / Méfiance → 0 Pieu !", "✕ No / Refused → 0 Stakes!")}</button>
+            </div>
+            ${st.tookStakes==="no" ? `<div class="warn-box" style="margin:9px 0 0">${L("<strong>Mode Sans Pieux activé :</strong> conseil MJ — passe le Boss en calibrage <strong>Niveau 2 (Débutant)</strong> sur sa fiche ou mets en avant les faiblesses environnementales de la grange (poutre à faire tomber, huile/feu, encerclement + Volonté faible).", "<strong>No-Stakes Mode Active:</strong> GM tip — switch the Boss to <strong>Level 2 (Beginner)</strong> scaling on his sheet or highlight barn hazards (falling beam, lamp oil, flanking + low Will).")}</div>` : ""}
+          </div>
+
+          <div class="card" style="margin:0">
+            <h2 class="sec-title"><span>🔍 ${L("Piste des 3 Hameaux (Indices)", "3-Hamlet Trail (Clues)")}</span><span class="pill pill-gold">${cluesFound} / ${clues.length}</span></h2>
+            ${clues.map(([k, txt]) => `
+              <label class="chk ${st.clues[k]?"done":""}">
+                <input type="checkbox" data-clue="${k}" ${st.clues[k]?"checked":""}>
+                <span>${txt}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="tabs no-print">
+          ${[
+            ["all", L("Tout afficher", "Show All")],
+            ["act1", L("Acte 1 • Val-Fougère & Homme aux Pieux", "Act 1 • Val-Fougère & Stranger")],
+            ["act2", L("Acte 2 • Combe-Sèche & Meute", "Act 2 • Combe-Sèche & Pack")],
+            ["act3", L("Acte 3 • Moulin-Cendre Ravagé", "Act 3 • Ravaged Moulin-Cendre")],
+            ["act4", L("Acte 4 • Le Festin & Épilogue", "Act 4 • The Feast & Epilogue")]
+          ].map(([id, lbl]) => `<button type="button" class="btn ${activeAct===id?"active":""}" data-act="${id}">${lbl}</button>`).join("")}
+        </div>
+
+        <!-- ACTE 1 -->
+        ${show("act1") ? `
+        <section class="card">
+          <h2 class="sec-title"><span>🏘 ${L("Acte 1 — Le Matin Rouge à Val-Fougère & L'Homme aux Pieux", "Act 1 — Red Morning in Val-Fougère & The Man with Stakes")}</span><span class="pill">~35 min</span></h2>
+          <div class="read-box">${L(
+            "« À l'aube, les cris de la veuve Marthe réveillent tout Val-Fougère. La porte de la ferme de son fils a été arrachée de ses gonds. À l'intérieur, la lourde table de chêne est fendue en deux, les chaises ne sont que des échardes… et sur le sol de terre battue, il ne reste que des lambeaux sanglants et une odeur écœurante de graisse roussie. C'est la troisième disparition dans la vallée en deux semaines. Les anciens tremblent et veulent tout barricader. Vous, les jeunes du village, savez que si personne ne suit la piste aujourd'hui, demain ce sera votre porte. »",
+            "“At dawn, Widow Martha's screams wake all of Val-Fougère. Her son's farmhouse door has been ripped off its hinges. Inside, the heavy oak table is split clean in two, chairs reduced to splinters… and across the dirt floor lie only torn remains and a sickening stench of scorched tallow. That makes three disappearances across the valley in two weeks. The elders want to bolt the shutters and pray. You youths know that if no one tracks it today, tomorrow it will be your door.”"
+          )}</div>
+
+          <h3 style="margin:12px 0 6px;color:var(--gold);font-family:Cinzel,Georgia,serif">${L("1. Scène de crime (DD Niv. 1)", "1. Crime Scene (Lv 1 DCs)")}</h3>
+          <ul class="dc-list">
+            <li><strong>${L("Survie ou Perception DD 13 :", "Survival or Perception DC 13:")}</strong> ${L("Empreintes profondes de <strong>sabots fendus énormes</strong> qui partent vers le nord-est (route de Combe-Sèche)… mais par endroits, une empreinte de <strong>botte humaine cloutée</strong> apparaît à la place du sabot gauche !", "Deep prints of <strong>enormous split hooves</strong> leading northeast (toward Combe-Sèche)… yet in places, a <strong>hobnailed human boot print</strong> replaces the left hoof!")}</li>
+            <li><strong>${L("Nature ou Artisanat DD 15 :", "Nature or Crafting DC 15:")}</strong> ${L("Des soies noires raides comme du fil de fer sont coincées dans le bois broyé — leurs pointes sont <strong>carbonisées</strong>. Les coups sur la table viennent d'énormes défenses ET de poings colossaux.", "Stiff black bristles like wire are wedged in the splintered oak—their tips are <strong>charred</strong>. The table was smashed by both huge tusks AND massive fists.")}</li>
+            <li><strong>${L("Médecine DD 15 :", "Medicine DC 15:")}</strong> ${L("Les chairs ont été arrachées avec une frénésie animale, mais les morsures présentent de légères <strong>brûlures ambrées</strong> sur les bords.", "Flesh was torn in an animal frenzy, yet the bite edges show faint <strong>amber scorch marks</strong>.")}</li>
+          </ul>
+
+          <h3 style="margin:12px 0 6px;color:var(--gold);font-family:Cinzel,Georgia,serif">${L("2. L'Homme d'âge moyen à la sortie du village (Scène Pivot !)", "2. The Middle-Aged Stranger at the Village Outskirts (Pivotal Scene!)")}</h3>
+          <div class="read-box">${L(
+            "« Alors que vous quittez Val-Fougère dans la brume matinale, un homme d'une quarantaine d'années, manteau gris poussiéreux et regard d'acier fatigué, se tient immobile près du calvaire de pierre. Personne ne l'a vu arriver. Il jette un coup d'œil à vos armes de villageois, puis vous demande d'une voix calme et grave : — Vous cherchez la créature ? »",
+            "“As you leave Val-Fougère into the morning mist, a man in his forties wearing a dusty grey coat and a weary steel gaze stands motionless beside the roadside cairn. Nobody saw him arrive. He glances at your rustic weapons and asks in a calm, low voice: ‘Are you hunting the creature?’”"
+          )}</div>
+          <div class="gm-box">
+            <strong>${L("Règle stricte de la rencontre (Véran Kael, Traqueur du Voile) :", "Strict Encounter Rule (Véran Kael, Veil Stalker):")}</strong><br>
+            • <strong>${L("Si les PJ répondent OUI :", "If the PCs answer YES:")}</strong> ${L("Il hoche lentement la tête, déroule une toile cirée et leur tend <strong>1 pieu en Plomb de Cendre par PJ (+1 de réserve)</strong>. « Du Plomb de Cendre. Frappez avec, mais surtout <em>plantez-les</em> dans sa chair si vous voulez éteindre sa faim. Ne demandez pas d'où ça vient. » Il s'éloigne dans la brume et disparaît.", "He nods slowly, unrolls an oiled cloth, and hands them <strong>1 Ashlead stake per PC (+1 spare)</strong>. ‘Ashlead. Strike with them, and better yet <em>drive them</em> into its flesh if you want to quench its hunger. Don't ask where they come from.’ He steps into the mist and vanishes.")}<br>
+            • <strong>${L("Si les PJ refusent, mentent ou se montrent hostiles :", "If the PCs refuse, lie, or turn hostile:")}</strong> ${L("Il ne force rien. « Alors rentrez chez vous avant la nuit. » Il referme la toile et s'en va. <strong>Ils n'obtiennent AUCUN pieu !</strong> (Clique « 0 Pieu » sur le tracker ci-dessus.)", "He does not push. ‘Then go home before nightfall.’ He wraps the cloth back up and leaves. <strong>They receive ZERO stakes!</strong> (Click ‘0 Stakes’ on the tracker above.)")}<br>
+            • <strong>${L("Perception / Intuition DD 17 :", "Perception / Sense Motive DC 17:")}</strong> ${L("Il n'a aucune malveillance envers eux — il semble plutôt les <em>évaluer</em> et cacher un lourd secret professionnel.", "He bears them no malice—rather, he seems to be <em>evaluating</em> them while guarding a heavy professional secret.")}
+          </div>
+        </section>
+        ` : ""}
+
+        <!-- ACTE 2 -->
+        ${show("act2") ? `
+        <section class="card">
+          <h2 class="sec-title"><span>🌲 ${L("Acte 2 — La Route de Combe-Sèche & La Meute Affolée", "Act 2 — The Road to Combe-Sèche & The Crazed Pack")}</span><span class="pill">~45 min • 60–80 XP</span></h2>
+          <p style="font-size:13.8px;color:var(--ink-soft)">${L(
+            "À 2 heures de marche, le 2e hameau (<strong>Combe-Sèche</strong>) est plongé dans la panique. Deux fermiers ont disparu avant-hier ; les volets sont cloués.",
+            "Two hours away, the 2nd hamlet (<strong>Combe-Sèche</strong>) is gripped by panic. Two farmers vanished two nights ago; every shutter is nailed shut."
+          )}</p>
+          <ul class="dc-list">
+            <li><strong>${L("Témoin clé — Oldren le vieux meunier (Diplomatie / Intimidation DD 13) :", "Key Witness — Oldren the old miller (Diplomacy / Intimidation DC 13):")}</strong> ${L("Il a vu la chose par une fente de volet : « Elle marchait courbée comme un homme immense, puis son dos a craqué, sa tête s'est allongée en hure de sanglier… et j'vous jure, entre deux grognements, <em>elle pleurait en disant qu'elle avait encore faim</em> ! Puis elle a filé vers Moulin-Cendre. »", "He peeked through a shutter crack: ‘It walked hunched like a huge man, then its spine cracked and its face stretched into a boar's snout… and I swear, between snarls, <em>it was sobbing that it was still hungry</em>! Then it bolted toward Moulin-Cendre.’")}</li>
+            <li><strong>${L("Rencontre Intermédiaire 1 — Charognards affolés par la cendre (Modéré : 60 XP pour 4 PJ / 80 XP pour 5 PJ) :", "Intermediate Encounter 1 — Ash-Crazed Scavengers (Moderate: 60 XP for 4 PCs / 80 XP for 5 PCs):")}</strong> ${L("Sur le sentier forestier vers Moulin-Cendre, l'odeur de sang et de cendre ardente a rendu fou un petit groupe de prédateurs autour d'une carcasse : <strong>1 Loup (Niv. 1, 40 XP) + 1 Loup affaibli Weak (Niv. 0, 30 XP — ou 2 Loups Weak pour un groupe débutant = 60 XP)</strong>. Pour 5 PJ : 2 Loups Niv. 1 (80 XP). <em>Stats live sur la page PNJ & Ennemis.</em>", "Along the forest road to Moulin-Cendre, blood and hot ash have driven local predators mad around a carcass: <strong>1 Wolf (Lv 1, 40 XP) + 1 Weak Wolf (Lv 0, 30 XP—or 2 Weak Wolves = 60 XP for beginners)</strong>. For 5 PCs: 2 Lv 1 Wolves (80 XP). <em>Live stats on the NPCs & Enemies page.</em>")}</li>
+            <li><strong>${L("Récompense & Pause 10 min :", "Reward & 10-Min Rest:")}</strong> ${L("Rappelle au Prêtre / Chasseur qu'ils peuvent prendre 10 min pour <strong>Soigner des blessures</strong> (DD 15) et au Barde de <strong>Refocaliser</strong>.", "Remind the Cleric/Ranger they can take 10 min to <strong>Treat Wounds</strong> (DC 15) and the Bard to <strong>Refocus</strong>.")}</li>
+          </ul>
+        </section>
+        ` : ""}
+
+        <!-- ACTE 3 -->
+        ${show("act3") ? `
+        <section class="card">
+          <h2 class="sec-title"><span>🔥 ${L("Acte 3 — Moulin-Cendre, le 3e Hameau Ravagé", "Act 3 — Moulin-Cendre, the Ravaged 3rd Hamlet")}</span><span class="pill pill-bad">~45 min • 60 XP</span></h2>
+          <div class="read-box">${L(
+            "« Le crépuscule tombe quand vous atteignez Moulin-Cendre. Un silence de mort pèse sur le hameau. Les barrières sont couchées, trois chaumières ont leurs murs éventrés, des charrettes renversées jonchent la boue avec des meubles brisés et des traînées écarlates. Tout converge vers la grande grange-pressoir à l'extrémité de la place, où vacille une faible lueur ambrée… et d'où monte un bruit sourd d'os craqués. »",
+            "“Dusk falls as you reach Moulin-Cendre. Dead silence blankets the hamlet. Fences lie flat, three cottages have their walls torn open, overturned carts litter the mud alongside splintered furniture and crimson trails. Every trail converges on the big press-barn at the far end of the square, where a faint amber glow flickers… and a wet crunching of bones echoes out.”"
+          )}</div>
+          <ul class="dc-list">
+            <li><strong>${L("Rencontre Intermédiaire 2 — Sauvetage au Cellier (60 XP Modéré) :", "Intermediate Encounter 2 — Cellar Rescue (60 XP Moderate):")}</strong> ${L("Un gémissement étouffé monte d'une trappe de cellier bloquée par une charrette. <strong>1 Sanglier charognard affaibli (Weak Boar Niv. 1, 40 XP) + 2 Rats géants charognards (Niv. -1, 2×10 = 20 XP)</strong> fouillent les décombres (ajoute +1 Rat pour 5 PJ).", "A muffled whimper rises from a cellar hatch pinned beneath a cart. <strong>1 Weak Scavenger Boar (Lv 1, 40 XP) + 2 Giant Rats (Lv -1, 20 XP)</strong> rummage through the wreckage (+1 Rat for 5 PCs).")}</li>
+            <li><strong>${L("Survivante sauvée — Mila :", "Rescued Survivor — Mila:")}</strong> ${L("En dégageant la trappe (Athlétisme DD 13), les PJ libèrent Mila, une jeune fille du hameau. Elle leur révèle deux secrets vitaux : <strong>1)</strong> « Sa gorge luit comme un tison et dès qu'il mange, ses plaies se referment ! » <strong>2)</strong> Elle leur offre <strong>2 Potions de soins mineures</strong> (<em>Minor Healing Potion</em>, 1d8 PV chacune) et signale qu'il y a un <strong>fenil à l'étage</strong> de la grange pour prendre de la hauteur (ou faire tomber une lourde poutre !).", "Clearing the hatch (Athletics DC 13) frees Mila, a local teen. She shares two crucial tips: <strong>1)</strong> ‘His throat glows like a coal and when he eats, his wounds knit!’ <strong>2)</strong> She gives them <strong>2 Minor Healing Potions</strong> (1d8 HP each) and mentions the barn has a <strong>hayloft</strong> for high ground (or dropping a heavy timber beam!).")}</li>
+            <li><strong>${L("Préparation avant l'Acte 4 :", "Prep Before Act 4:")}</strong> ${L("Laisse les PJ se soigner à <strong>PV max</strong>, préparer leurs pieux en Plomb de Cendre (s'ils les ont acceptés !) et choisir leur entrée (grande porte, fenêtre latérale ou fenil en Discrétion DD 15).", "Let the PCs heal to <strong>full HP</strong>, ready their Ashlead stakes (if they took them!), and pick their entry (main door, side window, or hayloft via Stealth DC 15).")}</li>
+          </ul>
+        </section>
+        ` : ""}
+
+        <!-- ACTE 4 -->
+        ${show("act4") ? `
+        <section class="card ember">
+          <h2 class="sec-title"><span>🐗 ${L("Acte 4 — « Un Délicieux Festin » & Épilogue Cinématographique", "Act 4 — “A Delicious Feast” & Cinematic Epilogue")}</span><span class="pill pill-ember">~50 min • Boss</span></h2>
+          <div class="read-box">${L(
+            "« La grange-pressoir empeste le sang chaud et la cendre. Sur un grand étal de bois fracassé trônent les restes macabres de son “festin”. Dos tourné, une silhouette massive de deux mètres cinquante est agenouillée. Quand elle pivote vers vous, son torse d'homme craque sous une échine hérissée de soies calcinées ; sa mâchoire démesurée s'ouvre sur des défenses fissurées d'ambre incandescent, et sa gorge rougeoie comme un fourneau. Une voix brisée, à peine humaine, râle dans le noir : — Encore des invités… j'ai si faim… venez goûter au festin ! »",
+            "“The press-barn reeks of warm blood and hot ash. Across a smashed wooden trestle lie the gruesome remains of his ‘feast’. Kneeling with its back to you is a massive eight-foot silhouette. As it turns, its human torso swells into a hunched spine of charred bristles; its elongated jaw splits wide over ember-cracked tusks, and its throat glows like a furnace. A broken, barely human voice rasps in the dark: ‘More guests… I'm so hungry… come join the feast!’”"
+          )}</div>
+
+          <div class="gm-box">
+            <strong>${L("Terrain tactique de la grange-pressoir :", "Press-Barn Tactical Terrain:")}</strong><br>
+            • <strong>${L("Étal du Festin (centre) :", "Feast Table (center):")}</strong> ${L("Gorrak y utilise <em>Dévorer l'Écho</em> (◆) tant qu'il n'a pas de pieu planté. Le renverser (Athlétisme DD 15) coupe sa source de PV temporaires !", "Gorrak uses <em>Devour Echo</em> (◆) here until 1 stake is embedded. Flipping it (Athletics DC 15) denies his temp HP!")}<br>
+            • <strong>${L("Poutre suspendue du fenil (utile surtout sans pieux !) :", "Hanging Loft Beam (especially great without stakes!):")}</strong> ${L("Couper la corde (CA 12, 5 PV ou ◆ Interagir du fenil) fait chuter la poutre (2d6 contondant, Réflexes basique DD 16, Pris au dépourvu 1 round sur échec).", "Cutting the rope (AC 12, 5 HP or ◆ Interact from loft) drops the beam (2d6 B, basic Reflex DC 16, Off-Guard 1 round on failure).")}<br>
+            • <strong>${L("Lien direct Boss :", "Direct Boss Sheet:")}</strong> <a href="./boss_sanglier_thymeen.html" style="color:var(--gold);font-weight:800">${L("Ouvrir la fiche interactive de Gorrak ↗", "Open Gorrak's Interactive Boss Sheet ↗")}</a>
+          </div>
+
+          <h3 style="margin:12px 0 8px;color:var(--gold);font-family:Cinzel,Georgia,serif">${L("Les 3 Issues & Épilogue de Véran Kael", "The 3 Endings & Véran Kael's Epilogue")}</h3>
+          <div class="grid-3">
+            <div class="mini">
+              <h4>⚔ ${L("Fin A — Abattu", "Ending A — Slain")}</h4>
+              <p>${L("Gorrak s'effondre en cendre tiède, retrouvant dans son dernier souffle un visage humain soulagé (« Enfin… plus faim… »). Les villages sont saufs.", "Gorrak collapses into cooling ash, his face reverting to a relieved human expression in his final breath (‘Finally… no longer hungry…’). The valley is saved.")}</p>
+            </div>
+            <div class="mini">
+              <h4>🗡 ${L("Fin B — Apaisé / Capturé (3 Pieux)", "Ending B — Subdued / Captured (3 Stakes)")}</h4>
+              <p>${L("Les 3 pieux en Plomb de Cendre éteignent sa fournaise. Il redevient un homme brisé, tremblant et sanglotant — vivant et maîtrisé ! Fin la plus récompensée par l'Agent.", "All 3 Ashlead stakes extinguish his furnace. He shrinks back into a broken, weeping man—alive and contained! Most rewarded outcome by the Agent.")}</p>
+            </div>
+            <div class="mini">
+              <h4>🔥 ${L("Fin C — Victoire héroïque sans pieux", "Ending C — Heroic Victory Without Stakes")}</h4>
+              <p>${L("S'ils ont vaincu Gorrak sans l'aide du Plomb de Cendre, Véran Kael est sincèrement impressionné par leur courage brut et leur tactique.", "If they defeated Gorrak without Ashlead, Véran Kael is genuinely impressed by their raw grit and tactics.")}</p>
+            </div>
+          </div>
+
+          <div class="read-box" style="margin-top:12px">${L(
+            "<strong>Épilogue cinématographique :</strong> « Alors que la poussière retombe dans la grange, les gonds de la porte grincent doucement. L'homme au manteau gris se tient sur le seuil, accompagné de deux silhouettes silencieuses portant des chaînes en métal gris mat. Il observe le résultat de votre combat, retire méthodiquement ses pieux en Plomb de Cendre — ou fait charger le prisonnier apaisé — puis vous lance une bourse lourde (20 po) et murmure : “Vous avez vu ce que le monde normal ne doit pas savoir. Gardez le silence sur le métal et sur ce qu'était cet homme… Et si un jour la vie de village ne vous suffit plus, cherchez l'anneau gris à la capitale.” »",
+            "<strong>Cinematic Epilogue:</strong> “As dust settles inside the barn, the hinges creak softly. The grey-coated stranger stands in the doorway, flanked by two silent figures carrying matte-grey chains. He surveys the aftermath, methodically retrieves his Ashlead stakes—or has the subdued captive bound—then tosses you a heavy coin pouch (20 gp) and murmurs: ‘You have seen what the ordinary world must never know. Speak neither of the metal nor of what that man was… And if hamlet life ever feels too small, look for the grey ring in the capital.’”"
+          )}</div>
+        </section>
+        ` : ""}
+      </main>`;
+
+    document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(theme==="dark"?"light":"dark"); render(); });
+    document.getElementById("langBtn").addEventListener("click", () => { applyLang(lang==="en"?"fr":"en"); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => { activeAct = "all"; render(); setTimeout(() => window.print(), 60); });
+    document.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => { activeAct = b.dataset.act; render(); }));
+    document.querySelectorAll("[data-stakes]").forEach(b => b.addEventListener("click", () => { const s = loadState(); s.tookStakes = b.dataset.stakes; saveState(s); render(); }));
+    document.querySelectorAll("[data-clue]").forEach(cb => cb.addEventListener("change", () => { const s = loadState(); s.clues[cb.dataset.clue] = cb.checked; saveState(s); render(); }));
+  }
+  render();
+})();
+</script>
+</body>
+</html>

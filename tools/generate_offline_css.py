@@ -94,6 +94,7 @@ HEX_THEME_VARS = {
     "121620": "--c-surface-alt",
     "161b26": "--c-surface",
     "1a1f2e": "--c-surface-hover",
+    "1e293b": "--c-border",
     "283044": "--c-border",
     "261215": "--c-hero-crimson",
     "1a1418": "--c-hero-crimson",
@@ -101,6 +102,7 @@ HEX_THEME_VARS = {
     "121c19": "--c-hero-emerald",
     "1c1711": "--c-hero-amber",
     "e6e9f0": "--c-ink",
+    "cbd5e1": "--c-ink",
     "94a3b8": "--c-mute",
     "d4af37": "--c-accent",
     "eab308": "--c-accent-strong",
@@ -146,7 +148,7 @@ def resolve_color(spec, kind="bg"):
             sh = int(shade)
             if sh in PALETTE[name]:
                 if name in SEMANTIC_COLORS:
-                    if kind == "bg" and (sh == 950 or (name == "emerald" and sh == 900)):
+                    if kind == "bg" and (sh in (900, 950) or (name in ("slate", "emerald") and sh == 800)):
                         return var_rgb(f"--c-tint-{name}", alpha)
                     if kind == "text" and sh in (100, 200, 300, 400):
                         return var_rgb(f"--c-fg-{name}", alpha)
@@ -476,7 +478,7 @@ def extract_tokens():
 def main():
     tokens = extract_tokens()
     preflight = """/* Offline Tailwind Preflight & Compiled Utilities */
-*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #283044; }
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: rgb(var(--c-border)); }
 html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
 body { margin: 0; line-height: inherit; }
 h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
