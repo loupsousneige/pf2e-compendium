@@ -17,6 +17,14 @@
       "en": "🛠 Character Builder (Pathbuilder-style)"
     },
     {
+      "id": "tracker",
+      "src": "outils/tracker_initiative_pf2e.html",
+      "standalone": "tracker_initiative_standalone.html",
+      "group": "tools",
+      "fr": "⏱ Tracker d'Initiative Temps Réel (MJ)",
+      "en": "⏱ Real-Time Initiative Tracker (GM)"
+    },
+    {
       "id": "oneshots",
       "src": "outils/bibliotheque_oneshots_pf2e.html",
       "standalone": "bibliotheque_oneshots_standalone.html",

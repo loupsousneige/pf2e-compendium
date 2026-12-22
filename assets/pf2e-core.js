@@ -556,6 +556,7 @@
     { group: "guides", path: "guides/guide_recall_knowledge_cantrips_pf2e.html", standalone: "guide_recall_knowledge_cantrips_standalone.html", fr: "Test de connaissance & Tours", en: "Recall Knowledge & Cantrips" },
     { group: "guides", path: "guides/guide_demons_daemons_diables_pf2e.html", standalone: "guide_demons_daemons_diables_standalone.html", fr: "Démons, Daemons & Diables", en: "Demons, Daemons & Devils" },
     { group: "tools", path: "outils/constructeur_personnage_pf2e.html", standalone: "constructeur_personnage_standalone.html", fr: "🛠 Constructeur de Personnage (Pathbuilder)", en: "🛠 Character Builder (Pathbuilder-style)" },
+    { group: "tools", path: "outils/tracker_initiative_pf2e.html", standalone: "tracker_initiative_standalone.html", fr: "⏱ Tracker d'Initiative Temps Réel (MJ)", en: "⏱ Real-Time Initiative Tracker (GM)" },
     { group: "tools", path: "outils/bibliotheque_oneshots_pf2e.html", standalone: "bibliotheque_oneshots_standalone.html", fr: "🔒 Bibliothèque de One-Shots (MJ)", en: "🔒 One-Shots Library (GM)" },
     { group: "tools", path: "guides/guide_des_pf2e.html", fr: "Dés & Probabilités", en: "Dice & Probabilities" },
     { group: "tools", path: "guides/guide_strikers_pf2e.html", fr: "Comparatif Strikers", en: "Striker Comparison" },
