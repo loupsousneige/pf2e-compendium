@@ -130,6 +130,20 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
 .entry-desc{margin:0; font-size:12.8px; color:var(--ink-soft); line-height:1.52}
 .entry-meta{font-size:11.9px; color:var(--mute); line-height:1.45}
 .axiom{font-size:12px; font-style:italic; color:var(--gold-bright); padding:4px 8px; border-left:2px solid var(--gold-border); background:var(--gold-soft); border-radius:0 6px 6px 0}
+.readaloud{
+  font-size:12.5px; font-style:italic; color:var(--ink);
+  padding:8px 11px; border-left:3px solid var(--gold);
+  background:var(--gold-soft); border-radius:0 8px 8px 0; line-height:1.52;
+}
+.readaloud strong.ra-lbl{
+  font-style:normal; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--gold-bright); display:block; margin-bottom:2px;
+}
+.gm-whisper{
+  font-size:12.2px; color:var(--ink-soft);
+  padding:7px 10px; border-left:3px solid var(--sin);
+  background:var(--card-alt); border-radius:0 8px 8px 0; line-height:1.5;
+}
 .pf-act{
   display:inline-flex; align-items:center; justify-content:center;
   font:800 11px/1 ui-monospace,Consolas,monospace;
@@ -214,6 +228,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Duperie & Feinte", statAttr: "Charisme",
         mark: "Fines lignes d'or fendu aux coins des lèvres et des paupières qui scintillent dans la pénombre.",
         axiom: "« Toute vérité n'est qu'un masque qui n'a pas encore glissé. »",
+        sensory: "Éveil au cœur d'un mensonge parfait : une voix douce se dédouble derrière ses lèvres et son propre reflet sourit un battement plus tard.",
         passive: "Bonus de circonstance de <strong>+1 en Duperie</strong> pour <em>Feinter</em> et <em>Créer une diversion</em> ; lorsque tu réussis une Feinte, la cible ignore tes micro-fissures jusqu'à ton prochain tour.",
         active: "<span class='pf-act'>[1]</span> <strong>Miroir Fendu (1/heure) :</strong> effectue une Feinte à 15 pieds (au lieu du corps à corps) sur une créature qui te voit ; sur Succès critique, elle subit en plus <strong>−1 circonstance en Perception</strong> contre toi jusqu'à la fin de ton prochain tour.",
         flaw: "Peine à faire confiance à ses alliés et préfère toujours garder une porte de sortie secrète.",
@@ -225,6 +240,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Intimidation & dégâts persistants", statAttr: "Force",
         mark: "Fissures rouge-cuivre en barbelures le long des jointures qui crépitent dès que le sang coule.",
         axiom: "« La douleur révèle la vraie taille de chaque âme. »",
+        sensory: "Éveil en refusant d'abréger le coup : l'odeur du fer chaud éveille une étincelle sèche le long des phalanges, aiguë comme un rasoir.",
         passive: "Contre une créature déjà <em>Effrayée</em> ou subissant des dégâts persistants, ta première Frappe réussie du tour gagne <strong>+1 dégât de circonstance</strong> (<em>+2 au niv. 9</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Épine de Braise (1/jour) :</strong> après avoir infligé des dégâts de Frappe à une cible, tes fissures projettent une écharde brûlante : la cible subit <strong>1d4 dégâts de Feu ou Saignement persistants</strong> (<em>2d4 au niv. 9, 3d4 au niv. 17</em> ; Vigueur DD classe/sort annule).",
         flaw: "Prolonge un combat déjà gagné pour savourer la terreur ou la soumission de l'adversaire.",
@@ -236,6 +252,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Religion & Volonté vs Contrôle", statAttr: "Sagesse",
         mark: "Fissure circulaire incandescent autour des iris, semblable à une éclipse en flammes.",
         axiom: "« Douter, c'est déjà trahir la flamme qui te porte. »",
+        sensory: "Éveil dans un serment sans retour : les paupières brûlent d'encens noir et la peur devient un bois sec jeté au brasier.",
         passive: "Bonus de circonstance de <strong>+1 en Volonté</strong> contre les effets de <em>Charme</em>, <em>Confusion</em> et <em>Peur</em>, et tu ignores 1 point de malus lié à <em>Effrayé</em> ou <em>Stupéfié</em> lors d'un jet d'attaque.",
         active: "<span class='pf-act'>[1]</span> <strong>Serment de Bûcher (1/jour) :</strong> tu t'infliges <strong>1d4 dégâts d'Esprit</strong> (ignorant les résistances ; <em>2d4 au niv. 9</em>) pour annuler immédiatement <em>Effrayé 1</em> ou <em>Confus</em> et gagner <strong>+1 statut</strong> à ta prochaine attaque ou sort avant la fin du tour.",
         flaw: "Incapable d'admettre son erreur ; transforme vite une divergence d'opinion en hérésie.",
@@ -247,6 +264,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Diplomatie & survie / Mourant", statAttr: "Charisme",
         mark: "Fissures or-rose douces comme les premiers rayons du matin, plus nettes dans l'obscurité totale.",
         axiom: "« Tant qu'une seule braise veille, la nuit n'a pas gagné. »",
+        sensory: "Éveil à l'heure la plus sombre : une clarté d'aube rose réchauffe soudain ses paumes glacées, comme si le matin refusait de mourir.",
         passive: "Tu connais le tour de magie divin inné <strong>Stabilisation (Stabilize)</strong>, et les alliés à 15 pieds gagnent <strong>+1 circonstance</strong> à leurs tests de récupération contre l'état <em>Mourant (Dying)</em>.",
         active: "<span class='pf-act'>[1]</span> <strong>Aube Inextinguible (1/jour) :</strong> un allié à 30 pieds (ou toi-même) qui vient de rater une sauvegarde contre la <em>Peur</em> ou le <em>Vide</em> (ou qui passe sous 50 % PV) gagne <strong>PV temporaires égaux à ton niveau + mod. Cha</strong> (1 minute) et réduit <em>Effrayé</em> de 1.",
         flaw: "Refuse d'abandonner une cause perdue ou de sacrifier un innocent même quand la fuite est la seule issue.",
@@ -258,6 +276,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Athlétisme & garde d'allié", statAttr: "Force",
         mark: "Anneaux d'or réguliers autour des poignets et du cou, évoquant des maillons brisés puis ressoudés.",
         axiom: "« Ma parole est le socle sur lequel mes frères peuvent se tenir. »",
+        sensory: "Éveil en jurant de ne jamais lâcher la main tendue : deux anneaux d'or tiède se referment sous sa peau autour des poignets.",
         passive: "Bonus de circonstance de <strong>+1 en Athlétisme</strong> pour <em>Empoigner</em> ou <em>Pousser</em> un ennemi qui menace un allié adjacent, et <strong>+1 en Volonté</strong> contre les effets qui te forceraient à nuire à un compagnon.",
         active: "<span class='pf-act'>[R]</span> <strong>Rempart du Serment (1/jour) :</strong> lorsqu'un ennemi attaque un allié à 10 pieds ou moins, tu fais un <strong>Pas (Step)</strong> vers cet allié et lui accordes <strong>+2 circonstance à la CA</strong> contre cette attaque.",
         flaw: "Peut rester fidèle à un serment, un seigneur ou un compagnon même lorsque celui-ci dérive vers l'injustice.",
@@ -269,6 +288,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Perception & Survie (Vigilance)", statAttr: "Sagesse",
         mark: "Fines veines d'ambre calme aux tempes et sur les paupières, pouls toujours régulier.",
         axiom: "« Le coup évité vaut dix coups portés dans la hâte. »",
+        sensory: "Éveil devant le gouffre : le vacarme tombe d'un coup, révélant la fissure exacte du pont et le poids faux du mensonge.",
         passive: "Bonus de circonstance de <strong>+1 en Perception</strong> pour détecter les pièges, dangers et créatures cachées, et tu peux utiliser l'activité d'exploration <em>Se défendre</em> ou <em>Chercher</em> à vitesse normale sans pénalité.",
         active: "<span class='pf-act'>[R]</span> <strong>Pressentiment Calme (1/jour) :</strong> lorsqu'un piège ou une embuscade se déclenche à 30 pieds, toi et un allié que tu avertis gagnez <strong>+2 circonstance à la CA ou à la sauvegarde</strong> contre ce déclencheur.",
         flaw: "Sur-analyse chaque option et freine parfois le groupe quand l'audace immédiate serait salvatrice.",
@@ -280,6 +300,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Intimidation & contrôle de foule", statAttr: "Charisme",
         mark: "Fissures bleu-noir glaciales traversées d'éclats blancs, comme un ciel d'orage au moment de la chute.",
         axiom: "« La peur est la première langue que tout être vivant comprend. »",
+        sensory: "Éveil quand la peur devient arme : l'air gèle d'un coup autour de ses bottes et sa voix porte l'écho vide d'un beffroi fendu.",
         passive: "Bonus de circonstance de <strong>+1 en Intimidation</strong> pour <em>Démoraliser</em> ; lorsque tu rends un ennemi <em>Effrayé</em>, il subit <strong>−5 pieds de Vitesse</strong> tant qu'il reste Effrayé par toi.",
         active: "<span class='pf-act'>[2]</span> <strong>Écho de la Chute (1/jour) :</strong> émanation 15 pieds (trait <em>Émotion, Peur, Mental</em>) : les ennemis tentent un jet de Volonté (DD classe/sort). Échec = <strong>Effrayé 1</strong> et <em>Pris au dépourvu (Off-Guard)</em> jusqu'à la fin de ton prochain tour (Échec crit. = <strong>Effrayé 2</strong> et <em>Fuyant</em> 1 rd).",
         flaw: "Isole involontairement ceux qui l'entourent et a tendance à résoudre la méfiance par l'effroi.",
@@ -291,6 +312,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Vigueur & purge d'altérations", statAttr: "Constitution",
         mark: "Fissures vert-pâle et or métallique qui crépitent dès qu'un poison, une maladie ou une souillure approche.",
         axiom: "« Ce qui corrompt doit être rejeté avant de prendre racine. »",
+        sensory: "Éveil devant l'abomination : l'âme rejette l'impur en une onde sèche sentant le sel brûlé, l'absinthe et le verre brisé.",
         passive: "Bonus de circonstance de <strong>+1 en Vigueur</strong> contre les poisons, maladies et l'état <em>Nauséeux (Sickened)</em> ; tenter de vomir/purger l'état Nauséeux bénéficie d'un bonus de +2 circonstance.",
         active: "<span class='pf-act'>[1]</span> <strong>Onde de Rejet (1/jour) :</strong> une créature adjacente fait un jet de Vigueur (DD classe/sort) : Échec = repoussée de <strong>5 pieds</strong> et <strong>Nauséeuse 1</strong> (Échec crit. = 10 pieds et <em>Nauséeuse 2</em>). Alternativement, tente immédiatement une nouvelle sauvegarde contre un poison ou une maladie qui t'affecte.",
         flaw: "Intolérant envers l'imperfection physique, la saleté ou les compromis moraux jugés « impurs ».",
@@ -302,6 +324,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Représentation / Religion & tempo", statAttr: "Charisme",
         mark: "Fissures d'or blanc pulsant au rythme exact du cœur, accompagnées d'une légère brise ascendante.",
         axiom: "« S'abandonner à l'instant, c'est toucher l'éternité du doigt. »",
+        sensory: "Éveil en plein chant ou mêlée : le sang bat à deux temps comme un tambour sacré et la fatigue s'efface dans l'ozone brûlant.",
         passive: "Tu connais le tour de magie divin inné <strong>Protection prohibitive (Forbidding Ward)</strong> (Charisme ou Sagesse).",
         active: "<span class='pf-act'>[1]</span> <strong>Sursaut d'Extase (1/jour) :</strong> entre dans un état de grâce vibrante jusqu'à la fin de ton prochain tour : tu gagnes <strong>+5 pieds de Vitesse</strong>, <strong>+1 statut</strong> à tes tests de Représentation/Acrobaties/Athlétisme, et tes alliés à 15 pieds gagnent +1 circonstance à leur prochain jet contre la <em>Peur</em>.",
         flaw: "Se laisse griser par l'intensité dramatique et néglige la fatigue ou les conséquences à long terme.",
@@ -315,6 +338,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Vigueur & résistance à bas PV", statAttr: "Constitution",
         mark: "Fissures couleur ambre sauvage sur les côtes et la nuque, qui s'illuminent dès que le sang coule.",
         axiom: "« Plier, saigner, ramper s'il le faut — mais ne jamais cesser de respirer. »",
+        sensory: "Éveil sous l'éboulement ou la morsure de l'hiver : l'Étincelle se noue aux côtes comme un lierre d'or qui refuse de lâcher prise.",
         passive: "Lorsque tu es à <strong>50 % de tes PV ou moins</strong>, ta résistance d'Écho Solaire augmente de <strong>+1</strong> (<em>+2 au niv. 9</em>) et tu gagnes +1 circonstance aux sauvegardes de Vigueur.",
         active: "<span class='pf-act'>[R]</span> <strong>Instinct de Vie (1/jour) :</strong> lorsqu'une attaque devrait te faire tomber à 0 PV (et que tu n'es pas déjà Mourant), tu réduis les dégâts de <strong>ton niveau + mod. Con</strong> (pouvant te maintenir debout).",
         flaw: "Peut fuir ou sacrifier un objectif secondaire dès que son instinct crie danger mortel.",
@@ -326,6 +350,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Survie & marque de proie", statAttr: "Sagesse",
         mark: "Pupilles fendues dorées à la verticale, micro-fissures le long des pommettes sensibles aux odeurs.",
         axiom: "« Tout ce qui fuit laisse une trace ; tout ce qui saigne appartient au chasseur. »",
+        sensory: "Éveil dans la trace fraîche : le vent apporte soudain l'odeur du sel, de la peur et du sang à trois portées de flèche.",
         passive: "Tu gagnes l'<strong>Odorat imprécis à 30 pieds</strong> et un bonus de circonstance de <strong>+1 en Survie</strong> pour <em>Pister</em> une créature blessée ou déjà rencontrée.",
         active: "<span class='pf-act'>[1]</span> <strong>Flair du Prédateur (1/heure) :</strong> désigne une créature visible ou sentie à 60 pieds : jusqu'à la fin de ton prochain tour, tu ignores l'état <em>Masqué (Concealed)</em> contre elle et gagnes <strong>+5 pieds de Vitesse</strong> lorsque tu te déplaces vers elle.",
         flaw: "Considère instinctivement les situations sociales comme des rapports proie/prédateur.",
@@ -337,6 +362,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Acrobaties & évasion", statAttr: "Dextérité",
         mark: "Fissures fines et sinueuses comme des courants d'air dorés sur les chevilles et les omoplates.",
         axiom: "« Aucune cage, aucune loi, aucun horizon ne peut retenir le souffle. »",
+        sensory: "Éveil en brisant sa chaîne ou son enclos : un souffle d'air haut venu des cimes ouvre sa gorge et rend tout mur étranger.",
         passive: "Bonus de circonstance de <strong>+1 aux tests pour S'échapper (Escape)</strong> (y compris des empoignades et entraves) et en Acrobaties pour <em>Traverser en roulade</em>.",
         active: "<span class='pf-act'>[1]</span> <strong>Glisse de Brise (1/heure) :</strong> effectue une <em>Marche rapide (Stride)</em> ou un test de <em>S'échapper</em> gratuit avec <strong>+1 circonstance</strong> ; durant ce mouvement, tu ignores le terrain difficile non magique.",
         flaw: "Supporte très mal les hiérarchies (notamment l'Ordre de l'Anneau Gris), les contrats et l'enfermement.",
@@ -348,6 +374,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Athlétisme & tenue de position", statAttr: "Force",
         mark: "Fissures larges et géométriques couleur ocre sur les jambes et les épaules, lourdes comme la pierre.",
         axiom: "« Ici commence ma terre ; personne ne la franchira sans me briser. »",
+        sensory: "Éveil sur le seuil à défendre : chaque pierre sous ses talons répond comme un tambour sourd relié à son propre pouls.",
         passive: "Bonus de circonstance de <strong>+2 à ton DD de Vigueur et Réflexes</strong> contre les effets de <em>Pousser</em>, <em>Croc-en-jambe</em> ou déplacement forcé tant que tu es au sol.",
         active: "<span class='pf-act'>[1]</span> <strong>Cercle d'Ancre (1/jour) :</strong> frappe le sol pour marquer une émanation de <strong>10 pieds</strong> pendant 1 minute : tant que tu restes dans cette zone, tu gagnes <strong>+1 circonstance en Athlétisme</strong> et les ennemis qui y entrent traitent la zone comme du terrain difficile jusqu'à la fin de ton prochain tour.",
         flaw: "Excessivement possessif envers son campement, son sanctuaire ou le groupe qu'il protège.",
@@ -359,6 +386,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Nature & résistance adaptative", statAttr: "Constitution",
         mark: "Fissures irisées qui changent doucement de teinte selon la température ou la magie du lieu.",
         axiom: "« Ce qui refuse de changer finit en poussière ; ce qui s'adapte hérite du monde. »",
+        sensory: "Éveil dans la flamme, l'eau noire ou le froid : sa peau répond d'elle-même comme une porcelaine vivante qui change de vernis.",
         passive: "Lors de tes préparations quotidiennes, tu peux orienter ton affinage pour que ta résistance d'<strong>Écho Solaire</strong> s'applique au <strong>Froid, à la Foudre ou à l'Acide</strong> à la place de Feu/Esprit jusqu'aux prochaines préparations.",
         active: "<span class='pf-act'>[R]</span> <strong>Mue d'Écho (1/jour) :</strong> lorsque tu subis des dégâts d'un type élémentaire (Feu, Froid, Foudre, Acide), tu réalignes aussitôt ta résistance d'Écho Solaire sur ce type (s'applique dès cette attaque et pendant 1 minute).",
         flaw: "Changeant dans ses allégeances ou ses habitudes ; peine à conserver une identité fixe.",
@@ -370,6 +398,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Tactique d'équipe (Aider / Flanc)", statAttr: "Charisme",
         mark: "Fissures chaudes sur les épaules qui synchronisent leur pulsation avec la respiration des alliés proches.",
         axiom: "« Un loup seul meurt l'hiver ; la meute fait tomber le géant. »",
+        sensory: "Éveil au milieu des siens : cinq battements de cœur étrangers accordent soudain leur cadence sur sa propre poitrine.",
         passive: "Tu connais le tour de magie divin inné <strong>Message</strong> (subtil, 120 pi), et lorsque tu prends un ennemi en tenaille (<em>Flanking</em>) avec un allié, tu gagnes <strong>+1 dégât de circonstance</strong> sur ta première Frappe du tour.",
         active: "<span class='pf-act'>[R]</span> <strong>Appel de Meute (1/heure) :</strong> lorsqu'un allié à 30 pieds réussit une Frappe contre un ennemi adjacent à toi, tu peux immédiatement faire un <strong>Pas (Step)</strong> gratuit ou préparer une action d'<strong>Aider (Aid)</strong> pour ce même allié sans dépenser d'action à ton tour.",
         flaw: "Perd ses moyens lorsqu'il est totalement isolé et se méfie viscéralement des étrangers hors du groupe.",
@@ -381,6 +410,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Discrétion & camouflage énergétique", statAttr: "Dextérité",
         mark: "Fissures d'un gris-or presque mat qui absorbent la lumière ambiante au lieu de la réfléchir.",
         axiom: "« Ce que nul n'entend et que nul ne voit survit à tous les chasseurs. »",
+        sensory: "Éveil en retenant son souffle sous la neige : le bruit de ses pas s'éteint et son sang cesse même de chanter pour l'acier.",
         passive: "Bonus de circonstance de <strong>+1 en Discrétion</strong> pour <em>Se cacher</em> et <em>Être furtif</em> ; les effets magiques de détection (comme <em>Détection de la magie</em>) peinent à percevoir ton Noyau.",
         active: "<span class='pf-act'>[1]</span> <strong>Manteau Muet (1/heure) :</strong> jusqu'au début de ton prochain tour, tes pas et tes fissures n'émettent ni son ni lumière (annule même la lueur d'une Perte de contrôle pendant 1 round, et octroie <strong>+2 circonstance en Discrétion</strong> contre les sens auditifs).",
         flaw: "Distant, secret, tait même des informations cruciales par pur réflexe de dissimulation.",
@@ -394,6 +424,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Artisanat & objets / réparation", statAttr: "Intelligence",
         mark: "Fissures d'or en fusion courant des coudes jusqu'au bout des doigts, comme des veines de métal coulé.",
         axiom: "« Façonner la matière, c'est prolonger l'œuvre interrompue des cieux. »",
+        sensory: "Éveil devant l'enclume ou l'établi : l'or liquide du Noyau suit la pointe du marteau et reconnaît chaque veine du bois ou du fer.",
         passive: "Bonus de circonstance de <strong>+1 en Artisanat</strong> pour <em>Fabriquer</em> et <em>Réparer</em> ; tu peux effectuer une <em>Réparation rapide</em> en 1 minute au lieu de 10 (sans don requis).",
         active: "<span class='pf-act'>[1]</span> <strong>Trempe de Noyau (1/jour) :</strong> touche une arme, une armure ou un bouclier : pendant 1 minute, l'objet gagne <strong>+2 Solidité (Hardness)</strong> (<em>+4 au niv. 9</em>) OU l'arme compte comme <strong>magique</strong> et inflige <strong>+1 dégât de Feu</strong>.",
         flaw: "Obsédé par son ouvrage ; juge souvent les personnes à l'aune de ce qu'elles créent ou réparent.",
@@ -405,6 +436,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Arcanes / Occultisme & Se souvenir", statAttr: "Intelligence",
         mark: "Fissures géométriques d'argent-or évoquant des glyphes anciens qui changent lentement de motif.",
         axiom: "« Aucun secret n'est trop dangereux — seule l'ignorance est mortelle. »",
+        sensory: "Éveil sur une ligne censurée d'un vieux codex : une brûlure fraîche s'inscrit derrière ses yeux, sentant l'encre ancienne et la poussière.",
         passive: "Tu connais le tour de magie divin inné <strong>Lire l'aura (Read Aura)</strong> et gagnes <strong>+1 circonstance en Arcanes et Occultisme</strong> pour déchiffrer un texte ou <em>Se souvenir</em> sur la magie, les Perles d'Écho et les entités extraplanaires.",
         active: "<span class='pf-act'>[1]</span> <strong>Index de l'Abîme (1/jour) :</strong> tente un test de <em>Se souvenir (Recall Knowledge)</em> avec <strong>+2 circonstance</strong> ; même sur un Échec simple (non critique), tu apprends tout de même la faiblesse ou la résistance la plus marquante de la cible.",
         flaw: "Ouvre les grimoires scellés, absorbe des Perles d'Écho douteuses et conclut des pactes dangereux pour savoir.",
@@ -416,6 +448,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Volonté vs Contrainte & Libération", statAttr: "Charisme",
         mark: "Fissures éclatantes aux poignets et chevilles, brillant plus fort en présence de chaînes ou de tyrannie.",
         axiom: "« Nul ne naît esclave — pas même de sa propre nature. »",
+        sensory: "Éveil face au joug d'autrui : une note claire brise d'un coup l'air épais de la salle comme une vitre qu'on éclate.",
         passive: "Bonus de circonstance de <strong>+1 aux sauvegardes</strong> contre les états <em>Paralysé</em>, <em>Entravé</em>, <em>Contrôlé</em> et <em>Immobilisé</em>, et +1 pour briser ou crocheter des liens/entraves.",
         active: "<span class='pf-act'>[1]</span> <strong>Brise-Chaînes (1/jour) :</strong> touche un allié (ou toi-même) victime d'une empoignade, d'entraves ou d'un effet <em>Immobilisé / Contrôlé</em> : la cible tente aussitôt un nouveau test pour <em>S'échapper</em> ou une nouvelle sauvegarde avec <strong>+2 circonstance</strong> (même face au Plomb de Cendre !).",
         flaw: "Brise parfois des alliances utiles ou des protocoles de sécurité dès qu'ils ressemblent à une tutelle.",
@@ -427,6 +460,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Société & commandement tactique", statAttr: "Intelligence",
         mark: "Fissures d'or pâle d'une symétrie mathématique parfaite, tracées en angles droits sur le sternum.",
         axiom: "« Le chaos dévore les faibles ; seule la structure rend le monde habitable. »",
+        sensory: "Éveil au sein du chaos pur : des lignes géométriques d'or blanc traversent son regard et rangent le vacarme en mesure exacte.",
         passive: "Bonus de circonstance de <strong>+1 en Société</strong> et aux tests de <strong>Cultivation (Intermède)</strong> pratiqués avec un manuel ou une École structurée.",
         active: "<span class='pf-act'>[1]</span> <strong>Formation Parfaite (1/heure) :</strong> désigne jusqu'à 2 alliés à 30 pieds : chacun peut immédiatement faire un <strong>Pas (Step)</strong> en réaction, et gagne <strong>+1 circonstance à la CA</strong> jusqu'au début de ton prochain tour tant qu'il reste adjacent à un allié.",
         flaw: "Rigide, méprise l'improvisation et soutient souvent les mesures dures des Veilleurs du Voile.",
@@ -438,6 +472,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Médecine / Vigueur & transfert vital", statAttr: "Constitution",
         mark: "Fissure lumineuse en forme de calice au centre de la poitrine, toujours tiède au toucher.",
         axiom: "« Si mon fardeau allège le tien, alors ma blessure a un sens. »",
+        sensory: "Éveil en prenant le coup destiné à un autre : sa propre blessure brille d'un or doux qui soulage aussitôt l'autre chair.",
         passive: "Lorsque tu utilises une capacité qui réduit les dégâts d'un allié ou lui transfère tes PV, tu gagnes <strong>+2 PV temporaires</strong> (<em>+4 au niv. 9</em>) jusqu'à la fin de ton prochain tour.",
         active: "<span class='pf-act'>[1]</span> <strong>Don de Braise (1/jour) :</strong> tu t'infliges jusqu'à <strong>1d6 + ton niveau</strong> dégâts (non réduits) pour soigner un allié à 15 pieds d'un montant égal au <strong>double</strong> de ces dégâts (trait <em>Guérison, Vitalité</em>).",
         flaw: "Néglige sa propre survie et culpabilise dès qu'un compagnon souffre à sa place.",
@@ -449,6 +484,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Intimidation & riposte ciblée", statAttr: "Force",
         mark: "Fissures écarlates nettes comme des entailles d'épée sur les avant-bras, qui brûlent face au coupable.",
         axiom: "« Aucune dette de sang ne s'efface avec le temps ; elle attend son heure. »",
+        sensory: "Éveil devant les cendres d'une trahison : une aiguille de feu froid s'allume dans son œil gauche et ne s'éteint jamais plus.",
         passive: "Lorsqu'un ennemi t'inflige un <strong>Coup critique</strong> ou met un allié à 0 PV, tu gagnes <strong>+1 circonstance à ton prochain jet d'attaque</strong> contre lui avant la fin du combat.",
         active: "<span class='pf-act'>[R]</span> <strong>Dette Immédiate (1/jour) :</strong> lorsqu'un ennemi à portée de mêlée blesse un allié ou t'inflige un critique, tu peux effectuer immédiatement une <strong>Frappe de mêlée</strong> contre lui (ou avancer de 10 pieds vers lui s'il est hors de portée).",
         flaw: "Privilégie le châtiment d'un coupable au détriment de la mission ou de la sécurité du groupe.",
@@ -460,6 +496,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Cultivation & maîtrise de soi", statAttr: "Sagesse",
         mark: "Fissures d'un or blanc d'une finesse presque chirurgicale, parfaitement maîtrisées et silencieuses.",
         axiom: "« Chaque jour doit polir l'âme jusqu'à ce qu'il ne reste aucune impureté. »",
+        sensory: "Éveil au terme d'un geste cent fois répété : la main, le souffle et l'âme frappent au même millième de seconde, purs comme le verre.",
         passive: "Bonus de circonstance de <strong>+1 aux tests d'intermède de Cultivation</strong> (y compris pour purger une Fêlure) et <strong>−1 au DD de tes Pertes de contrôle</strong>.",
         active: "<span class='pf-act'>[F]</span> <strong>Geste Parfait (1/jour) :</strong> avant de lancer un test de compétence dans lequel tu es au moins <em>Qualifié</em>, tu alignes ton Noyau pour gagner <strong>+1 de statut</strong> à ce jet (et transformer un Échec critique en Échec simple).",
         flaw: "Exigeant jusqu'à l'obsession envers lui-même et autrui ; supporte mal la médiocrité ou le repos.",
@@ -474,6 +511,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Athlétisme & frappes contre coupables", statAttr: "Force",
         mark: "Fissures blanc-incandescent sur les poings, qui crépitent d'une chaleur sèche devant le mensonge ou la cruauté.",
         axiom: "« La justice sans colère est impuissante ; la colère sans justice n'est que ruine. »",
+        sensory: "Éveil quand la pitié se change en glaive : deux chants contraires se fondent en un seul brasier droit qui ne tremble pas.",
         passive: "Tes frappes contre une créature qui a blessé un allié depuis ton dernier tour (ou qui a le trait <em>Impie</em>) gagnent <strong>+1 dégât d'Esprit</strong> (<em>+2 au niv. 9</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Sentence de Flamme (1/jour) :</strong> désigne un coupable à 30 pieds : jusqu'à la fin de ton prochain tour, tes attaques contre lui ignorent <strong>5 points de résistance</strong> (<em>10 au niv. 11</em>) et tu peux <em>Démoraliser</em> la cible en action libre sur un coup réussi.",
         flaw: "S'érige en juge impitoyable et brûle souvent les nuances avant d'écouter la défense.",
@@ -486,6 +524,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Diplomatie / Occultisme & protection", statAttr: "Charisme",
         mark: "Poussière d'or pâle autour des paupières et lueur douce au creux de la poitrine.",
         axiom: "« Ceux que nous avons perdus veillent encore dans la lumière que nous protégeons. »",
+        sensory: "Éveil en veillant un corps refroidi : ses larmes sentent l'encens blanc et chauffent doucement les mains de ceux qui restent.",
         passive: "Ta résistance d'Écho Solaire peut s'appliquer au <strong>Vide</strong> ou au <strong>Mental</strong>, et les alliés à 15 pieds gagnent <strong>+1 circonstance</strong> contre les effets de <em>Peur</em> et de <em>Vide</em>.",
         active: "<span class='pf-act'>[R]</span> <strong>Étreinte du Souvenir (1/jour) :</strong> lorsqu'un allié à 15 pieds subit des dégâts de Vide, Mental ou qui le feraient tomber à 0 PV, tu réduis ces dégâts de <strong>5 + ton niveau</strong> et apaises son état <em>Effrayé</em> de 1.",
         flaw: "Vit autant avec ses morts qu'avec les vivants ; terrifié à l'idée de perdre un nouveau proche.",
@@ -498,6 +537,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Intimidation / Société & reliques", statAttr: "Charisme",
         mark: "Fissures d'or brillant en diadème au front et en bagues naturelles sur chaque phalange.",
         axiom: "« Tout trône vacant attend une main assez ferme pour le saisir. »",
+        sensory: "Éveil devant un trône vide : l'ombre derrière ses épaules prend la silhouette d'une bannière et refuse toute courbure.",
         passive: "Bonus de circonstance de <strong>+1 en Société et Intimidation</strong> face aux figures d'autorité ou pour marchander des objets rares / Perles d'Écho ; tu peux investir <strong>+1 objet magique</strong> supplémentaire par jour (11 au lieu de 10).",
         active: "<span class='pf-act'>[1]</span> <strong>Décret du Sceptre (1/jour) :</strong> ordonne à une cible à 30 pieds (Volonté DD classe/sort, trait <em>Émotion, Mental</em>) : Échec = <strong>Prise au dépourvu</strong> et ne peut pas s'approcher volontairement de toi pendant 1 round (Échec crit. = laisse aussi tomber 1 objet tenu ou s'agenouille <em>À terre</em>).",
         flaw: "Considère les Perles d'Écho, les reliques et même ses alliés comme des pièces sur son échiquier.",
@@ -510,6 +550,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Volonté & maîtrise absolue du Noyau", statAttr: "Sagesse",
         mark: "Fissures blanc-ivoire parfaitement immobiles, regard sans clignement, température corporelle fraîche.",
         axiom: "« Lorsque le lac ne frémit plus, même la tempête ne peut le troubler. »",
+        sensory: "Éveil là où s'effondrent colère et fatigue : au centre du cyclone, la flamme dorée devient blanche, fraîche et parfaitement muette.",
         passive: "Bonus de circonstance de <strong>+2 aux sauvegardes contre les Pertes de contrôle et les effets Émotion</strong> ; tu réduis de 1 les pénalités de <em>Fatigué</em> ou <em>Ralenti</em> en dehors du combat.",
         active: "<span class='pf-act'>[1]</span> <strong>Point Zéro (1/heure) :</strong> entre en stase lucide jusqu'au début de ton prochain tour : tu es <strong>immunisé à Effrayé et Fasciné</strong>, réduis tes dégâts subis de <strong>2 + moitié du niveau</strong> contre la prochaine attaque, mais ta Vitesse est réduite de 10 pieds.",
         flaw: "Détachement émotionnel glaçant ; peine à ressentir l'empathie ou l'urgence d'une tragédie.",
@@ -522,6 +563,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Arcanes / Occultisme & mimétisme", statAttr: "Intelligence",
         mark: "Fissures prismatiques multicolores autour des yeux et des mains, qui reflètent les sorts lancés à proximité.",
         axiom: "« Tout prodige que mes yeux contemplent finira par m'appartenir. »",
+        sensory: "Éveil au contact d'une rune brisée : l'air tremble de saveurs métalliques et ses doigts boivent les miettes du sort épars.",
         passive: "Tu connais <strong>Détection de la magie</strong> en tour de magie inné et gagnes <strong>+1 circonstance</strong> pour <em>Identifier la magie</em> ou <em>Reconnaître un sort</em>.",
         active: "<span class='pf-act'>[R]</span> <strong>Reflet Volé (1/jour) :</strong> lorsqu'une créature à 30 pieds lance un sort ou utilise un pouvoir à bonus de statut, tu captes son écho : jusqu'à la fin de ton prochain tour, tu gagnes <strong>+1 statut à ton prochain jet de sort/compétence</strong> OU peux lancer un tour de magie inné de la même tradition (<em>Ignition, Trait de givre, Arc électrique</em> ou <em>Hébétement</em>).",
         flaw: "Obsédé par les dons uniques d'autrui, quitte à prendre des risques fous pour observer un ennemi puissant.",
@@ -534,6 +576,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Médecine & absorption de douleur", statAttr: "Constitution",
         mark: "Fissures dorées rayonnant depuis le sternum vers les bras, plus vives lorsque le corps est blessé.",
         axiom: "« Que les coups tombent sur moi ; tant que je tiens, ils vivront. »",
+        sensory: "Éveil les mains clouées ou les genoux dans la boue : plus la douleur mord, plus les fissures chantent clair dans l'ombre.",
         passive: "Lorsque tu utilises <em>Premiers secours</em> ou soignes un allié adjacent pendant un combat, tu gagnes <strong>+1 circonstance à la CA</strong> jusqu'au début de ton prochain tour.",
         active: "<span class='pf-act'>[R]</span> <strong>Éponge de Douleur (1/jour) :</strong> lorsqu'un allié à 15 pieds subit des dégâts ou un gain de <em>Fracture</em> / <em>Effrayé</em>, tu absorbes jusqu'à <strong>6 + ton niveau</strong> dégâts (ou prends l'état / la Fracture à sa place) et rends à l'allié <strong>1d4 PV</strong> (<em>+1d4 aux niv. 9 et 17</em>).",
         flaw: "Cherche presque inconsciemment à souffrir pour prouver sa valeur, au risque de précipiter sa propre Fracture.",
@@ -546,6 +589,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Vigueur & affinage de combat", statAttr: "Constitution",
         mark: "Fissures rouge-braise sombre au creux de la gorge et des paumes, qui aspirent la chaleur ambiante.",
         axiom: "« Rien ne se perd : je dévorerai jusqu'à la haine de mes ennemis. »",
+        sensory: "Éveil dans une faim sans fond née d'un affinage trop dur : la gorge s'ouvre sur une nuit ambrée qui aspire chaleur et mémoire.",
         passive: "Tu peux affiner les <strong>Perles d'Écho à scories</strong> en intermède avec un malus réduit de moitié (typique du <em>Creuset des Scories</em>), et les potions/élixirs te rendent <strong>+2 PV</strong>.",
         active: "<span class='pf-act'>[1]</span> <strong>Aspirer le Souffle (1/heure) :</strong> lorsqu'une créature tombe à 0 PV à 20 pieds (ou sur un ennemi déjà blessé adjacent, Vigueur DD classe), tu raffines son énergie vitale : tu gagnes <strong>PV temporaires = niveau + mod. Con</strong> et +1 circonstance à ta prochaine attaque. <em>Risque :</em> si tu l'utilises une 2e fois dans la même journée, teste un <strong>Contrecoup</strong> (test plat DD 10 ou +1 Fracture !).",
         flaw: "Faim insatiable d'énergie et de revanche ; bascule plus vite que tout autre vers la Chute progressive.",
@@ -558,6 +602,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Diplomatie / Duperie & charme", statAttr: "Charisme",
         mark: "Fissures cuivre-rosé soyeuses sur la clavicule et la nuque, dégageant un parfum subtil de braise douce.",
         axiom: "« Montre aux gens ce qu'ils désirent le plus, et ils te donneront les clés de leur âme. »",
+        sensory: "Éveil sous les lanternes d'une salle tendue : sa peau réfléchit exactement le visage que chacun espère ou redoute de voir.",
         passive: "Bonus de circonstance de <strong>+1 en Diplomatie et Duperie</strong> pour <em>Faire bonne impression</em> ou <em>Mentir</em> à une créature qui peut te voir et t'entendre.",
         active: "<span class='pf-act'>[1]</span> <strong>Voile de Désir (1/jour) :</strong> une créature à 30 pieds tente un jet de Volonté (DD classe/sort, trait <em>Émotion, Mental</em>) : Échec = <strong>Fascinée</strong> par toi pendant 1 round et <strong>−1 statut en Perception et Volonté</strong> contre toi pendant 1 minute (Échec crit. = aussi <em>Prise au dépourvu</em> jusqu'à la fin de ton prochain tour).",
         flaw: "Se perd dans ses propres rôles et peine à savoir qui il est quand personne ne le regarde.",
@@ -570,6 +615,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Perception & anti-illusion / initiative", statAttr: "Sagesse",
         mark: "Micro-fissures blanc-or en toile d'araignée autour des yeux, pupilles constamment en alerte.",
         axiom: "« Si tu vois le couteau avant qu'il ne sorte du manteau, nul ne peut te trahir. »",
+        sensory: "Éveil après la lame manquée de peu : ses yeux et son souffle refusent à jamais de se fermer tout à fait.",
         passive: "Tu ne peux pas être <em>Pris au dépourvu</em> au 1er round avant d'avoir agi, et gagnes <strong>+1 circonstance en Perception</strong> pour <em>Détecter un mensonge</em> et contre les <em>Illusions</em>.",
         active: "<span class='pf-act'>[R]</span> <strong>Rien ne m'Échappe (1/jour) :</strong> lorsqu'une créature à 30 pieds tente de se cacher, de feinter ou de lancer une illusion, tu tentes un test de Perception gratuit contre son DD avec <strong>+2 circonstance</strong> ; sur Succès, elle est révélée à tous tes alliés jusqu'à la fin de ton prochain tour.",
         flaw: "Soupçonne des complots partout, dort très peu et épuise ses alliés par sa méfiance constante.",
@@ -582,6 +628,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Occultisme / Endurance & mémoire", statAttr: "Intelligence",
         mark: "Fissures couleur sépia et ambre ancien, semblables à du sable d'or figé dans du verre.",
         axiom: "« Le temps efface la pierre, mais l'écho de ce qui fut reste gravé dans l'âme. »",
+        sensory: "Éveil face aux ruines d'une cathédrale foudroyée : mille voix passées répondent d'un coup dans son dos comme une cloche infinie.",
         passive: "Bonus de circonstance de <strong>+1 aux tests plats</strong> contre les dégâts persistants ou la concentration, et <strong>+1 en Occultisme et Société</strong> sur l'histoire, les ruines et les anciennes chutes célestes.",
         active: "<span class='pf-act'>[1]</span> <strong>Répétition du Sablier (1/jour) :</strong> lorsque tu <em>Te tiens prêt (Ready)</em> ou répètes une action déjà effectuée au tour précédent, tu gagnes <strong>+1 statut</strong> à ton jet et réduis d'1 round la durée d'un effet néfaste temporaire qui t'affecte (minimum 1 round).",
         flaw: "Vit dans un rythme lent et décalé, fasciné par le passé au point d'oublier d'agir dans le présent.",
@@ -596,6 +643,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Deception & Feint", statAttr: "Charisma",
         mark: "Hairline split-gold lines at the corners of lips and eyelids that glint in dim light.",
         axiom: "“Every truth is merely a mask that hasn't slipped yet.”",
+        sensory: "Awakening inside a flawless lie: a velvet undertone splits behind their lips while their mirror reflection smiles half a beat late.",
         passive: "<strong>+1 circumstance bonus to Deception</strong> to <em>Feint</em> and <em>Create a Diversion</em>; when you succeed at a Feint, the target fails to notice your micro-fissures until your next turn.",
         active: "<span class='pf-act'>[1]</span> <strong>Split Mirror (1/hour):</strong> Attempt a Feint against a creature within 15 feet (instead of melee) that can see you; on a Critical Success, it also takes a <strong>−1 circumstance penalty to Perception</strong> against you until the end of your next turn.",
         flaw: "Struggles to trust allies and always keeps a secret exit or contingency ready.",
@@ -607,6 +655,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Intimidation & Persistent Damage", statAttr: "Strength",
         mark: "Barbed crimson-copper fissures along the knuckles that crackle whenever blood is drawn.",
         axiom: "“Pain reveals the true measure of every soul.”",
+        sensory: "Awakening by refusing a swift mercy-stroke: the scent of hot iron wakes a thin razor-spark along their knuckles.",
         passive: "Against a creature that is already <em>Frightened</em> or taking persistent damage, your first successful Strike each turn gains a <strong>+1 circumstance bonus to damage</strong> (<em>+2 at Lv 9</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Ember Thorn (1/day):</strong> After dealing Strike damage to a target, your fissures launch a searing splinter: the target takes <strong>1d4 persistent Fire or Bleed damage</strong> (<em>2d4 at Lv 9, 3d4 at Lv 17</em>; Fortitude class/spell DC negates).",
         flaw: "Drags out a won fight to savor a foe's terror or submission.",
@@ -618,6 +667,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Religion & Will vs. Control", statAttr: "Wisdom",
         mark: "Incandescent ring fissures encircling the irises like a burning eclipse.",
         axiom: "“To doubt is already to betray the flame that carries you.”",
+        sensory: "Awakening within a vow of no return: eyelids burn with dark incense, turning fear into dry kindling for the pyre.",
         passive: "<strong>+1 circumstance bonus to Will saves</strong> against <em>Charm</em>, <em>Confusion</em>, and <em>Fear</em> effects, and you ignore 1 point of penalty from <em>Frightened</em> or <em>Stupefied</em> on attack rolls.",
         active: "<span class='pf-act'>[1]</span> <strong>Oath of the Pyre (1/day):</strong> Take <strong>1d4 Spirit damage</strong> (ignoring resistance; <em>2d4 at Lv 9</em>) to immediately end <em>Frightened 1</em> or <em>Confused</em> and gain a <strong>+1 status bonus</strong> to your next attack or spell before the end of your turn.",
         flaw: "Unable to admit error; quickly treats honest disagreement as heresy.",
@@ -629,6 +679,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Diplomacy & Dying Recovery", statAttr: "Charisma",
         mark: "Soft rose-gold fissures like first morning light, brightest in pitch darkness.",
         axiom: "“So long as a single ember wakes, the night has not won.”",
+        sensory: "Awakening in the bleakest watch of night: a pale rose-dawn glow warms frozen palms as though morning refused to die.",
         passive: "You can cast <strong>Stabilize</strong> as an innate divine cantrip, and allies within 15 feet gain a <strong>+1 circumstance bonus</strong> to recovery checks against <em>Dying</em>.",
         active: "<span class='pf-act'>[1]</span> <strong>Unquenchable Dawn (1/day):</strong> An ally within 30 feet (or yourself) who just failed a save vs. <em>Fear</em> or <em>Void</em> (or dropped below 50% HP) gains <strong>temporary HP equal to your level + Cha mod</strong> (1 minute) and reduces <em>Frightened</em> by 1.",
         flaw: "Refuses to abandon a lost cause or leave anyone behind even when flight is the only survival.",
@@ -640,6 +691,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Athletics & Ally Guarding", statAttr: "Strength",
         mark: "Even golden bands around wrists and neck resembling broken links welded back together.",
         axiom: "“My word is the bedrock upon which my kin may stand.”",
+        sensory: "Awakening while swearing never to release a friend's hand: twin rings of warm gold lock beneath the skin of both wrists.",
         passive: "<strong>+1 circumstance bonus to Athletics</strong> to <em>Grapple</em> or <em>Shove</em> an enemy threatening an adjacent ally, and <strong>+1 to Will saves</strong> against effects compelling you to harm a companion.",
         active: "<span class='pf-act'>[R]</span> <strong>Oath Bulwark (1/day):</strong> When an enemy attacks an ally within 10 feet, take a free <strong>Step</strong> toward that ally and grant them a <strong>+2 circumstance bonus to AC</strong> against that attack.",
         flaw: "May stay loyal to a vow, lord, or companion even after they drift into injustice.",
@@ -651,6 +703,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Perception & Survival (Vigilance)", statAttr: "Wisdom",
         mark: "Calm amber veins along temples and eyelids; pulse always slow and measured.",
         axiom: "“The blow avoided is worth ten blows struck in haste.”",
+        sensory: "Awakening above a crumbling abyss: clamor falls away, laying bare the bridge's hairline crack and the hollow weight of deceit.",
         passive: "<strong>+1 circumstance bonus to Perception</strong> to spot traps, hazards, and hidden creatures, and you can use <em>Defend</em> or <em>Search</em> during exploration at full speed.",
         active: "<span class='pf-act'>[R]</span> <strong>Calm Foresight (1/day):</strong> When a hazard or ambush triggers within 30 feet, you and one ally you warn gain a <strong>+2 circumstance bonus to AC or saving throws</strong> against that trigger.",
         flaw: "Over-analyzes every option and holds the group back when bold improvisation is needed.",
@@ -662,6 +715,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Intimidation & Crowd Control", statAttr: "Charisma",
         mark: "Icy blue-black fissures streaked with white lightning, like storm clouds during a celestial fall.",
         axiom: "“Fear is the first tongue every living thing understands.”",
+        sensory: "Awakening when fear turns into a blade: frost snaps around their boots and their voice tolls like a cracked watchtower bell.",
         passive: "<strong>+1 circumstance bonus to Intimidation</strong> to <em>Demoralize</em>; foes you render <em>Frightened</em> also take a <strong>−5-foot Speed penalty</strong> while Frightened by you.",
         active: "<span class='pf-act'>[2]</span> <strong>Echo of the Fall (1/day):</strong> 15-ft emanation (<em>Emotion, Fear, Mental</em>): enemies attempt a Will save (class/spell DC). Failure = <strong>Frightened 1</strong> and <em>Off-Guard</em> until the end of your next turn (Crit Fail = <strong>Frightened 2</strong> and <em>Fleeing</em> 1 rd).",
         flaw: "Unintentionally isolates companions and resorts to dread instead of trust.",
@@ -673,6 +727,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Fortitude & Purging Conditions", statAttr: "Constitution",
         mark: "Pale-green and metallic-gold fissures that hiss whenever poison, disease, or filth draws near.",
         axiom: "“What corrupts must be cast out before it takes root.”",
+        sensory: "Awakening before abomination: the soul casts off taint in a dry wave smelling of burnt salt, wormwood, and shattered glass.",
         passive: "<strong>+1 circumstance bonus to Fortitude</strong> against poisons, diseases, and <em>Sickened</em>; checks to retch away Sickened gain a +2 circumstance bonus.",
         active: "<span class='pf-act'>[1]</span> <strong>Wave of Rejection (1/day):</strong> An adjacent creature attempts a Fortitude save (class/spell DC): Failure = pushed <strong>5 feet</strong> and <strong>Sickened 1</strong> (Crit Fail = 10 ft and <em>Sickened 2</em>). Alternatively, immediately attempt a new save against an ongoing poison or disease.",
         flaw: "Intolerant of physical imperfection, filth, or pragmatic compromises viewed as “tainted.”",
@@ -684,6 +739,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Performance / Religion & Tempo", statAttr: "Charisma",
         mark: "White-gold fissures pulsing in exact heartbeat rhythm with a faint rising breeze.",
         axiom: "“To surrender to the moment is to brush eternity.”",
+        sensory: "Awakening mid-hymn or melee: blood hammers in double cadence like a sacred drum while fatigue burns away into ozone.",
         passive: "You can cast <strong>Forbidding Ward</strong> as an innate divine cantrip (Charisma or Wisdom).",
         active: "<span class='pf-act'>[1]</span> <strong>Surge of Ecstasy (1/day):</strong> Enter a vibrant state of grace until the end of your next turn: gain <strong>+5-foot Speed</strong>, <strong>+1 status</strong> to Performance/Acrobatics/Athletics, and allies within 15 feet gain +1 circumstance to their next save vs. <em>Fear</em>.",
         flaw: "Swept away by dramatic intensity, ignoring exhaustion or long-term fallout.",
@@ -697,6 +753,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Fortitude & Low-HP Grit", statAttr: "Constitution",
         mark: "Wild-amber fissures along ribs and nape that flare brightly once blood is drawn.",
         axiom: "“Bend, bleed, crawl if you must—just never stop breathing.”",
+        sensory: "Awakening under rockfall or winter gale: the Spark knots around the ribs like golden ivy refusing to let go.",
         passive: "While at <strong>50% HP or less</strong>, your Solar Echo resistance increases by <strong>+1</strong> (<em>+2 at Lv 9</em>) and you gain +1 circumstance to Fortitude saves.",
         active: "<span class='pf-act'>[R]</span> <strong>Life Instinct (1/day):</strong> When an attack would reduce you to 0 HP (while not already Dying), reduce the damage by <strong>your level + Con mod</strong> (potentially keeping you standing).",
         flaw: "May flee or ditch secondary objectives the instant instinct screams mortal danger.",
@@ -708,6 +765,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Survival & Prey Marking", statAttr: "Wisdom",
         mark: "Vertical golden slit pupils, fine scent-sensitive cracks along the cheekbones.",
         axiom: "“All that flees leaves a trail; all that bleeds belongs to the hunter.”",
+        sensory: "Awakening along a fresh blood-trail: wind suddenly brings salt, panic, and heartbeat from three bowshots away.",
         passive: "Gain <strong>imprecise Scent 30 feet</strong> and a <strong>+1 circumstance bonus to Survival</strong> to <em>Track</em> a wounded or previously encountered creature.",
         active: "<span class='pf-act'>[1]</span> <strong>Predator's Lock (1/hour):</strong> Mark a creature you see or smell within 60 feet: until the end of your next turn, ignore <em>Concealed</em> against it and gain <strong>+5-foot Speed</strong> when moving toward it.",
         flaw: "Instinctively frames social encounters as predator-versus-prey contests.",
@@ -719,6 +777,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Acrobatics & Escape", statAttr: "Dexterity",
         mark: "Slender wind-swept golden lines across ankles and shoulder blades.",
         axiom: "“No cage, no law, no horizon can bottle the wind.”",
+        sensory: "Awakening while snapping chain or lock: crisp ridge-air fills their lungs, making every wall feel foreign.",
         passive: "<strong>+1 circumstance bonus to Escape checks</strong> (including grapples and shackles) and to Acrobatics checks to <em>Tumble Through</em>.",
         active: "<span class='pf-act'>[1]</span> <strong>Breeze Slip (1/hour):</strong> Take a free <em>Stride</em> or attempt an <em>Escape</em> check with <strong>+1 circumstance</strong>; ignore non-magical difficult terrain during this movement.",
         flaw: "Chafes fiercely under hierarchies (especially the Order of the Grey Ring), contracts, or confinement.",
@@ -730,6 +789,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Athletics & Holding Ground", statAttr: "Strength",
         mark: "Broad geometric ochre fissures along legs and shoulders, heavy as bedrock.",
         axiom: "“Here my ground begins; none cross it without breaking me.”",
+        sensory: "Awakening upon a threshold sworn to hold: every cobble beneath their boots answers like a drumhead tied to their pulse.",
         passive: "<strong>+2 circumstance bonus to Fortitude and Reflex DCs</strong> against <em>Shove</em>, <em>Trip</em>, and forced movement while standing on the ground.",
         active: "<span class='pf-act'>[1]</span> <strong>Anchor Ring (1/day):</strong> Stamp the earth to mark a <strong>10-foot emanation</strong> for 1 minute: while inside, gain <strong>+1 circumstance to Athletics</strong> and foes entering treat the area as difficult terrain until the end of your next turn.",
         flaw: "Overly territorial regarding camps, sanctuaries, or the companions they guard.",
@@ -741,6 +801,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Nature & Adaptive Resistance", statAttr: "Constitution",
         mark: "Iridescent fissures shifting hues to match ambient weather or local magic.",
         axiom: "“What refuses to change turns to dust; what adapts inherits the world.”",
+        sensory: "Awakening through flame, mire, or frost: skin answers on its own like living porcelain shifting glaze in the kiln.",
         passive: "During daily preparations, tune your refinement so <strong>Solar Echo</strong> resists <strong>Cold, Electricity, or Acid</strong> instead of Fire/Spirit until your next daily preparations.",
         active: "<span class='pf-act'>[R]</span> <strong>Echo Molt (1/day):</strong> When you take elemental damage (Fire, Cold, Electricity, Acid), instantly retune Solar Echo to that damage type (applying to this hit and for 1 minute).",
         flaw: "Mercurial in habits and loyalties; struggles to maintain a fixed identity.",
@@ -752,6 +813,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Team Tactics (Aid / Flanking)", statAttr: "Charisma",
         mark: "Warm shoulder fissures pulsing in sync with the breathing of nearby allies.",
         axiom: "“A lone wolf dies in winter; the pack brings down the giant.”",
+        sensory: "Awakening shoulder to shoulder with kin: five strangers' heartbeats fall into single measure inside their chest.",
         passive: "You can cast <strong>Message</strong> as an innate divine cantrip (Subtle, 120 ft), and while <em>Flanking</em> with an ally, your first Strike each turn deals <strong>+1 circumstance damage</strong>.",
         active: "<span class='pf-act'>[R]</span> <strong>Pack Call (1/hour):</strong> When an ally within 30 feet hits a foe adjacent to you, take a free <strong>Step</strong> or automatically prepare to <strong>Aid</strong> that ally without spending an action on your turn.",
         flaw: "Unsettled when isolated and instinctively distrustful of outsiders beyond the pack.",
@@ -763,6 +825,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Stealth & Energy Camouflage", statAttr: "Dexterity",
         mark: "Matte grey-gold fissures that drink ambient light instead of shining.",
         axiom: "“What none hear and none see outlives every hunter.”",
+        sensory: "Awakening while holding breath under snow: footsteps fall mute and even blood stops humming for nearby steel.",
         passive: "<strong>+1 circumstance bonus to Stealth</strong> to <em>Hide</em> and <em>Sneak</em>; magical detection (like <em>Detect Magic</em>) struggles to register your Core.",
         active: "<span class='pf-act'>[1]</span> <strong>Mute Shroud (1/hour):</strong> Until the start of your next turn, your footsteps and fissures emit neither sound nor light (even suppressing a Loss of Control glow for 1 round, plus <strong>+2 circumstance to Stealth</strong> against auditory senses).",
         flaw: "Secretive and aloof; withholds even helpful details out of pure reflex.",
@@ -776,6 +839,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Crafting & Item Tempering", statAttr: "Intelligence",
         mark: "Molten-gold fissures running from elbows to fingertips like poured metal veins.",
         axiom: "“To shape matter is to continue the unfinished craft of the heavens.”",
+        sensory: "Awakening above anvil or workbench: molten Core-gold follows the hammer's fall, reading every grain of iron or oak.",
         passive: "<strong>+1 circumstance bonus to Crafting</strong> to <em>Craft</em> and <em>Repair</em>; you can perform a quick <em>Repair</em> in 1 minute instead of 10 (without requiring a feat).",
         active: "<span class='pf-act'>[1]</span> <strong>Core Temper (1/day):</strong> Touch a weapon, armor, or shield: for 1 minute it gains <strong>+2 Hardness</strong> (<em>+4 at Lv 9</em>) OR the weapon counts as <strong>magical</strong> and deals <strong>+1 Fire damage</strong>.",
         flaw: "Obsessed with craft; often judges people strictly by what they build or mend.",
@@ -787,6 +851,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Arcana / Occultism & Recall", statAttr: "Intelligence",
         mark: "Geometric silver-gold fissures shaped like slowly shifting ancient glyphs.",
         axiom: "“No secret is too dangerous—only ignorance is fatal.”",
+        sensory: "Awakening over a censored line in an elder codex: cool fire brands behind the eyes, tasting of ink and dry tomb dust.",
         passive: "You can cast <strong>Read Aura</strong> as an innate divine cantrip and gain <strong>+1 circumstance to Arcana and Occultism</strong> to decipher texts or <em>Recall Knowledge</em> on magic, Echo Pearls, and extraplanar entities.",
         active: "<span class='pf-act'>[1]</span> <strong>Abyssal Index (1/day):</strong> Attempt a <em>Recall Knowledge</em> check with <strong>+2 circumstance</strong>; even on a normal Failure (not Critical), you still learn the target's most notable weakness or resistance.",
         flaw: "Unseals forbidden tomes, absorbs questionable Echo Pearls, and bargains rashly for knowledge.",
@@ -798,6 +863,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Will vs. Control & Liberation", statAttr: "Charisma",
         mark: "Bright fissures around wrists and ankles flaring fiercely near chains or tyranny.",
         axiom: "“None are born enslaved—not even to their own nature.”",
+        sensory: "Awakening beneath another's yoke: one crystal note cracks the stale hall air like shattered stained glass.",
         passive: "<strong>+1 circumstance bonus to saves</strong> against <em>Paralyzed</em>, <em>Restrained</em>, <em>Controlled</em>, and <em>Immobilized</em>, plus +1 to break or pick restraints.",
         active: "<span class='pf-act'>[1]</span> <strong>Chainbreaker (1/day):</strong> Touch an ally (or yourself) who is grabbed, restrained, or <em>Immobilized / Controlled</em>: they immediately attempt a new <em>Escape</em> check or save with <strong>+2 circumstance</strong> (even against Ashlead!).",
         flaw: "Shatters useful alliances or safety protocols the instant they feel like tutelage.",
@@ -809,6 +875,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Society & Tactical Command", statAttr: "Intelligence",
         mark: "Mathematically symmetrical pale-gold fissures set at right angles over the sternum.",
         axiom: "“Chaos devours the weak; structure alone makes the world livable.”",
+        sensory: "Awakening amid howling chaos: clean white-gold geometry lines their gaze and sorts noise into measured rhythm.",
         passive: "<strong>+1 circumstance bonus to Society</strong> and to <strong>Cultivation (Downtime)</strong> checks performed using a formal manual or structured School.",
         active: "<span class='pf-act'>[1]</span> <strong>Perfect Formation (1/hour):</strong> Designate up to 2 allies within 30 feet: each may immediately <strong>Step</strong> as a reaction and gains <strong>+1 circumstance to AC</strong> until the start of your next turn while adjacent to an ally.",
         flaw: "Rigid, scorns improvisation, and often backs the Veil Watchers' harshest decrees.",
@@ -820,6 +887,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Medicine / Fortitude & Vitality Transfer", statAttr: "Constitution",
         mark: "Chalice-shaped golden fissure over the heart, always warm to the touch.",
         axiom: "“If my burden lightens yours, then my wound has meaning.”",
+        sensory: "Awakening by taking a blow meant for another: their own wound gleams soft gold, easing the spared flesh at once.",
         passive: "Whenever you use an ability that reduces an ally's damage or transfers your HP, gain <strong>+2 temporary HP</strong> (<em>+4 at Lv 9</em>) until the end of your next turn.",
         active: "<span class='pf-act'>[1]</span> <strong>Gift of Embers (1/day):</strong> Take up to <strong>1d6 + your level</strong> unreduced damage to heal an ally within 15 feet for <strong>double</strong> that amount (<em>Healing, Vitality</em>).",
         flaw: "Neglects self-preservation and feels crushing guilt whenever a companion suffers instead.",
@@ -831,6 +899,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Intimidation & Targeted Retribution", statAttr: "Strength",
         mark: "Crisp crimson blade-like fissures along the forearms that burn when facing a culprit.",
         axiom: "“No blood debt fades with time; it merely waits its hour.”",
+        sensory: "Awakening beside betrayal's cold ashes: a needle of chill fire lights inside the left eye and never goes dark.",
         passive: "When an enemy scores a <strong>Critical Hit</strong> against you or drops an ally to 0 HP, gain <strong>+1 circumstance to your next attack roll</strong> against them before combat ends.",
         active: "<span class='pf-act'>[R]</span> <strong>Immediate Debt (1/day):</strong> When a foe in melee reach harms an ally or critically hits you, immediately make a <strong>melee Strike</strong> against them (or Stride 10 feet toward them if out of reach).",
         flaw: "Prioritizes punishing a culprit over the broader mission or the party's safety.",
@@ -842,6 +911,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Cultivation & Self-Mastery", statAttr: "Wisdom",
         mark: "Surgically fine white-gold fissures, seamlessly disciplined and silent.",
         axiom: "“Every day must polish the soul until no impurity remains.”",
+        sensory: "Awakening at the end of a motion rehearsed a hundred times: hand, breath, and soul strike on the exact same heartbeat.",
         passive: "<strong>+1 circumstance bonus to Cultivation downtime checks</strong> (including purging a Hairline Fracture) and <strong>−1 to your Loss of Control DCs</strong>.",
         active: "<span class='pf-act'>[F]</span> <strong>Flawless Form (1/day):</strong> Before rolling a skill check in which you are at least <em>Trained</em>, align your Core to gain a <strong>+1 status bonus</strong> (and treat a Critical Failure as a normal Failure).",
         flaw: "Relentlessly demanding toward self and others; intolerant of mediocrity or idleness.",
@@ -856,6 +926,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Athletics & Strikes vs. Culprits", statAttr: "Strength",
         mark: "White-hot fissures across the fists radiating dry heat in the presence of lies or cruelty.",
         axiom: "“Justice without wrath is toothless; wrath without justice is mere ruin.”",
+        sensory: "Awakening when mercy sharpens into a blade: two warring songs fuse into one straight fire that never shakes.",
         passive: "Your Strikes against a creature that harmed an ally since your last turn (or carries the <em>Unholy</em> trait) deal <strong>+1 Spirit damage</strong> (<em>+2 at Lv 9</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Flame Verdict (1/day):</strong> Mark a culprit within 30 feet: until the end of your next turn, your attacks ignore <strong>5 points of resistance</strong> (<em>10 at Lv 11</em>) and you may <em>Demoralize</em> them as a free action on a hit.",
         flaw: "Sets themselves up as merciless judge and burns through nuance before hearing a defense.",
@@ -868,6 +939,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Diplomacy / Occultism & Protection", statAttr: "Charisma",
         mark: "Pale gold dust around the lashes paired with a steady warm glow over the chest.",
         axiom: "“Those we lost still keep watch inside the light we shield.”",
+        sensory: "Awakening while keeping vigil over the fallen: tears smell of white incense and gently warm the hands of the living.",
         passive: "Your Solar Echo resistance can apply to <strong>Void</strong> or <strong>Mental</strong>, and allies within 15 feet gain <strong>+1 circumstance</strong> to saves vs. <em>Fear</em> and <em>Void</em>.",
         active: "<span class='pf-act'>[R]</span> <strong>Embrace of Memory (1/day):</strong> When an ally within 15 feet takes Void or Mental damage (or damage that would drop them to 0 HP), reduce that damage by <strong>5 + your level</strong> and reduce their <em>Frightened</em> value by 1.",
         flaw: "Lives as much with the dead as the living; haunted by terror of losing another loved one.",
@@ -880,6 +952,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Intimidation / Society & Relics", statAttr: "Charisma",
         mark: "Bright gold fissures forming a brow diadem and natural rings on every knuckle.",
         axiom: "“Every empty throne awaits a hand firm enough to claim it.”",
+        sensory: "Awakening before an empty throne: the shadow behind their shoulders swells like a war-banner refusing to bow.",
         passive: "<strong>+1 circumstance bonus to Society and Intimidation</strong> with authority figures or when haggling over rare items / Echo Pearls; you can invest <strong>+1 extra magic item</strong> per day (11 instead of 10).",
         active: "<span class='pf-act'>[1]</span> <strong>Scepter Decree (1/day):</strong> Command a target within 30 feet (Will class/spell DC, <em>Emotion, Mental</em>): Failure = <strong>Off-Guard</strong> and cannot willingly move closer to you for 1 round (Crit Fail = also drops 1 held item or falls <em>Prone</em>).",
         flaw: "Views Echo Pearls, relics, and even allies as pieces on a personal chessboard.",
@@ -892,6 +965,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Will & Absolute Core Mastery", statAttr: "Wisdom",
         mark: "Still ivory-white fissures, unblinking gaze, cool skin temperature.",
         axiom: "“When the lake ceases to ripple, even the storm cannot stir it.”",
+        sensory: "Awakening where both wrath and weariness fall dead: at the eye of the storm, golden fire turns cool, white, and silent.",
         passive: "<strong>+2 circumstance bonus to saves against Loss of Control and Emotion effects</strong>; reduce non-combat penalties from <em>Fatigued</em> or <em>Slowed</em> by 1.",
         active: "<span class='pf-act'>[1]</span> <strong>Point Zero (1/hour):</strong> Enter lucid stasis until the start of your next turn: become <strong>immune to Frightened and Fascinated</strong> and reduce damage from the next attack by <strong>2 + half your level</strong>, but your Speed drops by 10 feet.",
         flaw: "Chilling emotional detachment; struggles to feel empathy or urgency during a crisis.",
@@ -904,6 +978,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Arcana / Occultism & Mimicry", statAttr: "Intelligence",
         mark: "Prismatic multicolored fissures around eyes and hands mirroring spells cast nearby.",
         axiom: "“Every marvel my eyes behold will eventually belong to me.”",
+        sensory: "Awakening against a broken rune: air sharpens with metallic spice as fingertips drink scattered spell-motes.",
         passive: "You can cast <strong>Detect Magic</strong> as an innate cantrip and gain <strong>+1 circumstance</strong> to <em>Identify Magic</em> or <em>Recognize Spell</em>.",
         active: "<span class='pf-act'>[R]</span> <strong>Stolen Reflection (1/day):</strong> When a creature within 30 feet casts a spell or uses a status-bonus power, catch its echo: until the end of your next turn, gain <strong>+1 status to your next spell/skill check</strong> OR cast an innate cantrip of that tradition (<em>Ignition, Frostbite, Electric Arc</em>, or <em>Daze</em>).",
         flaw: "Obsessed with others' unique gifts, taking reckless risks just to study powerful foes.",
@@ -916,6 +991,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Medicine & Pain Absorption", statAttr: "Constitution",
         mark: "Golden fissures radiating from sternum to arms, shining brightest when wounded.",
         axiom: "“Let the blows fall on me; so long as I stand, they live.”",
+        sensory: "Awakening knees-deep in mud with chained wrists: the deeper pain bites, the clearer their fissures sing through the gloom.",
         passive: "Whenever you use <em>Administer First Aid</em> or heal an adjacent ally in combat, gain a <strong>+1 circumstance bonus to AC</strong> until the start of your next turn.",
         active: "<span class='pf-act'>[R]</span> <strong>Sponge of Pain (1/day):</strong> When an ally within 15 feet takes damage or gains <em>Fracture</em> / <em>Frightened</em>, absorb up to <strong>6 + your level</strong> damage (or take the condition / Fracture in their place) and heal the ally <strong>1d4 HP</strong> (<em>+1d4 at Lv 9 &amp; 17</em>).",
         flaw: "Almost seeks suffering to prove their worth, risking accelerating their own Fracture.",
@@ -928,6 +1004,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Fortitude & Combat Refinement", statAttr: "Constitution",
         mark: "Dark crimson-ember fissures in throat and palms that drink ambient heat.",
         axiom: "“Nothing goes to waste: I will devour even my enemies' hatred.”",
+        sensory: "Awakening in bottomless hunger born of harsh refining: the throat opens onto amber night pulling in warmth and memory.",
         passive: "Halve penalties when refining <strong>dross-tainted Echo Pearls</strong> in downtime (signature of the <em>Crucible of Dross</em>), and healing potions/elixirs restore <strong>+2 HP</strong>.",
         active: "<span class='pf-act'>[1]</span> <strong>Siphon Breath (1/hour):</strong> When a creature drops to 0 HP within 20 feet (or against a wounded adjacent foe, Fortitude class DC), refine their lifeforce: gain <strong>temporary HP = level + Con mod</strong> and +1 circumstance to your next attack. <em>Risk:</em> using this a 2nd time in the same day triggers a <strong>Backlash</strong> (DC 10 flat check or +1 Fracture!).",
         flaw: "Insatiable craving for energy and payback; slides faster toward Progressive Fall than any other.",
@@ -940,6 +1017,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Diplomacy / Deception & Charm", statAttr: "Charisma",
         mark: "Silky rose-copper fissures across collarbone and neck with a faint scent of sweet embers.",
         axiom: "“Show people what they crave most, and they will hand you the keys to their soul.”",
+        sensory: "Awakening beneath festival lanterns: skin quietly mirrors whichever face each watcher longs—or dreads—to behold.",
         passive: "<strong>+1 circumstance bonus to Diplomacy and Deception</strong> to <em>Make an Impression</em> or <em>Lie</em> to a creature that can see and hear you.",
         active: "<span class='pf-act'>[1]</span> <strong>Veil of Desire (1/day):</strong> A creature within 30 feet attempts a Will save (class/spell DC, <em>Emotion, Mental</em>): Failure = <strong>Fascinated</strong> by you for 1 round and <strong>−1 status to Perception and Will</strong> against you for 1 minute (Crit Fail = also <em>Off-Guard</em> until the end of your next turn).",
         flaw: "Loses themselves in their own personas and wonders who they are when unseen.",
@@ -952,6 +1030,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Perception & Anti-Illusion / Initiative", statAttr: "Wisdom",
         mark: "Spiderweb white-gold micro-fissures framing the eyes; constantly darting pupils.",
         axiom: "“See the knife before it leaves the cloak, and none can betray you.”",
+        sensory: "Awakening after steel misses by a hair: eyes and breath vow never to shut all the way again.",
         passive: "You cannot be <em>Off-Guard</em> in round 1 before acting, and gain <strong>+1 circumstance to Perception</strong> to <em>Sense Motive</em> and against <em>Illusions</em>.",
         active: "<span class='pf-act'>[R]</span> <strong>Nothing Escapes Me (1/day):</strong> When a creature within 30 feet tries to Hide, Feint, or cast an illusion, attempt a free Perception check vs. its DC with <strong>+2 circumstance</strong>; on a Success, it is revealed to all allies until the end of your next turn.",
         flaw: "Suspects plots everywhere, barely sleeps, and wears down companions with endless suspicion.",
@@ -964,6 +1043,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         statName: "Occultism / Endurance & Memory", statAttr: "Intelligence",
         mark: "Sepia and antique-amber fissures resembling golden sand suspended in glass.",
         axiom: "“Time grinds stone away, yet the echo of what was stays carved in the soul.”",
+        sensory: "Awakening among storm-struck cathedral ruins: a thousand past voices chime behind their shoulders like an endless bell.",
         passive: "<strong>+1 circumstance bonus to flat checks</strong> to end persistent damage or maintain focus, and <strong>+1 to Occultism and Society</strong> regarding history, ruins, and ancient celestial falls.",
         active: "<span class='pf-act'>[1]</span> <strong>Hourglass Repetition (1/day):</strong> When you <em>Ready</em> an action or repeat an action you took on your previous turn, gain a <strong>+1 status bonus</strong> to the roll and reduce one temporary harmful condition's duration on you by 1 round (min 1 round).",
         flaw: "Moves at a slow, detached cadence—so absorbed in the past they hesitate in the present.",
@@ -1028,6 +1108,7 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
         <div class="stat-sub" style="color:var(--gold-bright);font-weight:700">📈 ${en ? "Stage Stat:" : "Stat de Stade :"} ${esc(f.statName)} (${esc(f.statAttr)}) • ⚡ ${en ? "Weakness:" : "Faiblesse :"} ${esc(f.weakType)}</div>
         <div class="axiom">☯ ${esc(f.axiom)}</div>
         <p class="entry-meta" style="margin:0"><strong>${en ? "Fissures:" : "Fissures :"}</strong> ${esc(f.mark)}</p>
+        ${f.sensory ? `<div class="readaloud">${esc(f.sensory)}</div>` : ""}
         <p class="entry-desc"><strong>${en ? "Passive:" : "Passif :"}</strong> ${f.passive}</p>
         <p class="entry-desc"><strong>${en ? "Power:" : "Pouvoir :"}</strong> ${f.active}</p>
         <p class="entry-meta" style="margin:0;border-top:1px solid var(--border);padding-top:5px"><strong>${en ? "RP Flaw:" : "Faille RP :"}</strong> ${esc(f.flaw)}</p>
@@ -1063,9 +1144,15 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
           <h1>${en ? "Extended Facets of Thymós" : "Facettes Étendues du Thymós"}</h1>
           <p class="hero-sub">
             ${en
-              ? `Companion module to the 21 core Facets in <a href="./ascendance_thymeens.html" style="color:var(--gold-bright);font-weight:700">The Thymeans</a>. Includes all <strong>3 expansion options</strong>, fully enriched for <strong>PF2e Remaster</strong> with balanced passives, active powers, <strong>Conceptual Cultivation Axioms</strong>, RP flaws, and <strong>organic Fracture Mutation echoes</strong>.`
-              : `Module compagnon aux 21 Facettes de base de <a href="./ascendance_thymeens.html" style="color:var(--gold-bright);font-weight:700">Les Thyméens</a>. Regroupe les <strong>3 options d'extension</strong> entièrement enrichies pour <strong>PF2e Remaster</strong> avec passifs équilibrés, pouvoirs actifs, <strong>Axiomes Conceptuels de Cultivation</strong>, failles RP et <strong>échos de Mutation organique</strong>.`}
+              ? `Companion module to the 21 core Facets in <a href="./ascendance_thymeens.html" style="color:var(--gold-bright);font-weight:700">The Thymeans</a>. Includes all <strong>3 expansion options</strong>, fully enriched for <strong>PF2e Remaster</strong> with balanced passives, active powers, <strong>Conceptual Cultivation Axioms</strong>, sensory awakenings, RP flaws, and <strong>organic Fracture Mutation echoes</strong>.`
+              : `Module compagnon aux 21 Facettes de base de <a href="./ascendance_thymeens.html" style="color:var(--gold-bright);font-weight:700">Les Thyméens</a>. Regroupe les <strong>3 options d'extension</strong> entièrement enrichies pour <strong>PF2e Remaster</strong> avec passifs équilibrés, pouvoirs actifs, <strong>Axiomes Conceptuels de Cultivation</strong>, éveils sensoriels, failles RP et <strong>échos de Mutation organique</strong>.`}
           </p>
+          <div class="readaloud" style="margin-top:11px">
+            <strong class="ra-lbl">${en ? "Read Aloud — Where Rare Echoes Take Root" : "À lire aux joueurs — Là où s'enracinent les Échos Rares"}</strong>
+            ${en
+              ? `Not every Echo falls inside cathedral bells or tidy sins and virtues. Some sink into wolf-haunted pine ridges, forge-smoke cloisters, or shattered crossroads where two prayers collided in silence—waiting centuries for one mortal heart tuned to that exact chord.`
+              : `Tous les Échos ne tombent pas sous la cloche d'un cloître ni dans le cadre sage des péchés et des vertus. Certains dorment dans des crêtes battues par les loups, des forges enfumées ou des carrefours brisés où deux prières se sont entrechoquées — attendant parfois des siècles le battement exact qui saura leur répondre.`}
+          </div>
         </section>
 
         <nav class="jump-bar no-print">
@@ -1109,8 +1196,8 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.3
           </h2>
           <div class="note-box">
             ${en
-              ? `<strong>Wild Echo Pearls &amp; Untamed Awakening:</strong> Ideal for solitary Pilgrims awakened by wild <strong>Echo Pearls</strong> in forests, mountains, or <em>Refined Zones</em>, as well as Beast Thymeans. Because Primal Instincts root spirit deeply in living flesh, their minor Pole weakness is <strong>Poison</strong> (1 / 2 / 4 / 6 across Stages 1–4).`
-              : `<strong>Perles d'Écho Sauvages &amp; Éveils Indomptés :</strong> idéal pour les Pèlerins solitaires éveillés par une <strong>Perle d'Écho</strong> sauvage en forêt, montagne ou <em>Zone Affinée</em>, ainsi que pour les Bêtes Thyméennes. Comme ces Facettes ancrent l'esprit dans la chair vivante, leur faiblesse mineure de Pôle est le <strong>Poison</strong> (1 / 2 / 4 / 6 aux Stades 1–4).`}
+              ? `<strong>Wild Echo Pearls &amp; Untamed Awakening:</strong> Ideal for solitary Pilgrims awakened by wild <strong>Echo Pearls</strong> in forests, mountains, or <em>Refined Zones</em>, as well as Beast Thymeans. Because Primal Instincts root spirit deeply in living flesh, their minor Pole weakness is <strong>Poison</strong> (1 / 2 / 4 / 6 across Stages 1–4).<br><em>Villagers who glimpse a Fallen Instinct bearer know nothing of Thymós—whispering instead of “forest spirits wearing wolf-skin or old stag bone.”</em>`
+              : `<strong>Perles d'Écho Sauvages &amp; Éveils Indomptés :</strong> idéal pour les Pèlerins solitaires éveillés par une <strong>Perle d'Écho</strong> sauvage en forêt, montagne ou <em>Zone Affinée</em>, ainsi que pour les Bêtes Thyméennes. Comme ces Facettes ancrent l'esprit dans la chair vivante, leur faiblesse mineure de Pôle est le <strong>Poison</strong> (1 / 2 / 4 / 6 aux Stades 1–4).<br><em>Aux yeux des villageois qui ignorent tout du Thymós, un porteur d'Instinct qui chute devient un « esprit des bois » ou une bête hantée de légende.</em>`}
           </div>
           <div class="grid-3">${opt2a.map(renderFacetCard).join("")}</div>
         </section>` : ""}

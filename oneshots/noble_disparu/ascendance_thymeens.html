@@ -126,6 +126,25 @@ h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.7rem,3.6vw,2.45
 .entry-title{font-weight:700; font-size:14.5px; color:var(--ink-strong)}
 .entry-desc{margin:0; font-size:13px; color:var(--ink-soft); line-height:1.52}
 .entry-meta{font-size:12px; color:var(--mute)}
+.axiom{
+  font-size:12px; font-style:italic; color:var(--gold-bright);
+  padding:5px 9px; border-left:2px solid var(--gold-border);
+  background:var(--gold-soft); border-radius:0 6px 6px 0; line-height:1.45;
+}
+.readaloud{
+  font-size:12.6px; font-style:italic; color:var(--ink);
+  padding:8px 11px; border-left:3px solid var(--gold);
+  background:var(--gold-soft); border-radius:0 8px 8px 0; line-height:1.55;
+}
+.readaloud strong.ra-lbl{
+  font-style:normal; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--gold-bright); display:block; margin-bottom:2px;
+}
+.gm-whisper{
+  font-size:12.2px; color:var(--ink-soft);
+  padding:7px 10px; border-left:3px solid var(--fallen);
+  background:var(--fallen-soft); border-radius:0 8px 8px 0; line-height:1.5;
+}
 .pf-act{
   display:inline-flex; align-items:center; justify-content:center;
   font:800 11px/1 ui-monospace,Consolas,monospace;
@@ -243,45 +262,50 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
         id: "etincelle", num: 0, segs: 1, name: "Stade 0 — Étincelle", levels: "Niv. -1 à 0",
         status: "Pré-Stade (pas encore un vrai Thyméen)", statBonus: "Mineur (+0)",
         willDc: "DD 22 (inconscient)", defaultLvl: 0, minLvl: -1, maxLvl: 0,
-        desc: "Un Écho de Grâce d'un ange déchu s'est posé dans l'âme d'un mortel ordinaire, souvent à son insu. Pas encore un vrai Thyméen : l'étincelle sommeille et provoque songes célestes ou sursauts émotionnels.",
-        fissures: "Invisibles sur la peau. Effleurent parfois les reflets d'eau, les ombres ou s'éveillent brièvement face à une Cloche d'Écho.",
-        body: "Aucun changement physique extérieur.",
+        readAloud: "Dans l'eau du seau où elle plonge les mains, un fil d'or minuscule scintille un battement de cœur sur sa paume… puis disparaît avant qu'elle ne relève les yeux. L'air autour d'elle sent un instant la cendre d'encens et la pluie d'orage.",
+        desc: "Un Écho de Grâce tombé des cieux effleurés s'est logé dans la poitrine d'un mortel ordinaire, presque toujours à son insu. Aux yeux des hameaux, ce n'est qu'un être sujet aux rêves étranges ou à des fièvres sans cause — jusqu'au jour où sa Facette l'appelle.",
+        fissures: "Invisibles sur la peau nue. Ne trahissent leur présence que dans les reflets d'eau immobile, les ombres longues au crépuscule ou le frisson d'une Cloche d'Écho.",
+        body: "Aucun signe visible ; tout au plus un pouls légèrement plus lent dans le silence nocturne et des rêves de verre doré qui se brise.",
         mech: "Résistance 1 au Feu ou à l'Esprit ; pressentiment spirituel diffus. (Phase PNJ / pré-éveil avant le Niveau 1.)"
       },
       {
         id: "noyau", num: 1, segs: 2, name: "Stade 1 — Noyau", levels: "Niv. 1 à 5",
         status: "Vrai Thyméen (PJ dès Niv. 1)", statBonus: "+1 statut",
         willDc: "DD 19", defaultLvl: 3, minLvl: 1, maxLvl: 5,
-        desc: "La créature a entendu l'Écho dans son âme et l'a condensé en un Cœur-Miroir (Noyau) vivant. Elle devient un vrai Thyméen jouable dès le Niveau 1, en résonance active avec le monde autour de sa Facette.",
-        fissures: "Contrôle volontaire : invisibles au repos (sauf parfois dans un reflet d'eau), révélées à volonté (fierté, salut, défi) ou forcées en cas de perte de contrôle / Résonance de Cloche.",
-        body: "Signes discrets et maîtrisés : iris légèrement métallisés, mains chaudes ou fraîches, présence sereine.",
+        readAloud: "Au cœur d'une épreuve fidèle à sa Facette, une note pure — comme un verre de cristal frappé loin sous la terre — résonne dans sa poitrine. L'Étincelle se condense en Cœur-Miroir, et le monde soudain respire avec lui.",
+        desc: "La créature a ressenti l'Étincelle vibrer au creux de sa propre Facette et l'a cristallisée en un Cœur-Miroir vivant. Elle devient un vrai Thyméen jouable dès le Niveau 1, lié par une écoute intime aux souffles du monde.",
+        fissures: "Maîtrise volontaire : effacées au repos sous le grain de la peau (sauf en reflet d'eau calme), dévoilées en trait d'or fin par fierté, salut ou défi — ou forcées sous un choc violent.",
+        body: "Indices subtils : iris effleurés d'éclats métalliques, paumes chaudes comme une pierre au soleil ou fraîches comme l'aube, port étrangement attentif.",
         mech: "+1 de statut sur la statistique de Facette ; Vision nocturne ; Écho Solaire (Rés. Feu/Esprit = moitié niv., min 1) ; dons Niv. 1 et 5."
       },
       {
         id: "infusion", num: 2, segs: 3, name: "Stade 2 — Infusion", levels: "Niv. 6 à 10",
         status: "Thyméen Éveillé", statBonus: "+1 statut + 1 Vaisseau",
         willDc: "DD 16", defaultLvl: 8, minLvl: 6, maxLvl: 10,
-        desc: "Le Noyau s'ancre définitivement (immunisé à la Résonance de Cloche) et le Thyméen consacre un Vaisseau corporel (Mains du Serment, Regard du Voile, Pas du Souffle, Cœur-Sanctuaire ou Verbe).",
-        fissures: "Réseau fin et géométrique d'or (Kintsugi spirituel) sur le Vaisseau infusé lorsque révélées ; restent invisibles à volonté en public.",
-        body: "Signes plus nets mais contenus : reflets dorés dans les yeux, voix harmonique, micro-étincelles autour du Vaisseau consacré.",
+        readAloud: "Lorsque ses fissures s'ouvrent, l'or ne coule plus comme une blessure : il dessine sur son Vaisseau une géométrie patiente de Kintsugi sacré, et l'air vibre d'une odeur d'encens chaud et d'ozone pur.",
+        desc: "Le Cœur-Miroir s'enracine si profondément dans la chair qu'aucune Cloche d'Écho ne le fait plus vaciller. Le Thyméen consacre une part de son être — mains, regard, voix, ombre ou souffle — en Vaisseau Infusé.",
+        fissures: "Lacis d'or net et calligraphique (Kintsugi spirituel) le long du Vaisseau consacré lorsqu'il les révèle ; parfaitement voilées devant les yeux mortels ordinaires.",
+        body: "Présence marquée : éclats d'or liquide au bord des pupilles, timbre vocal qui porte sans crier, poussière lumineuse s'élevant parfois de son pas ou de ses doigts.",
         mech: "+1 de statut de Facette + choix d'1 Vaisseau Infusé (2e via don Niv. 13) ; immunité à la Résonance de Cloche ; dons Niv. 9."
       },
       {
         id: "incarnation", num: 3, segs: 4, name: "Stade 3 — Incarnation", levels: "Niv. 11 à 16",
         status: "Maître Thyméen", statBonus: "+2 statut",
         willDc: "DD 12 (Échec → Succès)", defaultLvl: 13, minLvl: 11, maxLvl: 16,
-        desc: "Le corps tout entier devient un sanctuaire vivant d'or et de souffle. Le Thyméen incarne sa vérité conceptuelle ; sa paix intérieure rend les pertes de contrôle extrêmement rares.",
-        fissures: "Majestueuses lorsqu'il choisit de les montrer (porcelaine fissurée d'or), parfaitement dissimulables le reste du temps.",
-        body: "Présence sacrée et contenue : teint subtilement lumineux, aura ressentie par les esprits et animaux, ombre ou souffle altérés.",
+        readAloud: "Avant même qu'il ne parle, les flammes des torches s'inclinent imperceptiblement vers lui et les bêtes baissent la tête. Sa peau semble faite d'une porcelaine vivante où dort un soleil apprivoisé.",
+        desc: "Le corps entier n'est plus un simple abri mais un sanctuaire mobile d'or et de souffle. Le Maître incarne la vérité singulière de son Axiome ; sa sérénité rend toute perte de contrôle rarissime.",
+        fissures: "Architecture somptueuse d'or fondu lorsqu'il consent à les montrer ; invisibles et silencieuses dès qu'il abaisse son voile.",
+        body: "Gravité sacrée : grain de peau doucement nacré, souffle visible dans l'air froid sous forme de fine brume dorée, ombre légèrement indépendante de la lumière.",
         mech: "+2 de statut sur la stat de Facette (plafond équilibré PF2e) ; pertes de contrôle uniquement sur Échec critique (1 naturel) ; dons Niv. 13."
       },
       {
         id: "manifestation", num: 4, segs: 5, name: "Stade 4 — Manifestation", levels: "Niv. 17 à 20",
         status: "Thyméen Mythique", statBonus: "+2 statut + Vraie Forme",
         willDc: "Quasi-immunisé", defaultLvl: 18, minLvl: 17, maxLvl: 20,
-        desc: "Sommet spirituel des 20 niveaux PF2e : l'âme déborde de la chair avec une précision sacrée pour projeter sa Vraie Forme dans le monde (Halo, Ailes de prière, Sceptre, Codex des Âmes ou Manteau).",
-        fissures: "Couronne de lumière vive parfaitement domptée ; ses fissures servent d'autel à sa Manifestation.",
-        body: "Apparence souveraine : présence quasi céleste, calme et digne (sauf lorsqu'elle déploie sa Manifestation).",
+        readAloud: "L'air se tait comme avant l'aube. Sans fracas, sa silhouette se dédouble d'une géométrie impossible — Halo, Ailes de prière ou Sanctuaire d'encens — et l'espace lui-même se souvient du chant d'avant la Chute.",
+        desc: "Sommet spirituel des 20 niveaux PF2e : l'âme ne déborde plus par accident, elle se projette hors de la chair avec une justesse souveraine pour baptiser et manifester sa Vraie Forme dans le monde.",
+        fissures: "Couronne de lumière vive scellée par l'Axiome ; ses fissures deviennent l'autel même sur lequel repose sa Manifestation.",
+        body: "Présence souveraine et calme : les mortels ordinaires ressentent un respect muet sans comprendre pourquoi, tandis que les initiés reconnaissent aussitôt le pas d'un mythe vivant.",
         mech: "+2 de statut sur la stat de Facette + projection d'1 Manifestation permanente (10 archétypes sacrés) ; dons Niv. 17."
       }
     ],
@@ -290,45 +314,50 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
         id: "etincelle", num: 0, segs: 1, name: "Stage 0 — Spark", levels: "Lv -1 to 0",
         status: "Pre-Stage (not yet a true Thymean)", statBonus: "Minor (+0)",
         willDc: "DC 22 (unconscious)", defaultLvl: 0, minLvl: -1, maxLvl: 0,
-        desc: "An Echo of Grace from a fallen angel has settled in an ordinary mortal's soul, often without their knowledge. Not yet a true Thymean: the spark slumbers, stirring celestial dreams or emotional tides.",
-        fissures: "Invisible on skin. Occasionally glint in still water reflections, shadows, or flare briefly near an Echo Bell.",
-        body: "No outward physical changes.",
+        readAloud: "In the bucket of still water where she dips her hands, a hairline thread of gold shimmers across her palm for a single heartbeat… then vanishes before she looks up. For a breath, the air smells of temple incense and distant summer rain.",
+        desc: "An Echo of Grace drifted down from fractured heavens and settled into an ordinary mortal's breast, almost always unknown to them. To villagers, they are merely prone to strange dreams or nameless fevers—until their Facet calls them awake.",
+        fissures: "Invisible on bare skin. Reveal themselves only in still water reflections, long twilight shadows, or the shiver of an Echo Bell.",
+        body: "No outward alteration; at most a calmer pulse in deep night and lingering dreams of gilded porcelain shattering.",
         mech: "Resistance 1 to Fire or Spirit; faint spiritual intuition. (NPC / pre-awakening phase prior to Level 1.)"
       },
       {
         id: "noyau", num: 1, segs: 2, name: "Stage 1 — Core", levels: "Lv 1 to 5",
         status: "True Thymean (PC from Lv 1)", statBonus: "+1 status",
         willDc: "DC 19", defaultLvl: 3, minLvl: 1, maxLvl: 5,
-        desc: "The creature has heard the Echo within their soul and condensed it into a living Mirror-Heart (Core). They become a true playable Thymean from Level 1, resonating actively with the world through their Facet.",
-        fissures: "Voluntary control: hidden at rest (save faint reflections in water), revealed at will (pride, salute, challenge) or forced open by loss of control / Bell Resonance.",
-        body: "Subtle, restrained tells: faint metallic irises, unusually warm or cool hands, calm poise.",
+        readAloud: "At the heart of an ordeal true to their Facet, a single crystal chime rings deep beneath the ribs. The Spark condenses into a living Mirror-Heart, and for the first time the world breathes in answer.",
+        desc: "The mortal has felt the Spark stir at the center of their own Facet and condensed it into a living Mirror-Heart. Playable as a true Thymean from Level 1, attuned intimately to the world's currents.",
+        fissures: "Voluntary control: hidden at rest beneath the skin (save faint reflections in still water), revealed at will as fine gold lines for greeting, pride, or challenge—or forced open under shock.",
+        body: "Subtle tells: faint metallic flecks in the irises, palms warm as sunlit stone or cool as dawn, an unusually attentive poise.",
         mech: "+1 status bonus to Facet stat; Low-Light Vision; Solar Echo (Fire/Spirit Res = half level, min 1); Lv 1 & Lv 5 feats."
       },
       {
         id: "infusion", num: 2, segs: 3, name: "Stage 2 — Infusion", levels: "Lv 6 to 10",
         status: "Awakened Thymean", statBonus: "+1 status + 1 Vessel",
         willDc: "DC 16", defaultLvl: 8, minLvl: 6, maxLvl: 10,
-        desc: "The Core anchors permanently (immune to Bell Resonance) and the Thymean consecrates an Infused Vessel (Hands of the Oath, Gaze of the Veil, Stride of Breath, Heart-Sanctuary, or Voice of Resonance).",
-        fissures: "Fine golden Kintsugi lattice across the consecrated Vessel when revealed; easily concealed in public.",
-        body: "Clearer yet disciplined tells: golden glints in the eyes, harmonic vocal timbre, subtle sparks around the consecrated Vessel.",
+        readAloud: "When their fissures part, the gold no longer weeps like a wound: it traces a patient sacred Kintsugi across their consecrated Vessel, carrying the scent of warm cedar incense and storm-cleared air.",
+        desc: "The Mirror-Heart anchors so deeply in flesh that no Echo Bell can shake it again. The Thymean consecrates one living sanctuary—hands, gaze, breath, voice, or shadow—as an Infused Vessel.",
+        fissures: "Crisp calligraphic golden lattice across the consecrated Vessel when revealed; effortlessly veiled before ordinary mortal eyes.",
+        body: "Disciplined radiance: liquid-gold rings at the edge of the pupils, a voice that carries without shouting, motes of light lingering in their wake.",
         mech: "+1 status Facet bonus + choose 1 Infused Vessel (2nd via Lv 13 feat); immune to Bell Resonance; Lv 9 feats."
       },
       {
         id: "incarnation", num: 3, segs: 4, name: "Stage 3 — Incarnation", levels: "Lv 11 to 16",
         status: "Master Thymean", statBonus: "+2 status",
         willDc: "DC 12 (Failure → Success)", defaultLvl: 13, minLvl: 11, maxLvl: 16,
-        desc: "The entire body becomes a living sanctuary of gold and breath. The Thymean embodies their conceptual truth; inner serenity makes losses of control exceedingly rare.",
-        fissures: "Majestic luminous tracery when displayed (gold-mended porcelain), seamlessly concealed otherwise.",
-        body: "Sacred, restrained presence: subtly luminous complexion, aura sensed by spirits and beasts, altered shadow or breath.",
+        readAloud: "Before a word leaves their lips, torch flames lean imperceptibly toward them and stray beasts lower their heads. Their skin holds the quiet stillness of living porcelain cradling a tamed sun.",
+        desc: "The entire body ceases to be mere shelter and becomes a walking sanctuary of gold and breath. The Master embodies their Axiom's unique truth; inner calm makes loss of control exceedingly rare.",
+        fissures: "Majestic molten-gold tracery when displayed; seamlessly veiled and silent whenever they draw the skin shut.",
+        body: "Sacred gravity: softly pearlescent complexion, breath curling like golden mist in cold air, a shadow subtly richer than the light casting it.",
         mech: "+2 status bonus to Facet stat (PF2e-balanced cap); loss of control occurs only on a Critical Failure (natural 1); Lv 13 feats."
       },
       {
         id: "manifestation", num: 4, segs: 5, name: "Stage 4 — Manifestation", levels: "Lv 17 to 20",
         status: "Mythic Thymean", statBonus: "+2 status + True Form",
         willDc: "Near-immune", defaultLvl: 18, minLvl: 17, maxLvl: 20,
-        desc: "Spiritual pinnacle of PF2e's 20 levels: the soul overflows the flesh with sacred precision to project its True Form into the material world (Halo, Prayer-Wings, Scepter, Soul Codex, or Mantle).",
-        fissures: "Perfectly mastered crown of living light; fissures serve as the altar anchoring the Manifestation.",
-        body: "Sovereign bearing: near-celestial presence, serene and dignified unless the Manifestation is unfurled.",
+        readAloud: "Sound hush-falls like the instant before dawn. Without thunder, an impossible sacred geometry unfolds from their soul—Halo, Prayer-Wings, or Sanctuary of Ash—and space itself remembers the song before the Fall.",
+        desc: "Spiritual pinnacle of PF2e's 20 levels: the soul no longer spills by accident—it projects beyond flesh with sovereign precision to name and unfurl its True Form into the world.",
+        fissures: "A perfectly mastered crown of living light anchored by their Axiom; their fissures serve as the living altar of their Manifestation.",
+        body: "Sovereign calm: ordinary mortals feel wordless awe without knowing why, while initiates recognize at once the step of a living myth.",
         mech: "+2 status bonus to Facet stat + project 1 permanent Manifestation (10 sacred archetypes); Lv 17 feats."
       }
     ]
@@ -341,104 +370,124 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
     fr: [
       {
         id: "bras", name: "Mains du Serment (Bras & Mains)", tag: "Mudras & Frappe Sacrée",
-        visual: "Lignes d'or fin le long des avant-bras et phalanges lorsque révélées ; geste solennel brûlant ou glacé selon la Facette.",
+        visual: "Lignes d'or fin serpentant le long des avant-bras jusqu'aux jointures ; paumes brûlantes comme du métal chauffé ou glacées comme l'acier d'hiver selon l'Axiome.",
+        readAloud: "Quand il serre le poing, de fines veines d'or s'allument de son coude jusqu'aux phalanges, et l'air claque sèchement à son approche comme une corde d'arc relâchée.",
         mech: "Tes frappes à mains nues et avec l'arme que tu tiens comptent comme <strong>magiques</strong> et gagnent <strong>+1d4 dégâts d'Esprit ou de Feu</strong> (<em>+1d6 au niv. 15</em>) ; <strong>+1 circonstance en Athlétisme</strong> (Empoigner, Pousser, Croc-en-jambe). <span class='pf-act'>[1]</span> <strong>Mudra d'Or (1/heure) :</strong> onde de 10 pi qui repousse 1 ennemi de 5 pi (Vigueur DD classe) et ajoute +1d4 Esprit à ta prochaine frappe."
       },
       {
         id: "yeux", name: "Regard du Voile (Yeux & Esprit)", tag: "Claire-Vue & Volonté",
-        visual: "Iris striés de micro-fissures lumineuses quand l'âme veille ; regard limpide qui perçoit les âmes, les esprits et les mensonges.",
+        visual: "Iris parcourus de micro-fissures solaires quand l'âme veille ; regard d'eau claire qui lit les mensonges, les esprits errants et les fêlures invisibles d'autrui.",
+        readAloud: "Un bref instant, deux anneaux d'or tournent silencieusement au bord de ses pupilles ; tu as soudain la sensation dérangeante qu'il ne regarde pas ton visage, mais ce qui brûle derrière tes côtes.",
         mech: "Tu gagnes la <strong>Vision dans le noir</strong> (ou +1 Perception si tu l'as déjà), <strong>+1 circonstance en Perception et Volonté</strong> vs <em>Illusions/Mental</em>, et tu sens les fissures cachées à 30 pi. <span class='pf-act'>[1]</span> <strong>Œil Ouvert (1/heure) :</strong> jusqu'à la fin de ton tour, tu vois les créatures <em>Invisibles</em>, les esprits et les auras cachées à 30 pi."
       },
       {
         id: "jambes", name: "Pas du Souffle (Jambes & Souffle)", tag: "Grâce & Légèreté",
-        visual: "Légère traînée d'encens lumineux ou de cendre dans les pas ; silhouette aérienne qui effleure le sol.",
+        visual: "Empreintes effleurant à peine la poussière, laissant parfois un sillage fugace d'encens lumineux ou de cendre tiède dans les tournants rapides.",
+        readAloud: "Ses bottes frôlent les graviers et la vase sans jamais s'y enfoncer ; là où son talon se pose, une volute pâle d'encens s'évapore avant même que le bruit du pas ne vous atteigne.",
         mech: "Ta Vitesse augmente de <strong>+5 pieds</strong> (<strong>+10 pi</strong> fissures révélées), tu ignores le terrain difficile non magique et gagnes <strong>+2 circonstance en Acrobaties</strong> (Équilibrer/Traverser). <span class='pf-act'>[1]</span> <strong>Foulée d'Éther (1/heure) :</strong> ta prochaine Marche rapide peut franchir l'eau, la boue ou un mur vertical sans tomber si tu termines sur un appui stable."
       },
       {
         id: "coeur", name: "Cœur-Sanctuaire (Cœur & Torse)", tag: "Ancrage & Endurance",
-        visual: "Battement cardiaque lent comme une cloche lointaine qui résonne dans la poitrine ; chaleur paisible autour du sternum.",
+        visual: "Battement cardiaque grave et lent comme une cloche lointaine dans la poitrine ; chaleur paisible sous le sternum même au cœur du gel ou du poison.",
+        readAloud: "Dans le silence tendu qui suit le coup, tu jurerais entendre un tintement sourd de cloche provenir non pas d'un beffroi, mais du centre exact de sa poitrine — lent, imperturbable, inaltérable.",
         mech: "Ta résistance d'<strong>Écho Solaire</strong> passe à <strong>moitié du niveau + 3</strong> ; tu gagnes <strong>+1 PV max par niveau</strong> et <strong>+1 circonstance en Vigueur</strong> vs poisons, maladies et Vide. <span class='pf-act'>[1]</span> <strong>Battement de Cloche (1/heure) :</strong> tente un nouveau jet contre un poison/maladie ou réduis <em>Nauséeux</em> de 1."
       },
       {
         id: "voix", name: "Verbe de Résonance (Voix & Présence)", tag: "Chant & Aura Spirituelle",
-        visual: "Voix harmonique qui touche directement l'âme sans crier ; l'air vibre comme une prière autour de la gorge.",
+        visual: "Timbre à deux harmoniques qui vibre directement dans le creux du sternum sans avoir besoin de hausser le ton ; l'air frissonne autour de la gorge.",
+        readAloud: "Sa voix n'est pourtant qu'un murmure, mais chaque syllabe résonne à l'intérieur même de ta nuque comme un chœur lointain — et la langue étrangère qu'il emploie te paraît étrangement familière.",
         mech: "<strong>+1 circonstance en Diplomatie, Intimidation et Représentation</strong> ; portée de tes pouvoirs vocaux/émotionnels <strong>doublée</strong> et barrière de langue ignorée. <span class='pf-act'>[1]</span> <strong>Syllabe de Paix (1/heure) :</strong> 1 cible à 30 pi (Volonté DD classe) : Échec = ne peut pas utiliser de Réactions jusqu'à son prochain tour."
       },
       {
         id: "poumons", name: "Haleine d'Encens (Poumons & Souffle)", tag: "Purification & Contrôle",
-        visual: "Souffle tiède mêlé d'une fine vapeur d'encens, de brume glacée ou de braise douce selon ta Facette.",
+        visual: "Souffle régulier d'où s'échappe parfois une fine buée d'encens de cèdre, de givre céleste ou de braise claire selon l'accordage du matin.",
+        readAloud: "À chaque expiration lente, une volute pâle au parfum d'encens pur et de cendre sèche s'étire entre ses lèvres et dissipe sur son passage l'odeur rance du sang et de la cave.",
         mech: "Retiens ton souffle <strong>10× plus longtemps</strong> et gagnes <strong>+2 circonstance</strong> contre les effets <em>Inhalés/Gaz</em>. <span class='pf-act'>[2]</span> <strong>Souffle d'Accordage (1/heure) :</strong> cône 15 pi — au choix : apaise les alliés (réduit <em>Effrayé</em> ou <em>Nauséeux</em> de 1), OU inflige <strong>3d6 Feu/Esprit</strong> (<em>+1d6 tous les 3 niv.</em>, Vigueur basique DD classe)."
       },
       {
         id: "ombre", name: "Ombre Consacrée (Ombre & Reflet)", tag: "Furtivité & Glissade",
-        visual: "Ton ombre porte des veines d'or fines et s'étire parfois indépendamment de la lumière ambiante.",
+        visual: "Ombre projetée parcourue de veines d'or pâle, parfois plus droite ou plus lente que le corps qui la projette sous les torches.",
+        readAloud: "Regarde au sol : alors que la torche tremble, son ombre ne vacille pas — elle porte de fins fils d'or sur les bords et semble respirer une demi-seconde après lui.",
         mech: "<strong>+1 circonstance en Discrétion et Duperie</strong> dans la lumière faible ou les ténèbres. <span class='pf-act'>[1]</span> <strong>Pas d'Ombre (1/heure) :</strong> glisse dans ton ombre pour te téléporter de <strong>15 pieds</strong> vers une case en ombre/lumière faible (ou échanger de place avec un allié consentant à 15 pi)."
       },
       {
         id: "sang", name: "Veines de Kintsugi (Sang d'Or)", tag: "Soin & Onction",
-        visual: "Ton sang luit d'un or fluide et se coagule en fine poussière d'ambre lumineuse au contact de l'air.",
+        visual: "Sang lourd et tiède où flottent des paillettes d'ambre liquide ; au contact de l'air, il se fige en fine poussière d'or lumineuse plutôt qu'en croûte noire.",
+        readAloud: "La lame s'écarte de sa joue et, au lieu du rouge sombre attendu, une perle d'un sang tiède veiné d'or roule sur sa peau, sentant le miel brûlé et le fer pur.",
         mech: "Ton test plat contre les <em>Saignements persistants</em> est <strong>DD 10</strong>. <span class='pf-act'>[1]</span> <strong>Goutte d'Or (1/heure) :</strong> dépose une goutte sur un allié adjacent (lui rend <strong>2d6 + niveau PV</strong> ou +2 circonstance à sa prochaine sauvegarde vs Poison/Maladie) OU sur une arme (magique +1d4 Esprit pendant 1 round)."
       },
       {
         id: "esprit", name: "Esprit-Miroir (Couronne du Crâne)", tag: "Télépathie & Clarté",
-        visual: "Fine lueur paisible au milieu du front lors de la méditation ; conscience ouverte comme un lac immobile.",
+        visual: "Clarté calme posée au milieu du front lors de la méditation ; esprit limpide comme une coupe d'eau où aucune ride de peur ne prend racine.",
+        readAloud: "Tu n'as pas bougé les lèvres, et pourtant sa réponse résonne dans tes pensées — claire, sans timbre charnel, semblable au reflet d'une phrase lue sur une eau parfaitement immobile.",
         mech: "Tu gagnes la <strong>Télépathie à 30 pieds</strong> (émotionnelle et verbale) et <strong>+1 circonstance</strong> aux tests de <em>Se souvenir</em> et sauvegardes vs <em>Mental/Divination</em>. <span class='pf-act'>[F]</span> <strong>Miroir Intact (1/jour) :</strong> relance un jet de Volonté raté contre un effet de contrôle mental."
       },
       {
         id: "echine", name: "Colonne du Pilier (Échine & Os)", tag: "Ancrage & Posture",
-        visual: "Ligne d'or verticale le long de la colonne vertébrale ; équilibre souverain évoquant un pilier de temple.",
+        visual: "Suture d'or verticale courant le long de la nuque et des vertèbres ; équilibre de statue de temple impossible à faire plier.",
+        readAloud: "Sous le choc qui aurait dû l'envoyer au tapis, un trait d'or droit comme un fil à plomb s'illumine un instant le long de sa nuque — et il reste debout sans même reculer d'un pouce.",
         mech: "<strong>+2 circonstance</strong> à ton DD contre <em>Croc-en-jambe, Pousser</em> et déplacements forcés, et <strong>+1 circonstance aux tests de Cultivation</strong>. <span class='pf-act'>[1]</span> <strong>Redressement Serein (1/minute) :</strong> te relever de l'état <em>À terre</em> ne déclenche aucune Réaction et t'accorde un Pas gratuit."
       }
     ],
     en: [
       {
         id: "bras", name: "Hands of the Oath (Arms & Hands)", tag: "Mudras & Sacred Strike",
-        visual: "Fine golden lines along forearms and knuckles when revealed; solemn searing or chilling touch matching the Facet.",
+        visual: "Slender golden lines coiling along forearms into knuckles; palms warm as sunlit stone or frost-cold as winter steel per the Axiom.",
+        readAloud: "As they clench a fist, crisp golden veins ignite from elbow to knuckle, and the air snaps sharply like a loosed bowstring.",
         mech: "Unarmed and held-weapon Strikes count as <strong>magical</strong> and deal <strong>+1d4 Spirit or Fire</strong> (<em>+1d6 at Lv 15</em>); <strong>+1 circumstance to Athletics</strong> (Grapple, Shove, Trip). <span class='pf-act'>[1]</span> <strong>Golden Mudra (1/hour):</strong> 10-ft pulse pushing 1 foe 5 ft (Fortitude class DC) and adding +1d4 Spirit to your next Strike."
       },
       {
         id: "yeux", name: "Gaze of the Veil (Eyes & Mind)", tag: "Soul-Sight & Will",
-        visual: "Irises veined with luminous cracks when the soul watches; limpid gaze perceiving spirits, auras, and deceit.",
+        visual: "Irises etched with solar hairline fractures when awake; clear-water gaze reading lies, wandering spirits, and hidden cracks in others.",
+        readAloud: "For one heartbeat, twin golden rings turn silently around their pupils—leaving you with the uncanny certainty they look past your face at what burns behind your ribs.",
         mech: "Gain <strong>Darkvision</strong> (or +1 Perception), <strong>+1 circumstance to Perception and Will</strong> vs. <em>Illusions/Mental</em>, and sense concealed fissures within 30 ft. <span class='pf-act'>[1]</span> <strong>Opened Eye (1/hour):</strong> Until end of turn, see <em>Invisible</em> creatures, spirits, and hidden auras within 30 ft."
       },
       {
         id: "jambes", name: "Stride of Breath (Legs & Breath)", tag: "Grace & Weightlessness",
-        visual: "Faint wake of luminous incense or ash behind each step; weightless silhouette brushing the ground.",
+        visual: "Footfalls barely brushing dust, leaving a fleeting trail of luminous incense or warm ash along quick turns.",
+        readAloud: "Their boots skim gravel and mire without ever sinking; where a heel touches down, a pale ribbon of incense lifts and vanishes before the sound of the step arrives.",
         mech: "Speed increases by <strong>+5 ft</strong> (<strong>+10 ft</strong> fissures revealed), ignore non-magical difficult terrain, <strong>+2 circumstance to Acrobatics</strong> (Balance/Tumble). <span class='pf-act'>[1]</span> <strong>Ether Step (1/hour):</strong> Your next Stride may cross water, mud, or a vertical wall without falling if you end on solid footing."
       },
       {
         id: "coeur", name: "Heart-Sanctuary (Heart & Torso)", tag: "Anchor & Endurance",
-        visual: "Slow heartbeat resonating like a distant temple bell within the chest; tranquil warmth around the sternum.",
+        visual: "Deep, unhurried heartbeat like a distant bronze temple bell inside the chest; quiet warmth under the sternum amid frost or poison.",
+        readAloud: "In the hushed pause after the blow lands, you could swear a muffled bronze chime echoes—not from any belfry, but from the dead center of their chest, slow and unbroken.",
         mech: "<strong>Solar Echo</strong> resistance increases to <strong>half level + 3</strong>; gain <strong>+1 max HP per level</strong> and <strong>+1 circumstance to Fortitude</strong> vs. poisons, diseases, and Void. <span class='pf-act'>[1]</span> <strong>Bell Heartbeat (1/hour):</strong> Attempt a new save vs. a poison/disease or reduce <em>Sickened</em> by 1."
       },
       {
         id: "voix", name: "Voice of Resonance (Voice & Presence)", tag: "Chant & Spiritual Aura",
-        visual: "Harmonic voice touching the soul directly without shouting; the air shimmers like a whispered hymn around the throat.",
+        visual: "Harmonic voice resonating directly inside the listener's sternum without shouting; the air shimmers like whispered prayer around the throat.",
+        readAloud: "Their voice scarcely rises above a whisper, yet every syllable vibrates inside the nape of your neck like a distant choir—and even a foreign tongue feels strangely clear.",
         mech: "<strong>+1 circumstance to Diplomacy, Intimidation, and Performance</strong>; vocal/emotion ability range <strong>doubled</strong>, ignoring language barriers. <span class='pf-act'>[1]</span> <strong>Syllable of Peace (1/hour):</strong> 1 target within 30 ft (Will class DC): Failure = cannot use Reactions until its next turn."
       },
       {
         id: "poumons", name: "Incense Breath (Lungs & Breath)", tag: "Purification & Control",
-        visual: "Warm breath laced with faint incense smoke, pale mist, or soft embers matching your Facet.",
+        visual: "Steady breath laced with pale cedar-incense mist, frost, or clean ember-warmth matching morning attunement.",
+        readAloud: "With each slow exhale, a faint curl of pure cedar incense and dry ash drifts between their lips, clearing the stale reek of blood and cellar stone.",
         mech: "Hold your breath <strong>10× longer</strong> and gain <strong>+2 circumstance</strong> vs. <em>Inhaled/Gas</em> effects. <span class='pf-act'>[2]</span> <strong>Attuning Breath (1/hour):</strong> 15-ft cone—choose: soothe allies (reduce <em>Frightened</em> or <em>Sickened</em> by 1), OR deal <strong>3d6 Fire/Spirit</strong> (<em>+1d6 per 3 levels</em>, basic Fortitude class DC)."
       },
       {
         id: "ombre", name: "Consecrated Shadow (Shadow & Reflection)", tag: "Stealth & Shadow-Slip",
-        visual: "Your shadow bears fine golden veins and subtly stretches independently of ambient light.",
+        visual: "Shadow webbed with faint golden threads, holding steadier or moving half a beat slower than flickering torches.",
+        readAloud: "Look at the stone floor: though torchlight gutters wildly, their shadow does not tremble—edged with fine gold threads, breathing half a beat behind them.",
         mech: "<strong>+1 circumstance to Stealth and Deception</strong> in dim light or darkness. <span class='pf-act'>[1]</span> <strong>Shadow Step (1/hour):</strong> Slip through your shadow to teleport <strong>15 feet</strong> to a dim/dark square (or swap places with a willing ally within 15 ft)."
       },
       {
         id: "sang", name: "Kintsugi Veins (Golden Blood)", tag: "Healing & Anointing",
-        visual: "Your blood glows liquid gold and dries into soothing amber dust upon touching air.",
+        visual: "Warm, heavy blood flecked with fluid amber; upon touching air, it sets into glowing gold dust rather than dark crust.",
+        readAloud: "The blade pulls clear of their cheek, and instead of dark crimson, a heavy bead of warm blood veined with molten gold rolls down—smelling of scorched honey and clean iron.",
         mech: "Your flat check to end <em>persistent bleed</em> is <strong>DC 10</strong>. <span class='pf-act'>[1]</span> <strong>Golden Drop (1/hour):</strong> Anoint an adjacent ally (restores <strong>2d6 + level HP</strong> or +2 circumstance to their next save vs. Poison/Disease) OR a weapon (magical +1d4 Spirit for 1 round)."
       },
       {
         id: "esprit", name: "Mirror-Mind (Crown of the Skull)", tag: "Telepathy & Mental Clarity",
-        visual: "Tranquil glow at the center of the brow during meditation; mind open like a still mountain lake.",
+        visual: "Quiet stillness at the brow during meditation; consciousness smooth as an unrippled cistern where panic finds no ripple.",
+        readAloud: "Their lips never move, yet the answer unfolds inside your thoughts—weightless, clear, like a line of verse reflected off motionless water.",
         mech: "Gain <strong>Telepathy 30 feet</strong> (emotional and verbal) and <strong>+1 circumstance</strong> to <em>Recall Knowledge</em> and saves vs. <em>Mental/Divination</em>. <span class='pf-act'>[F]</span> <strong>Unbroken Mirror (1/day):</strong> Reroll a failed Will save against a mental control effect."
       },
       {
         id: "echine", name: "Pillar Spine (Spine & Bones)", tag: "Grounding & Posture",
-        visual: "Vertical golden line along the spine; serene unshakeable stance like a cloister pillar.",
+        visual: "Vertical golden seam running along nape and vertebrae; temple-pillar poise refusing to bend.",
+        readAloud: "Under an impact meant to lay them flat, a plumb-straight thread of gold flares briefly up their spine—and they stay standing without yielding a step.",
         mech: "<strong>+2 circumstance</strong> to your DC vs. <em>Trip, Shove</em>, and forced movement, plus <strong>+1 circumstance to Cultivation checks</strong>. <span class='pf-act'>[1]</span> <strong>Serene Rise (1/minute):</strong> Standing from <em>Prone</em> does not trigger Reactions and grants a free Step."
       }
     ]
@@ -451,104 +500,124 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
     fr: [
       {
         id: "halo", name: "Halo — Couronne d'Âme", tag: "Aura & Commandement",
-        desc: "<em>Voilé :</em> discret diadème d'or dans ton ombre ou reflet. <em>Déployé :</em> anneau fracturé de lumière vive flottant derrière la tête (<em>Abîme :</em> halo de lames brisées ou d'éclipse noire).",
+        desc: "<em>Voilé :</em> discret diadème d'or dans ton ombre ou reflet. <em>Déployé :</em> anneau fracturé de lumière vive flottant derrière la tête, immobile comme une éclipse domestiquée (<em>Abîme :</em> halo de lames brisées ou d'éclipse noire).",
+        readAloud: "Derrière sa nuque, le vide se fend en un cercle de porcelaine brisée sertie de lumière solaire ; aucun bruit n'en sort, sinon cette pression douce qui force les genoux à fléchir.",
         mech: "<strong>Aura permanente (30 pi) :</strong> au début de ton tour, choisis : alliés gagnent <strong>+1 statut</strong> aux sauvegardes vs Émotion/Peur, OU ennemis subissent <strong>−1 statut en Volonté</strong>. Immunisé à <em>Aveuglé</em> et <em>Effrayé 1</em> ; lumière solaire à 60 pi sur Déploiement."
       },
       {
         id: "ailes", name: "Ailes — Plumes de Prière", tag: "Vol & Souveraineté Aérienne",
-        desc: "<em>Voilé :</em> légers motifs d'ailes d'or entre les omoplates. <em>Déployé :</em> deux à six ailes de plumes de lumière, de verre fissuré ou de prières vivantes (<em>Abîme :</em> ailes de flamme noire ou de cendre).",
+        desc: "<em>Voilé :</em> légers motifs d'ailes d'or entre les omoplates. <em>Déployé :</em> deux à six ailes de plumes de lumière, de verre fissuré ou de calligraphies flottantes (<em>Abîme :</em> ailes de flamme noire ou de cendre).",
+        readAloud: "Des omoplates jaillissent six ailes silencieuses tissées de verre fêlé et de fils d'or ; à chaque battement, des pétales de cendre lumineuse pleuvent lentement jusqu'au sol.",
         mech: "<strong>Vitesse de Vol permanente égale à ta Vitesse</strong> (min. 40 pi). <span class='pf-act'>[2]</span> <strong>Rafale de Manifestation (1/heure, Déployé) :</strong> cône 30 pi, <strong>8d6 Feu/Esprit</strong> (Vigueur basique, DD classe/sort) + repousse de 10 pi sur Échec."
       },
       {
         id: "sceptre", name: "Sceptre ou Arme — Lame de Noyau", tag: "Combat & Focaliseur",
         desc: "<em>Voilé :</em> simple bague ou sceau d'or dans la paume. <em>Déployé :</em> arme, sceptre ou bâton d'énergie sacrée sculpté par ton Axiome (<em>Abîme :</em> lame dévorante ou sceptre d'obsidienne fissurée).",
+        readAloud: "Il referme ses doigts sur le vide, et de la bague à son annulaire se déploie une lame de lumière vitrifiée parcourue de veines d'ambre — si dense qu'elle projette sa propre ombre.",
         mech: "Déployé/voilé en <span class='pf-act'>[F]</span> (indestructible, impossible à désarmer durablement). Copie les runes de ton arme principale (ou compte comme <strong>+3 Frappe supérieure</strong>), inflige <strong>+1d6 Feu/Esprit</strong> et ignore 10 points de résistance non-divine."
       },
       {
         id: "livre", name: "Codex ou Grimoire — Mémoire des Âmes", tag: "Savoir & Magie Innée",
-        desc: "<em>Voilé :</em> ruban de parchemin ou chapelet lumineux au poignet. <em>Déployé :</em> codex flottant où s'inscrivent les souvenirs et vérités du monde (<em>Abîme :</em> registre de cendre gravé de noms brisés).",
+        desc: "<em>Voilé :</em> ruban de parchemin ou chapelet lumineux au poignet. <em>Déployé :</em> codex flottant sans poids où s'inscrivent les souvenirs et serments du monde (<em>Abîme :</em> registre de cendre gravé de noms brisés).",
+        readAloud: "Des pages translucides tournent seules à la hauteur de son épaule, couvertes d'une encre dorée qui s'efface sitôt lue et chuchote à voix basse les noms oubliés des morts.",
         mech: "Lance <strong>2 sorts innés divins ou occultes par jour</strong> (jusqu'au rang 8, liés à ta Facette). <strong>+2 statut à tous les tests de Se souvenir</strong> et tu obtiens un indice supplémentaire sur chaque Succès."
       },
       {
         id: "manteau", name: "Manteau ou Égide — Voile d'Émotion", tag: "Défense & Riposte",
-        desc: "<em>Voilé :</em> fermoir ou écharpe tiède tissée de fils d'or. <em>Déployé :</em> manteau de lumière vivante ou plaques de porcelaine dorée (<em>Abîme :</em> armure de cendre vivante qui crépite).",
+        desc: "<em>Voilé :</em> fermoir ou écharpe tiède tissée de fils d'or. <em>Déployé :</em> manteau de lumière vivante ou plaques de porcelaine dorée articulées (<em>Abîme :</em> armure de cendre vivante qui crépite).",
+        readAloud: "Un manteau d'écailles de porcelaine blanche ourlées d'or se déplie sans couture autour de ses épaules ; les coups qui l'effleurent y sonnent comme sur une cloche de temple.",
         mech: "<strong>Résistance 12 au Feu, à l'Esprit et au Mental</strong>. <span class='pf-act'>[R]</span> <strong>Miroir du Noyau (1/minute, Déployé) :</strong> quand une créature te touche ou te cible avec un sort, réduis les dégâts de 12 et l'attaquant subit <strong>3d6 Esprit/Mental</strong> (Volonté basique)."
       },
       {
         id: "sanctuaire", name: "Sanctuaire Projeté — Cloître Intérieur", tag: "Domaine Spirituel",
         desc: "<em>Voilé :</em> l'air autour de toi sent faiblement l'encens ou la pluie. <em>Déployé :</em> un paysage spirituel de 30 pi se superpose au monde — dalles d'or, cerisiers de cendre, ciel étoilé (<em>Abîme :</em> ruine sacrée de braise sombre).",
+        readAloud: "Sous ses pas, la boue et les pavés s'effacent sous le reflet fantôme d'un cloître antique ; une pluie immobile de cendre blanche tombe dans les trente pieds sans jamais mouiller personne.",
         mech: "<span class='pf-act'>[2]</span> <strong>Cloître Manifesté (1/heure, 1 min, Émanation 30 pi) :</strong> les alliés ignorent le terrain difficile et gagnent <strong>+1 statut à la CA ou aux sauvegardes</strong> (au choix) ; les ennemis subissent un terrain difficile spirituel OU <strong>−1 statut en Volonté/Réflexes</strong>."
       },
       {
         id: "cloche", name: "Cloche ou Encensoir Céleste — Harmonie", tag: "Purge & Glas Sacré",
         desc: "<em>Voilé :</em> minuscule clochette muette suspendue à ta ceinture. <em>Déployé :</em> grande cloche de verre doré ou encensoir fumant flottant à ton épaule (<em>Abîme :</em> cloche fêlée au glas profond).",
+        readAloud: "Quand l'encensoir d'or fendu oscille sans chaîne au-dessus de son épaule, un seul tintement pur balaie la salle — lavant la poussière, la peur et les mensonges d'un même souffle.",
         mech: "<span class='pf-act'>[2]</span> <strong>Glas de Grâce (1/heure, Émanation 60 pi) :</strong> au choix : dissipe 1 malédiction/illusion/altération (<em>Contrer</em> rang 9) sur tes alliés et les soigne de <strong>6d8 PV</strong>, OU inflige <strong>8d6 Sonique/Esprit</strong> (Volonté basique) + <em>Étourdi 1</em> sur Échec aux ennemis."
       },
       {
         id: "reflet", name: "Écho-Reflet — Double Spirituel", tag: "Compagnon d'Âme & Ubiquité",
         desc: "<em>Voilé :</em> ton ombre se comporte avec une grâce propre. <em>Déployé :</em> ton Reflet lumineux (ou l'écho voilé de l'ange d'origine) se détache de toi à 60 pi (<em>Abîme :</em> double bestial ou souverain de cendre).",
+        readAloud: "Son ombre se redresse hors du sol comme une seconde silhouette faite d'aube dorée ; l'instant d'après, l'original et le reflet clignent des yeux — et nul ne saurait dire lequel parle le premier.",
         mech: "Ton Reflet se déplace jusqu'à 60 pi (1 action libre/tour pour le replacer) : tu peux lancer tes sorts et pouvoirs de Facette depuis sa case, il prend en tenaille (<em>Flanking</em>) avec tes alliés, et en <span class='pf-act'>[R]</span> (1/minute) tu <strong>échanges instantanément de place</strong> avec lui !"
       },
       {
         id: "rubans", name: "Rubans ou Chaînes d'Or — Liens du Destin", tag: "Contrôle & Sympathie",
         desc: "<em>Voilé :</em> fins fils d'or noués autour de tes poignets. <em>Déployé :</em> longs rubans calligraphiés ou chaînes lumineuses flottant derrière ton dos (<em>Abîme :</em> chaînes brisées incandescente).",
+        readAloud: "De longs rubans de soie blanche couverts de sutras dorés se déroulent dans l'air immobile comme s'ils flottaient sous l'eau, reliant d'un fil invisible les battements de cœur autour de lui.",
         mech: "Allonge de <strong>20 pieds</strong> pour <em>Empoigner, Désarmer</em> ou manipuler (+2 statut en Athlétisme). <span class='pf-act'>[2]</span> <strong>Lien des Âmes (1/heure, 1 min) :</strong> relie 2 cibles à 60 pi (Volonté si ennemi) — partage les soins entre 2 alliés, OU inflige à un ennemi lié <strong>25 % des dégâts</strong> subis par son compagnon lié."
       },
       {
         id: "lotus", name: "Lotus ou Roue d'Éther — Siège Souverain", tag: "Lévitation & Souveraineté",
         desc: "<em>Voilé :</em> posture parfaitement droite et pas presque silencieux. <em>Déployé :</em> un lotus de porcelaine d'or, un nuage d'encens ou une roue d'anneaux célestes te porte au-dessus du sol (<em>Abîme :</em> trône d'obsidienne brisée).",
+        readAloud: "La terre semble l'oublier : à deux doigts au-dessus de la poussière, des anneaux concentriques d'or et de pierre pâle tournent lentement sous ses talons dans un silence de cathédrale.",
         mech: "<strong>Lévitation permanente (Vol 30 pi)</strong>, immunisé à <em>À terre</em>, aux déplacements forcés non-divins, à <em>Fatigué</em> et <em>Ralenti 1</em>. <span class='pf-act'>[1]</span> <strong>Impulsion Souveraine (1/minute) :</strong> accorde à 1 allié à 60 pi une action immédiate (<em>Marche rapide</em> ou <em>Frappe</em>) en réaction."
       }
     ],
     en: [
       {
         id: "halo", name: "Halo — Soul Crown", tag: "Aura & Command",
-        desc: "<em>Veiled:</em> Subtle golden diadem in your shadow or reflection. <em>Unfurled:</em> Fractured ring of bright light floating behind your head (<em>Abyss:</em> blade-halo or black eclipse).",
+        desc: "<em>Veiled:</em> Subtle golden diadem in your shadow or reflection. <em>Unfurled:</em> Fractured ring of bright light floating behind your head, still as a tamed eclipse (<em>Abyss:</em> blade-halo or black eclipse).",
+        readAloud: "Behind their crown, empty air splits into a halo of mended porcelain and solar gold—utterly silent, yet heavy enough to bow knees around them.",
         mech: "<strong>Permanent Aura (30 ft):</strong> At start of turn, choose: allies gain <strong>+1 status</strong> to saves vs. Emotion/Fear, OR foes take <strong>−1 status to Will</strong>. Immune to <em>Blinded</em> and <em>Frightened 1</em>; 60-ft bright sunlight when Unfurled."
       },
       {
         id: "ailes", name: "Wings — Plumes of Prayer", tag: "Flight & Air Supremacy",
         desc: "<em>Veiled:</em> Delicate golden wing motifs across your shoulder blades. <em>Unfurled:</em> Two to six wings of luminous plumes, fractured glass, or living prayers (<em>Abyss:</em> black-fire or ash wings).",
+        readAloud: "Six soundless wings of cracked stained glass and golden thread unfold from their shoulder blades, shedding slow petals of warm luminous ash with every beat.",
         mech: "<strong>Permanent Fly Speed equal to your Speed</strong> (min. 40 ft). <span class='pf-act'>[2]</span> <strong>Manifestation Gust (1/hour, Unfurled):</strong> 30-ft cone, <strong>8d6 Fire/Spirit</strong> (basic Fortitude, class/spell DC) + pushed 10 ft on Failure."
       },
       {
         id: "sceptre", name: "Scepter or Weapon — Core Blade", tag: "Combat & Focus",
         desc: "<em>Veiled:</em> Simple golden ring or palm seal. <em>Unfurled:</em> Sacred weapon, scepter, or staff sculpted by your Axiom (<em>Abyss:</em> devouring blade or cracked obsidian scepter).",
+        readAloud: "Their hand closes on empty air, and from the ring on their finger unfurls a blade of vitrified light veined with molten amber—heavy enough to cast its own dark shadow.",
         mech: "Unfurled/veiled as <span class='pf-act'>[F]</span> (indestructible, cannot be permanently disarmed). Mirrors your main weapon's runes (or counts as <strong>+3 Greater Striking</strong>), deals <strong>+1d6 Fire/Spirit</strong>, and ignores 10 points of non-divine resistance."
       },
       {
         id: "livre", name: "Codex or Grimoire — Soul Memory", tag: "Lore & Innate Magic",
-        desc: "<em>Veiled:</em> Luminous ribbon or prayer beads at your wrist. <em>Unfurled:</em> Floating tome inscribing the world's memories and truths (<em>Abyss:</em> ash ledger etched with broken names).",
+        desc: "<em>Veiled:</em> Luminous ribbon or prayer beads at your wrist. <em>Unfurled:</em> Floating weightless tome inscribing the world's oaths and memories (<em>Abyss:</em> ash ledger etched with broken names).",
+        readAloud: "Translucent pages turn by themselves beside their shoulder, shimmering with golden script that fades the moment it is read and whispers forgotten mortal names.",
         mech: "Cast <strong>2 innate divine or occult spells per day</strong> (up to 8th rank, Facet-themed). <strong>+2 status to all Recall Knowledge checks</strong> and gain one extra piece of information on every Success."
       },
       {
         id: "manteau", name: "Mantle or Aegis — Veil of Emotion", tag: "Defense & Counter",
-        desc: "<em>Veiled:</em> Warm gold-threaded clasp or scarf. <em>Unfurled:</em> Cloak of living light or gilded porcelain plates (<em>Abyss:</em> crackling living ash armor).",
+        desc: "<em>Veiled:</em> Warm gold-threaded clasp or scarf. <em>Unfurled:</em> Cloak of living light or articulated gilded porcelain plates (<em>Abyss:</em> crackling living ash armor).",
+        readAloud: "A mantle of white porcelain scales rimmed in living gold unfolds seamlessly around their shoulders; blows glancing off it ring like iron against a temple bell.",
         mech: "<strong>Resistance 12 to Fire, Spirit, and Mental</strong>. <span class='pf-act'>[R]</span> <strong>Mirror of the Core (1/minute, Unfurled):</strong> When hit or targeted by a spell, reduce damage by 12 and the attacker takes <strong>3d6 Spirit/Mental</strong> (basic Will)."
       },
       {
         id: "sanctuaire", name: "Projected Sanctuary — Inner Cloister", tag: "Spiritual Domain",
         desc: "<em>Veiled:</em> Air around you smells faintly of incense or rain. <em>Unfurled:</em> A 30-ft spiritual landscape overlays reality—golden tiles, ash blossoms, starlit sky (<em>Abyss:</em> dark-ember sacred ruin).",
+        readAloud: "Beneath their boots, mud and cobbles blur beneath the phantom reflection of an ancient cloister courtyard; silent white ash snows down across thirty feet without wetting a cloak.",
         mech: "<span class='pf-act'>[2]</span> <strong>Manifest Cloister (1/hour, 1 min, 30-ft Emanation):</strong> Allies ignore difficult terrain and gain <strong>+1 status to AC or saves</strong> (your choice); foes face spiritual difficult terrain OR <strong>−1 status to Will/Reflex</strong>."
       },
       {
         id: "cloche", name: "Celestial Bell or Censer — Harmony", tag: "Purge & Sacred Toll",
         desc: "<em>Veiled:</em> Tiny silent bell hanging from your sash. <em>Unfurled:</em> Great gilded-glass bell or smoking censer floating beside your shoulder (<em>Abyss:</em> cracked bell with a deep toll).",
+        readAloud: "As a cracked golden censer swings chainless above their shoulder, one crystal toll washes across the hall—sweeping away dust, terror, and illusion in a single breath.",
         mech: "<span class='pf-act'>[2]</span> <strong>Toll of Grace (1/hour, 60-ft Emanation):</strong> Choose one: counteract 1 curse/illusion/affliction (9th-rank <em>Counteract</em>) on allies and heal them <strong>6d8 HP</strong>, OR deal <strong>8d6 Sonic/Spirit</strong> (basic Will) + <em>Stunned 1</em> on Failure to foes."
       },
       {
         id: "reflet", name: "Echo-Reflection — Spiritual Double", tag: "Soul Companion & Ubiquity",
         desc: "<em>Veiled:</em> Your shadow moves with serene grace of its own. <em>Unfurled:</em> Your luminous Reflection (or veiled echo of the original angel) steps out up to 60 ft away (<em>Abyss:</em> bestial or ashen sovereign double).",
+        readAloud: "Their shadow peels upright from the stone like a second figure spun from dawn; a heartbeat later both blink—and none present can tell which one spoke first.",
         mech: "Reposition up to 60 ft (1 free action/turn): cast spells and Facet powers from its square, provide <em>Flanking</em> for allies, and as <span class='pf-act'>[R]</span> (1/minute) <strong>instantly swap places</strong> with it!"
       },
       {
         id: "rubans", name: "Golden Ribbons or Chains — Fate Ties", tag: "Control & Sympathy",
         desc: "<em>Veiled:</em> Fine golden threads knotted around your wrists. <em>Unfurled:</em> Flowing calligraphed ribbons or luminous chains drifting behind you (<em>Abyss:</em> incandescent broken chains).",
+        readAloud: "Long white silk ribbons brushed with golden sutras coil upward in still air as though floating underwater, binding nearby heartbeats with unseen threads.",
         mech: "<strong>20-foot reach</strong> to <em>Grapple, Disarm</em>, or manipulate (+2 status to Athletics). <span class='pf-act'>[2]</span> <strong>Soul Link (1/hour, 1 min):</strong> Bind 2 targets within 60 ft (Will if hostile)—share healing between 2 allies, OR inflict <strong>25% of damage</strong> taken by one linked foe onto the other."
       },
       {
         id: "lotus", name: "Ether Lotus or Wheel — Sovereign Seat", tag: "Levitation & Sovereignty",
         desc: "<em>Veiled:</em> Unshakeable poise and nearly soundless footsteps. <em>Unfurled:</em> A gilded porcelain lotus, incense cloud, or celestial ring-wheel bears you aloft (<em>Abyss:</em> shattered obsidian throne).",
+        readAloud: "Earth seems to gently forget their weight: two inches above the dust, concentric rings of pale stone and gold turn silently beneath their heels like a cathedral astrolabe.",
         mech: "<strong>Permanent Levitation (Fly 30 ft)</strong>, immune to <em>Prone</em>, non-divine forced movement, <em>Fatigued</em>, and <em>Slowed 1</em>. <span class='pf-act'>[1]</span> <strong>Sovereign Impulse (1/minute):</strong> Grant 1 ally within 60 ft an immediate reaction to <em>Stride</em> or <em>Strike</em>."
       }
     ]
@@ -563,7 +632,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "colere", pole: "sin", poleLabel: "🔥 Péché", name: "Colère", title: "Thyméen de Fureur",
         statName: "Athlétisme & dégâts de mêlée", statAttr: "Force",
-        mark: "Veines d'or incandescentes sur les avant-bras lorsqu'il les révèle, souffle chaud sous tension.",
+        mark: "Veines d'or incandescentes serpentant des épaules aux phalanges ; souffle brûlant d'orage dès que le sang monte.",
+        axiom: "« Mon feu n'est pas né pour détruire en vain, mais pour fendre ce qui plie les innocents. »",
+        sensory: "Éveil dans un instant d'indignation pure : l'air sent la forge humide et le cuivre chaud, et son pouls bat comme un marteau sur l'enclume.",
+        mutation: "Chute : membres veinés de magma noirci, cornes d'obsidienne fissurée, grondement continu qui embrase l'air.",
         passive: "Après avoir subi des dégâts d'un ennemi, ta prochaine frappe de mêlée avant la fin de ton prochain tour gagne <strong>+1 dégât de circonstance</strong> (<em>+2 au niv. 9</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Cri de Braise (1/heure) :</strong> tente de Démoraliser une créature à 30 pieds (9 m) avec <strong>+1 circonstance</strong> (ignore la barrière de langue).",
         flaw: "Supporte mal une provocation ou une retraite tant que l'adversaire le nargue."
@@ -571,7 +643,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "orgueil", pole: "sin", poleLabel: "🔥 Péché", name: "Orgueil", title: "Thyméen de Couronne",
         statName: "Intimidation & Volonté vs Peur", statAttr: "Charisme",
-        mark: "Port altier, iris aux éclats métalliques, reflet d'une fissure en diadème sur le front.",
+        mark: "Port altier de statue royale, iris traversés d'éclats d'or blanc, fissure fine en diadème sur le front.",
+        axiom: "« Je ne plie que devant la splendeur que je me reconnais digne de porter. »",
+        sensory: "Éveil face à l'humiliation ou au renoncement : il sent l'Étincelle se dresser comme une colonne d'ivoire dans sa gorge, imposant le silence à la salle.",
+        mutation: "Chute : couronne d'os d'or soudée au crâne, posture rigide qui fait ployer les ombres autour de lui.",
         passive: "Bonus de circonstance de <strong>+1 en Volonté</strong> contre les effets de <em>Contrainte</em> et de <em>Domination</em>.",
         active: "<span class='pf-act'>[F]</span> <strong>Refus de l'Échec (1/jour) :</strong> relance un test raté de Diplomatie, Intimidation ou Représentation et garde le second résultat.",
         flaw: "Déteste être humilié ou relégué au second plan ; cherche instinctivement à diriger."
@@ -579,7 +654,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "envie", pole: "sin", poleLabel: "🔥 Péché", name: "Envie", title: "Thyméen de Reflet",
         statName: "Duperie & Perception (Magie/Talents)", statAttr: "Charisme",
-        mark: "Pupilles dorées qui suivent intensément les exploits d'autrui, fines lignes pâles aux tempes.",
+        mark: "Pupilles d'ambre pâle qui suivent intensément l'éclat d'autrui, fines fêlures argentées aux tempes.",
+        axiom: "« Chaque prodige ailleurs n'est qu'une musique que mon âme sait déjà récrire. »",
+        sensory: "Éveil en admirant jusqu'à la brûlure la maîtrise d'un autre : le Noyau vibre comme un miroir tendu qui boit la lumière voisine.",
+        mutation: "Chute : yeux multiples sertis d'or terne le long des tempes ou reflet du visage légèrement décalé du corps.",
         passive: "Tu connais le tour de magie divin inné <strong>Détection de la magie</strong> (Charisme ou Sagesse).",
         active: "<span class='pf-act'>[R]</span> <strong>Éclat Dérobé (1/jour) :</strong> lorsqu'une créature à 30 pieds reçoit un bonus de statut, tu gagnes <strong>+1 circonstance</strong> à ton prochain jet avant la fin de ton prochain tour.",
         flaw: "Se compare sans cesse aux autres et convoite leurs dons ou leur gloire."
@@ -587,7 +665,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "avarice", pole: "sin", poleLabel: "🔥 Péché", name: "Avarice", title: "Thyméen du Trésor",
         statName: "Vol (Thievery) & Société (Évaluation)", statAttr: "Dextérité",
-        mark: "Fissures couleur or mat aux phalanges, regard précis qui jauge la valeur de chaque objet.",
+        mark: "Fissures d'or mat gravées sur chaque phalange, regard immobile qui pèse la rareté secrète de chaque chose.",
+        axiom: "« Ce que je garde contre mon cœur ne connaîtra jamais l'oubli ni la rouille. »",
+        sensory: "Éveil en refusant de lâcher ce qui lui est cher : l'Étincelle se fige dans ses paumes comme une serrure d'or incorruptible.",
+        mutation: "Chute : doigts allongés incrustés d'éclats d'or et de verre, griffes serrées sur des reliques inutiles.",
         passive: "Bonus de circonstance de <strong>+1 en Vol et Société</strong> pour estimer un objet, négocier ou repérer une cachette ; tu réduis de 1 l'Encombrement de tes pièces et gemmes.",
         active: "<span class='pf-act'>[R]</span> <strong>Main de Fer (1/jour) :</strong> lorsqu'un ennemi tente de te Désarmer, de te Voler ou de briser un objet que tu portes, tu gagnes <strong>+2 circonstance</strong> à ton DD/sauvegarde et peux faire un Pas gratuit.",
         flaw: "Peine à partager un butin, une information précieuse ou un avantage acquis."
@@ -595,7 +676,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "gourmandise", pole: "sin", poleLabel: "🔥 Péché", name: "Gourmandise", title: "Thyméen de Brasier",
         statName: "Vigueur & Survie (Absorption)", statAttr: "Constitution",
-        mark: "Lueur ambrée au creux de la gorge quand il canalise, appétit vif après chaque combat.",
+        mark: "Lueur de braise ambrée pulsant au creux de la gorge lorsqu'il canalise ; faim souveraine sitôt la poussière retombée.",
+        axiom: "« Tout ce que le monde offre de vivant mérite d'être goûté jusqu'à la dernière goutte d'or. »",
+        sensory: "Éveil dans une sensation de manque insatiable : l'Étincelle s'ouvre derrière sa clavicule comme un four tiède qui aspire odeurs, sels et chaleur.",
+        mutation: "Chute : gorge fendue d'un brasier ambré impossible à rassasier, mâchoires élargies ou défenses de bête affamée.",
         passive: "Bonus de circonstance de <strong>+1 en Vigueur</strong> contre les poisons ingérés, maladies et effets <em>Nauséeux</em> ; les élixirs et potions de soin te rendent <strong>+2 PV</strong> (<em>+4 au niv. 9</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Dévorer l'Écho (1/jour) :</strong> lorsqu'une créature tombe à 0 PV à 15 pieds ou quand tu consommes un élixir/potion, tu gagnes des <strong>PV temporaires égaux à ton niveau + mod. Con</strong> (1 minute).",
         flaw: "En veut toujours plus — énergie, sensations, victoire — au risque de dépasser ses limites."
@@ -603,7 +687,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "luxure", pole: "sin", poleLabel: "🔥 Péché", name: "Luxure & Désir", title: "Thyméen de Magnétisme",
         statName: "Diplomatie & Représentation", statAttr: "Charisme",
-        mark: "Fissures de cuivre rose discrètes sur la clavicule, charme magnétique et regard captivant.",
+        mark: "Fissures de cuivre rose filant sur la clavicule ; présence chaude sentant le jasmin brûlé qui retient les regards.",
+        axiom: "« Qui goûte au vertige du désir sait combien l'âme est vaste quand elle s'abandonne. »",
+        sensory: "Éveil dans un instant d'ivresse ou d'adoration : son cœur bat un rythme envoûtant qui fait frémir la flamme des bougies voisines.",
+        mutation: "Chute : parfum entêtant et suffocant, fissures rose vif pulsant comme un chant de sirène incontrôlable.",
         passive: "Bonus de circonstance de <strong>+1 en Diplomatie</strong> pour <em>Faire bonne impression</em> et aux sauvegardes contre les effets <em>Fasciné</em>.",
         active: "<span class='pf-act'>[1]</span> <strong>Attraction Solaire (1/jour) :</strong> une créature à 30 pieds tente un jet de Volonté (DD de classe/sort) : Échec = <strong>Fascinée</strong> par toi pendant 1 round (et <em>Prise par surprise</em> contre ton prochain allié si critique).",
         flaw: "Cherche intensément l'admiration, la passion ou l'emprise émotionnelle sur autrui."
@@ -611,7 +698,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "paresse", pole: "sin", poleLabel: "🔥 Péché", name: "Paresse & Apathie", title: "Thyméen de Stase",
         statName: "Volonté & Résistance aux altérations", statAttr: "Constitution",
-        mark: "Lueur dorée très lente et apaisée, gestes économes d'une précision surprenante.",
+        mark: "Lueur dorée très lente semblable à du miel figé ; gestes économiques qui refusent la hâte mortelle.",
+        axiom: "« Pourquoi courir vers l'incendie quand l'éternité sait attendre assise sur la pierre ? »",
+        sensory: "Éveil au cœur du vacarme et de la panique : tout ralentit d'un coup, et l'Étincelle se pose comme un poids de silence apaisant sur ses paupières.",
+        mutation: "Chute : peau froide et cireuse, aura de pesanteur qui engourdit les membres et endort l'air ambiant.",
         passive: "Bonus de circonstance de <strong>+1 aux sauvegardes</strong> contre les effets <em>Fatigué</em>, <em>Ralenti</em> et de sommeil ; tu réduis le temps nécessaire pour te reposer/refocaliser de manière sereine.",
         active: "<span class='pf-act'>[1]</span> <strong>Poids du Silence (1/jour) :</strong> une cible à 30 pieds fait un jet de Vigueur ou Volonté (DD classe/sort) : Échec = <strong>−10 pieds Vitesse</strong> pendant 1 round (Échec critique = <strong>Ralenti 1</strong>).",
         flaw: "Répugne à fournir un effort jugé inutile et retarde parfois une décision urgente."
@@ -621,7 +711,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "compassion", pole: "virtue", poleLabel: "💎 Vertu", name: "Compassion", title: "Thyméen de Baume",
         statName: "Médecine & Points de vie soignés", statAttr: "Sagesse",
-        mark: "Paumes tièdes parcourues de filaments d'ambre clair lorsqu'il soigne.",
+        mark: "Paumes tièdes parcourues de filaments d'ambre clair sentant l'herbe sèche et le miel lorsqu'il panse une plaie.",
+        axiom: "« Recoudre une chair brisée, c'est rendre au ciel un peu de sa musique perdue. »",
+        sensory: "Éveil en refusant qu'une vie s'éteigne sous ses doigts : son propre sang chauffe d'or doux et ferme la blessure avant même la prière.",
+        mutation: "Chute : larmes d'or bouillant qui brûlent les joues, besoin compulsif d'absorber la douleur d'autrui jusqu'à s'effriter.",
         passive: "Tu peux utiliser <strong>Médecine</strong> pour stabiliser un allié (<em>Premiers secours</em>) en <strong>1 action</strong> au lieu de 2.",
         active: "<span class='pf-act'>[1]</span> <strong>Main d'Or (1/jour) :</strong> touche un allié vivant adjacent pour lui restaurer <strong>1d6 PV</strong> (<em>+1d6 aux niv. 5, 9, 13 et 17</em>).",
         flaw: "Peine à abandonner un blessé ou à achever un ennemi qui implore pitié."
@@ -629,7 +722,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "courage", pole: "virtue", poleLabel: "💎 Vertu", name: "Courage", title: "Thyméen de Flamme",
         statName: "Vigueur & sauvegardes vs Peur", statAttr: "Constitution",
-        mark: "Regard droit et lumineux, fissure verticale lumineuse au centre du sternum.",
+        mark: "Regard droit sans ciller, ligne verticale de lumière dorée partageant exactement le sternum.",
+        axiom: "« Trembler n'interdit pas le pas ; c'est le premier pas qui chasse la nuit. »",
+        sensory: "Éveil au bord de la terreur pure : au lieu de fuir, une cloche claire tinte sous sa cage thoracique et lui tient l'échine droite.",
+        mutation: "Chute : cage thoracique fendue d'une fournaise aveuglante, incapacité à reculer ou distinguer allié et menace.",
         passive: "Chaque fois que tu reçois l'état <strong>Effrayé</strong>, réduis sa valeur de <strong>1</strong> (minimum 0).",
         active: "<span class='pf-act'>[1]</span> <strong>Flamme Partagée (1/jour) :</strong> encourage un allié à 30 pieds, qui gagne <strong>+1 de statut</strong> sur son prochain jet d'attaque ou de sauvegarde avant la fin de son prochain tour.",
         flaw: "Se place parfois en première ligne avant même d'avoir évalué le danger réel."
@@ -637,7 +733,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "verite", pole: "virtue", poleLabel: "💎 Vertu", name: "Vérité & Lucidité", title: "Thyméen de Clarté",
         statName: "Perception & Se souvenir", statAttr: "Intelligence",
-        mark: "Iris blanc-or cristallins, voix qui sonne étrangement juste lorsqu'il énonce un fait.",
+        mark: "Iris blanc-or cristallins comme du quartz ; voix nue qui sonne juste comme une lame posée sur du marbre.",
+        axiom: "« Mieux vaut une fêlure sous la lumière qu'un palais bâti sur un mensonge doré. »",
+        sensory: "Éveil à l'instant où tombe un voile d'illusion : le monde gagne soudain des arêtes si nettes que même l'ombre semble transparente.",
+        mutation: "Chute : yeux blancs privés de paupières ou murmure forcé qui révèle crûment les secrets enfouis.",
         passive: "Bonus de circonstance de <strong>+1 en Perception</strong> pour <em>Détecter un mensonge</em> et aux sauvegardes contre les <em>Illusions</em>.",
         active: "Tu connais le tour de magie divin inné <strong>Illuminer</strong> ou <strong>Lire l'aura</strong> (au choix à la création).",
         flaw: "Supporte mal les faux-semblants et hésite à mentir même lorsque la diplomatie l'exige."
@@ -645,7 +744,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "temperance", pole: "virtue", poleLabel: "💎 Vertu", name: "Tempérance", title: "Thyméen d'Équilibre",
         statName: "Volonté & maîtrise du Noyau", statAttr: "Sagesse",
-        mark: "Fissures symétriques d'or pâle d'une régularité parfaite, respiration calme et profonde.",
+        mark: "Fissures géométriques d'or pâle d'une symétrie de temple ; souffle égal même sous l'acier ou l'injure.",
+        axiom: "« L'eau calme reflète le ciel entier ; l'eau qui bout ne reflète que sa propre colère. »",
+        sensory: "Éveil dans l'immobilité : quand tout brûle autour de lui, il sent l'Étincelle descendre au fond du ventre comme un plomb d'équilibre.",
+        mutation: "Chute : visage pétrifié de porcelaine froide, silence oppressant qui étouffe toute émotion autour de lui.",
         passive: "Bonus de circonstance de <strong>+2 aux jets de Volonté contre les Pertes de contrôle</strong> (et +1 contre les effets <em>Émotion</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Souffle d'Apaisement (1/heure) :</strong> tente immédiatement un nouveau jet de sauvegarde contre un effet <em>Émotion</em> ou réduis <em>Effrayé</em> / <em>Stupéfié</em> de 1 (sur toi ou un allié adjacent).",
         flaw: "Se méfie des passions extrêmes et peut paraître distant ou trop rigide."
@@ -653,7 +755,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "humilite", pole: "virtue", poleLabel: "💎 Vertu", name: "Humilité", title: "Thyméen de Voile",
         statName: "Discrétion & Aide aux alliés", statAttr: "Dextérité",
-        mark: "Fissures douces et mates presque impossibles à remarquer à distance, présence effacée.",
+        mark: "Fissures douces et mates pareilles à du lin tissé d'or pâle, presque fondues dans le grain de la peau.",
+        axiom: "« L'ombre qui soutient l'édifice n'a pas besoin que la foule sache son nom. »",
+        sensory: "Éveil dans un geste oublié pour autrui : l'Étincelle se tait si bas qu'elle devient une seconde peau silencieuse et douce.",
+        mutation: "Chute : silhouette qui s'efface en cendre grise, visage effacé ou oublié sitôt qu'on détourne les yeux.",
         passive: "Bonus de circonstance de <strong>+1 aux tests d'Aider (Aid)</strong> pour soutenir un allié, et <strong>+1 Discrétion</strong> pour passer inaperçu dans une foule.",
         active: "<span class='pf-act'>[R]</span> <strong>Soutien Discret (1/jour) :</strong> lorsqu'un allié à 30 pieds rate un test de compétence de 1 ou 2 points, tu lui accordes un bonus de circonstance de <strong>+2</strong> rétroactif qui peut transformer son Échec en Succès.",
         flaw: "Minimise ses propres mérites et laisse parfois d'autres récolter la gloire ou décider à sa place."
@@ -661,7 +766,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "justice", pole: "virtue", poleLabel: "💎 Vertu", name: "Justice & Droiture", title: "Thyméen de Balance",
         statName: "Société & riposte contre agresseurs", statAttr: "Force",
-        mark: "Deux lignes d'or parallèles sur les poignets qui brillent face à une trahison ou une injustice.",
+        mark: "Deux traits d'or parallèles autour des poignets qui s'allument comme des lames devant une trahison.",
+        axiom: "« Tout poids posé dans la balance laisse une trace jusqu'à ce qu'elle revienne à l'équilibre. »",
+        sensory: "Éveil devant l'iniquité flagrante : les deux poignets brûlent soudain d'une chaleur droite, claire et tranchante comme un serment gravé.",
+        mutation: "Chute : anneaux de chaînes incandescentes soudés aux poignets, jugement implacable sans nuance ni pardon.",
         passive: "Bonus de circonstance de <strong>+1 aux jets d'attaque</strong> contre une créature qui a blessé un allié plus faible ou attaqué par surprise depuis la fin de ton dernier tour.",
         active: "<span class='pf-act'>[1]</span> <strong>Sentence Claire (1/jour) :</strong> désigne un ennemi à 30 pieds qui vient de nuire à un allié : jusqu'à la fin de ton prochain tour, tes attaques contre lui ignorent <strong>5 points de résistance</strong> (<em>10 au niv. 11</em>).",
         flaw: "Peut manquer de souplesse morale et refuser des compromis pragmatiques."
@@ -669,7 +777,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "patience", pole: "virtue", poleLabel: "💎 Vertu", name: "Patience & Persévérance", title: "Thyméen de Roc",
         statName: "Vigueur & Endurance / Concentration", statAttr: "Constitution",
-        mark: "Fissures profondes aux teintes d'ambre ancien, posture inébranlable.",
+        mark: "Fissures profondes couleur d'ambre millénaire ; posture immobile de pierre ancienne battue par la mer.",
+        axiom: "« La tempête passe avant le roc ; il suffit de tenir une respiration de plus qu'elle. »",
+        sensory: "Éveil au bout de l'épuisement : lorsque le corps allait céder, l'Étincelle s'ancre comme une racine d'or dans l'os même.",
+        mutation: "Chute : peau minéralisée fendue de failles rouges, lenteur tectonique qui broie ce qu'elle touche.",
         passive: "Bonus de circonstance de <strong>+1 aux tests plats</strong> pour maintenir la concentration, récupérer de <em>Dying</em> ou arrêter des dégâts persistants.",
         active: "<span class='pf-act'>[1]</span> <strong>Attente Calculée (1/heure) :</strong> si tu prépares une action (<em>Se tenir prêt / Ready</em>) ou retardes ton tour, ta prochaine attaque ou compétence déclenchée gagne <strong>+1 circonstance</strong>.",
         flaw: "Hésite parfois trop longtemps avant d'agir lorsque l'urgence impose d'improviser."
@@ -679,7 +790,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "melancolie", pole: "emo", poleLabel: "🌊 Émotion", name: "Mélancolie", title: "Thyméen de Cendre",
         statName: "Volonté & Occultisme", statAttr: "Sagesse",
-        mark: "Voix posée, fine poussière dorée qui tombe des cils dans les instants silencieux.",
+        mark: "Voix basse de crépuscule, fine poussière d'or pâle tombant parfois des cils quand tombe le silence.",
+        axiom: "« Même les étoiles éteintes continuent d'éclairer la route de ceux qui marchent la nuit. »",
+        sensory: "Éveil dans un chagrin si pur qu'il devient doux : la poitrine se remplit d'une brise de fin d'automne sentant la pluie et la cendre froide.",
+        mutation: "Chute : larmes de cendre grise, aura de lassitude glacée qui éteint les braises et les sourires.",
         passive: "Ta résistance d'Écho Solaire peut s'appliquer au <strong>Vide</strong> ou au <strong>Mental</strong> (au lieu de Feu/Esprit).",
         active: "<span class='pf-act'>[2]</span> <strong>Soupir de Cendre (1/jour) :</strong> une cible à 30 pieds fait un jet de Volonté (DD classe/sort) : Échec = <strong>Ralenti 1</strong> pendant 1 round (ou apaise un allié <em>Effrayé</em> en réduisant l'état de 1).",
         flaw: "Hanté par un sentiment diffus de perte qui semble provenir de l'ange déchu lui-même."
@@ -687,7 +801,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "exaltation", pole: "emo", poleLabel: "🌊 Émotion", name: "Exaltation & Joie", title: "Thyméen d'Étincelle",
         statName: "Représentation & Acrobaties", statAttr: "Charisme",
-        mark: "Rire lumineux, minuscules étincelles dorées dans les cheveux lorsqu'il est ravi.",
+        mark: "Rire clair comme un carillon, infimes étincelles d'or dansant aux pointes des cheveux dans les instants de grâce.",
+        axiom: "« Un seul éclat de joie véritable suffit à déchirer dix années d'ombre. »",
+        sensory: "Éveil dans un élan de vie soudain : l'air éclate d'odeur d'agrumes et d'ozone léger, et ses talons pèsent moitié moins lourd.",
+        mutation: "Chute : rire frénétique ou éblouissant d'incendie solaire, incapable d'entendre la douleur d'autrui.",
         passive: "Lorsque toi ou un allié à 30 pieds obtenez un <strong>Succès critique</strong>, ta Vitesse augmente de <strong>+5 pieds</strong> jusqu'à la fin de ton prochain tour.",
         active: "Tu connais le tour de magie divin inné <strong>Assistance (Guidance)</strong>.",
         flaw: "S'emballe vite et sous-estime parfois la gravité réelle d'une menace."
@@ -695,7 +812,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "angoisse", pole: "emo", poleLabel: "🌊 Émotion", name: "Angoisse & Vigilance", title: "Thyméen de Chute",
         statName: "Réflexes & Initiative", statAttr: "Dextérité",
-        mark: "Pupilles vives et alertes, frissons dorés discrets à l'approche d'un danger.",
+        mark: "Pupilles larges et vives, frisson d'or électrique courant le long de la nuque dès qu'une lame bouge dans l'ombre.",
+        axiom: "« Celui qui écoute chaque fissure du mur entend le coup avant même qu'il soit pensé. »",
+        sensory: "Éveil dans l'instant d'un péril mortel : le temps se fige en mille éclats brillants, révélant chaque issue et chaque piège.",
+        mutation: "Chute : pupilles fendues qui ne dorment jamais, silhouette repliée prompte à frapper tout ce qui s'approche.",
         passive: "Tu ne peux pas être <em>Pris par surprise (Off-Guard)</em> par des ennemis simplement parce que tu n'as pas encore joué au 1er round.",
         active: "<span class='pf-act'>[R]</span> <strong>Réflexe de Survie (1/jour) :</strong> lorsqu'un ennemi termine un déplacement à 10 pieds ou moins de toi, tu peux immédiatement faire un <strong>Pas (Step)</strong> gratuit.",
         flaw: "Redoute sans cesse la trahison, l'embuscade ou un effondrement soudain."
@@ -703,7 +823,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "amour", pole: "emo", poleLabel: "🌊 Émotion", name: "Amour & Dévotion", title: "Thyméen de Lien",
         statName: "Diplomatie & Protection d'allié", statAttr: "Charisme",
-        mark: "Lueur chaude au creux de la poitrine qui pulse plus fort près de ses proches.",
+        mark: "Chaleur d'or rouge au milieu du sternum qui bat plus vite dès qu'un compagnon saigne ou s'éloigne.",
+        axiom: "« Ce que j'aime devient la part de moi que même le ciel ne saura briser. »",
+        sensory: "Éveil en s'interposant pour sauver quelqu'un : un fil de lumière tiède relie soudain son cœur à celui qu'il protège.",
+        mutation: "Chute : sanglots d'ambre, étreinte obsessionnelle qui refuse de laisser partir ou respirer l'être aimé.",
         passive: "Bonus de circonstance de <strong>+1 aux sauvegardes contre la Peur et le Contrôle mental</strong> tant qu'au moins un allié conscient se trouve à 15 pieds.",
         active: "<span class='pf-act'>[R]</span> <strong>Bouclier du Lien (1/jour) :</strong> lorsqu'un allié adjacent subit des dégâts, tu absorbes jusqu'à <strong>5 + ton niveau</strong> de ces dégâts à sa place (réduits par tes résistances).",
         flaw: "Prêt à des sacrifices déraisonnables pour protéger les êtres auxquels il est attaché."
@@ -711,7 +834,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "emerveillement", pole: "emo", poleLabel: "🌊 Émotion", name: "Émerveillement", title: "Thyméen d'Aurore",
         statName: "Arcanes / Nature & Se souvenir", statAttr: "Intelligence",
-        mark: "Reflets irisés changeants dans les fissures, curiosité insatiable devant l'inconnu.",
+        mark: "Fissures irisées changeant de teinte comme la nacre ; regard avide et neuf devant chaque mystère du monde.",
+        axiom: "« Le monde entier est une lettre écrite dans une langue que j'apprends à lire. »",
+        sensory: "Éveil devant une merveille ou un secret dévoilé : l'Étincelle s'ouvre comme un kaléidoscope d'or liquide dans ses yeux.",
+        mutation: "Chute : iris multicolores qui brûlent l'esprit, fascination morbide devant les horreurs et les abîmes.",
         passive: "Bonus de circonstance de <strong>+1 en Arcanes, Nature et Occultisme</strong> pour <em>Identifier la magie</em> ou étudier un phénomène inconnu.",
         active: "<span class='pf-act'>[1]</span> <strong>Éclair de Découverte (1/jour) :</strong> tente un test de <em>Se souvenir (Recall Knowledge)</em> gratuit ou relance un test raté ; sur Succès, tu gagnes <strong>+1 circonstance</strong> à ta prochaine action contre la cible.",
         flaw: "Touche, explore ou questionne des reliques dangereuses par pure fascination."
@@ -719,7 +845,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "rancoeur", pole: "emo", poleLabel: "🌊 Émotion", name: "Rancœur", title: "Thyméen de Braise Froide",
         statName: "Survie (Pister) & dégâts ciblés", statAttr: "Sagesse",
-        mark: "Fissures rouge sombre comme de la braise qui couve, mémoire implacable des affronts.",
+        mark: "Fissures rouge sombre pareilles à du fer qui refroidit sans jamais s'éteindre ; mémoire impitoyable.",
+        axiom: "« Le pardon appartient aux saints ; la mémoire appartient à la braise qui survit à l'hiver. »",
+        sensory: "Éveil après une trahison : la cendre dans sa poitrine refuse de mourir et devient un charbon blanc qui pointe vers le coupable.",
+        mutation: "Chute : ongles et cicatrices noircis fumant d'une colère froide, incapable d'épargner un nom inscrit sur son cœur.",
         passive: "Bonus de circonstance de <strong>+1 en Survie</strong> pour Pister et en Perception pour repérer une créature qui t'a déjà blessé ou trahi.",
         active: "<span class='pf-act'>[1]</span> <strong>Serment de Cendre (1/jour) :</strong> marque un ennemi à 60 pieds qui t'a nui (ou a nui à un proche) : jusqu'à la fin du combat, tes attaques contre lui gagnent <strong>+1 dégât d'Esprit</strong> (<em>+2 au niv. 9, +3 au niv. 15</em>).",
         flaw: "N'oublie jamais une offense et peine à pardonner même un ancien adversaire repenti."
@@ -727,7 +856,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "nostalgie", pole: "emo", poleLabel: "🌊 Émotion", name: "Nostalgie", title: "Thyméen d'Écho",
         statName: "Occultisme & Société (Mémoire)", statAttr: "Intelligence",
-        mark: "Fissures sépia dorées semblables à du vieux parchemin éclairé par le soleil couchant.",
+        mark: "Fissures sépia dorées semblables à du vieux vélin traversé par la lumière rasante du soir.",
+        axiom: "« Rien de ce qui fut aimé ou pleuré ici ne s'efface vraiment tant qu'une pierre s'en souvient. »",
+        sensory: "Éveil en touchant une ruine ou un souvenir d'enfance : l'air sent la poussière chaude d'été, le vieux bois et des voix oubliées depuis des siècles.",
+        mutation: "Chute : prisonnier de visions mortes, voix mélangées d'ancêtres et de fantômes dans sa propre gorge.",
         passive: "Bonus de circonstance de <strong>+1 en Société et Occultisme</strong> sur l'histoire, les lignées, les ruines et les objets anciens.",
         active: "<span class='pf-act'>[1]</span> <strong>Mémoire du Passé (1/jour) :</strong> touche un lieu ou un objet pour percevoir la dernière émotion forte vécue ici dans les 24 dernières heures (ou accorde <strong>+1 statut</strong> à ton prochain jet de compétence déjà tenté dans la scène).",
         flaw: "Idéalise ce qui a disparu et peine à tourner la page sur le passé."
@@ -738,7 +870,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "colere", pole: "sin", poleLabel: "🔥 Sin", name: "Wrath", title: "Thymean of Fury",
         statName: "Athletics & melee damage", statAttr: "Strength",
-        mark: "Incandescent golden veins along the forearms when revealed; scorching breath under pressure.",
+        mark: "Incandescent golden veins coiling from shoulder to knuckle; scorching storm-breath when blood rises.",
+        axiom: "“My fire was never lit to burn in vain, but to cleave whatever bends the innocent.”",
+        sensory: "Awakening in a moment of pure outrage: the air smells of wet forge-iron and copper, and their pulse strikes like a hammer on anvil.",
+        mutation: "Fall: limbs veined in blackened magma, cracked obsidian horns, low continuous rumble igniting the air.",
         passive: "After taking damage from an enemy, your next melee Strike before the end of your next turn gains a <strong>+1 circumstance bonus to damage</strong> (<em>+2 at Lv 9</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Ember Cry (1/hour):</strong> Attempt to Demoralize a creature within 30 feet with a <strong>+1 circumstance bonus</strong> (ignores language barriers).",
         flaw: "Struggles to shrug off taunts or retreat while an enemy is mocking them."
@@ -746,7 +881,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "orgueil", pole: "sin", poleLabel: "🔥 Sin", name: "Pride", title: "Thymean of the Crown",
         statName: "Intimidation & Will vs. Fear", statAttr: "Charisma",
-        mark: "Regal bearing, metallic-flecked irises, faint diadem-shaped fissure across the brow.",
+        mark: "Regal statue bearing, white-gold flecked irises, hairline diadem fissure etched across the brow.",
+        axiom: "“I kneel only before the splendor I prove myself worthy to bear.”",
+        sensory: "Awakening against humiliation or surrender: the Spark rises like an ivory pillar inside their throat, hushing the room.",
+        mutation: "Fall: golden bone crown fused directly into the skull, rigid poise bending nearby shadows inward.",
         passive: "<strong>+1 circumstance bonus to Will saves</strong> against <em>Compulsion</em> and <em>Domination</em> effects.",
         active: "<span class='pf-act'>[F]</span> <strong>Refusal to Fail (1/day):</strong> Reroll a failed Diplomacy, Intimidation, or Performance check and take the second result.",
         flaw: "Hates humiliation or being sidelined; instinctively seeks to take charge."
@@ -754,7 +892,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "envie", pole: "sin", poleLabel: "🔥 Sin", name: "Envy", title: "Thymean of Reflection",
         statName: "Deception & Perception (Magic/Talents)", statAttr: "Charisma",
-        mark: "Golden pupils that track others' feats intently, pale hairline fissures at the temples.",
+        mark: "Pale amber pupils tracking others' radiance intently, thin silver fractures along the temples.",
+        axiom: "“Every marvel elsewhere is only music my soul already knows how to rewrite.”",
+        sensory: "Awakening while envying another's mastery until it burns: their Core hums like a raised mirror drinking nearby light.",
+        mutation: "Fall: clustered dull-gold eyes along temples or a facial reflection lingering half a beat out of step.",
         passive: "You can cast <strong>Detect Magic</strong> as an innate divine cantrip (Charisma or Wisdom).",
         active: "<span class='pf-act'>[R]</span> <strong>Stolen Gleam (1/day):</strong> When a creature within 30 feet gains a status bonus, you gain a <strong>+1 circumstance bonus</strong> to your next check before the end of your next turn.",
         flaw: "Constantly compares themselves to others and covets their talents or acclaim."
@@ -762,7 +903,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "avarice", pole: "sin", poleLabel: "🔥 Sin", name: "Greed", title: "Thymean of the Hoard",
         statName: "Thievery & Society (Appraisal)", statAttr: "Dexterity",
-        mark: "Matte-gold fissures along the knuckles, sharp gaze measuring the worth of every item.",
+        mark: "Matte-gold fissures along every knuckle, still gaze weighing the secret worth of all things.",
+        axiom: "“What I keep locked against my heart shall never know oblivion or rust.”",
+        sensory: "Awakening by refusing to let go of what is cherished: the Spark locks in their palms like an incorruptible gold clasp.",
+        mutation: "Fall: elongated fingers encrusted with fused gold and glass shards, claws curled forever over hollow relics.",
         passive: "<strong>+1 circumstance bonus to Thievery and Society</strong> to appraise items, haggle, or spot stashes; reduce the Bulk of your coins and gems by 1.",
         active: "<span class='pf-act'>[R]</span> <strong>Iron Grasp (1/day):</strong> When an enemy attempts to Disarm you, Steal from you, or damage an item you carry, gain <strong>+2 circumstance</strong> to your DC/save and you may Step for free.",
         flaw: "Struggles to share loot, valuable secrets, or hard-won leverage."
@@ -770,7 +914,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "gourmandise", pole: "sin", poleLabel: "🔥 Sin", name: "Gluttony", title: "Thymean of the Furnace",
         statName: "Fortitude & Survival (Absorption)", statAttr: "Constitution",
-        mark: "Amber glow at the hollow of the throat when channeling; fierce appetite after battle.",
+        mark: "Amber furnace glow pulsing at the hollow of the throat; fierce hunger the instant battle settles.",
+        axiom: "“Everything alive in this world deserves to be tasted down to the last drop of gold.”",
+        sensory: "Awakening inside bottomless want: the Spark splits behind their collarbone like a warm hearth drawing in scent, salt, and heat.",
+        mutation: "Fall: split throat blazing with an unquenchable amber furnace, widened jaws or feral beast-fangs.",
         passive: "<strong>+1 circumstance bonus to Fortitude</strong> against ingested poisons, diseases, and <em>Sickened</em> effects; healing potions and elixirs restore <strong>+2 HP</strong> (<em>+4 at Lv 9</em>).",
         active: "<span class='pf-act'>[1]</span> <strong>Devour Echo (1/day):</strong> When a creature drops to 0 HP within 15 feet or you drink an elixir/potion, gain <strong>temporary HP equal to your level + Con modifier</strong> (1 minute).",
         flaw: "Always craves more—energy, sensation, victory—risking overextension."
@@ -778,7 +925,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "luxure", pole: "sin", poleLabel: "🔥 Sin", name: "Lust & Desire", title: "Thymean of Magnetism",
         statName: "Diplomacy & Performance", statAttr: "Charisma",
-        mark: "Subtle rose-copper fissures along the collarbone, magnetic poise and captivating gaze.",
+        mark: "Rose-copper fissures threading along the collarbone; warm presence smelling of scorched jasmine.",
+        axiom: "“Whoever tastes desire's vertigo learns how vast a soul grows when it surrenders.”",
+        sensory: "Awakening in a rush of rapture or adoration: their heart beats a tidal rhythm that makes nearby candle flames shiver.",
+        mutation: "Fall: heady suffocating scent, vivid rose fissures pulsing like an uncontrollable siren chime.",
         passive: "<strong>+1 circumstance bonus to Diplomacy</strong> to <em>Make an Impression</em> and to saves against <em>Fascinated</em> effects.",
         active: "<span class='pf-act'>[1]</span> <strong>Solar Pull (1/day):</strong> A creature within 30 feet attempts a Will save (class/spell DC): Failure = <strong>Fascinated</strong> by you for 1 round (and <em>Off-Guard</em> to your next ally on a Critical Failure).",
         flaw: "Intensely seeks adoration, passion, or emotional sway over others."
@@ -786,7 +936,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "paresse", pole: "sin", poleLabel: "🔥 Sin", name: "Sloth & Apathy", title: "Thymean of Stasis",
         statName: "Will & Resistance to Slowing", statAttr: "Constitution",
-        mark: "Slow, serene golden shimmer; remarkably economical, unhurried movements.",
+        mark: "Slow honey-gold shimmer; unhurried, remarkably economical movements refusing mortal haste.",
+        axiom: "“Why sprint toward fire when eternity knows how to sit still upon cold stone?”",
+        sensory: "Awakening amid clamor and panic: motion slows to honey, and the Spark settles over their eyelids like quiet velvet.",
+        mutation: "Fall: cold waxy skin, heavy aura of lethargy numbing limbs and muffling nearby flame.",
         passive: "<strong>+1 circumstance bonus to saving throws</strong> against <em>Fatigued</em>, <em>Slowed</em>, and sleep effects; always rests and Refocuses with calm efficiency.",
         active: "<span class='pf-act'>[1]</span> <strong>Weight of Silence (1/day):</strong> A target within 30 feet attempts a Fortitude or Will save (class/spell DC): Failure = <strong>−10-foot Speed penalty</strong> for 1 round (Critical Failure = <strong>Slowed 1</strong>).",
         flaw: "Resists effort deemed pointless and sometimes delays urgent action."
@@ -796,7 +949,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "compassion", pole: "virtue", poleLabel: "💎 Virtue", name: "Compassion", title: "Thymean of Balm",
         statName: "Medicine & Hit Points healed", statAttr: "Wisdom",
-        mark: "Warm palms laced with pale amber filaments whenever tending to wounds.",
+        mark: "Warm palms laced with pale amber filaments smelling faintly of dried herbs and honey when mending wounds.",
+        axiom: "“To stitch torn flesh is to return to heaven a shard of its lost music.”",
+        sensory: "Awakening while refusing to let a life slip through their fingers: their own blood warms like gold and seals the wound before prayer.",
+        mutation: "Fall: scalding golden tears searing the cheeks, compulsive need to drink others' pain until crumbling.",
         passive: "You can use <strong>Medicine</strong> to stabilize an ally (<em>Administer First Aid</em>) as <strong>1 action</strong> instead of 2.",
         active: "<span class='pf-act'>[1]</span> <strong>Golden Hand (1/day):</strong> Touch an adjacent living ally to restore <strong>1d6 HP</strong> (<em>+1d6 at Lv 5, 9, 13, and 17</em>).",
         flaw: "Finds it painful to leave the wounded behind or strike down a begging foe."
@@ -804,7 +960,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "courage", pole: "virtue", poleLabel: "💎 Virtue", name: "Courage", title: "Thymean of Flame",
         statName: "Fortitude & saves vs. Fear", statAttr: "Constitution",
-        mark: "Steady, luminous gaze; vertical golden fissure glowing over the sternum.",
+        mark: "Unblinking luminous gaze; vertical golden seam glowing down the center of the sternum.",
+        axiom: "“Trembling does not forbid the step; the first step itself drives back the night.”",
+        sensory: "Awakening at the edge of pure terror: instead of fleeing, a clear bell rings beneath their ribs and holds their spine upright.",
+        mutation: "Fall: ribcage split open by blinding forge-light, unable to retreat or tell friend from foe.",
         passive: "Whenever you gain the <strong>Frightened</strong> condition, reduce its value by <strong>1</strong> (minimum 0).",
         active: "<span class='pf-act'>[1]</span> <strong>Shared Flame (1/day):</strong> Bolster an ally within 30 feet; they gain a <strong>+1 status bonus</strong> to their next attack roll or save before the end of their next turn.",
         flaw: "Steps into the front line before fully assessing the odds."
@@ -812,7 +971,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "verite", pole: "virtue", poleLabel: "💎 Virtue", name: "Truth & Lucidity", title: "Thymean of Clarity",
         statName: "Perception & Recall Knowledge", statAttr: "Intelligence",
-        mark: "Crystalline white-gold irises; a voice that rings unmistakably true when stating facts.",
+        mark: "Crystalline white-gold quartz irises; bare voice ringing unmistakably clear like steel laid on marble.",
+        axiom: "“Better a crack beneath daylight than a palace built atop gilded deceit.”",
+        sensory: "Awakening the moment a veil of illusion tears: reality sharpens to knife-edges where even shadow turns transparent.",
+        mutation: "Fall: lidless white eyes or compulsive voice stripping bare every hidden mortal secret.",
         passive: "<strong>+1 circumstance bonus to Perception</strong> to <em>Sense Motive</em> and to saves against <em>Illusions</em>.",
         active: "You can cast either <strong>Light</strong> or <strong>Read Aura</strong> as an innate divine cantrip (chosen at creation).",
         flaw: "Dislikes polite pretense and hesitates to lie even when diplomacy calls for it."
@@ -820,7 +982,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "temperance", pole: "virtue", poleLabel: "💎 Virtue", name: "Temperance", title: "Thymean of Balance",
         statName: "Will & Core Self-Control", statAttr: "Wisdom",
-        mark: "Perfectly symmetrical pale-gold fissures, calm and measured breathing.",
+        mark: "Temple-symmetrical pale-gold fissures; unshakeable even breath beneath steel or scorn.",
+        axiom: "“Still water holds the whole sky; boiling water reflects nothing beyond its own rage.”",
+        sensory: "Awakening in stillness: while chaos burns around them, the Spark sinks low in the belly like a plumb line of gold.",
+        mutation: "Fall: petrified porcelain mask, suffocating silence dampening every spark of feeling nearby.",
         passive: "<strong>+2 circumstance bonus to Will saves against Loss of Control</strong> (and +1 against <em>Emotion</em> effects).",
         active: "<span class='pf-act'>[1]</span> <strong>Calming Breath (1/hour):</strong> Immediately attempt a new save against an <em>Emotion</em> effect or reduce <em>Frightened</em> / <em>Stupefied</em> by 1 (on yourself or an adjacent ally).",
         flaw: "Distrusts extreme passions and can come across as aloof or overly strict."
@@ -828,7 +993,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "humilite", pole: "virtue", poleLabel: "💎 Virtue", name: "Humility", title: "Thymean of the Veil",
         statName: "Stealth & Aiding Allies", statAttr: "Dexterity",
-        mark: "Soft matte fissures nearly imperceptible at a distance; understated presence.",
+        mark: "Soft matte fissures like pale gold thread woven into linen, nearly seamless against the skin.",
+        axiom: "“The shadow holding up the arch needs no crowd to chant its name.”",
+        sensory: "Awakening in an unseen kindness: the Spark quiets so softly it wraps them like a second, weightless skin.",
+        mutation: "Fall: silhouette fading to grey ash, features blurring out of memory the moment eyes look away.",
         passive: "<strong>+1 circumstance bonus to Aid checks</strong> supporting an ally, and <strong>+1 Stealth</strong> to blend into crowds.",
         active: "<span class='pf-act'>[R]</span> <strong>Quiet Support (1/day):</strong> When an ally within 30 feet fails a skill check by 1 or 2, grant a retroactive <strong>+2 circumstance bonus</strong> that can turn Failure into Success.",
         flaw: "Downplays their own achievements and sometimes yields credit or leadership too readily."
@@ -836,7 +1004,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "justice", pole: "virtue", poleLabel: "💎 Virtue", name: "Justice & Righteousness", title: "Thymean of the Scales",
         statName: "Society & Retribution vs. Aggressors", statAttr: "Strength",
-        mark: "Twin parallel golden lines on the wrists that flare in the face of betrayal or cruelty.",
+        mark: "Twin parallel golden lines encircling the wrists, flaring like twin blades before betrayal.",
+        axiom: "“Every weight cast onto the scales leaves a mark until the beam stands level again.”",
+        sensory: "Awakening before blatant wrong: both wrists burn suddenly with a straight, crisp heat like a carved oath.",
+        mutation: "Fall: incandescent chain-rings welded into the wrists, unforgiving verdict blind to mercy.",
         passive: "<strong>+1 circumstance bonus to attack rolls</strong> against a creature that harmed a weaker ally or struck from ambush since the end of your last turn.",
         active: "<span class='pf-act'>[1]</span> <strong>Clear Verdict (1/day):</strong> Mark an enemy within 30 feet who just harmed an ally: until the end of your next turn, your attacks against them ignore <strong>5 points of resistance</strong> (<em>10 at Lv 11</em>).",
         flaw: "Can be morally inflexible and reject pragmatic compromises."
@@ -844,7 +1015,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "patience", pole: "virtue", poleLabel: "💎 Virtue", name: "Patience & Perseverance", title: "Thymean of Stone",
         statName: "Fortitude & Endurance / Focus", statAttr: "Constitution",
-        mark: "Deep ancient-amber fissures, unshakeable stance.",
+        mark: "Deep ancient-amber fissures; unyielding stance of sea-beaten coastal stone.",
+        axiom: "“Every gale spends itself before the cliff; you need only endure one breath longer.”",
+        sensory: "Awakening at the limit of exhaustion: when flesh meant to break, the Spark roots like golden ore directly through bone.",
+        mutation: "Fall: stony mineral hide veined with slow red magma, tectonic weight crushing whatever it holds.",
         passive: "<strong>+1 circumstance bonus to flat checks</strong> to maintain concentration, recover from <em>Dying</em>, or end persistent damage.",
         active: "<span class='pf-act'>[1]</span> <strong>Measured Wait (1/hour):</strong> When you <em>Ready</em> an action or Delay your turn, your next triggered attack or skill check gains a <strong>+1 circumstance bonus</strong>.",
         flaw: "Sometimes waits too long to strike when a crisis demands improvisation."
@@ -854,7 +1028,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "melancolie", pole: "emo", poleLabel: "🌊 Emotion", name: "Melancholy", title: "Thymean of Ash",
         statName: "Will & Occultism", statAttr: "Wisdom",
-        mark: "Measured voice, fine golden dust drifting from lashes in quiet moments.",
+        mark: "Twilight-low voice, fine pale-gold ash drifting from lashes in silent hours.",
+        axiom: "“Even extinguished stars continue guiding travelers who walk through the night.”",
+        sensory: "Awakening inside grief so pure it turns gentle: the chest fills with late-autumn rain and cold temple ash.",
+        mutation: "Fall: grey ash tears, chilly aura of sorrow snuffing out both hearth-fires and smiles.",
         passive: "Your Solar Echo resistance can apply to <strong>Void</strong> or <strong>Mental</strong> damage (instead of Fire/Spirit).",
         active: "<span class='pf-act'>[2]</span> <strong>Sigh of Ash (1/day):</strong> A target within 30 feet attempts a Will save (class/spell DC): Failure = <strong>Slowed 1</strong> for 1 round (or soothe a <em>Frightened</em> ally, reducing Frightened by 1).",
         flaw: "Haunted by a lingering sense of grief that seems echoed from the fallen angel itself."
@@ -862,7 +1039,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "exaltation", pole: "emo", poleLabel: "🌊 Emotion", name: "Exaltation & Joy", title: "Thymean of Spark",
         statName: "Performance & Acrobatics", statAttr: "Charisma",
-        mark: "Radiant laughter, tiny golden sparks dancing in their hair when delighted.",
+        mark: "Chime-bright laughter, tiny golden sparks dancing in the hair during moments of grace.",
+        axiom: "“A single flare of true joy suffices to tear open ten years of gloom.”",
+        sensory: "Awakening in a sudden surge of life: the air bursts with crisp citrus and storm-ozone, and their heels weigh half as much.",
+        mutation: "Fall: blinding solar-flare laughter deaf to mortal suffering or exhaustion.",
         passive: "When you or an ally within 30 feet rolls a <strong>Critical Success</strong>, your Speed increases by <strong>+5 feet</strong> until the end of your next turn.",
         active: "You can cast <strong>Guidance</strong> as an innate divine cantrip.",
         flaw: "Gets swept up quickly and sometimes underestimates a serious threat."
@@ -870,7 +1050,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "angoisse", pole: "emo", poleLabel: "🌊 Emotion", name: "Anguish & Vigilance", title: "Thymean of the Fall",
         statName: "Reflex & Initiative", statAttr: "Dexterity",
-        mark: "Alert darting pupils, subtle golden shivers whenever danger approaches.",
+        mark: "Wide darting pupils, electric golden tremor rippling along the nape whenever steel moves nearby.",
+        axiom: "“Whoever hears every crack in the wall hears the blow before it is ever thought.”",
+        sensory: "Awakening on the brink of mortal ambush: time fractures into sharp sunlit shards showing every exit and trap.",
+        mutation: "Fall: slit sleepless eyes, hunched frame wired to strike anything that crosses arm's reach.",
         passive: "You cannot be <em>Off-Guard</em> to enemies simply because you have not acted yet in round 1.",
         active: "<span class='pf-act'>[R]</span> <strong>Survival Reflex (1/day):</strong> When an enemy ends a movement within 10 feet of you, immediately take a free <strong>Step</strong>.",
         flaw: "Constantly anticipates betrayal, ambush, or sudden collapse."
@@ -878,7 +1061,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "amour", pole: "emo", poleLabel: "🌊 Emotion", name: "Love & Devotion", title: "Thymean of the Bond",
         statName: "Diplomacy & Protecting Allies", statAttr: "Charisma",
-        mark: "Warm glow over the chest that pulses brighter near loved ones.",
+        mark: "Rose-gold warmth behind the sternum beating faster whenever a companion bleeds or strays.",
+        axiom: "“Whom I love becomes the part of me not even heaven can break apart.”",
+        sensory: "Awakening by throwing oneself between harm and another: a warm thread of light ties heart to heart across the dust.",
+        mutation: "Fall: amber tears, suffocating possessive grasp refusing to let the beloved breathe or depart.",
         passive: "<strong>+1 circumstance bonus to saves vs. Fear and Mental control</strong> while at least one conscious ally is within 15 feet.",
         active: "<span class='pf-act'>[R]</span> <strong>Shield of the Bond (1/day):</strong> When an adjacent ally takes damage, absorb up to <strong>5 + your level</strong> of that damage in their place (reduced by your resistances).",
         flaw: "Willing to make reckless sacrifices to shield those they cherish."
@@ -886,7 +1072,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "emerveillement", pole: "emo", poleLabel: "🌊 Emotion", name: "Wonder & Curiosity", title: "Thymean of Dawn",
         statName: "Arcana / Nature & Recall Knowledge", statAttr: "Intelligence",
-        mark: "Iridescent shifting glints inside the fissures, insatiable wonder before the unknown.",
+        mark: "Mother-of-pearl iridescent fissures shifting hue; bright newborn gaze before every mystery.",
+        axiom: "“The entire world is a letter written in a tongue I am learning how to read.”",
+        sensory: "Awakening before an unveiled marvel or secret: the Spark blooms behind the eyes like liquid-gold stained glass.",
+        mutation: "Fall: mind-searing prismatic eyes, morbid enchantment with abysses and forbidden horrors.",
         passive: "<strong>+1 circumstance bonus to Arcana, Nature, and Occultism</strong> to <em>Identify Magic</em> or study unknown phenomena.",
         active: "<span class='pf-act'>[1]</span> <strong>Flash of Discovery (1/day):</strong> Attempt a free <em>Recall Knowledge</em> check or reroll a failed one; on a Success, gain <strong>+1 circumstance</strong> to your next action against that target.",
         flaw: "Touches, probes, or questions dangerous relics out of sheer fascination."
@@ -894,7 +1083,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "rancoeur", pole: "emo", poleLabel: "🌊 Emotion", name: "Spite & Grudge", title: "Thymean of Cold Embers",
         statName: "Survival (Track) & Targeted Damage", statAttr: "Wisdom",
-        mark: "Deep crimson-ember fissures that smolder darkly; unforgiving memory of slights.",
+        mark: "Dark crimson fissures cooling like iron that refuses ever to go black; relentless memory.",
+        axiom: "“Forgiveness belongs to saints; memory belongs to the ember that outlives winter.”",
+        sensory: "Awakening after betrayal: ash inside the chest refuses to die and sharpens into a white-hot coal pointing toward the offender.",
+        mutation: "Fall: blackened nails and scars smoking with cold fury, unable to spare a name etched onto the heart.",
         passive: "<strong>+1 circumstance bonus to Survival</strong> to Track and to Perception to spot a creature that previously wounded or betrayed you.",
         active: "<span class='pf-act'>[1]</span> <strong>Ash Oath (1/day):</strong> Mark an enemy within 60 feet who wronged you or an ally: until combat ends, your attacks against them deal <strong>+1 Spirit damage</strong> (<em>+2 at Lv 9, +3 at Lv 15</em>).",
         flaw: "Never forgets an offense and struggles to forgive even a repentant foe."
@@ -902,7 +1094,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "nostalgie", pole: "emo", poleLabel: "🌊 Emotion", name: "Nostalgia & Longing", title: "Thymean of Echoes",
         statName: "Occultism & Society (Memory)", statAttr: "Intelligence",
-        mark: "Warm sepia-gold fissures reminiscent of old parchment lit by sunset.",
+        mark: "Warm sepia-gold fissures like old vellum held against evening sunlight.",
+        axiom: "“Nothing loved or wept here ever truly fades so long as one stone remembers.”",
+        sensory: "Awakening upon touching a ruin or childhood token: air smells of warm summer dust, old timber, and voices centuries gone.",
+        mutation: "Fall: trapped inside dead visions, ancestral and ghostly voices crowding one throat.",
         passive: "<strong>+1 circumstance bonus to Society and Occultism</strong> regarding history, lineages, ruins, and ancient artifacts.",
         active: "<span class='pf-act'>[1]</span> <strong>Echo of the Past (1/day):</strong> Touch a place or object to sense the strongest emotion felt there in the last 24 hours (or gain <strong>+1 status</strong> to your next skill check repeating an action from this scene).",
         flaw: "Idealizes what was lost and struggles to let go of the past."
@@ -918,20 +1113,23 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "f1", stage: "Échec Étincelle → Noyau (Stade 1)", lvlRange: "Niv. 1 à 5", segs: 1,
         awareness: "Conscience quasi nulle (Bestial / Frénétique)",
-        body: "Fissures béantes en permanence, membres tordus ou calcinés, voix réduite à un grondement ou des sanglots brûlants.",
+        readAloud: "Une créature à l'allure d'humain ou de bête déformée bondit hors de l'ombre, la gorge fendue d'une lueur rouge sale ; elle ne prononce aucun mot — seulement un sanglot brûlant où gronde encore une faim qui n'a plus de nom.",
+        body: "Fissures béantes en permanence qui crépitent comme du charbon soufflé, membres tordus ou calcinés, voix réduite à un grondement ou des sanglots brûlants.",
         stats: "+15 PV • +2 dégâts Feu/Esprit • −2 CA • −3 Volonté • Faiblesse Plomb de Cendre 5 • Aura chaotique 10 pieds (DD Volonté facile ou Effrayé 1).",
-        tactics: "Attaque aveuglément tout ce qui déclenche son émotion ; incapable de négocier. Sous menottes en Plomb de Cendre (1–2 objets), son aura s'effondre et les Veilleurs du Voile peuvent l'apaiser ou le confiner."
+        tactics: "Attaque aveuglément tout ce qui déclenche son émotion ; incapable de négocier. Pour les villageois ordinaires qui ignorent l'existence des Thyméens, c'est un « monstre maudit » ou un loup-garou. Sous menottes en Plomb de Cendre (1–2 objets), son aura s'effondre et les Veilleurs du Voile peuvent l'apaiser."
       },
       {
         id: "f2", stage: "Échec Noyau → Infusion (Stade 2)", lvlRange: "Niv. 6 à 10", segs: 2,
         awareness: "Conscience fragmentée (Idée fixe obsessionnelle)",
-        body: "Mutations asymétriques marquées (un bras démesuré de braise, yeux multiples luisants, peau fendue qui s'effrite en cendre).",
+        readAloud: "Là où son bras aurait dû être, une masse d'obsidienne rougeoyante bat à la cadence d'un cœur malade ; de ses lèvres fendues ne s'échappe qu'une seule phrase répétée à l'infini, mêlée d'une odeur d'encens brûlé.",
+        body: "Mutations asymétriques marquées (un bras démesuré de braise, yeux multiples luisants, peau fendue qui s'effrite en cendre grise au moindre pas).",
         stats: "+30 PV • +1 attaque / +4 dégâts • −1 CA • Faiblesse Plomb de Cendre 9 & Faiblesse 5 émotion opposée • Perte de contrôle permanente.",
-        tactics: "Parle par bribes répétitives ; traque obsessionnellement une proie ou un objet lié à sa Facette. Un contact prolongé au Plomb de Cendre (2–4 objets) réduit son aura de moitié et le calme de force."
+        tactics: "Parle par bribes répétitives ; traque obsessionnellement une proie ou un objet lié à sa Facette. Un contact prolongé au Plomb de Cendre (2–4 objets) réduit son aura de moitié et impose un calme forcé."
       },
       {
         id: "f3", stage: "Échec Infusion → Incarnation (Stade 3)", lvlRange: "Niv. 11 à 16", segs: 3,
         awareness: "Conscience lucide mais déformée (Stratège tragique)",
+        readAloud: "Il se tient parfaitement droit au milieu de la pièce, mais l'air autour de ses bottes se tord de chaleur sèche ; ses yeux vous dévisagent avec une intelligence intacte et terrible, fendu d'une couronne d'or sombre impossible à éteindre.",
         body: "Corps largement remodelé et chaotique, fissures incandescentes impossibles à éteindre, gravité ou température altérée autour de lui.",
         stats: "+45 PV • +2 attaque / +6 dégâts • Rés. Feu/Esprit 10 • Faiblesse Plomb de Cendre 14 & Faiblesse 10 émotion opposée • Aura de faille 20 pieds.",
         tactics: "Se souvient parfaitement de qui il était et hait l'Ordre de l'Anneau Gris (et son Plomb de Cendre). Peut parler, marchander ou tendre des pièges complexes ; requiert un harnais complet (4–8 objets) pour le confiner."
@@ -939,6 +1137,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "f4", stage: "Échec Incarnation → Manifestation (Stade 4)", lvlRange: "Niv. 17 à 20", segs: 4,
         awareness: "Pleine conscience de soi (Boss mythique corrompu)",
+        readAloud: "Des ailes d'incendie noir battent sans bruit dans un ciel qui sent la cendre de cathédrale ; lorsqu'il vous adresse la parole, sa voix porte encore la politesse triste d'un maître ancien prisonnier de son propre jugement brisé.",
         body: "Esprit presque intact prisonnier d'une Manifestation monstrueuse et instable (halo brisé en lames, ailes d'incendie noir, sceptre dévorant).",
         stats: "+70 PV • +2 attaque / +8 dégâts • Faiblesse Plomb de Cendre 20 • Aura cataclysmique 30 pieds • Manifestation instable (s'inflige 2d6 dégâts/round).",
         tactics: "Antagoniste majeur de fin de campagne : lucide, éloquent, tragique. Seuls 8 à 16 sceaux de Plomb de Cendre peuvent contenir son aura cataclysmique."
@@ -948,20 +1147,23 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "f1", stage: "Failed Spark → Core (Stage 1)", lvlRange: "Lv 1 to 5", segs: 1,
         awareness: "Near-zero self-awareness (Feral / Frenzied)",
-        body: "Permanently gaping fissures, twisted or charred limbs, voice reduced to snarls or scorching sobs.",
+        readAloud: "A crooked shape tears out of the shadows, its throat split open with dirty crimson light; no speech leaves its mouth—only a scorching sob humming with a nameless hunger.",
+        body: "Permanently gaping fissures crackling like blown coals, twisted or charred limbs, voice reduced to snarls or scorching sobs.",
         stats: "+15 HP • +2 Fire/Spirit damage • −2 AC • −3 Will • Weakness Ashlead 5 • Chaotic Aura 10 ft (easy Will DC or Frightened 1).",
-        tactics: "Lashes out blindly at anything triggering their emotion; cannot negotiate. Under Ashlead shackles (1–2 objects), their aura collapses so Veil Watchers can pacify or contain them."
+        tactics: "Lashes out blindly at anything triggering their emotion; cannot negotiate. To ordinary villagers unaware of Thymeans, this is simply a 'cursed beast.' Under Ashlead shackles (1–2 objects), their aura collapses so Veil Watchers can pacify them."
       },
       {
         id: "f2", stage: "Failed Core → Infusion (Stage 2)", lvlRange: "Lv 6 to 10", segs: 2,
         awareness: "Fragmented awareness (Obsessive fixation)",
-        body: "Pronounced asymmetrical mutations (oversized ember arm, luminous fractured eyes, cracked skin flaking into ash).",
+        readAloud: "Where an arm should hang, a swollen limb of cracked obsidian pulses to a fevered heartbeat; from its blistered lips spills the same broken sentence over and over, smelling of scorched incense.",
+        body: "Pronounced asymmetrical mutations (oversized ember arm, luminous fractured eyes, cracked skin flaking into grey ash at every step).",
         stats: "+30 HP • +1 attack / +4 damage • −1 AC • Weakness Ashlead 9 & Weakness 5 opposing emotion • Permanent Loss of Control.",
         tactics: "Speaks in repetitive fragments; obsessively hunts a target or object tied to their Facet. Sustained Ashlead contact (2–4 objects) halves their aura and forces pacification."
       },
       {
         id: "f3", stage: "Failed Infusion → Incarnation (Stage 3)", lvlRange: "Lv 11 to 16", segs: 3,
         awareness: "Lucid yet warped awareness (Tragic strategist)",
+        readAloud: "He stands upright in the center of the chamber, though dry heat warps the air above his boots; his eyes weigh you with intact, terrifying clarity beneath a blazing dark-gold crown that refuses to go dark.",
         body: "Heavily reshaped chaotic frame, blazing fissures impossible to dim, ambient heat or gravity subtly warped around them.",
         stats: "+45 HP • +2 attack / +6 damage • Res. Fire/Spirit 10 • Weakness Ashlead 14 & Weakness 10 opposing emotion • Fracture Aura 20 ft.",
         tactics: "Remembers who they were and despises the Order of the Grey Ring (and its Ashlead). Capable of bargains and ambushes; requires a containment harness (4–8 objects) to hold."
@@ -969,6 +1171,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         id: "f4", stage: "Failed Incarnation → Manifestation (Stage 4)", lvlRange: "Lv 17 to 20", segs: 4,
         awareness: "Full self-awareness (Corrupted mythic boss)",
+        readAloud: "Wings of black fire beat soundlessly beneath a sky smelling of burnt cathedral cedar; when he speaks, his voice still keeps the sad courtesy of an elder master caged inside his own broken judgment.",
         body: "Nearly intact mind trapped inside a monstrous unstable Manifestation (shattered blade-halo, black-fire wings, devouring scepter).",
         stats: "+70 HP • +2 attack / +8 damage • Weakness Ashlead 20 • Cataclysmic Aura 30 ft • Unstable Manifestation (takes 2d6 self-damage/round).",
         tactics: "Campaign-climax antagonist: lucid, articulate, tragic. Only 8 to 16 Ashlead seals can contain their cataclysmic aura."
@@ -981,64 +1184,76 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
       {
         name: "Éline — Domestique de Mélancolie (Stade 0 — Étincelle)", lvl: "PNJ Niveau 0", cls: "emo",
         stats: "CA 13 • 12 PV • Rés. Mental 1 • Faiblesse Plomb de Cendre 1, Sonique 1 (Résonance de Cloche) • Société +5, Discrétion +5",
-        ability: "<strong>Étincelle silencieuse (Solitaire) :</strong> contaminée en essuyant une goutte ambre dans <em>Le Noble Disparu</em> ; ignore totalement ce qu'elle est et l'existence de l'Ordre de l'Anneau Gris. Une micro-fissure ne luit qu'en pleurant — ou au son d'une <em>Cloche d'Écho</em>."
+        readAloud: "Elle essuie machinalement ses mains au tablier ; mais dans l'eau claire du baquet, une minuscule ligne d'or pâle tremble une seconde au bord de son poignet avant de s'éteindre.",
+        ability: "<strong>Étincelle silencieuse (Solitaire) :</strong> contaminée en essuyant une goutte ambre dans <em>Le Noble Disparu</em> ; comme tous les mortels ordinaires, elle ignore totalement l'existence même des Thyméens et de l'Anneau Gris. Une micro-fissure ne luit qu'en pleurant — ou au son d'une <em>Cloche d'Écho</em>."
       },
       {
         name: "Zélote Déchu de la Colère (Échec Noyau)", lvl: "Créature 4 • Déchu", cls: "fallen",
         stats: "CA 19 (21 sans déchéance) • 68 PV • Rés. Feu 4 • Faiblesse Plomb de Cendre 5, Froid 1, Compassion 5 • Griffe +13 (2d6+6 + 1d4 Feu)",
+        readAloud: "Ses avant-bras fendent l'ombre de balafres orangées ; sa respiration siffle comme un soufflet de forge, sentant le fer rougi et la peur ancienne.",
         ability: "<strong>Fissures Béantes (Âme Égarée) :</strong> aura 10 pieds (Volonté DD 18 ou Effrayé 1). Sous 50 % PV, frappe deux fois avec +2 dégâts mais −1 CA. <strong>Confinement :</strong> 1 à 2 objets en Plomb de Cendre coupent son aura et apaisent son tumulte."
       },
       {
         name: "Veilleur du Voile — Gardien des Âmes Égarées (Stade 2 — Infusion)", lvl: "PNJ Niveau 10 • Ordre de l'Anneau Gris", cls: "virtue",
         stats: "CA 29 • 165 PV • Vit. 35 pi • Faiblesse Plomb de Cendre 5, Vide 2 • Lame en Plomb de Cendre +22 (2d8+10 + Étouffé 1) • Discrétion +21",
+        readAloud: "Il porte un manteau gris sans emblème sinon un anneau terne au pouce ; quand il parle, l'air garde un parfum de cendre sèche, de cèdre et d'une cloche qui ne sonne qu'une fois.",
         ability: "<strong>Protocole du Silence (Tempérance) :</strong> maîtrise contemplative de ses fissures ; porte une <strong>Lame en Plomb de Cendre</strong>, <strong>4 entraves en Plomb de Cendre</strong> (jusqu'à Étouffé 3), de l'<strong>Encens de Cendre Calme</strong> et une <strong>Cloche d'Écho</strong> pour accorder ou dépister les bas stades."
       },
       {
         name: "Archonte Brisé de l'Orgueil (Échec Incarnation)", lvl: "Boss Créature 16 • Déchu Lucide", cls: "fallen",
         stats: "CA 37 • 315 PV • Rés. Feu/Esprit 12 • Faiblesse Plomb de Cendre 14, Froid 4, Humilité 10 • Couronne fracturée +32 (3d10+16 + 2d6 Esprit)",
+        readAloud: "Un diadème d'or fondu lui enserre les tempes jusque dans la chair vive ; chaque mot tombe avec une dignité glacée, tandis que les pierres sous ses bottes noircissent lentement.",
         ability: "<strong>Souverain Déchu (Lucide) :</strong> ancien haut dignitaire ayant raté son Incarnation. Fissures brûlantes permanentes, Aura de faille 20 pieds (DD 35 Volonté) ; hait viscéralement le Plomb de Cendre et brise en priorité quiconque en porte."
       },
       {
         name: "Sœur Mira la Cicatrisée (Stade 1 bloqué — Atelier d'Or Brisé)", lvl: "PNJ Niveau 5 • Cicatrisée", cls: "virtue",
         stats: "CA 21 • 72 PV • Rés. Feu/Esprit 4 • Faiblesse Plomb de Cendre 2, Vide 1 • Bras de braise figée +14 (1d8+5 + 1 Feu) • Médecine +12",
+        readAloud: "Elle garde son bras gauche bandé de lin parfumé à la cendre calme ; entre les bandes affleure une veine d'ambre immobile, tiède comme une bougie qu'on vient d'éteindre.",
         ability: "<strong>Chute arrêtée (Compassion) :</strong> a stoppé sa déviation à Fracture 2 ; son bras gauche reste veiné d'or figé et son Stade est bloqué au Noyau. Réfugiée à l'Atelier d'Or Brisé, elle hésite entre tenter la <strong>Reforge</strong> ou plonger dans la Voie du Miroir Brisé."
       },
       {
         name: "Maître Kaelen d'Abîme (Déchu Éveillé — Stade d'Abîme 2)", lvl: "PNJ Niveau 9 • Sans-Voile", cls: "fallen",
         stats: "CA 27 • 152 PV • Rés. Feu/Esprit 7 • Faiblesse Plomb de Cendre 9, Froid 2 • Griffes de cendre +20 (2d8+9 + 1d6 Esprit) • Occultisme +18",
-        ability: "<strong>Mantra du Moi Brisé (Colère) :</strong> ancien Déchu ayant reconquis son esprit par la Voie du Miroir Brisé. Fissures permanentes et silhouette bestiale maîtrisée ; aide les Mi-Transformés fugitifs tout en cherchant un artefact capable d'un retour temporaire à son visage humain."
+        readAloud: "Sa silhouette porte encore la cicatrice d'une bête de suie et d'or sombre, mais ses yeux posent sur vous un regard calme d'ancien érudit qui récite tout bas son propre nom pour ne pas le perdre.",
+        ability: "<strong>Mantra du Moi Brisé (Colère) :</strong> ancien Déchu ayant reconquis son esprit par la Voie du Miroir Brisé. Sentinelle respectée dans certaines marches frontières et fugitive face aux Veilleurs puristes, il aide les Mi-Transformés tout en cherchant un artefact de forme humaine."
       }
     ],
     en: [
       {
         name: "Éline — Servant of Melancholy (Stage 0 — Spark)", lvl: "NPC Level 0", cls: "emo",
         stats: "AC 13 • 12 HP • Res. Mental 1 • Weakness Ashlead 1, Sonic 1 (Bell Resonance) • Society +5, Stealth +5",
-        ability: "<strong>Silent Spark (Solitary):</strong> Tainted by wiping up a spilled amber drop in <em>The Missing Noble</em>; completely unaware of what she is or of the Order of the Grey Ring. A hairline fissure flickers only when weeping—or at the chime of an <em>Echo Bell</em>."
+        readAloud: "She dries her hands mechanically on her apron; yet in the clear bucket water, a tiny thread of pale gold trembles for one heartbeat along her wrist before fading.",
+        ability: "<strong>Silent Spark (Solitary):</strong> Tainted by wiping up a spilled amber drop in <em>The Missing Noble</em>; like all ordinary mortals, she has zero awareness of Thymeans or the Grey Ring. A hairline fissure flickers only when weeping—or at the chime of an <em>Echo Bell</em>."
       },
       {
         name: "Fallen Zealot of Wrath (Failed Core)", lvl: "Creature 4 • Fallen", cls: "fallen",
         stats: "AC 19 (21 unfallen) • 68 HP • Res. Fire 4 • Weakness Ashlead 5, Cold 1, Compassion 5 • Claw +13 (2d6+6 + 1d4 Fire)",
+        readAloud: "His forearms split the gloom with blazing orange gashes; his breath hisses like forge-bellows, carrying scorched iron and old panic.",
         ability: "<strong>Gaping Fissures (Lost Soul):</strong> 10-ft aura (DC 18 Will or Frightened 1). Below 50% HP, lashes out with +2 damage at −1 AC. <strong>Containment:</strong> 1–2 Ashlead items silence their aura and quiet their frenzy."
       },
       {
         name: "Veil Watcher — Warden of Lost Souls (Stage 2 — Infusion)", lvl: "NPC Level 10 • Order of the Grey Ring", cls: "virtue",
         stats: "AC 29 • 165 HP • Speed 35 ft • Weakness Ashlead 5, Void 2 • Ashlead Blade +22 (2d8+10 + Dampened 1) • Stealth +21",
+        readAloud: "He wears an unmarked grey cloak save one dull iron-grey ring on his thumb; when he speaks, the air holds dry ash, cedar, and a bell that tolls only once.",
         ability: "<strong>Protocol of Silence (Temperance):</strong> Contemplative fissure mastery; carries an <strong>Ashlead Blade</strong>, <strong>4 Ashlead shackles</strong> (up to Dampened 3), <strong>Still-Ash Incense</strong>, and an <strong>Echo Bell</strong> to attune or screen low-stage Thymeans."
       },
       {
         name: "Shattered Archon of Pride (Failed Incarnation)", lvl: "Boss Creature 16 • Lucid Fallen", cls: "fallen",
         stats: "AC 37 • 315 HP • Res. Fire/Spirit 12 • Weakness Ashlead 14, Cold 4, Humility 10 • Fractured Crown +32 (3d10+16 + 2d6 Spirit)",
+        readAloud: "A molten-gold diadem bites directly into the flesh of his brow; every syllable drops with icy dignity while the flagstones beneath his boots slowly blacken.",
         ability: "<strong>Fallen Sovereign (Lucid):</strong> Former high dignitary whose Incarnation shattered. Permanent blazing fissures, 20-ft Fracture Aura (DC 35 Will); loathes Ashlead above all and focuses anyone carrying it."
       },
       {
         name: "Sister Mira the Scarred (Stage 1 Locked — Broken Gold Atelier)", lvl: "NPC Level 5 • Scarred", cls: "virtue",
         stats: "AC 21 • 72 HP • Res. Fire/Spirit 4 • Weakness Ashlead 2, Void 1 • Frozen Ember Arm +14 (1d8+5 + 1 Fire) • Medicine +12",
+        readAloud: "She keeps her left arm bound in linen scented with still-ash incense; between the wraps peeks a frozen amber vein, warm as a candle just snuffed.",
         ability: "<strong>Halted Fall (Compassion):</strong> Stopped her deviation at Fracture 2; her left arm remains veined with frozen gold and her Stage is locked at Core. Sheltered by the Broken Gold Atelier, torn between attempting a <strong>Reforge</strong> or plunging into the Broken Mirror Path."
       },
       {
         name: "Master Kaelen of the Abyss (Awakened Fallen — Abyss Stage 2)", lvl: "NPC Level 9 • Veil-Free", cls: "fallen",
         stats: "AC 27 • 152 HP • Res. Fire/Spirit 7 • Weakness Ashlead 9, Cold 2 • Ash Claws +20 (2d8+9 + 1d6 Spirit) • Occultism +18",
-        ability: "<strong>Mantra of the Broken Self (Wrath):</strong> Former Fallen who reclaimed his mind via the Broken Mirror Path. Permanent fissures and mastered bestial frame; shelters fugitive Half-Turned while hunting a relic capable of granting a temporary return to his human face."
+        readAloud: "His silhouette still keeps the scars of a soot-and-dark-gold beast, yet his eyes rest upon you with a quiet scholar's poise—whispering his own True Name under his breath lest it slip.",
+        ability: "<strong>Mantra of the Broken Self (Wrath):</strong> Former Fallen who reclaimed his mind via the Broken Mirror Path. Feared sentinel on wild marches yet hunted by purist Watchers, sheltering fugitive Half-Turned while seeking a relic of temporary human form."
       }
     ]
   };
@@ -1094,42 +1309,54 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
     fr: [
       { id: "souffle_pur", name: "École du Souffle Pur", tag: "Polyvalente • Sutras Standard", cls: "virtue",
         philo: "« Écouter lentement le souffle du monde, c'est bâtir un Noyau que rien ne fêle. »",
+        atmosphere: "Salles de pierre claire lavées à l'eau de pluie, coupes d'eau calme sur l'autel, tintement d'une seule cloche à l'aube et au crépuscule.",
         desc: "Enseignement socle des Cloîtres de l'Anneau Gris. Privilégie la respiration, les <em>Sutras du Souffle</em> et l'accordage serein des énergies ambiantes pour sécuriser les percées des Stades 1→2→3 avec un risque minimal de Fracture." },
       { id: "or_brise", name: "Forge d'Or Brisé (Kintsugi)", tag: "Spécialisée • Reforge", cls: "virtue",
         philo: "« Une fissure réparée à l'or est plus sacrée que la porcelaine intacte. »",
+        atmosphere: "Odeur dense d'encens de cèdre et de résine chaude, bols de porcelaine recollés à l'or fin alignés près de l'âtre, veillées à voix basse.",
         desc: "Portée par l'Atelier d'Or Brisé. Maîtrise la purification des Perles d'Écho à scories, la guérison des Fêlures sous encens, la méditation conceptuelle de l'Axiome et les rituels exigeants de <strong>Reforge</strong> des Cicatrisés." },
       { id: "creuset", name: "Le Creuset des Scories", tag: "Spécialisée • Affinage agressif", cls: "sin",
         philo: "« Tout souffle porte une vérité : la douleur, le poison et le Vide aussi. »",
+        atmosphere: "Ateliers souterrains où l'air goûte l'ozone, le fer chaud et la fumée d'orage ; des apprentis tremblants y affinent des éclats sombres au risque de leur peau.",
         desc: "Prisée des Hérauts ambitieux et des ascètes de terres hostiles. Permet d'accorder et d'affiner même des énergies impures ou hostiles pour accélérer sa progression — au prix d'un fort risque de dissonance et de Mi-Transformations." },
       { id: "cendre_muette", name: "École de la Cendre Muette", tag: "Spécialisée • Veilleurs", cls: "emo",
         philo: "« Fais silence en ton propre éclat pour entendre chanter celui des autres. »",
+        atmosphere: "Cours de gravier noir silencieux, manteaux gris sans broderie, entraves en Plomb de Cendre suspendues au mur comme un rappel solennel.",
         desc: "Tradition monastique et martiale des Veilleurs du Voile. Enseigne à replier sa résonance vers l'intérieur (invisibilité à la Cloche d'Écho dès le Stade 1), à supporter le silence du Plomb de Cendre et à apaiser ou perturber un Noyau adverse." },
       { id: "miroir_brise", name: "Voie du Miroir Brisé", tag: "Interdite • Ascèse d'Abîme", cls: "fallen",
         philo: "« Quand le vase est brisé, c'est le Vrai Nom de l'âme qui devient le vase. »",
+        atmosphere: "Grottes hors des routes où des miroirs fêlés sont posés face contre terre ; murmures rythmés sous un filet de Plomb dosé pour garder l'esprit lucide.",
         desc: "Voie ascétique clandestine transmise chez les Pèlerins Sans-Voile et en secret par quelques Reforgeurs. Enseigne la reconquête du <em>Vrai Nom</em> (<em>Mantra du Moi Brisé</em>), le recueillement sous encens et Plomb dosé, et l'ascension des <strong>Stades d'Abîme</strong>." },
       { id: "sauvage", name: "Voies Sauvages & Épiphanies", tag: "Hétérodoxes • Pèlerins & Cultes", cls: "sin",
         philo: "« Sans cloître ni sutra, seule l'écoute nue du monde trace le chemin — vers l'Illumination ou l'abîme. »",
-        desc: "Méthodes intuitives de Pèlerins solitaires (résonance par illumination personnelle, symbiose avec un lieu sacré) ou rituels de forçage de cultes (comme les sectateurs de Samael)." }
+        atmosphere: "Lacs d'altitude, arbres foudroyés, chapelles abandonnées — partout où un porteur d'Étincelle entend seul le premier appel de sa Facette.",
+        desc: "Méthodes intuitives de Pèlerins solitaires (résonance par illumination personnelle, symbiose avec un lieu sacré) ou rituels de forçage de cultes." }
     ],
     en: [
       { id: "souffle_pur", name: "School of Pure Breath", tag: "Versatile • Standard Sutras", cls: "virtue",
         philo: "“To listen slowly to the world's breath is to forge a Core nothing can crack.”",
+        atmosphere: "Pale stone halls washed with rainwater, bowls of still water on every altar, one clear bell tolling at dawn and dusk.",
         desc: "Foundational curriculum of the Grey Ring Cloisters. Focuses on breathwork, the <em>Sutras of Breath</em>, and serene attunement to ambient currents for safe Stage 1→2→3 breakthroughs with minimal Fracture risk." },
       { id: "or_brise", name: "Broken Gold Forge (Kintsugi)", tag: "Specialized • Reforge", cls: "virtue",
         philo: "“A fissure mended in gold is more sacred than unbroken porcelain.”",
+        atmosphere: "Thick scent of cedar incense and warm lacquer, porcelain bowls repaired in fine gold lined by the hearth, gentle quiet vigils.",
         desc: "Championed by the Broken Gold Atelier. Specializes in purifying dross-tainted Echo Pearls, mending minor Fractures under incense, deepening Facet axioms, and conducting demanding <strong>Reforge</strong> rites for Scarred Thymeans." },
       { id: "creuset", name: "Crucible of Dross", tag: "Specialized • Aggressive Refining", cls: "sin",
         philo: "“Every breath carries truth: pain, poison, and Void are fuel like any other.”",
+        atmosphere: "Subterranean halls tasting of storm-ozone and hot iron, where trembling initiates refine dark shards at peril to their skin.",
         desc: "Favored by ambitious Heralds and harsh-land ascetics. Attunes and refines impure or hostile energies to speed ascension—at the cost of elevated spiritual dissonance and frequent Half-Turned casualties." },
       { id: "cendre_muette", name: "School of Silent Ash", tag: "Specialized • Veil Watchers", cls: "emo",
         philo: "“Quiet your own radiance to hear the song of others.”",
+        atmosphere: "Silent black-gravel courtyards, unmarked grey cloaks, Ashlead shackles hung along the wall as solemn reminders.",
         desc: "Monastic martial tradition of the Veil Watchers. Teaches inward resonance (immunity to Echo Bell resonance from Stage 1), endurance against Ashlead's spiritual silence, and strikes that quell or disrupt an enemy Core." },
       { id: "miroir_brise", name: "Path of the Broken Mirror", tag: "Forbidden • Abyss Asceticism", cls: "fallen",
         philo: "“When the vessel shatters, the soul's True Name must become the vessel.”",
+        atmosphere: "Off-road caverns where cracked mirrors lie face-down; rhythmic low chants beneath calibrated Ashlead to anchor sanity.",
         desc: "Clandestine ascetic path passed among Veil-Free Pilgrims and secret Reforgers. Teaches reclaiming one's <em>True Name</em> (<em>Mantra of the Broken Self</em>), meditation under incense and calibrated Ashlead, and cultivating the <strong>Abyss Stages</strong>." },
       { id: "sauvage", name: "Wild Paths & Epiphanies", tag: "Heterodox • Pilgrims & Cults", cls: "sin",
         philo: "“With no cloister and no sutra, bare listening carves the road—to Illumination or ruin.”",
-        desc: "Intuitive paths of solitary Pilgrims (personal illumination breakthroughs, symbiosis with sacred sites) or forced cult rituals (such as Samael's cultists)." }
+        atmosphere: "High mountain tarns, lightning-split oaks, forsaken chapels—wherever a lone Spark first hears their Facet call.",
+        desc: "Intuitive paths of solitary Pilgrims (personal illumination breakthroughs, symbiosis with sacred sites) or forced cult rituals." }
     ]
   };
 
@@ -1446,6 +1673,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                   <span class="pill pill-virtue">${esc(st.statBonus)}</span>
                 </div>
                 <div class="stat-sub" style="font-weight:700;color:var(--gold)">${esc(st.status)}</div>
+                ${st.readAloud ? `<div class="readaloud"><strong class="ra-lbl">${en ? "Read Aloud" : "À lire aux joueurs"}</strong>${esc(st.readAloud)}</div>` : ""}
                 <p class="entry-desc" style="font-size:12.2px">${esc(st.desc)}</p>
                 <p class="entry-meta" style="margin:0"><strong>${en ? "Fissures:" : "Fissures :"}</strong> ${esc(st.fissures)}</p>
                 <p class="entry-meta" style="margin:0"><strong>${en ? "Body:" : "Physique :"}</strong> ${esc(st.body)}</p>
@@ -1465,8 +1693,22 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
         <section class="card" id="sec-mysticism" style="border-color:var(--solar-bd)">
           <h2 class="sec-title" style="color:var(--solar)">
             <span>${en ? "🕯 Mysticism, Dreams, World-Resonance &amp; Rites of the Soul" : "🕯 Mysticisme, Songes, Résonance avec le Monde &amp; Rites de l'Âme"}</span>
-            <span class="stat-sub">${en ? "Echo of Grace • Personal Illumination • Axiom Dissonance" : "Écho de Grâce • Illumination Personnelle • Dissonance d'Axiome"}</span>
+            <span class="stat-sub">${en ? "Echo of Grace • Origin Enigma • Facet Awakening • Axiom Dissonance" : "Écho de Grâce • Énigme d'Origine • Éveil de Facette • Dissonance"}</span>
           </h2>
+          <div class="readaloud" style="margin-bottom:14px">
+            <strong class="ra-lbl">${en ? "Legend &amp; Origin Enigma — Three Voices on the Echoes" : "À lire aux joueurs — L'Énigme d'Origine : Trois Voix sur les Échos"}</strong>
+            ${en
+              ? `No scroll holds the whole truth. In the hidden <strong>Cloisters of Ash</strong>, novices sing of a <em>Shattered Sky</em> whose radiant porcelain broke into mortal chests; in deep forest hamlets, grandmothers hum nameless lullabies warning against golden teardrops gleaming in quiet buckets—without knowing the word “Thymean”; while scarred archives whisper of a single fallen Solar, or of ancient angels slain in forgotten wars whose shards still dream inside Echo Pearls.`
+              : `Aucun parchemin ne détient toute la vérité. Dans les <strong>Cloîtres de Cendre</strong>, on chante un <em>Ciel Fêlé</em> dont la porcelaine radieuse éclata jadis dans des poitrines mortelles ; dans les hameaux isolés, les aïeules murmurent des berceuses sans nom contre l'or qui brille dans l'eau des baquets — sans même connaître le mot « Thyméen » ; tandis que des archives secrètes parlent d'un Solar brisé ou de plusieurs anges tombés dans des guerres oubliées, dont les fragments rêvent encore au fond des Perles d'Écho.`}
+          </div>
+          <div class="gm-whisper" style="margin-bottom:14px">
+            <strong>🔒 ${en ? "GM Lore — Facet Awakening &amp; Two Worlds of Awareness:" : "Note MJ — L'Éveil par la Facette &amp; Deux Mondes de Conscience :"}</strong>
+            ${en
+              ? `<strong>• Awakening at the Heart of the Facet:</strong> A Stage 0 Spark condenses into Stage 1 only during a trial centered directly on their <strong>Facet</strong>—feeling the slumbering Spark answer their fury, grief, mercy, or vow from within.<br>
+                 <strong>• Mortal Unawareness vs. High-Tier Factions:</strong> Ordinary low-level folk have <em>zero awareness</em> of Thymeans (calling a stray Fallen “a cursed wolf” or a Core-bearer “sun-blessed”). Among high-level powers—archmages, elder priests, sorcerer-nobles—views clash fiercely between quiet reverence, scholarly hunger, and Ashlead fear.`
+              : `<strong>• L'Instant de l'Éveil :</strong> un porteur d'Étincelle ne condense son Noyau (Stade 1) qu'au cœur d'une épreuve centrée sur sa propre <strong>Facette</strong>, lorsqu'il ressent pour la première fois l'Étincelle résonner et répondre en lui.<br>
+                 <strong>• Ignorance des mortels &amp; Regard des puissants :</strong> les gens ordinaires de bas niveau n'ont <em>aucune conscience</em> de l'existence des Thyméens (prenant un Déchu pour une « bête maudite » et un éveillé pour un homme fiévreux ou béni). Chez les figures de haut niveau (archimages, grands prêtres, souverains initiés), les avis restent très hétéroclites : vénération secrète, convoitise alchimique ou méfiance armée de Plomb de Cendre.`}
+          </div>
           <div class="grid-2" style="margin-bottom:14px">
             <article class="entry-card" style="border-color:var(--solar-bd)">
               <div class="entry-head">
@@ -1609,6 +1851,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                   <span class="pill pill-${sc.cls}">${esc(sc.tag)}</span>
                 </div>
                 <div class="stat-sub" style="font-style:italic;color:var(--gold-bright)">${esc(sc.philo)}</div>
+                ${sc.atmosphere ? `<p class="entry-meta" style="margin:0"><em>${esc(sc.atmosphere)}</em></p>` : ""}
                 <p class="entry-desc">${sc.desc}</p>
               </article>`).join("")}
           </div>
@@ -1816,6 +2059,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                   <span class="pill pill-emo">${esc(inf.tag)}</span>
                 </div>
                 <p class="entry-meta" style="margin:0">${esc(inf.visual)}</p>
+                ${inf.readAloud ? `<div class="readaloud"><strong class="ra-lbl">${en ? "In Play" : "À lire aux joueurs"}</strong>${esc(inf.readAloud)}</div>` : ""}
                 <p class="entry-desc">${inf.mech}</p>
               </article>`).join("")}
           </div>
@@ -1835,7 +2079,8 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                   <span class="entry-title">${esc(m.name)}</span>
                   <span class="pill pill-solar">${esc(m.tag)}</span>
                 </div>
-                <p class="entry-meta" style="margin:0">${esc(m.desc)}</p>
+                <p class="entry-meta" style="margin:0">${m.desc}</p>
+                ${m.readAloud ? `<div class="readaloud"><strong class="ra-lbl">${en ? "Unfurling" : "À lire aux joueurs"}</strong>${esc(m.readAloud)}</div>` : ""}
                 <p class="entry-desc">${m.mech}</p>
               </article>`).join("")}
           </div>
@@ -1872,10 +2117,10 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
               </div>
               <p class="entry-desc">
                 ${en
-                  ? `The Grey Ring is far from the only brotherhood! Across the world coexist <strong>numerous independent Thymean groups</strong>: secluded hermitages, bloodlines guarding ancestral Echo Pearls, contemplative sects dedicated to one School, and networks of <strong>Veil-Free Pilgrims</strong>—sheltering solitary wanderers, fugitive <strong>Scarred</strong>, and <strong>Awakened Fallen</strong> walking the <em>Broken Mirror Path</em> far from Watcher patrols.<br><br>
-                     <strong>Secret Pacts at the Summit:</strong> Ordinary mortals know nothing (and cry <em>Fiend!</em> at sight of fiery fissures, though Thymeans carry <strong>neither the Fiend nor the Unholy trait</strong>). Yet a handful of extraordinary rulers and archmages—such as the sorcerer-sovereigns of <em>The Missing Noble</em>—know their nature and maintain a tacit truce.`
-                  : `L'Anneau Gris n'est qu'une puissance parmi d'autres ! Il existe de <strong>nombreux autres groupes de Thyméens</strong> : ermitages retirés, lignées gardiennes de Perles d'Écho ancestrales, sectes contemplatives dédiées à une École, et réseaux de <strong>Pèlerins Sans-Voile</strong> abritant solitaires, <strong>Cicatrisés</strong> fugitifs et <strong>Déchus Éveillés</strong> suivant la <em>Voie du Miroir Brisé</em> loin des Veilleurs.<br><br>
-                     <strong>Pactes secrets au sommet :</strong> les mortels ordinaires ignorent tout (et crient au <em>Fiélon</em> devant des fissures brûlantes, alors que les Thyméens n'ont <strong>ni le trait Fiélon ni Impie</strong>). Toutefois, de très rares souverains ou archimages — comme les souverains sorciers du <em>Noble Disparu</em> — connaissent leur nature et maintiennent une trêve tacite.`}
+                  ? `The Grey Ring is far from the only brotherhood! Across worlds and marches coexist <strong>numerous independent Thymean groups</strong>: secluded mountain hermitages smelled of cedar smoke, bloodlines guarding ancestral Echo Pearls, monastic orders dedicated to one School, and networks of <strong>Veil-Free Pilgrims</strong>—sheltering solitary wanderers, fugitive <strong>Scarred</strong>, and <strong>Awakened Fallen</strong>.<br><br>
+                     <strong>Invisible to Mortals, Contested at the Summit:</strong> Low-level commoners have <em>zero awareness</em> that Thymeans exist; only unconscious valley lullabies warn of “golden eyes in still water.” Above them, among high-level archmages, elder clergy, and sorcerer-sovereigns (such as those of <em>The Missing Noble</em>), opinions divide sharply—from reverent alliance and tacit truces to fearful containment in Ashlead.`
+                  : `L'Anneau Gris n'est qu'une puissance parmi d'autres ! Il existe de <strong>nombreux autres groupes de Thyméens</strong> : ermitages d'altitude baignés de fumée de cèdre, lignées gardiennes de Perles d'Écho ancestrales, ordres dédiés à une École, et réseaux de <strong>Pèlerins Sans-Voile</strong> abritant solitaires, <strong>Cicatrisés</strong> fugitifs et <strong>Déchus Éveillés</strong>.<br><br>
+                     <strong>Invisibles au peuple, divisés au sommet :</strong> les mortels ordinaires de bas niveau n'ont <em>aucune conscience</em> de leur existence — seuls de vieux contes de veillée parlent sans comprendre d'« yeux d'or dans les baquets » ou de « bêtes à gorge de braise ». En revanche, chez les figures puissantes (archimages, hauts prélats, souverains sorciers comme ceux du <em>Noble Disparu</em>), les avis sont très hétéroclites : respect sacré, curiosité savante, trêves tacites ou méfiance armée de Plomb de Cendre.`}
               </p>
             </article>
           </div>
@@ -1930,10 +2175,13 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                   <span class="pill pill-${f.pole}">${esc(f.poleLabel)}</span>
                 </div>
                 <div class="stat-sub" style="color:var(--gold-bright);font-weight:700">📈 ${en ? "Stage Stat:" : "Stat de Stade :"} ${esc(f.statName)} (${esc(f.statAttr)})</div>
+                ${f.axiom ? `<div class="axiom">${esc(f.axiom)}</div>` : ""}
                 <p class="entry-meta" style="margin:0"><strong>${en ? "Fissure mark:" : "Marque de fissure :"}</strong> ${esc(f.mark)}</p>
+                ${f.sensory ? `<div class="readaloud">${esc(f.sensory)}</div>` : ""}
                 <p class="entry-desc"><strong>${en ? "Passive:" : "Passif :"}</strong> ${f.passive}</p>
                 <p class="entry-desc"><strong>${en ? "Power:" : "Pouvoir :"}</strong> ${f.active}</p>
                 <p class="entry-meta" style="margin:0;border-top:1px solid var(--border);padding-top:5px"><strong>${en ? "RP Flaw:" : "Faille RP :"}</strong> ${esc(f.flaw)}</p>
+                ${f.mutation ? `<p class="entry-meta" style="margin:0;color:var(--fallen)"><strong>${en ? "Shadow of Fall:" : "Ombre de Chute :"}</strong> ${esc(f.mutation)}</p>` : ""}
               </article>`).join("")}
           </div>
         </section>
@@ -2054,10 +2302,22 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                   ${[1,2,3,4].map(i => `<span class="crack-seg ${i <= t.segs ? "fallen-on" : ""}"></span>`).join("")}
                 </div>
                 <div class="stat-sub" style="color:var(--fallen);font-weight:700">🧠 ${esc(t.awareness)}</div>
+                ${t.readAloud ? `<div class="readaloud"><strong class="ra-lbl">${en ? "Scene Entry" : "À lire aux joueurs"}</strong>${esc(t.readAloud)}</div>` : ""}
                 <p class="entry-meta" style="margin:0"><strong>${en ? "Chaotic Mutations:" : "Mutations chaotiques :"}</strong> ${esc(t.body)}</p>
                 <p class="entry-desc"><strong>${en ? "PF2e Template:" : "Template PF2e :"}</strong> ${esc(t.stats)}</p>
                 <p class="entry-desc"><strong>${en ? "Behavior &amp; Tactics:" : "Comportement &amp; Tactique :"}</strong> ${esc(t.tactics)}</p>
               </article>`).join("")}
+          </div>
+
+          <div class="gm-whisper" style="margin-bottom:14px">
+            <strong>🌍 ${en ? "GM Note — Scarred &amp; Awakened Fallen Across Regions &amp; Planes:" : "Note MJ — Place des Cicatrisés &amp; Déchus Éveillés selon le Lieu ou le Plan :"}</strong><br>
+            ${en
+              ? `<strong>• Merciful Sanctuaries &amp; Marches:</strong> Tragic outcasts tolerated on borderlands or sheltered quietly by <em>Broken Gold Atelier</em> cloisters under vows of discretion.<br>
+                 <strong>• Purist Veil-Watcher Territories:</strong> Relentlessly tracked by the <em>Silent Ash</em> patrols, forced to hide among hermitages, outlaws, or Veil-Free Pilgrim roads.<br>
+                 <strong>• Exposed Frontiers &amp; Harsh Planes (“Hearts-of-Ember”):</strong> Feared yet honored as expiatory sentinels tasked with hunting feral Fallen where unfallen purity cannot hold.`
+              : `<strong>• Cloîtres miséricordieux &amp; Marches calmes :</strong> parias tragiques portant une fêlure qui suinte, tolérés aux lisières ou recueillis en secret par l'<em>Atelier d'Or Brisé</em>.<br>
+                 <strong>• Terres surveillées par les Veilleurs puristes :</strong> traqués sans relâche par la <em>Cendre Muette</em> et contraints de vivre masqués parmi les ermites ou les routes des <em>Pèlerins Sans-Voile</em>.<br>
+                 <strong>• Frontières exposées &amp; Plans hostiles (« Cœurs-de-Braises ») :</strong> respectés autant que redoutés comme sentinelles expiatoires chargées de traquer d'autres Déchus là où les purs hésitent à descendre.`}
           </div>
 
           <div class="fallen-box" style="margin-bottom:14px">
@@ -2075,6 +2335,7 @@ th{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--m
                   <span class="pill pill-${n.cls}">${esc(n.lvl)}</span>
                 </div>
                 <div class="stat-sub" style="font-weight:600">${esc(n.stats)}</div>
+                ${n.readAloud ? `<div class="readaloud"><strong class="ra-lbl">${en ? "Read Aloud" : "À lire aux joueurs"}</strong>${esc(n.readAloud)}</div>` : ""}
                 <p class="entry-desc">${n.ability}</p>
               </article>`).join("")}
           </div>
