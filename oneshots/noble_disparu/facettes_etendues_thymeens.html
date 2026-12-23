@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thyméens — 33 Facettes Étendues : Options 1, 2 (4e Pôle) &amp; 3 (Hybrides) • PF2e Remaster</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4eee3; --bg-deep:#ebe3d4; --card:#fdfbf6; --card-alt:#f8f3e9;
+  --topbar-bg:rgba(235,227,212,.95);
+  --border:#d4c7b2; --ink:#26211c; --ink-strong:#14100d; --ink-soft:#3f372e; --mute:#665c4e;
+  --gold:#8c2323; --gold-bright:#a82a2a; --gold-soft:rgba(140,35,35,.10); --gold-border:rgba(140,35,35,.38);
+  --sin:#b91c1c; --sin-soft:rgba(185,28,28,.09); --sin-bd:rgba(185,28,28,.38);
+  --virtue:#047857; --virtue-soft:rgba(4,120,87,.09); --virtue-bd:rgba(4,120,87,.38);
+  --emo:#0369a1; --emo-soft:rgba(3,105,161,.09); --emo-bd:rgba(3,105,161,.38);
+  --instinct:#b45309; --instinct-soft:rgba(180,83,9,.10); --instinct-bd:rgba(180,83,9,.40);
+  --ideal:#4338ca; --ideal-soft:rgba(67,56,202,.09); --ideal-bd:rgba(67,56,202,.38);
+  --hybrid:#7e22ce; --hybrid-soft:rgba(126,34,206,.09); --hybrid-bd:rgba(126,34,206,.40);
+  --shadow:0 4px 16px rgba(48,36,20,.08),0 1px 3px rgba(48,36,20,.06);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121418; --bg-deep:#0d0f13; --card:#1a1e25; --card-alt:#15181e;
+  --topbar-bg:rgba(13,15,19,.95);
+  --border:#303845; --ink:#e2e7ee; --ink-strong:#f8fafc; --ink-soft:#cbd5e1; --mute:#9aa3af;
+  --gold:#d89a58; --gold-bright:#ebb270; --gold-soft:rgba(216,154,88,.15); --gold-border:rgba(216,154,88,.48);
+  --sin:#f87171; --sin-soft:rgba(248,113,113,.13); --sin-bd:rgba(248,113,113,.42);
+  --virtue:#34d399; --virtue-soft:rgba(52,211,153,.13); --virtue-bd:rgba(52,211,153,.42);
+  --emo:#38bdf8; --emo-soft:rgba(56,189,248,.13); --emo-bd:rgba(56,189,248,.42);
+  --instinct:#fbbf24; --instinct-soft:rgba(251,191,36,.13); --instinct-bd:rgba(251,191,36,.42);
+  --ideal:#818cf8; --ideal-soft:rgba(129,140,248,.14); --ideal-bd:rgba(129,140,248,.42);
+  --hybrid:#c084fc; --hybrid-soft:rgba(192,132,252,.14); --hybrid-bd:rgba(192,132,252,.44);
+  --shadow:0 16px 36px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .2s ease, color .2s ease;
+}
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1160px; margin:0 auto; padding:10px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+}
+.brand{display:inline-flex; align-items:center; gap:9px; font-family:Cinzel,Georgia,serif; font-weight:800; color:var(--gold); font-size:15.5px; text-decoration:none}
+.brand:hover{opacity:.88; color:var(--gold-bright)}
+.logo-p2{width:30px; height:30px; border-radius:8px; flex-shrink:0; background:#8c2323; border:1.5px solid #d89a58; color:#fdfbf6; display:inline-flex; align-items:center; justify-content:center; font-family:Cinzel,Georgia,serif; font-weight:800; font-size:13.5px}
+.top-actions{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+
+.btn{
+  font:600 12px/1.2 inherit; padding:6px 11px; border-radius:8px; cursor:pointer;
+  background:var(--card); border:1px solid var(--border); color:var(--ink);
+  transition:.15s; display:inline-flex; align-items:center; gap:5px; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold); color:var(--gold-bright)}
+.btn-gold{background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold-bright); font-weight:700}
+.btn-xs{font-size:11px; padding:4px 8px; border-radius:6px}
+.filter-btn.active{background:var(--gold-soft); border-color:var(--gold); color:var(--gold-bright); font-weight:700}
+select,input{
+  font:inherit; color:var(--ink); background:var(--card-alt);
+  border:1px solid var(--border); border-radius:8px; padding:6px 9px;
+}
+select:focus,input:focus{outline:none; border-color:var(--gold)}
+
+main{max-width:1160px; margin:0 auto; padding:22px 16px 64px}
+
+.hero{
+  background:linear-gradient(135deg, var(--card) 0%, var(--card-alt) 58%, var(--hybrid-soft) 100%);
+  border:1px solid var(--hybrid-bd); border-radius:16px;
+  padding:22px 24px; box-shadow:var(--shadow); margin-bottom:16px;
+}
+.jump-bar{
+  display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;
+  padding:10px 12px; border-radius:12px; background:var(--card); border:1px solid var(--border);
+}
+.badge-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px}
+.trait{
+  display:inline-flex; align-items:center; font-size:10.5px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.04em; padding:2px 7px; border-radius:5px;
+  color:#fff8e7; background:#7f1d1d; border:1px solid #b48332;
+}
+.trait-rare{background:#1e3a8a; border-color:#60a5fa}
+.trait-hyb{background:#581c87; border-color:#c084fc}
+.pill{
+  display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700;
+  padding:3px 9px; border-radius:999px; background:var(--bg-deep); border:1px solid var(--border); color:var(--mute);
+}
+.pill-sin{background:var(--sin-soft); border-color:var(--sin-bd); color:var(--sin)}
+.pill-virtue{background:var(--virtue-soft); border-color:var(--virtue-bd); color:var(--virtue)}
+.pill-emo{background:var(--emo-soft); border-color:var(--emo-bd); color:var(--emo)}
+.pill-instinct{background:var(--instinct-soft); border-color:var(--instinct-bd); color:var(--instinct)}
+.pill-ideal{background:var(--ideal-soft); border-color:var(--ideal-bd); color:var(--ideal)}
+.pill-hybrid{background:var(--hybrid-soft); border-color:var(--hybrid-bd); color:var(--hybrid)}
+
+h1{margin:0; font-family:Cinzel,Georgia,serif; font-size:clamp(1.65rem,3.6vw,2.35rem); color:var(--ink-strong)}
+.hero-sub{margin:8px 0 0; color:var(--ink-soft); font-size:14.5px; max-width:920px}
+
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:18px 20px; box-shadow:var(--shadow); margin-bottom:18px; scroll-margin-top:76px;
+}
+.sec-title{
+  font-family:Cinzel,Georgia,serif; font-size:1.15rem; font-weight:700; color:var(--gold);
+  border-bottom:1px solid var(--border); padding-bottom:6px; margin:0 0 13px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+}
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px}
+@media (max-width:940px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:660px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+.entry-card{
+  background:var(--card-alt); border:1px solid var(--border); border-radius:12px;
+  padding:13px 14px; display:flex; flex-direction:column; gap:6px;
+}
+.entry-card.sin{border-color:var(--sin-bd)}
+.entry-card.virtue{border-color:var(--virtue-bd)}
+.entry-card.emo{border-color:var(--emo-bd)}
+.entry-card.instinct{border-color:var(--instinct-bd)}
+.entry-card.ideal{border-color:var(--ideal-bd)}
+.entry-card.hybrid{border-color:var(--hybrid-bd)}
+.entry-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.entry-title{font-weight:700; font-size:14.5px; color:var(--ink-strong)}
+.entry-desc{margin:0; font-size:12.8px; color:var(--ink-soft); line-height:1.52}
+.entry-meta{font-size:11.9px; color:var(--mute); line-height:1.45}
+.axiom{font-size:12px; font-style:italic; color:var(--gold-bright); padding:4px 8px; border-left:2px solid var(--gold-border); background:var(--gold-soft); border-radius:0 6px 6px 0}
+.pf-act{
+  display:inline-flex; align-items:center; justify-content:center;
+  font:800 11px/1 ui-monospace,Consolas,monospace;
+  padding:2px 6px; border-radius:5px;
+  background:var(--gold-soft); border:1px solid var(--gold-border); color:var(--gold-bright);
+  vertical-align:baseline; margin-right:3px;
+}
+.note-box{
+  background:var(--card-alt); border:1px dashed var(--gold-border); border-radius:11px;
+  padding:12px 14px; font-size:13px; color:var(--ink-soft); margin-bottom:14px;
+}
+.note-box.hyb{background:var(--hybrid-soft); border-color:var(--hybrid-bd)}
+.filter-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px; align-items:center}
+
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:10px 0}
+.stat-tile{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 12px}
+.stat-lbl{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); font-weight:700}
+.stat-val{font-size:15px; font-weight:800; color:var(--ink-strong); margin-top:2px}
+.stat-sub{font-size:11.8px; color:var(--mute); margin-top:2px}
+
+.gen-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:10px; margin-bottom:13px}
+.gen-field label{display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); margin-bottom:4px}
+.gen-field select,.gen-field input{width:100%}
+.gen-output{
+  background:var(--card-alt); border:1px solid var(--gold-border); border-radius:12px;
+  padding:15px 16px; display:flex; flex-direction:column; gap:8px;
+}
+
+@media print{
+  @page{margin:11mm; size:A4}
+  body{background:#fff !important; color:#111 !important; font-size:10pt}
+  .topbar,.no-print,.filter-row,.jump-bar{display:none !important}
+  main{max-width:100%; padding:0}
+  .hero,.card,.entry-card,.gen-output{background:#fff !important; color:#111 !important; border:1px solid #bbb !important; box-shadow:none !important; break-inside:avoid}
+  h1,.entry-title{color:#000 !important}
+  .sec-title{color:#7f1d1d !important; border-bottom:1px solid #999 !important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  "use strict";
+  const THEME_KEY = "pf2e-theme";
+  const LANG_KEY = "pf2e-lang";
+
+  const getTheme = () => {
+    try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "light") return t; } catch(e) {}
+    return "dark";
+  };
+  const applyTheme = mode => {
+    const clean = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", clean);
+    try { localStorage.setItem(THEME_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyTheme(getTheme());
+
+  const getLang = () => {
+    try { const l = localStorage.getItem(LANG_KEY); if (l === "en" || l === "fr") return l; } catch(e) {}
+    return "fr";
+  };
+  const applyLang = mode => {
+    const clean = mode === "en" ? "en" : "fr";
+    document.documentElement.lang = clean;
+    document.documentElement.setAttribute("data-lang", clean);
+    try { localStorage.setItem(LANG_KEY, clean); } catch(e) {}
+    return clean;
+  };
+  applyLang(getLang());
+
+  // =========================================================================
+  // 33 FACETTES ÉTENDUES : OPTION 1 (9) + OPTION 2A (7) + OPTION 2B (7) + OPTION 3 (10)
+  // =========================================================================
+  const EXTENDED_FACETS = {
+    fr: [
+      // === OPTION 1 : EXTENSIONS DES 3 PÔLES EXISTANTS (9 FACETTES → 3×10 = 30) ===
+      {
+        id: "perfidie", opt: "opt1", pole: "sin", poleLabel: "🔥 Péché (Ext.)", weakType: "Froid",
+        name: "Perfidie & Tromperie", title: "Thyméen de Fêlure",
+        statName: "Duperie & Feinte", statAttr: "Charisme",
+        mark: "Fines lignes d'or fendu aux coins des lèvres et des paupières qui scintillent dans la pénombre.",
+        axiom: "« Toute vérité n'est qu'un masque qui n'a pas encore glissé. »",
+        passive: "Bonus de circonstance de <strong>+1 en Duperie</strong> pour <em>Feinter</em> et <em>Créer une diversion</em> ; lorsque tu réussis une Feinte, la cible ignore tes micro-fissures jusqu'à ton prochain tour.",
+        active: "<span class='pf-act'>[1]</span> <strong>Miroir Fendu (1/heure) :</strong> effectue une Feinte à 15 pieds (au lieu du corps à corps) sur une créature qui te voit ; sur Succès critique, elle subit en plus <strong>−1 circonstance en Perception</strong> contre toi jusqu'à la fin de ton prochain tour.",
+        flaw: "Peine à faire confiance à ses alliés et préfère toujours garder une porte de sortie secrète.",
+        mutation: "Voix dédoublée en chuchotements discordants, ombre qui bouge avec une demi-seconde de retard ou visage aux traits légèrement mouvants."
+      },
+      {
+        id: "cruaute", opt: "opt1", pole: "sin", poleLabel: "🔥 Péché (Ext.)", weakType: "Froid",
+        name: "Cruauté", title: "Thyméen d'Épine",
+        statName: "Intimidation & dégâts persistants", statAttr: "Force",
+        mark: "Fissures rouge-cuivre en barbelures le long des jointures qui crépitent dès que le sang coule.",
+        axiom: "« La douleur révèle la vraie taille de chaque âme. »",
+        passive: "Contre une créature déjà <em>Effrayée</em> ou subissant des dégâts persistants, ta première Frappe réussie du tour gagne <strong>+1 dégât de circonstance</strong> (<em>+2 au niv. 9</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Épine de Braise (1/jour) :</strong> après avoir infligé des dégâts de Frappe à une cible, tes fissures projettent une écharde brûlante : la cible subit <strong>1d4 dégâts de Feu ou Saignement persistants</strong> (<em>2d4 au niv. 9, 3d4 au niv. 17</em> ; Vigueur DD classe/sort annule).",
+        flaw: "Prolonge un combat déjà gagné pour savourer la terreur ou la soumission de l'adversaire.",
+        mutation: "Excroissances d'os calciné ou épines de braise perçant les avant-bras, sourire figé en rictus prédateur."
+      },
+      {
+        id: "fanatisme", opt: "opt1", pole: "sin", poleLabel: "🔥 Péché (Ext.)", weakType: "Froid",
+        name: "Fanatisme", title: "Thyméen de Bûcher",
+        statName: "Religion & Volonté vs Contrôle", statAttr: "Sagesse",
+        mark: "Fissure circulaire incandescent autour des iris, semblable à une éclipse en flammes.",
+        axiom: "« Douter, c'est déjà trahir la flamme qui te porte. »",
+        passive: "Bonus de circonstance de <strong>+1 en Volonté</strong> contre les effets de <em>Charme</em>, <em>Confusion</em> et <em>Peur</em>, et tu ignores 1 point de malus lié à <em>Effrayé</em> ou <em>Stupéfié</em> lors d'un jet d'attaque.",
+        active: "<span class='pf-act'>[1]</span> <strong>Serment de Bûcher (1/jour) :</strong> tu t'infliges <strong>1d4 dégâts d'Esprit</strong> (ignorant les résistances ; <em>2d4 au niv. 9</em>) pour annuler immédiatement <em>Effrayé 1</em> ou <em>Confus</em> et gagner <strong>+1 statut</strong> à ta prochaine attaque ou sort avant la fin du tour.",
+        flaw: "Incapable d'admettre son erreur ; transforme vite une divergence d'opinion en hérésie.",
+        mutation: "Fissures brûlant comme des stigmates sur le front et les paumes, fumée blanche s'échappant des lèvres en prêchant."
+      },
+      {
+        id: "espoir", opt: "opt1", pole: "virtue", poleLabel: "💎 Vertu (Ext.)", weakType: "Vide",
+        name: "Espoir", title: "Thyméen d'Aube",
+        statName: "Diplomatie & survie / Mourant", statAttr: "Charisme",
+        mark: "Fissures or-rose douces comme les premiers rayons du matin, plus nettes dans l'obscurité totale.",
+        axiom: "« Tant qu'une seule braise veille, la nuit n'a pas gagné. »",
+        passive: "Tu connais le tour de magie divin inné <strong>Stabilisation (Stabilize)</strong>, et les alliés à 15 pieds gagnent <strong>+1 circonstance</strong> à leurs tests de récupération contre l'état <em>Mourant (Dying)</em>.",
+        active: "<span class='pf-act'>[1]</span> <strong>Aube Inextinguible (1/jour) :</strong> un allié à 30 pieds (ou toi-même) qui vient de rater une sauvegarde contre la <em>Peur</em> ou le <em>Vide</em> (ou qui passe sous 50 % PV) gagne <strong>PV temporaires égaux à ton niveau + mod. Cha</strong> (1 minute) et réduit <em>Effrayé</em> de 1.",
+        flaw: "Refuse d'abandonner une cause perdue ou de sacrifier un innocent même quand la fuite est la seule issue.",
+        mutation: "Lumière dorée aveuglante impossible à éteindre émanant du torse, regard constamment tourné vers le ciel."
+      },
+      {
+        id: "loyaute", opt: "opt1", pole: "virtue", poleLabel: "💎 Vertu (Ext.)", weakType: "Vide",
+        name: "Loyauté & Honneur", title: "Thyméen de Serment",
+        statName: "Athlétisme & garde d'allié", statAttr: "Force",
+        mark: "Anneaux d'or réguliers autour des poignets et du cou, évoquant des maillons brisés puis ressoudés.",
+        axiom: "« Ma parole est le socle sur lequel mes frères peuvent se tenir. »",
+        passive: "Bonus de circonstance de <strong>+1 en Athlétisme</strong> pour <em>Empoigner</em> ou <em>Pousser</em> un ennemi qui menace un allié adjacent, et <strong>+1 en Volonté</strong> contre les effets qui te forceraient à nuire à un compagnon.",
+        active: "<span class='pf-act'>[R]</span> <strong>Rempart du Serment (1/jour) :</strong> lorsqu'un ennemi attaque un allié à 10 pieds ou moins, tu fais un <strong>Pas (Step)</strong> vers cet allié et lui accordes <strong>+2 circonstance à la CA</strong> contre cette attaque.",
+        flaw: "Peut rester fidèle à un serment, un seigneur ou un compagnon même lorsque celui-ci dérive vers l'injustice.",
+        mutation: "Avant-bras durcis comme du bronze fissuré formant des plaques de bouclier naturelles, posture rigide de statue."
+      },
+      {
+        id: "prudence", opt: "opt1", pole: "virtue", poleLabel: "💎 Vertu (Ext.)", weakType: "Vide",
+        name: "Prudence & Sagesse", title: "Thyméen de Veille",
+        statName: "Perception & Survie (Vigilance)", statAttr: "Sagesse",
+        mark: "Fines veines d'ambre calme aux tempes et sur les paupières, pouls toujours régulier.",
+        axiom: "« Le coup évité vaut dix coups portés dans la hâte. »",
+        passive: "Bonus de circonstance de <strong>+1 en Perception</strong> pour détecter les pièges, dangers et créatures cachées, et tu peux utiliser l'activité d'exploration <em>Se défendre</em> ou <em>Chercher</em> à vitesse normale sans pénalité.",
+        active: "<span class='pf-act'>[R]</span> <strong>Pressentiment Calme (1/jour) :</strong> lorsqu'un piège ou une embuscade se déclenche à 30 pieds, toi et un allié que tu avertis gagnez <strong>+2 circonstance à la CA ou à la sauvegarde</strong> contre ce déclencheur.",
+        flaw: "Sur-analyse chaque option et freine parfois le groupe quand l'audace immédiate serait salvatrice.",
+        mutation: "Pupilles fendues en anneaux concentriques hyper-sensibles à la lumière, réflexe d'immobilisation quasi minéral."
+      },
+      {
+        id: "terreur", opt: "opt1", pole: "emo", poleLabel: "🌊 Émotion (Ext.)", weakType: "Mental",
+        name: "Terreur & Effroi", title: "Thyméen d'Abîme",
+        statName: "Intimidation & contrôle de foule", statAttr: "Charisme",
+        mark: "Fissures bleu-noir glaciales traversées d'éclats blancs, comme un ciel d'orage au moment de la chute.",
+        axiom: "« La peur est la première langue que tout être vivant comprend. »",
+        passive: "Bonus de circonstance de <strong>+1 en Intimidation</strong> pour <em>Démoraliser</em> ; lorsque tu rends un ennemi <em>Effrayé</em>, il subit <strong>−5 pieds de Vitesse</strong> tant qu'il reste Effrayé par toi.",
+        active: "<span class='pf-act'>[2]</span> <strong>Écho de la Chute (1/jour) :</strong> émanation 15 pieds (trait <em>Émotion, Peur, Mental</em>) : les ennemis tentent un jet de Volonté (DD classe/sort). Échec = <strong>Effrayé 1</strong> et <em>Pris au dépourvu (Off-Guard)</em> jusqu'à la fin de ton prochain tour (Échec crit. = <strong>Effrayé 2</strong> et <em>Fuyant</em> 1 rd).",
+        flaw: "Isole involontairement ceux qui l'entourent et a tendance à résoudre la méfiance par l'effroi.",
+        mutation: "Silhouette démesurément étirée dans les ombres, mâchoire ou regard résonnant d'un hurlement sourd permanent."
+      },
+      {
+        id: "repulsion", opt: "opt1", pole: "emo", poleLabel: "🌊 Émotion (Ext.)", weakType: "Mental",
+        name: "Répulsion & Dégoût", title: "Thyméen de Rejet",
+        statName: "Vigueur & purge d'altérations", statAttr: "Constitution",
+        mark: "Fissures vert-pâle et or métallique qui crépitent dès qu'un poison, une maladie ou une souillure approche.",
+        axiom: "« Ce qui corrompt doit être rejeté avant de prendre racine. »",
+        passive: "Bonus de circonstance de <strong>+1 en Vigueur</strong> contre les poisons, maladies et l'état <em>Nauséeux (Sickened)</em> ; tenter de vomir/purger l'état Nauséeux bénéficie d'un bonus de +2 circonstance.",
+        active: "<span class='pf-act'>[1]</span> <strong>Onde de Rejet (1/jour) :</strong> une créature adjacente fait un jet de Vigueur (DD classe/sort) : Échec = repoussée de <strong>5 pieds</strong> et <strong>Nauséeuse 1</strong> (Échec crit. = 10 pieds et <em>Nauséeuse 2</em>). Alternativement, tente immédiatement une nouvelle sauvegarde contre un poison ou une maladie qui t'affecte.",
+        flaw: "Intolérant envers l'imperfection physique, la saleté ou les compromis moraux jugés « impurs ».",
+        mutation: "Peau exsudant une cendre âcre caustique, réflexe de répulsion qui fait frémir l'air autour de son corps."
+      },
+      {
+        id: "ferveur", opt: "opt1", pole: "emo", poleLabel: "🌊 Émotion (Ext.)", weakType: "Mental",
+        name: "Ferveur & Extase", title: "Thyméen d'Élan",
+        statName: "Représentation / Religion & tempo", statAttr: "Charisme",
+        mark: "Fissures d'or blanc pulsant au rythme exact du cœur, accompagnées d'une légère brise ascendante.",
+        axiom: "« S'abandonner à l'instant, c'est toucher l'éternité du doigt. »",
+        passive: "Tu connais le tour de magie divin inné <strong>Protection prohibitive (Forbidding Ward)</strong> (Charisme ou Sagesse).",
+        active: "<span class='pf-act'>[1]</span> <strong>Sursaut d'Extase (1/jour) :</strong> entre dans un état de grâce vibrante jusqu'à la fin de ton prochain tour : tu gagnes <strong>+5 pieds de Vitesse</strong>, <strong>+1 statut</strong> à tes tests de Représentation/Acrobaties/Athlétisme, et tes alliés à 15 pieds gagnent +1 circonstance à leur prochain jet contre la <em>Peur</em>.",
+        flaw: "Se laisse griser par l'intensité dramatique et néglige la fatigue ou les conséquences à long terme.",
+        mutation: "Corps parcouru de tremblements lumineux continus, cheveux ou vêtements flottant en apesanteur électrique."
+      },
+
+      // === OPTION 2A : 4e PÔLE — INSTINCTS PRIMAUX (7 FACETTES • FAIBLESSE : POISON) ===
+      {
+        id: "survie", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Survie", title: "Thyméen de Griffe",
+        statName: "Vigueur & résistance à bas PV", statAttr: "Constitution",
+        mark: "Fissures couleur ambre sauvage sur les côtes et la nuque, qui s'illuminent dès que le sang coule.",
+        axiom: "« Plier, saigner, ramper s'il le faut — mais ne jamais cesser de respirer. »",
+        passive: "Lorsque tu es à <strong>50 % de tes PV ou moins</strong>, ta résistance d'Écho Solaire augmente de <strong>+1</strong> (<em>+2 au niv. 9</em>) et tu gagnes +1 circonstance aux sauvegardes de Vigueur.",
+        active: "<span class='pf-act'>[R]</span> <strong>Instinct de Vie (1/jour) :</strong> lorsqu'une attaque devrait te faire tomber à 0 PV (et que tu n'es pas déjà Mourant), tu réduis les dégâts de <strong>ton niveau + mod. Con</strong> (pouvant te maintenir debout).",
+        flaw: "Peut fuir ou sacrifier un objectif secondaire dès que son instinct crie danger mortel.",
+        mutation: "Peau calleuse et striée de cicatrices d'ambre vif, ongles épaissis en griffes d'accroche, respiration gutturale."
+      },
+      {
+        id: "predation", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Prédation & Traque", title: "Thyméen de Chasse",
+        statName: "Survie & marque de proie", statAttr: "Sagesse",
+        mark: "Pupilles fendues dorées à la verticale, micro-fissures le long des pommettes sensibles aux odeurs.",
+        axiom: "« Tout ce qui fuit laisse une trace ; tout ce qui saigne appartient au chasseur. »",
+        passive: "Tu gagnes l'<strong>Odorat imprécis à 30 pieds</strong> et un bonus de circonstance de <strong>+1 en Survie</strong> pour <em>Pister</em> une créature blessée ou déjà rencontrée.",
+        active: "<span class='pf-act'>[1]</span> <strong>Flair du Prédateur (1/heure) :</strong> désigne une créature visible ou sentie à 60 pieds : jusqu'à la fin de ton prochain tour, tu ignores l'état <em>Masqué (Concealed)</em> contre elle et gagnes <strong>+5 pieds de Vitesse</strong> lorsque tu te déplaces vers elle.",
+        flaw: "Considère instinctivement les situations sociales comme des rapports proie/prédateur.",
+        mutation: "Mâchoire allongée, canines proéminentes fissurées d'or, démarche souple et silencieuse de grand fauve."
+      },
+      {
+        id: "liberte", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Liberté & Errance", title: "Thyméen de Vent",
+        statName: "Acrobaties & évasion", statAttr: "Dextérité",
+        mark: "Fissures fines et sinueuses comme des courants d'air dorés sur les chevilles et les omoplates.",
+        axiom: "« Aucune cage, aucune loi, aucun horizon ne peut retenir le souffle. »",
+        passive: "Bonus de circonstance de <strong>+1 aux tests pour S'échapper (Escape)</strong> (y compris des empoignades et entraves) et en Acrobaties pour <em>Traverser en roulade</em>.",
+        active: "<span class='pf-act'>[1]</span> <strong>Glisse de Brise (1/heure) :</strong> effectue une <em>Marche rapide (Stride)</em> ou un test de <em>S'échapper</em> gratuit avec <strong>+1 circonstance</strong> ; durant ce mouvement, tu ignores le terrain difficile non magique.",
+        flaw: "Supporte très mal les hiérarchies (notamment l'Ordre de l'Anneau Gris), les contrats et l'enfermement.",
+        mutation: "Membres anormalement souples, articulations crépitant d'étincelles, cheveux constamment agités même sans vent."
+      },
+      {
+        id: "territoire", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Territoire & Bastion", title: "Thyméen d'Ancre",
+        statName: "Athlétisme & tenue de position", statAttr: "Force",
+        mark: "Fissures larges et géométriques couleur ocre sur les jambes et les épaules, lourdes comme la pierre.",
+        axiom: "« Ici commence ma terre ; personne ne la franchira sans me briser. »",
+        passive: "Bonus de circonstance de <strong>+2 à ton DD de Vigueur et Réflexes</strong> contre les effets de <em>Pousser</em>, <em>Croc-en-jambe</em> ou déplacement forcé tant que tu es au sol.",
+        active: "<span class='pf-act'>[1]</span> <strong>Cercle d'Ancre (1/jour) :</strong> frappe le sol pour marquer une émanation de <strong>10 pieds</strong> pendant 1 minute : tant que tu restes dans cette zone, tu gagnes <strong>+1 circonstance en Athlétisme</strong> et les ennemis qui y entrent traitent la zone comme du terrain difficile jusqu'à la fin de ton prochain tour.",
+        flaw: "Excessivement possessif envers son campement, son sanctuaire ou le groupe qu'il protège.",
+        mutation: "Peau rugueuse comme de la roche volcanique fendue, pas qui fissurent légèrement la terre ou le bois."
+      },
+      {
+        id: "adaptation", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Adaptation & Mue", title: "Thyméen d'Écaille",
+        statName: "Nature & résistance adaptative", statAttr: "Constitution",
+        mark: "Fissures irisées qui changent doucement de teinte selon la température ou la magie du lieu.",
+        axiom: "« Ce qui refuse de changer finit en poussière ; ce qui s'adapte hérite du monde. »",
+        passive: "Lors de tes préparations quotidiennes, tu peux orienter ton affinage pour que ta résistance d'<strong>Écho Solaire</strong> s'applique au <strong>Froid, à la Foudre ou à l'Acide</strong> à la place de Feu/Esprit jusqu'aux prochaines préparations.",
+        active: "<span class='pf-act'>[R]</span> <strong>Mue d'Écho (1/jour) :</strong> lorsque tu subis des dégâts d'un type élémentaire (Feu, Froid, Foudre, Acide), tu réalignes aussitôt ta résistance d'Écho Solaire sur ce type (s'applique dès cette attaque et pendant 1 minute).",
+        flaw: "Changeant dans ses allégeances ou ses habitudes ; peine à conserver une identité fixe.",
+        mutation: "Écailles translucides ou peau caméléonesque qui mue en fines pellicules de cendre lumineuse après chaque combat."
+      },
+      {
+        id: "meute", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Meute & Chœur", title: "Thyméen de Lien Sauvage",
+        statName: "Tactique d'équipe (Aider / Flanc)", statAttr: "Charisme",
+        mark: "Fissures chaudes sur les épaules qui synchronisent leur pulsation avec la respiration des alliés proches.",
+        axiom: "« Un loup seul meurt l'hiver ; la meute fait tomber le géant. »",
+        passive: "Tu connais le tour de magie divin inné <strong>Message</strong> (subtil, 120 pi), et lorsque tu prends un ennemi en tenaille (<em>Flanking</em>) avec un allié, tu gagnes <strong>+1 dégât de circonstance</strong> sur ta première Frappe du tour.",
+        active: "<span class='pf-act'>[R]</span> <strong>Appel de Meute (1/heure) :</strong> lorsqu'un allié à 30 pieds réussit une Frappe contre un ennemi adjacent à toi, tu peux immédiatement faire un <strong>Pas (Step)</strong> gratuit ou préparer une action d'<strong>Aider (Aid)</strong> pour ce même allié sans dépenser d'action à ton tour.",
+        flaw: "Perd ses moyens lorsqu'il est totalement isolé et se méfie viscéralement des étrangers hors du groupe.",
+        mutation: "Ouïe et posture de canidé/fauve, grognements harmoniques qui font instinctivement réagir ses proches."
+      },
+      {
+        id: "silence", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Silence & Dissimulation", title: "Thyméen d'Ombre Morte",
+        statName: "Discrétion & camouflage énergétique", statAttr: "Dextérité",
+        mark: "Fissures d'un gris-or presque mat qui absorbent la lumière ambiante au lieu de la réfléchir.",
+        axiom: "« Ce que nul n'entend et que nul ne voit survit à tous les chasseurs. »",
+        passive: "Bonus de circonstance de <strong>+1 en Discrétion</strong> pour <em>Se cacher</em> et <em>Être furtif</em> ; les effets magiques de détection (comme <em>Détection de la magie</em>) peinent à percevoir ton Noyau.",
+        active: "<span class='pf-act'>[1]</span> <strong>Manteau Muet (1/heure) :</strong> jusqu'au début de ton prochain tour, tes pas et tes fissures n'émettent ni son ni lumière (annule même la lueur d'une Perte de contrôle pendant 1 round, et octroie <strong>+2 circonstance en Discrétion</strong> contre les sens auditifs).",
+        flaw: "Distant, secret, tait même des informations cruciales par pur réflexe de dissimulation.",
+        mutation: "Silhouette qui semble aspirer le bruit autour d'elle, voix réduite à un souffle presque inaudible."
+      },
+
+      // === OPTION 2B : 4e PÔLE — IDÉAUX & OBSESSIONS (7 FACETTES • FAIBLESSE : ESPRIT) ===
+      {
+        id: "creation", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Idéal (2B)", weakType: "Esprit",
+        name: "Création & Forge", title: "Thyméen de l'Enclume",
+        statName: "Artisanat & objets / réparation", statAttr: "Intelligence",
+        mark: "Fissures d'or en fusion courant des coudes jusqu'au bout des doigts, comme des veines de métal coulé.",
+        axiom: "« Façonner la matière, c'est prolonger l'œuvre interrompue des cieux. »",
+        passive: "Bonus de circonstance de <strong>+1 en Artisanat</strong> pour <em>Fabriquer</em> et <em>Réparer</em> ; tu peux effectuer une <em>Réparation rapide</em> en 1 minute au lieu de 10 (sans don requis).",
+        active: "<span class='pf-act'>[1]</span> <strong>Trempe de Noyau (1/jour) :</strong> touche une arme, une armure ou un bouclier : pendant 1 minute, l'objet gagne <strong>+2 Solidité (Hardness)</strong> (<em>+4 au niv. 9</em>) OU l'arme compte comme <strong>magique</strong> et inflige <strong>+1 dégât de Feu</strong>.",
+        flaw: "Obsédé par son ouvrage ; juge souvent les personnes à l'aune de ce qu'elles créent ou réparent.",
+        mutation: "Peau des mains et avant-bras vitrifiée ou incrustée d'éclats métalliques chauds, odeur permanente de forge."
+      },
+      {
+        id: "savoir_interdit", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Idéal (2B)", weakType: "Esprit",
+        name: "Savoir Interdit", title: "Thyméen de l'Archive",
+        statName: "Arcanes / Occultisme & Se souvenir", statAttr: "Intelligence",
+        mark: "Fissures géométriques d'argent-or évoquant des glyphes anciens qui changent lentement de motif.",
+        axiom: "« Aucun secret n'est trop dangereux — seule l'ignorance est mortelle. »",
+        passive: "Tu connais le tour de magie divin inné <strong>Lire l'aura (Read Aura)</strong> et gagnes <strong>+1 circonstance en Arcanes et Occultisme</strong> pour déchiffrer un texte ou <em>Se souvenir</em> sur la magie, les Perles d'Écho et les entités extraplanaires.",
+        active: "<span class='pf-act'>[1]</span> <strong>Index de l'Abîme (1/jour) :</strong> tente un test de <em>Se souvenir (Recall Knowledge)</em> avec <strong>+2 circonstance</strong> ; même sur un Échec simple (non critique), tu apprends tout de même la faiblesse ou la résistance la plus marquante de la cible.",
+        flaw: "Ouvre les grimoires scellés, absorbe des Perles d'Écho douteuses et conclut des pactes dangereux pour savoir.",
+        mutation: "Motifs runiques brûlés en relief sur la peau, yeux parcourus de lueurs d'encre dorée qui murmurent à voix basse."
+      },
+      {
+        id: "emancipation", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Idéal (2B)", weakType: "Esprit",
+        name: "Émancipation", title: "Thyméen de Chaîne Brisée",
+        statName: "Volonté vs Contrainte & Libération", statAttr: "Charisme",
+        mark: "Fissures éclatantes aux poignets et chevilles, brillant plus fort en présence de chaînes ou de tyrannie.",
+        axiom: "« Nul ne naît esclave — pas même de sa propre nature. »",
+        passive: "Bonus de circonstance de <strong>+1 aux sauvegardes</strong> contre les états <em>Paralysé</em>, <em>Entravé</em>, <em>Contrôlé</em> et <em>Immobilisé</em>, et +1 pour briser ou crocheter des liens/entraves.",
+        active: "<span class='pf-act'>[1]</span> <strong>Brise-Chaînes (1/jour) :</strong> touche un allié (ou toi-même) victime d'une empoignade, d'entraves ou d'un effet <em>Immobilisé / Contrôlé</em> : la cible tente aussitôt un nouveau test pour <em>S'échapper</em> ou une nouvelle sauvegarde avec <strong>+2 circonstance</strong> (même face au Plomb de Cendre !).",
+        flaw: "Brise parfois des alliances utiles ou des protocoles de sécurité dès qu'ils ressemblent à une tutelle.",
+        mutation: "Étincelles violentes qui fissurent spontanément le métal froid à son contact, posture rebelle et tendue."
+      },
+      {
+        id: "ordre", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Idéal (2B)", weakType: "Esprit",
+        name: "Ordre & Loi", title: "Thyméen du Compas",
+        statName: "Société & commandement tactique", statAttr: "Intelligence",
+        mark: "Fissures d'or pâle d'une symétrie mathématique parfaite, tracées en angles droits sur le sternum.",
+        axiom: "« Le chaos dévore les faibles ; seule la structure rend le monde habitable. »",
+        passive: "Bonus de circonstance de <strong>+1 en Société</strong> et aux tests de <strong>Cultivation (Intermède)</strong> pratiqués avec un manuel ou une École structurée.",
+        active: "<span class='pf-act'>[1]</span> <strong>Formation Parfaite (1/heure) :</strong> désigne jusqu'à 2 alliés à 30 pieds : chacun peut immédiatement faire un <strong>Pas (Step)</strong> en réaction, et gagne <strong>+1 circonstance à la CA</strong> jusqu'au début de ton prochain tour tant qu'il reste adjacent à un allié.",
+        flaw: "Rigide, méprise l'improvisation et soutient souvent les mesures dures des Veilleurs du Voile.",
+        mutation: "Peau rigide à facettes géométriques, voix mécanique et cadencée, regard incapable de tolérer l'asymétrie."
+      },
+      {
+        id: "sacrifice", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Idéal (2B)", weakType: "Esprit",
+        name: "Sacrifice", title: "Thyméen de l'Autel",
+        statName: "Médecine / Vigueur & transfert vital", statAttr: "Constitution",
+        mark: "Fissure lumineuse en forme de calice au centre de la poitrine, toujours tiède au toucher.",
+        axiom: "« Si mon fardeau allège le tien, alors ma blessure a un sens. »",
+        passive: "Lorsque tu utilises une capacité qui réduit les dégâts d'un allié ou lui transfère tes PV, tu gagnes <strong>+2 PV temporaires</strong> (<em>+4 au niv. 9</em>) jusqu'à la fin de ton prochain tour.",
+        active: "<span class='pf-act'>[1]</span> <strong>Don de Braise (1/jour) :</strong> tu t'infliges jusqu'à <strong>1d6 + ton niveau</strong> dégâts (non réduits) pour soigner un allié à 15 pieds d'un montant égal au <strong>double</strong> de ces dégâts (trait <em>Guérison, Vitalité</em>).",
+        flaw: "Néglige sa propre survie et culpabilise dès qu'un compagnon souffre à sa place.",
+        mutation: "Cicatrices ouvertes qui saignent une lumière tiède, corps émacié portant symboliquement les marques des autres."
+      },
+      {
+        id: "vengeance", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Idéal (2B)", weakType: "Esprit",
+        name: "Vengeance", title: "Thyméen du Serment Rouge",
+        statName: "Intimidation & riposte ciblée", statAttr: "Force",
+        mark: "Fissures écarlates nettes comme des entailles d'épée sur les avant-bras, qui brûlent face au coupable.",
+        axiom: "« Aucune dette de sang ne s'efface avec le temps ; elle attend son heure. »",
+        passive: "Lorsqu'un ennemi t'inflige un <strong>Coup critique</strong> ou met un allié à 0 PV, tu gagnes <strong>+1 circonstance à ton prochain jet d'attaque</strong> contre lui avant la fin du combat.",
+        active: "<span class='pf-act'>[R]</span> <strong>Dette Immédiate (1/jour) :</strong> lorsqu'un ennemi à portée de mêlée blesse un allié ou t'inflige un critique, tu peux effectuer immédiatement une <strong>Frappe de mêlée</strong> contre lui (ou avancer de 10 pieds vers lui s'il est hors de portée).",
+        flaw: "Privilégie le châtiment d'un coupable au détriment de la mission ou de la sécurité du groupe.",
+        mutation: "Avant-bras noirci comme une lame trempée dans le sang, yeux injectés d'éclats pourpres fixes sur sa cible."
+      },
+      {
+        id: "perfection", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Idéal (2B)", weakType: "Esprit",
+        name: "Perfection & Transcendance", title: "Thyméen de l'Apex",
+        statName: "Cultivation & maîtrise de soi", statAttr: "Sagesse",
+        mark: "Fissures d'un or blanc d'une finesse presque chirurgicale, parfaitement maîtrisées et silencieuses.",
+        axiom: "« Chaque jour doit polir l'âme jusqu'à ce qu'il ne reste aucune impureté. »",
+        passive: "Bonus de circonstance de <strong>+1 aux tests d'intermède de Cultivation</strong> (y compris pour purger une Fêlure) et <strong>−1 au DD de tes Pertes de contrôle</strong>.",
+        active: "<span class='pf-act'>[F]</span> <strong>Geste Parfait (1/jour) :</strong> avant de lancer un test de compétence dans lequel tu es au moins <em>Qualifié</em>, tu alignes ton Noyau pour gagner <strong>+1 de statut</strong> à ce jet (et transformer un Échec critique en Échec simple).",
+        flaw: "Exigeant jusqu'à l'obsession envers lui-même et autrui ; supporte mal la médiocrité ou le repos.",
+        mutation: "Corps aux proportions étrangement symétriques et statuaires, peau froide comme du marbre fendu d'or."
+      },
+
+      // === OPTION 3 : FACETTES RARES & HYBRIDES (10 FUSIONS ENRICHIES) ===
+      {
+        id: "fureur_juste", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Froid ou Vide",
+        parents: "🔥 Colère + 💎 Justice",
+        name: "Zèle — Fureur Juste", title: "Thyméen du Verdict",
+        statName: "Athlétisme & frappes contre coupables", statAttr: "Force",
+        mark: "Fissures blanc-incandescent sur les poings, qui crépitent d'une chaleur sèche devant le mensonge ou la cruauté.",
+        axiom: "« La justice sans colère est impuissante ; la colère sans justice n'est que ruine. »",
+        passive: "Tes frappes contre une créature qui a blessé un allié depuis ton dernier tour (ou qui a le trait <em>Impie</em>) gagnent <strong>+1 dégât d'Esprit</strong> (<em>+2 au niv. 9</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Sentence de Flamme (1/jour) :</strong> désigne un coupable à 30 pieds : jusqu'à la fin de ton prochain tour, tes attaques contre lui ignorent <strong>5 points de résistance</strong> (<em>10 au niv. 11</em>) et tu peux <em>Démoraliser</em> la cible en action libre sur un coup réussi.",
+        flaw: "S'érige en juge impitoyable et brûle souvent les nuances avant d'écouter la défense.",
+        mutation: "Poings enveloppés d'une croûte de braise blanche permanente, yeux brillant comme deux balances incandescentes."
+      },
+      {
+        id: "deuil_lumineux", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Mental",
+        parents: "🌊 Mélancolie + 🌊 Amour",
+        name: "Deuil Lumineux", title: "Thyméen du Souvenir",
+        statName: "Diplomatie / Occultisme & protection", statAttr: "Charisme",
+        mark: "Poussière d'or pâle autour des paupières et lueur douce au creux de la poitrine.",
+        axiom: "« Ceux que nous avons perdus veillent encore dans la lumière que nous protégeons. »",
+        passive: "Ta résistance d'Écho Solaire peut s'appliquer au <strong>Vide</strong> ou au <strong>Mental</strong>, et les alliés à 15 pieds gagnent <strong>+1 circonstance</strong> contre les effets de <em>Peur</em> et de <em>Vide</em>.",
+        active: "<span class='pf-act'>[R]</span> <strong>Étreinte du Souvenir (1/jour) :</strong> lorsqu'un allié à 15 pieds subit des dégâts de Vide, Mental ou qui le feraient tomber à 0 PV, tu réduis ces dégâts de <strong>5 + ton niveau</strong> et apaises son état <em>Effrayé</em> de 1.",
+        flaw: "Vit autant avec ses morts qu'avec les vivants ; terrifié à l'idée de perdre un nouveau proche.",
+        mutation: "Aura de cendre tiède qui flotte silencieusement autour de lui, murmures d'échos familiers dans son ombre."
+      },
+      {
+        id: "ambition_souveraine", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Froid",
+        parents: "🔥 Orgueil + 🔥 Avarice",
+        name: "Ambition Souveraine", title: "Thyméen du Sceptre",
+        statName: "Intimidation / Société & reliques", statAttr: "Charisme",
+        mark: "Fissures d'or brillant en diadème au front et en bagues naturelles sur chaque phalange.",
+        axiom: "« Tout trône vacant attend une main assez ferme pour le saisir. »",
+        passive: "Bonus de circonstance de <strong>+1 en Société et Intimidation</strong> face aux figures d'autorité ou pour marchander des objets rares / Perles d'Écho ; tu peux investir <strong>+1 objet magique</strong> supplémentaire par jour (11 au lieu de 10).",
+        active: "<span class='pf-act'>[1]</span> <strong>Décret du Sceptre (1/jour) :</strong> ordonne à une cible à 30 pieds (Volonté DD classe/sort, trait <em>Émotion, Mental</em>) : Échec = <strong>Prise au dépourvu</strong> et ne peut pas s'approcher volontairement de toi pendant 1 round (Échec crit. = laisse aussi tomber 1 objet tenu ou s'agenouille <em>À terre</em>).",
+        flaw: "Considère les Perles d'Écho, les reliques et même ses alliés comme des pièces sur son échiquier.",
+        mutation: "Couronne osseuse ou métallique poussant le long des tempes, doigts incrustés de filons d'or durci."
+      },
+      {
+        id: "serenite_vide", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Vide ou Froid",
+        parents: "🔥 Paresse + 💎 Tempérance",
+        name: "Sérénité Vide — Zéro", title: "Thyméen du Calme Blanc",
+        statName: "Volonté & maîtrise absolue du Noyau", statAttr: "Sagesse",
+        mark: "Fissures blanc-ivoire parfaitement immobiles, regard sans clignement, température corporelle fraîche.",
+        axiom: "« Lorsque le lac ne frémit plus, même la tempête ne peut le troubler. »",
+        passive: "Bonus de circonstance de <strong>+2 aux sauvegardes contre les Pertes de contrôle et les effets Émotion</strong> ; tu réduis de 1 les pénalités de <em>Fatigué</em> ou <em>Ralenti</em> en dehors du combat.",
+        active: "<span class='pf-act'>[1]</span> <strong>Point Zéro (1/heure) :</strong> entre en stase lucide jusqu'au début de ton prochain tour : tu es <strong>immunisé à Effrayé et Fasciné</strong>, réduis tes dégâts subis de <strong>2 + moitié du niveau</strong> contre la prochaine attaque, mais ta Vitesse est réduite de 10 pieds.",
+        flaw: "Détachement émotionnel glaçant ; peine à ressentir l'empathie ou l'urgence d'une tragédie.",
+        mutation: "Peau d'albâtre figée comme de la porcelaine glacée, absence quasi totale d'expression faciale."
+      },
+      {
+        id: "soif_arcanes", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Mental ou Froid",
+        parents: "🔥 Envie + 🌊 Émerveillement",
+        name: "Soif d'Arcanes", title: "Thyméen du Prisme",
+        statName: "Arcanes / Occultisme & mimétisme", statAttr: "Intelligence",
+        mark: "Fissures prismatiques multicolores autour des yeux et des mains, qui reflètent les sorts lancés à proximité.",
+        axiom: "« Tout prodige que mes yeux contemplent finira par m'appartenir. »",
+        passive: "Tu connais <strong>Détection de la magie</strong> en tour de magie inné et gagnes <strong>+1 circonstance</strong> pour <em>Identifier la magie</em> ou <em>Reconnaître un sort</em>.",
+        active: "<span class='pf-act'>[R]</span> <strong>Reflet Volé (1/jour) :</strong> lorsqu'une créature à 30 pieds lance un sort ou utilise un pouvoir à bonus de statut, tu captes son écho : jusqu'à la fin de ton prochain tour, tu gagnes <strong>+1 statut à ton prochain jet de sort/compétence</strong> OU peux lancer un tour de magie inné de la même tradition (<em>Ignition, Trait de givre, Arc électrique</em> ou <em>Hébétement</em>).",
+        flaw: "Obsédé par les dons uniques d'autrui, quitte à prendre des risques fous pour observer un ennemi puissant.",
+        mutation: "Iris en facettes de cristal kaléidoscopique, peau parcourue de reflets magiques incontrôlés."
+      },
+      {
+        id: "martyre", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Vide",
+        parents: "💎 Compassion + 💎 Courage",
+        name: "Martyre", title: "Thyméen du Bouclier Brisé",
+        statName: "Médecine & absorption de douleur", statAttr: "Constitution",
+        mark: "Fissures dorées rayonnant depuis le sternum vers les bras, plus vives lorsque le corps est blessé.",
+        axiom: "« Que les coups tombent sur moi ; tant que je tiens, ils vivront. »",
+        passive: "Lorsque tu utilises <em>Premiers secours</em> ou soignes un allié adjacent pendant un combat, tu gagnes <strong>+1 circonstance à la CA</strong> jusqu'au début de ton prochain tour.",
+        active: "<span class='pf-act'>[R]</span> <strong>Éponge de Douleur (1/jour) :</strong> lorsqu'un allié à 15 pieds subit des dégâts ou un gain de <em>Fracture</em> / <em>Effrayé</em>, tu absorbes jusqu'à <strong>6 + ton niveau</strong> dégâts (ou prends l'état / la Fracture à sa place) et rends à l'allié <strong>1d4 PV</strong> (<em>+1d4 aux niv. 9 et 17</em>).",
+        flaw: "Cherche presque inconsciemment à souffrir pour prouver sa valeur, au risque de précipiter sa propre Fracture.",
+        mutation: "Fissures béantes sur le torse formant une cage thoracique lumineuse qui pulse à chaque coup encaissé."
+      },
+      {
+        id: "gouffre", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Froid",
+        parents: "🔥 Gourmandise + 🌊 Rancœur",
+        name: "Faim d'Abîme — Gouffre", title: "Thyméen du Gouffre",
+        statName: "Vigueur & affinage de combat", statAttr: "Constitution",
+        mark: "Fissures rouge-braise sombre au creux de la gorge et des paumes, qui aspirent la chaleur ambiante.",
+        axiom: "« Rien ne se perd : je dévorerai jusqu'à la haine de mes ennemis. »",
+        passive: "Tu peux affiner les <strong>Perles d'Écho à scories</strong> en intermède avec un malus réduit de moitié (typique du <em>Creuset des Scories</em>), et les potions/élixirs te rendent <strong>+2 PV</strong>.",
+        active: "<span class='pf-act'>[1]</span> <strong>Aspirer le Souffle (1/heure) :</strong> lorsqu'une créature tombe à 0 PV à 20 pieds (ou sur un ennemi déjà blessé adjacent, Vigueur DD classe), tu raffines son énergie vitale : tu gagnes <strong>PV temporaires = niveau + mod. Con</strong> et +1 circonstance à ta prochaine attaque. <em>Risque :</em> si tu l'utilises une 2e fois dans la même journée, teste un <strong>Contrecoup</strong> (test plat DD 10 ou +1 Fracture !).",
+        flaw: "Faim insatiable d'énergie et de revanche ; bascule plus vite que tout autre vers la Chute progressive.",
+        mutation: "Gorge distendue et luisante comme un brasier sombre, dents ou doigts s'allongeant pour saisir l'énergie."
+      },
+      {
+        id: "mirage", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Froid",
+        parents: "🔥 Luxure + 🔥 Envie / Perfidie",
+        name: "Mirage Séducteur", title: "Thyméen de Soie",
+        statName: "Diplomatie / Duperie & charme", statAttr: "Charisme",
+        mark: "Fissures cuivre-rosé soyeuses sur la clavicule et la nuque, dégageant un parfum subtil de braise douce.",
+        axiom: "« Montre aux gens ce qu'ils désirent le plus, et ils te donneront les clés de leur âme. »",
+        passive: "Bonus de circonstance de <strong>+1 en Diplomatie et Duperie</strong> pour <em>Faire bonne impression</em> ou <em>Mentir</em> à une créature qui peut te voir et t'entendre.",
+        active: "<span class='pf-act'>[1]</span> <strong>Voile de Désir (1/jour) :</strong> une créature à 30 pieds tente un jet de Volonté (DD classe/sort, trait <em>Émotion, Mental</em>) : Échec = <strong>Fascinée</strong> par toi pendant 1 round et <strong>−1 statut en Perception et Volonté</strong> contre toi pendant 1 minute (Échec crit. = aussi <em>Prise au dépourvu</em> jusqu'à la fin de ton prochain tour).",
+        flaw: "Se perd dans ses propres rôles et peine à savoir qui il est quand personne ne le regarde.",
+        mutation: "Traits anormalement hypnotiques et mouvants, fissures semblables à des fils de soie incandescente."
+      },
+      {
+        id: "vigie_paranoiaque", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Mental ou Vide",
+        parents: "🌊 Angoisse + 💎 Vérité",
+        name: "Vigie Paranoïaque", title: "Thyméen de l'Œil Fendu",
+        statName: "Perception & anti-illusion / initiative", statAttr: "Sagesse",
+        mark: "Micro-fissures blanc-or en toile d'araignée autour des yeux, pupilles constamment en alerte.",
+        axiom: "« Si tu vois le couteau avant qu'il ne sorte du manteau, nul ne peut te trahir. »",
+        passive: "Tu ne peux pas être <em>Pris au dépourvu</em> au 1er round avant d'avoir agi, et gagnes <strong>+1 circonstance en Perception</strong> pour <em>Détecter un mensonge</em> et contre les <em>Illusions</em>.",
+        active: "<span class='pf-act'>[R]</span> <strong>Rien ne m'Échappe (1/jour) :</strong> lorsqu'une créature à 30 pieds tente de se cacher, de feinter ou de lancer une illusion, tu tentes un test de Perception gratuit contre son DD avec <strong>+2 circonstance</strong> ; sur Succès, elle est révélée à tous tes alliés jusqu'à la fin de ton prochain tour.",
+        flaw: "Soupçonne des complots partout, dort très peu et épuise ses alliés par sa méfiance constante.",
+        mutation: "Paupières parcourues de fines fentes lumineuses ou yeux secondaires naissants sur les tempes."
+      },
+      {
+        id: "echo_eternel", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybride (Rare)", weakType: "Mental ou Vide",
+        parents: "🌊 Nostalgie + 💎 Patience",
+        name: "Écho Éternel", title: "Thyméen du Sablier",
+        statName: "Occultisme / Endurance & mémoire", statAttr: "Intelligence",
+        mark: "Fissures couleur sépia et ambre ancien, semblables à du sable d'or figé dans du verre.",
+        axiom: "« Le temps efface la pierre, mais l'écho de ce qui fut reste gravé dans l'âme. »",
+        passive: "Bonus de circonstance de <strong>+1 aux tests plats</strong> contre les dégâts persistants ou la concentration, et <strong>+1 en Occultisme et Société</strong> sur l'histoire, les ruines et les anciennes chutes célestes.",
+        active: "<span class='pf-act'>[1]</span> <strong>Répétition du Sablier (1/jour) :</strong> lorsque tu <em>Te tiens prêt (Ready)</em> ou répètes une action déjà effectuée au tour précédent, tu gagnes <strong>+1 statut</strong> à ton jet et réduis d'1 round la durée d'un effet néfaste temporaire qui t'affecte (minimum 1 round).",
+        flaw: "Vit dans un rythme lent et décalé, fasciné par le passé au point d'oublier d'agir dans le présent.",
+        mutation: "Sable d'or fin s'écoulant lentement de ses fissures, voix portant un léger écho décalé."
+      }
+    ],
+    en: [
+      // === OPTION 1 : EXTENSIONS OF THE 3 EXISTING POLES (9 FACETS → 3×10 = 30) ===
+      {
+        id: "perfidie", opt: "opt1", pole: "sin", poleLabel: "🔥 Sin (Ext.)", weakType: "Cold",
+        name: "Treachery & Deceit", title: "Thymean of the Crack",
+        statName: "Deception & Feint", statAttr: "Charisma",
+        mark: "Hairline split-gold lines at the corners of lips and eyelids that glint in dim light.",
+        axiom: "“Every truth is merely a mask that hasn't slipped yet.”",
+        passive: "<strong>+1 circumstance bonus to Deception</strong> to <em>Feint</em> and <em>Create a Diversion</em>; when you succeed at a Feint, the target fails to notice your micro-fissures until your next turn.",
+        active: "<span class='pf-act'>[1]</span> <strong>Split Mirror (1/hour):</strong> Attempt a Feint against a creature within 15 feet (instead of melee) that can see you; on a Critical Success, it also takes a <strong>−1 circumstance penalty to Perception</strong> against you until the end of your next turn.",
+        flaw: "Struggles to trust allies and always keeps a secret exit or contingency ready.",
+        mutation: "Voice split into discordant whispers, a shadow lagging half a beat behind, or subtly shifting facial features."
+      },
+      {
+        id: "cruaute", opt: "opt1", pole: "sin", poleLabel: "🔥 Sin (Ext.)", weakType: "Cold",
+        name: "Cruelty", title: "Thymean of Thorns",
+        statName: "Intimidation & Persistent Damage", statAttr: "Strength",
+        mark: "Barbed crimson-copper fissures along the knuckles that crackle whenever blood is drawn.",
+        axiom: "“Pain reveals the true measure of every soul.”",
+        passive: "Against a creature that is already <em>Frightened</em> or taking persistent damage, your first successful Strike each turn gains a <strong>+1 circumstance bonus to damage</strong> (<em>+2 at Lv 9</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Ember Thorn (1/day):</strong> After dealing Strike damage to a target, your fissures launch a searing splinter: the target takes <strong>1d4 persistent Fire or Bleed damage</strong> (<em>2d4 at Lv 9, 3d4 at Lv 17</em>; Fortitude class/spell DC negates).",
+        flaw: "Drags out a won fight to savor a foe's terror or submission.",
+        mutation: "Charred bone spurs or ember thorns piercing the forearms, mouth locked into a predatory grin."
+      },
+      {
+        id: "fanatisme", opt: "opt1", pole: "sin", poleLabel: "🔥 Sin (Ext.)", weakType: "Cold",
+        name: "Fanaticism", title: "Thymean of the Pyre",
+        statName: "Religion & Will vs. Control", statAttr: "Wisdom",
+        mark: "Incandescent ring fissures encircling the irises like a burning eclipse.",
+        axiom: "“To doubt is already to betray the flame that carries you.”",
+        passive: "<strong>+1 circumstance bonus to Will saves</strong> against <em>Charm</em>, <em>Confusion</em>, and <em>Fear</em> effects, and you ignore 1 point of penalty from <em>Frightened</em> or <em>Stupefied</em> on attack rolls.",
+        active: "<span class='pf-act'>[1]</span> <strong>Oath of the Pyre (1/day):</strong> Take <strong>1d4 Spirit damage</strong> (ignoring resistance; <em>2d4 at Lv 9</em>) to immediately end <em>Frightened 1</em> or <em>Confused</em> and gain a <strong>+1 status bonus</strong> to your next attack or spell before the end of your turn.",
+        flaw: "Unable to admit error; quickly treats honest disagreement as heresy.",
+        mutation: "Stigmata-like blazing cracks across brow and palms, pale smoke curling from the lips while preaching."
+      },
+      {
+        id: "espoir", opt: "opt1", pole: "virtue", poleLabel: "💎 Virtue (Ext.)", weakType: "Void",
+        name: "Hope", title: "Thymean of Dawn",
+        statName: "Diplomacy & Dying Recovery", statAttr: "Charisma",
+        mark: "Soft rose-gold fissures like first morning light, brightest in pitch darkness.",
+        axiom: "“So long as a single ember wakes, the night has not won.”",
+        passive: "You can cast <strong>Stabilize</strong> as an innate divine cantrip, and allies within 15 feet gain a <strong>+1 circumstance bonus</strong> to recovery checks against <em>Dying</em>.",
+        active: "<span class='pf-act'>[1]</span> <strong>Unquenchable Dawn (1/day):</strong> An ally within 30 feet (or yourself) who just failed a save vs. <em>Fear</em> or <em>Void</em> (or dropped below 50% HP) gains <strong>temporary HP equal to your level + Cha mod</strong> (1 minute) and reduces <em>Frightened</em> by 1.",
+        flaw: "Refuses to abandon a lost cause or leave anyone behind even when flight is the only survival.",
+        mutation: "Blinding golden radiance impossible to dim shining from the chest, gaze perpetually turned skyward."
+      },
+      {
+        id: "loyaute", opt: "opt1", pole: "virtue", poleLabel: "💎 Virtue (Ext.)", weakType: "Void",
+        name: "Loyalty & Honor", title: "Thymean of the Oath",
+        statName: "Athletics & Ally Guarding", statAttr: "Strength",
+        mark: "Even golden bands around wrists and neck resembling broken links welded back together.",
+        axiom: "“My word is the bedrock upon which my kin may stand.”",
+        passive: "<strong>+1 circumstance bonus to Athletics</strong> to <em>Grapple</em> or <em>Shove</em> an enemy threatening an adjacent ally, and <strong>+1 to Will saves</strong> against effects compelling you to harm a companion.",
+        active: "<span class='pf-act'>[R]</span> <strong>Oath Bulwark (1/day):</strong> When an enemy attacks an ally within 10 feet, take a free <strong>Step</strong> toward that ally and grant them a <strong>+2 circumstance bonus to AC</strong> against that attack.",
+        flaw: "May stay loyal to a vow, lord, or companion even after they drift into injustice.",
+        mutation: "Forearms hardened like cracked bronze into natural shield-plates, rigid statue-like stance."
+      },
+      {
+        id: "prudence", opt: "opt1", pole: "virtue", poleLabel: "💎 Virtue (Ext.)", weakType: "Void",
+        name: "Prudence & Wisdom", title: "Thymean of the Watch",
+        statName: "Perception & Survival (Vigilance)", statAttr: "Wisdom",
+        mark: "Calm amber veins along temples and eyelids; pulse always slow and measured.",
+        axiom: "“The blow avoided is worth ten blows struck in haste.”",
+        passive: "<strong>+1 circumstance bonus to Perception</strong> to spot traps, hazards, and hidden creatures, and you can use <em>Defend</em> or <em>Search</em> during exploration at full speed.",
+        active: "<span class='pf-act'>[R]</span> <strong>Calm Foresight (1/day):</strong> When a hazard or ambush triggers within 30 feet, you and one ally you warn gain a <strong>+2 circumstance bonus to AC or saving throws</strong> against that trigger.",
+        flaw: "Over-analyzes every option and holds the group back when bold improvisation is needed.",
+        mutation: "Concentric ringed pupils hyper-sensitive to light, near-mineral stillness when bracing."
+      },
+      {
+        id: "terreur", opt: "opt1", pole: "emo", poleLabel: "🌊 Emotion (Ext.)", weakType: "Mental",
+        name: "Terror & Dread", title: "Thymean of the Abyss",
+        statName: "Intimidation & Crowd Control", statAttr: "Charisma",
+        mark: "Icy blue-black fissures streaked with white lightning, like storm clouds during a celestial fall.",
+        axiom: "“Fear is the first tongue every living thing understands.”",
+        passive: "<strong>+1 circumstance bonus to Intimidation</strong> to <em>Demoralize</em>; foes you render <em>Frightened</em> also take a <strong>−5-foot Speed penalty</strong> while Frightened by you.",
+        active: "<span class='pf-act'>[2]</span> <strong>Echo of the Fall (1/day):</strong> 15-ft emanation (<em>Emotion, Fear, Mental</em>): enemies attempt a Will save (class/spell DC). Failure = <strong>Frightened 1</strong> and <em>Off-Guard</em> until the end of your next turn (Crit Fail = <strong>Frightened 2</strong> and <em>Fleeing</em> 1 rd).",
+        flaw: "Unintentionally isolates companions and resorts to dread instead of trust.",
+        mutation: "Silhouette stretched unnaturally in shadow, jaw or gaze humming with a low perpetual howl."
+      },
+      {
+        id: "repulsion", opt: "opt1", pole: "emo", poleLabel: "🌊 Emotion (Ext.)", weakType: "Mental",
+        name: "Revulsion & Disgust", title: "Thymean of Rejection",
+        statName: "Fortitude & Purging Conditions", statAttr: "Constitution",
+        mark: "Pale-green and metallic-gold fissures that hiss whenever poison, disease, or filth draws near.",
+        axiom: "“What corrupts must be cast out before it takes root.”",
+        passive: "<strong>+1 circumstance bonus to Fortitude</strong> against poisons, diseases, and <em>Sickened</em>; checks to retch away Sickened gain a +2 circumstance bonus.",
+        active: "<span class='pf-act'>[1]</span> <strong>Wave of Rejection (1/day):</strong> An adjacent creature attempts a Fortitude save (class/spell DC): Failure = pushed <strong>5 feet</strong> and <strong>Sickened 1</strong> (Crit Fail = 10 ft and <em>Sickened 2</em>). Alternatively, immediately attempt a new save against an ongoing poison or disease.",
+        flaw: "Intolerant of physical imperfection, filth, or pragmatic compromises viewed as “tainted.”",
+        mutation: "Skin weeping acrid caustic ash, repulsive aura making the air shiver around their frame."
+      },
+      {
+        id: "ferveur", opt: "opt1", pole: "emo", poleLabel: "🌊 Emotion (Ext.)", weakType: "Mental",
+        name: "Fervor & Ecstasy", title: "Thymean of Momentum",
+        statName: "Performance / Religion & Tempo", statAttr: "Charisma",
+        mark: "White-gold fissures pulsing in exact heartbeat rhythm with a faint rising breeze.",
+        axiom: "“To surrender to the moment is to brush eternity.”",
+        passive: "You can cast <strong>Forbidding Ward</strong> as an innate divine cantrip (Charisma or Wisdom).",
+        active: "<span class='pf-act'>[1]</span> <strong>Surge of Ecstasy (1/day):</strong> Enter a vibrant state of grace until the end of your next turn: gain <strong>+5-foot Speed</strong>, <strong>+1 status</strong> to Performance/Acrobatics/Athletics, and allies within 15 feet gain +1 circumstance to their next save vs. <em>Fear</em>.",
+        flaw: "Swept away by dramatic intensity, ignoring exhaustion or long-term fallout.",
+        mutation: "Frame humming with luminous tremors, hair or cloak lifting in faint static levitation."
+      },
+
+      // === OPTION 2A : 4TH POLE — PRIMAL INSTINCTS (7 FACETS • WEAKNESS: POISON) ===
+      {
+        id: "survie", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Survival", title: "Thymean of Claws",
+        statName: "Fortitude & Low-HP Grit", statAttr: "Constitution",
+        mark: "Wild-amber fissures along ribs and nape that flare brightly once blood is drawn.",
+        axiom: "“Bend, bleed, crawl if you must—just never stop breathing.”",
+        passive: "While at <strong>50% HP or less</strong>, your Solar Echo resistance increases by <strong>+1</strong> (<em>+2 at Lv 9</em>) and you gain +1 circumstance to Fortitude saves.",
+        active: "<span class='pf-act'>[R]</span> <strong>Life Instinct (1/day):</strong> When an attack would reduce you to 0 HP (while not already Dying), reduce the damage by <strong>your level + Con mod</strong> (potentially keeping you standing).",
+        flaw: "May flee or ditch secondary objectives the instant instinct screams mortal danger.",
+        mutation: "Calloused hide striped with bright amber scars, thickened gripping claws, guttural breathing."
+      },
+      {
+        id: "predation", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Predation & Hunt", title: "Thymean of the Chase",
+        statName: "Survival & Prey Marking", statAttr: "Wisdom",
+        mark: "Vertical golden slit pupils, fine scent-sensitive cracks along the cheekbones.",
+        axiom: "“All that flees leaves a trail; all that bleeds belongs to the hunter.”",
+        passive: "Gain <strong>imprecise Scent 30 feet</strong> and a <strong>+1 circumstance bonus to Survival</strong> to <em>Track</em> a wounded or previously encountered creature.",
+        active: "<span class='pf-act'>[1]</span> <strong>Predator's Lock (1/hour):</strong> Mark a creature you see or smell within 60 feet: until the end of your next turn, ignore <em>Concealed</em> against it and gain <strong>+5-foot Speed</strong> when moving toward it.",
+        flaw: "Instinctively frames social encounters as predator-versus-prey contests.",
+        mutation: "Elongated jaw, gold-veined canines, silent coiled gait of a great stalker."
+      },
+      {
+        id: "liberte", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Freedom & Roaming", title: "Thymean of Wind",
+        statName: "Acrobatics & Escape", statAttr: "Dexterity",
+        mark: "Slender wind-swept golden lines across ankles and shoulder blades.",
+        axiom: "“No cage, no law, no horizon can bottle the wind.”",
+        passive: "<strong>+1 circumstance bonus to Escape checks</strong> (including grapples and shackles) and to Acrobatics checks to <em>Tumble Through</em>.",
+        active: "<span class='pf-act'>[1]</span> <strong>Breeze Slip (1/hour):</strong> Take a free <em>Stride</em> or attempt an <em>Escape</em> check with <strong>+1 circumstance</strong>; ignore non-magical difficult terrain during this movement.",
+        flaw: "Chafes fiercely under hierarchies (especially the Order of the Grey Ring), contracts, or confinement.",
+        mutation: "Unnaturally supple limbs, joints sparking lightly, hair perpetually stirred by unseen air."
+      },
+      {
+        id: "territoire", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Territory & Bastion", title: "Thymean of the Anchor",
+        statName: "Athletics & Holding Ground", statAttr: "Strength",
+        mark: "Broad geometric ochre fissures along legs and shoulders, heavy as bedrock.",
+        axiom: "“Here my ground begins; none cross it without breaking me.”",
+        passive: "<strong>+2 circumstance bonus to Fortitude and Reflex DCs</strong> against <em>Shove</em>, <em>Trip</em>, and forced movement while standing on the ground.",
+        active: "<span class='pf-act'>[1]</span> <strong>Anchor Ring (1/day):</strong> Stamp the earth to mark a <strong>10-foot emanation</strong> for 1 minute: while inside, gain <strong>+1 circumstance to Athletics</strong> and foes entering treat the area as difficult terrain until the end of your next turn.",
+        flaw: "Overly territorial regarding camps, sanctuaries, or the companions they guard.",
+        mutation: "Volcanic stone-rough hide, footsteps leaving tiny glowing cracks in earth or timber."
+      },
+      {
+        id: "adaptation", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Adaptation & Molt", title: "Thymean of Scales",
+        statName: "Nature & Adaptive Resistance", statAttr: "Constitution",
+        mark: "Iridescent fissures shifting hues to match ambient weather or local magic.",
+        axiom: "“What refuses to change turns to dust; what adapts inherits the world.”",
+        passive: "During daily preparations, tune your refinement so <strong>Solar Echo</strong> resists <strong>Cold, Electricity, or Acid</strong> instead of Fire/Spirit until your next daily preparations.",
+        active: "<span class='pf-act'>[R]</span> <strong>Echo Molt (1/day):</strong> When you take elemental damage (Fire, Cold, Electricity, Acid), instantly retune Solar Echo to that damage type (applying to this hit and for 1 minute).",
+        flaw: "Mercurial in habits and loyalties; struggles to maintain a fixed identity.",
+        mutation: "Translucent scales or chameleon-like skin shedding faint films of luminous ash after battle."
+      },
+      {
+        id: "meute", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Pack & Chorus", title: "Thymean of the Wild Bond",
+        statName: "Team Tactics (Aid / Flanking)", statAttr: "Charisma",
+        mark: "Warm shoulder fissures pulsing in sync with the breathing of nearby allies.",
+        axiom: "“A lone wolf dies in winter; the pack brings down the giant.”",
+        passive: "You can cast <strong>Message</strong> as an innate divine cantrip (Subtle, 120 ft), and while <em>Flanking</em> with an ally, your first Strike each turn deals <strong>+1 circumstance damage</strong>.",
+        active: "<span class='pf-act'>[R]</span> <strong>Pack Call (1/hour):</strong> When an ally within 30 feet hits a foe adjacent to you, take a free <strong>Step</strong> or automatically prepare to <strong>Aid</strong> that ally without spending an action on your turn.",
+        flaw: "Unsettled when isolated and instinctively distrustful of outsiders beyond the pack.",
+        mutation: "Predatory ears and stance, harmonic low growls that unconsciously coordinate nearby kin."
+      },
+      {
+        id: "silence", opt: "opt2a", pole: "instinct", poleLabel: "🧭 Instinct (2A)", weakType: "Poison",
+        name: "Silence & Concealment", title: "Thymean of Dead Shadow",
+        statName: "Stealth & Energy Camouflage", statAttr: "Dexterity",
+        mark: "Matte grey-gold fissures that drink ambient light instead of shining.",
+        axiom: "“What none hear and none see outlives every hunter.”",
+        passive: "<strong>+1 circumstance bonus to Stealth</strong> to <em>Hide</em> and <em>Sneak</em>; magical detection (like <em>Detect Magic</em>) struggles to register your Core.",
+        active: "<span class='pf-act'>[1]</span> <strong>Mute Shroud (1/hour):</strong> Until the start of your next turn, your footsteps and fissures emit neither sound nor light (even suppressing a Loss of Control glow for 1 round, plus <strong>+2 circumstance to Stealth</strong> against auditory senses).",
+        flaw: "Secretive and aloof; withholds even helpful details out of pure reflex.",
+        mutation: "Silhouette muting nearby sound, voice softened to an almost inaudible breath."
+      },
+
+      // === OPTION 2B : 4TH POLE — IDEALS & OBSESSIONS (7 FACETS • WEAKNESS: SPIRIT) ===
+      {
+        id: "creation", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Ideal (2B)", weakType: "Spirit",
+        name: "Creation & Forge", title: "Thymean of the Anvil",
+        statName: "Crafting & Item Tempering", statAttr: "Intelligence",
+        mark: "Molten-gold fissures running from elbows to fingertips like poured metal veins.",
+        axiom: "“To shape matter is to continue the unfinished craft of the heavens.”",
+        passive: "<strong>+1 circumstance bonus to Crafting</strong> to <em>Craft</em> and <em>Repair</em>; you can perform a quick <em>Repair</em> in 1 minute instead of 10 (without requiring a feat).",
+        active: "<span class='pf-act'>[1]</span> <strong>Core Temper (1/day):</strong> Touch a weapon, armor, or shield: for 1 minute it gains <strong>+2 Hardness</strong> (<em>+4 at Lv 9</em>) OR the weapon counts as <strong>magical</strong> and deals <strong>+1 Fire damage</strong>.",
+        flaw: "Obsessed with craft; often judges people strictly by what they build or mend.",
+        mutation: "Vitrified hands inlaid with warm metallic shards, faint permanent scent of a forge."
+      },
+      {
+        id: "savoir_interdit", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Ideal (2B)", weakType: "Spirit",
+        name: "Forbidden Lore", title: "Thymean of the Archive",
+        statName: "Arcana / Occultism & Recall", statAttr: "Intelligence",
+        mark: "Geometric silver-gold fissures shaped like slowly shifting ancient glyphs.",
+        axiom: "“No secret is too dangerous—only ignorance is fatal.”",
+        passive: "You can cast <strong>Read Aura</strong> as an innate divine cantrip and gain <strong>+1 circumstance to Arcana and Occultism</strong> to decipher texts or <em>Recall Knowledge</em> on magic, Echo Pearls, and extraplanar entities.",
+        active: "<span class='pf-act'>[1]</span> <strong>Abyssal Index (1/day):</strong> Attempt a <em>Recall Knowledge</em> check with <strong>+2 circumstance</strong>; even on a normal Failure (not Critical), you still learn the target's most notable weakness or resistance.",
+        flaw: "Unseals forbidden tomes, absorbs questionable Echo Pearls, and bargains rashly for knowledge.",
+        mutation: "Raised runic scars burned along the skin, eyes swirling with golden ink that whispers softly."
+      },
+      {
+        id: "emancipation", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Ideal (2B)", weakType: "Spirit",
+        name: "Emancipation", title: "Thymean of Broken Chains",
+        statName: "Will vs. Control & Liberation", statAttr: "Charisma",
+        mark: "Bright fissures around wrists and ankles flaring fiercely near chains or tyranny.",
+        axiom: "“None are born enslaved—not even to their own nature.”",
+        passive: "<strong>+1 circumstance bonus to saves</strong> against <em>Paralyzed</em>, <em>Restrained</em>, <em>Controlled</em>, and <em>Immobilized</em>, plus +1 to break or pick restraints.",
+        active: "<span class='pf-act'>[1]</span> <strong>Chainbreaker (1/day):</strong> Touch an ally (or yourself) who is grabbed, restrained, or <em>Immobilized / Controlled</em>: they immediately attempt a new <em>Escape</em> check or save with <strong>+2 circumstance</strong> (even against Ashlead!).",
+        flaw: "Shatters useful alliances or safety protocols the instant they feel like tutelage.",
+        mutation: "Fierce sparks spontaneously cracking cold metal on contact, coiled defiant posture."
+      },
+      {
+        id: "ordre", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Ideal (2B)", weakType: "Spirit",
+        name: "Order & Law", title: "Thymean of the Compass",
+        statName: "Society & Tactical Command", statAttr: "Intelligence",
+        mark: "Mathematically symmetrical pale-gold fissures set at right angles over the sternum.",
+        axiom: "“Chaos devours the weak; structure alone makes the world livable.”",
+        passive: "<strong>+1 circumstance bonus to Society</strong> and to <strong>Cultivation (Downtime)</strong> checks performed using a formal manual or structured School.",
+        active: "<span class='pf-act'>[1]</span> <strong>Perfect Formation (1/hour):</strong> Designate up to 2 allies within 30 feet: each may immediately <strong>Step</strong> as a reaction and gains <strong>+1 circumstance to AC</strong> until the start of your next turn while adjacent to an ally.",
+        flaw: "Rigid, scorns improvisation, and often backs the Veil Watchers' harshest decrees.",
+        mutation: "Faceted geometric skin ridges, cadenced mechanical voice, visible unease at asymmetry."
+      },
+      {
+        id: "sacrifice", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Ideal (2B)", weakType: "Spirit",
+        name: "Sacrifice", title: "Thymean of the Altar",
+        statName: "Medicine / Fortitude & Vitality Transfer", statAttr: "Constitution",
+        mark: "Chalice-shaped golden fissure over the heart, always warm to the touch.",
+        axiom: "“If my burden lightens yours, then my wound has meaning.”",
+        passive: "Whenever you use an ability that reduces an ally's damage or transfers your HP, gain <strong>+2 temporary HP</strong> (<em>+4 at Lv 9</em>) until the end of your next turn.",
+        active: "<span class='pf-act'>[1]</span> <strong>Gift of Embers (1/day):</strong> Take up to <strong>1d6 + your level</strong> unreduced damage to heal an ally within 15 feet for <strong>double</strong> that amount (<em>Healing, Vitality</em>).",
+        flaw: "Neglects self-preservation and feels crushing guilt whenever a companion suffers instead.",
+        mutation: "Open scars weeping warm light, gaunt frame symbolically bearing echoes of others' wounds."
+      },
+      {
+        id: "vengeance", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Ideal (2B)", weakType: "Spirit",
+        name: "Vengeance", title: "Thymean of the Red Oath",
+        statName: "Intimidation & Targeted Retribution", statAttr: "Strength",
+        mark: "Crisp crimson blade-like fissures along the forearms that burn when facing a culprit.",
+        axiom: "“No blood debt fades with time; it merely waits its hour.”",
+        passive: "When an enemy scores a <strong>Critical Hit</strong> against you or drops an ally to 0 HP, gain <strong>+1 circumstance to your next attack roll</strong> against them before combat ends.",
+        active: "<span class='pf-act'>[R]</span> <strong>Immediate Debt (1/day):</strong> When a foe in melee reach harms an ally or critically hits you, immediately make a <strong>melee Strike</strong> against them (or Stride 10 feet toward them if out of reach).",
+        flaw: "Prioritizes punishing a culprit over the broader mission or the party's safety.",
+        mutation: "Forearm blackened like blood-quenched steel, eyes fixed with crimson sparks on the target."
+      },
+      {
+        id: "perfection", opt: "opt2b", pole: "ideal", poleLabel: "⚖️ Ideal (2B)", weakType: "Spirit",
+        name: "Perfection & Transcendence", title: "Thymean of the Apex",
+        statName: "Cultivation & Self-Mastery", statAttr: "Wisdom",
+        mark: "Surgically fine white-gold fissures, seamlessly disciplined and silent.",
+        axiom: "“Every day must polish the soul until no impurity remains.”",
+        passive: "<strong>+1 circumstance bonus to Cultivation downtime checks</strong> (including purging a Hairline Fracture) and <strong>−1 to your Loss of Control DCs</strong>.",
+        active: "<span class='pf-act'>[F]</span> <strong>Flawless Form (1/day):</strong> Before rolling a skill check in which you are at least <em>Trained</em>, align your Core to gain a <strong>+1 status bonus</strong> (and treat a Critical Failure as a normal Failure).",
+        flaw: "Relentlessly demanding toward self and others; intolerant of mediocrity or idleness.",
+        mutation: "Uncannily symmetrical statuesque proportions, skin cool as gold-veined marble."
+      },
+
+      // === OPTION 3 : RARE & HYBRID FACETS (10 ENRICHED FUSIONS) ===
+      {
+        id: "fureur_juste", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Cold or Void",
+        parents: "🔥 Wrath + 💎 Justice",
+        name: "Zeal — Righteous Fury", title: "Thymean of the Verdict",
+        statName: "Athletics & Strikes vs. Culprits", statAttr: "Strength",
+        mark: "White-hot fissures across the fists radiating dry heat in the presence of lies or cruelty.",
+        axiom: "“Justice without wrath is toothless; wrath without justice is mere ruin.”",
+        passive: "Your Strikes against a creature that harmed an ally since your last turn (or carries the <em>Unholy</em> trait) deal <strong>+1 Spirit damage</strong> (<em>+2 at Lv 9</em>).",
+        active: "<span class='pf-act'>[1]</span> <strong>Flame Verdict (1/day):</strong> Mark a culprit within 30 feet: until the end of your next turn, your attacks ignore <strong>5 points of resistance</strong> (<em>10 at Lv 11</em>) and you may <em>Demoralize</em> them as a free action on a hit.",
+        flaw: "Sets themselves up as merciless judge and burns through nuance before hearing a defense.",
+        mutation: "Fists sheathed in permanent white-ember crust, eyes gleaming like twin incandescent scales."
+      },
+      {
+        id: "deuil_lumineux", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Mental",
+        parents: "🌊 Melancholy + 🌊 Love",
+        name: "Luminous Grief", title: "Thymean of Remembrance",
+        statName: "Diplomacy / Occultism & Protection", statAttr: "Charisma",
+        mark: "Pale gold dust around the lashes paired with a steady warm glow over the chest.",
+        axiom: "“Those we lost still keep watch inside the light we shield.”",
+        passive: "Your Solar Echo resistance can apply to <strong>Void</strong> or <strong>Mental</strong>, and allies within 15 feet gain <strong>+1 circumstance</strong> to saves vs. <em>Fear</em> and <em>Void</em>.",
+        active: "<span class='pf-act'>[R]</span> <strong>Embrace of Memory (1/day):</strong> When an ally within 15 feet takes Void or Mental damage (or damage that would drop them to 0 HP), reduce that damage by <strong>5 + your level</strong> and reduce their <em>Frightened</em> value by 1.",
+        flaw: "Lives as much with the dead as the living; haunted by terror of losing another loved one.",
+        mutation: "Aura of warm drifting ash surrounding them silently, soft familiar echoes whispering in their shadow."
+      },
+      {
+        id: "ambition_souveraine", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Cold",
+        parents: "🔥 Pride + 🔥 Greed",
+        name: "Sovereign Ambition", title: "Thymean of the Scepter",
+        statName: "Intimidation / Society & Relics", statAttr: "Charisma",
+        mark: "Bright gold fissures forming a brow diadem and natural rings on every knuckle.",
+        axiom: "“Every empty throne awaits a hand firm enough to claim it.”",
+        passive: "<strong>+1 circumstance bonus to Society and Intimidation</strong> with authority figures or when haggling over rare items / Echo Pearls; you can invest <strong>+1 extra magic item</strong> per day (11 instead of 10).",
+        active: "<span class='pf-act'>[1]</span> <strong>Scepter Decree (1/day):</strong> Command a target within 30 feet (Will class/spell DC, <em>Emotion, Mental</em>): Failure = <strong>Off-Guard</strong> and cannot willingly move closer to you for 1 round (Crit Fail = also drops 1 held item or falls <em>Prone</em>).",
+        flaw: "Views Echo Pearls, relics, and even allies as pieces on a personal chessboard.",
+        mutation: "Osseous or metallic crown-ridges growing along the temples, fingers veined with hardened gold."
+      },
+      {
+        id: "serenite_vide", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Void or Cold",
+        parents: "🔥 Sloth + 💎 Temperance",
+        name: "Hollow Serenity — Zero", title: "Thymean of White Calm",
+        statName: "Will & Absolute Core Mastery", statAttr: "Wisdom",
+        mark: "Still ivory-white fissures, unblinking gaze, cool skin temperature.",
+        axiom: "“When the lake ceases to ripple, even the storm cannot stir it.”",
+        passive: "<strong>+2 circumstance bonus to saves against Loss of Control and Emotion effects</strong>; reduce non-combat penalties from <em>Fatigued</em> or <em>Slowed</em> by 1.",
+        active: "<span class='pf-act'>[1]</span> <strong>Point Zero (1/hour):</strong> Enter lucid stasis until the start of your next turn: become <strong>immune to Frightened and Fascinated</strong> and reduce damage from the next attack by <strong>2 + half your level</strong>, but your Speed drops by 10 feet.",
+        flaw: "Chilling emotional detachment; struggles to feel empathy or urgency during a crisis.",
+        mutation: "Alabaster-frozen porcelain complexion, nearly devoid of facial expression."
+      },
+      {
+        id: "soif_arcanes", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Mental or Cold",
+        parents: "🔥 Envy + 🌊 Wonder",
+        name: "Arcane Thirst", title: "Thymean of the Prism",
+        statName: "Arcana / Occultism & Mimicry", statAttr: "Intelligence",
+        mark: "Prismatic multicolored fissures around eyes and hands mirroring spells cast nearby.",
+        axiom: "“Every marvel my eyes behold will eventually belong to me.”",
+        passive: "You can cast <strong>Detect Magic</strong> as an innate cantrip and gain <strong>+1 circumstance</strong> to <em>Identify Magic</em> or <em>Recognize Spell</em>.",
+        active: "<span class='pf-act'>[R]</span> <strong>Stolen Reflection (1/day):</strong> When a creature within 30 feet casts a spell or uses a status-bonus power, catch its echo: until the end of your next turn, gain <strong>+1 status to your next spell/skill check</strong> OR cast an innate cantrip of that tradition (<em>Ignition, Frostbite, Electric Arc</em>, or <em>Daze</em>).",
+        flaw: "Obsessed with others' unique gifts, taking reckless risks just to study powerful foes.",
+        mutation: "Kaleidoscopic crystal-faceted irises, skin rippling with stray mirrored spelllight."
+      },
+      {
+        id: "martyre", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Void",
+        parents: "💎 Compassion + 💎 Courage",
+        name: "Martyr", title: "Thymean of the Broken Shield",
+        statName: "Medicine & Pain Absorption", statAttr: "Constitution",
+        mark: "Golden fissures radiating from sternum to arms, shining brightest when wounded.",
+        axiom: "“Let the blows fall on me; so long as I stand, they live.”",
+        passive: "Whenever you use <em>Administer First Aid</em> or heal an adjacent ally in combat, gain a <strong>+1 circumstance bonus to AC</strong> until the start of your next turn.",
+        active: "<span class='pf-act'>[R]</span> <strong>Sponge of Pain (1/day):</strong> When an ally within 15 feet takes damage or gains <em>Fracture</em> / <em>Frightened</em>, absorb up to <strong>6 + your level</strong> damage (or take the condition / Fracture in their place) and heal the ally <strong>1d4 HP</strong> (<em>+1d4 at Lv 9 &amp; 17</em>).",
+        flaw: "Almost seeks suffering to prove their worth, risking accelerating their own Fracture.",
+        mutation: "Gaping chest fissures forming a luminous ribcage pulsing with every absorbed hit."
+      },
+      {
+        id: "gouffre", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Cold",
+        parents: "🔥 Gluttony + 🌊 Spite",
+        name: "Abyssal Hunger — Maw", title: "Thymean of the Maw",
+        statName: "Fortitude & Combat Refinement", statAttr: "Constitution",
+        mark: "Dark crimson-ember fissures in throat and palms that drink ambient heat.",
+        axiom: "“Nothing goes to waste: I will devour even my enemies' hatred.”",
+        passive: "Halve penalties when refining <strong>dross-tainted Echo Pearls</strong> in downtime (signature of the <em>Crucible of Dross</em>), and healing potions/elixirs restore <strong>+2 HP</strong>.",
+        active: "<span class='pf-act'>[1]</span> <strong>Siphon Breath (1/hour):</strong> When a creature drops to 0 HP within 20 feet (or against a wounded adjacent foe, Fortitude class DC), refine their lifeforce: gain <strong>temporary HP = level + Con mod</strong> and +1 circumstance to your next attack. <em>Risk:</em> using this a 2nd time in the same day triggers a <strong>Backlash</strong> (DC 10 flat check or +1 Fracture!).",
+        flaw: "Insatiable craving for energy and payback; slides faster toward Progressive Fall than any other.",
+        mutation: "Distended furnace-dark throat, elongated teeth or fingers reaching for stray energy."
+      },
+      {
+        id: "mirage", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Cold",
+        parents: "🔥 Lust + 🔥 Envy / Treachery",
+        name: "Seductive Mirage", title: "Thymean of Silk",
+        statName: "Diplomacy / Deception & Charm", statAttr: "Charisma",
+        mark: "Silky rose-copper fissures across collarbone and neck with a faint scent of sweet embers.",
+        axiom: "“Show people what they crave most, and they will hand you the keys to their soul.”",
+        passive: "<strong>+1 circumstance bonus to Diplomacy and Deception</strong> to <em>Make an Impression</em> or <em>Lie</em> to a creature that can see and hear you.",
+        active: "<span class='pf-act'>[1]</span> <strong>Veil of Desire (1/day):</strong> A creature within 30 feet attempts a Will save (class/spell DC, <em>Emotion, Mental</em>): Failure = <strong>Fascinated</strong> by you for 1 round and <strong>−1 status to Perception and Will</strong> against you for 1 minute (Crit Fail = also <em>Off-Guard</em> until the end of your next turn).",
+        flaw: "Loses themselves in their own personas and wonders who they are when unseen.",
+        mutation: "Uncannily hypnotic shifting features, fissures resembling threads of glowing silk."
+      },
+      {
+        id: "vigie_paranoiaque", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Mental or Void",
+        parents: "🌊 Anguish + 💎 Truth",
+        name: "Paranoid Watch", title: "Thymean of the Split Eye",
+        statName: "Perception & Anti-Illusion / Initiative", statAttr: "Wisdom",
+        mark: "Spiderweb white-gold micro-fissures framing the eyes; constantly darting pupils.",
+        axiom: "“See the knife before it leaves the cloak, and none can betray you.”",
+        passive: "You cannot be <em>Off-Guard</em> in round 1 before acting, and gain <strong>+1 circumstance to Perception</strong> to <em>Sense Motive</em> and against <em>Illusions</em>.",
+        active: "<span class='pf-act'>[R]</span> <strong>Nothing Escapes Me (1/day):</strong> When a creature within 30 feet tries to Hide, Feint, or cast an illusion, attempt a free Perception check vs. its DC with <strong>+2 circumstance</strong>; on a Success, it is revealed to all allies until the end of your next turn.",
+        flaw: "Suspects plots everywhere, barely sleeps, and wears down companions with endless suspicion.",
+        mutation: "Luminous hairline slits across the eyelids or fledgling secondary eyes along the temples."
+      },
+      {
+        id: "echo_eternel", opt: "opt3", pole: "hybrid", poleLabel: "✨ Hybrid (Rare)", weakType: "Mental or Void",
+        parents: "🌊 Nostalgia + 💎 Patience",
+        name: "Eternal Echo", title: "Thymean of the Hourglass",
+        statName: "Occultism / Endurance & Memory", statAttr: "Intelligence",
+        mark: "Sepia and antique-amber fissures resembling golden sand suspended in glass.",
+        axiom: "“Time grinds stone away, yet the echo of what was stays carved in the soul.”",
+        passive: "<strong>+1 circumstance bonus to flat checks</strong> to end persistent damage or maintain focus, and <strong>+1 to Occultism and Society</strong> regarding history, ruins, and ancient celestial falls.",
+        active: "<span class='pf-act'>[1]</span> <strong>Hourglass Repetition (1/day):</strong> When you <em>Ready</em> an action or repeat an action you took on your previous turn, gain a <strong>+1 status bonus</strong> to the roll and reduce one temporary harmful condition's duration on you by 1 round (min 1 round).",
+        flaw: "Moves at a slow, detached cadence—so absorbed in the past they hesitate in the present.",
+        mutation: "Fine golden sand trickling slowly from fissures, voice trailing with a faint delayed echo."
+      }
+    ]
+  };
+
+  let activeOpt = "all";
+  let searchQ = "";
+  let prevFacetId = "fureur_juste";
+  let prevStageNum = 1;
+  let prevMode = "pc"; // pc | cicatrise | eveille
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function render(){
+    const lang = getLang();
+    const en = lang === "en";
+    document.title = en
+      ? "Thymeans — 33 Extended Facets: Options 1, 2 (4th Pole) & 3 (Hybrids) • PF2e Remaster"
+      : "Thyméens — 33 Facettes Étendues : Options 1, 2 (4e Pôle) & 3 (Hybrides) • PF2e Remaster";
+
+    const ALL = EXTENDED_FACETS[lang];
+    const q = searchQ.trim().toLowerCase();
+    const filtered = ALL.filter(f => {
+      if (activeOpt !== "all" && f.opt !== activeOpt) return false;
+      if (!q) return true;
+      return (f.name + " " + f.title + " " + f.statName + " " + f.statAttr + " " + f.axiom + " " + f.passive + " " + f.active + " " + (f.parents || "")).toLowerCase().includes(q);
+    });
+
+    const opt1 = filtered.filter(f => f.opt === "opt1");
+    const opt2a = filtered.filter(f => f.opt === "opt2a");
+    const opt2b = filtered.filter(f => f.opt === "opt2b");
+    const opt3 = filtered.filter(f => f.opt === "opt3");
+
+    const pObj = ALL.find(f => f.id === prevFacetId) || ALL[0];
+    const stageNames = en
+      ? ["Stage 0 — Spark", "Stage 1 — Core (Lv 1–5)", "Stage 2 — Infusion (Lv 6–10)", "Stage 3 — Incarnation (Lv 11–16)", "Stage 4 — Manifestation (Lv 17–20)"]
+      : ["Stade 0 — Étincelle", "Stade 1 — Noyau (Niv. 1–5)", "Stade 2 — Infusion (Niv. 6–10)", "Stade 3 — Incarnation (Niv. 11–16)", "Stade 4 — Manifestation (Niv. 17–20)"];
+    const effStage = (prevMode !== "pc" && prevStageNum === 0) ? 1 : prevStageNum;
+    const ashNorm = [1, 2, 5, 9, 14][effStage];
+    const ashFall = [5, 5, 9, 14, 20][effStage];
+    const ashVal = prevMode === "eveille" ? ashFall : ashNorm;
+    const poleWeakVal = [0, 1, 2, 4, 6][effStage];
+    const statBonus = effStage === 0 ? "+0" : (effStage <= 2 ? (en ? "+1 status" : "+1 statut") : (en ? "+2 status" : "+2 statut"));
+    const estLvl = [0, 3, 8, 13, 18][effStage];
+    const dcEst = 14 + estLvl + (estLvl >= 5 ? 1 : 0) + (estLvl >= 13 ? 1 : 0);
+
+    const isDark = getTheme() === "dark";
+    const themeLabel = en ? (isDark ? "☀ Parchment" : "🌙 Slate") : (isDark ? "☀ Parchemin" : "🌙 Ardoise");
+
+    const renderFacetCard = f => `
+      <article class="entry-card ${f.pole}">
+        <div class="entry-head">
+          <div>
+            <div class="entry-title">${esc(f.name)}</div>
+            <div class="stat-sub">${esc(f.title)}${f.parents ? ` • <strong>${esc(f.parents)}</strong>` : ""}</div>
+          </div>
+          <span class="pill pill-${f.pole}">${esc(f.poleLabel)}</span>
+        </div>
+        <div class="stat-sub" style="color:var(--gold-bright);font-weight:700">📈 ${en ? "Stage Stat:" : "Stat de Stade :"} ${esc(f.statName)} (${esc(f.statAttr)}) • ⚡ ${en ? "Weakness:" : "Faiblesse :"} ${esc(f.weakType)}</div>
+        <div class="axiom">☯ ${esc(f.axiom)}</div>
+        <p class="entry-meta" style="margin:0"><strong>${en ? "Fissures:" : "Fissures :"}</strong> ${esc(f.mark)}</p>
+        <p class="entry-desc"><strong>${en ? "Passive:" : "Passif :"}</strong> ${f.passive}</p>
+        <p class="entry-desc"><strong>${en ? "Power:" : "Pouvoir :"}</strong> ${f.active}</p>
+        <p class="entry-meta" style="margin:0;border-top:1px solid var(--border);padding-top:5px"><strong>${en ? "RP Flaw:" : "Faille RP :"}</strong> ${esc(f.flaw)}</p>
+        <p class="entry-meta" style="margin:0"><strong>${en ? "Fracture / Mutation Echo:" : "Écho de Fracture / Mutation :"}</strong> ${esc(f.mutation)}</p>
+      </article>`;
+
+    document.getElementById("root").innerHTML = `
+      <header class="topbar no-print">
+        <div class="topbar-in">
+          <a class="brand" href="./ascendance_thymeens.html" title="${en ? "Back to Core Thymeans Reference" : "Retour à la fiche principale des Thyméens"}">
+            <span class="logo-p2">P2</span>
+            <span>${en ? "✦ Thymeans — 33 Extended Facets (PF2e Remaster)" : "✦ Thyméens — 33 Facettes Étendues (PF2e Remaster)"}</span>
+          </a>
+          <div class="top-actions">
+            <button type="button" class="btn" id="themeBtn">${themeLabel}</button>
+            <button type="button" class="btn" id="langBtn">${en ? "🌐 EN" : "🌐 FR"}</button>
+            <a class="btn btn-xs btn-gold" href="./ascendance_thymeens.html">${en ? "← Core Thymeans (21 Facets)" : "← Fiche Thyméens (21 Facettes)"}</a>
+            <a class="btn btn-xs" href="./index.html">${en ? "Pack: Missing Noble ↗" : "Pack : Noble Disparu ↗"}</a>
+            <a class="btn btn-xs" href="../../index.html">${en ? "Home ↗" : "Accueil ↗"}</a>
+            <button type="button" class="btn btn-gold" id="printBtn">${en ? "🖨 Print" : "🖨 Imprimer"}</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="badge-row">
+            <span class="trait trait-rare">${en ? "Supplemental Catalog" : "Catalogue d'Extension"}</span>
+            <span class="trait">${en ? "Thymean" : "Thyméen"}</span>
+            <span class="trait trait-hyb">${en ? "33 Enriched Facets" : "33 Facettes Enrichies"}</span>
+            <span class="pill pill-hybrid">${en ? "Option 1 (9) • Option 2A (7) • Option 2B (7) • Option 3 (10)" : "Option 1 (9) • Option 2A (7) • Option 2B (7) • Option 3 (10)"}</span>
+          </div>
+          <h1>${en ? "Extended Facets of Thymós" : "Facettes Étendues du Thymós"}</h1>
+          <p class="hero-sub">
+            ${en
+              ? `Companion module to the 21 core Facets in <a href="./ascendance_thymeens.html" style="color:var(--gold-bright);font-weight:700">The Thymeans</a>. Includes all <strong>3 expansion options</strong>, fully enriched for <strong>PF2e Remaster</strong> with balanced passives, active powers, <strong>Conceptual Cultivation Axioms</strong>, RP flaws, and <strong>organic Fracture Mutation echoes</strong>.`
+              : `Module compagnon aux 21 Facettes de base de <a href="./ascendance_thymeens.html" style="color:var(--gold-bright);font-weight:700">Les Thyméens</a>. Regroupe les <strong>3 options d'extension</strong> entièrement enrichies pour <strong>PF2e Remaster</strong> avec passifs équilibrés, pouvoirs actifs, <strong>Axiomes Conceptuels de Cultivation</strong>, failles RP et <strong>échos de Mutation organique</strong>.`}
+          </p>
+        </section>
+
+        <nav class="jump-bar no-print">
+          <a class="btn btn-xs" href="#sec-opt1">${en ? "🔥💎🌊 Option 1: +9 Core Pole Extensions" : "🔥💎🌊 Option 1 : +9 Extensions des 3 Pôles"}</a>
+          <a class="btn btn-xs" href="#sec-opt2a">${en ? "🧭 Option 2A: Primal Instincts (7)" : "🧭 Option 2A : Instincts Primaux (7)"}</a>
+          <a class="btn btn-xs" href="#sec-opt2b">${en ? "⚖️ Option 2B: Ideals & Obsessions (7)" : "⚖️ Option 2B : Idéaux & Obsessions (7)"}</a>
+          <a class="btn btn-xs" href="#sec-opt3">${en ? "✨ Option 3: 10 Rare Hybrid Facets" : "✨ Option 3 : 10 Facettes Hybrides Rares"}</a>
+          <a class="btn btn-xs btn-gold" href="#sec-preview">${en ? "🎲 Interactive Previewer" : "🎲 Aperçu Interactif"}</a>
+        </nav>
+
+        <div class="card no-print" style="padding:13px 16px">
+          <div class="filter-row" style="margin-bottom:0">
+            <button type="button" class="btn filter-btn ${activeOpt === "all" ? "active" : ""}" data-opt="all">${en ? `All (${ALL.length})` : `Toutes (${ALL.length})`}</button>
+            <button type="button" class="btn filter-btn ${activeOpt === "opt1" ? "active" : ""}" data-opt="opt1">${en ? "Option 1 — 3 Poles (9)" : "Option 1 — 3 Pôles (9)"}</button>
+            <button type="button" class="btn filter-btn ${activeOpt === "opt2a" ? "active" : ""}" data-opt="opt2a">${en ? "Option 2A — Instincts (7)" : "Option 2A — Instincts (7)"}</button>
+            <button type="button" class="btn filter-btn ${activeOpt === "opt2b" ? "active" : ""}" data-opt="opt2b">${en ? "Option 2B — Ideals (7)" : "Option 2B — Idéaux (7)"}</button>
+            <button type="button" class="btn filter-btn ${activeOpt === "opt3" ? "active" : ""}" data-opt="opt3">${en ? "Option 3 — Hybrids (10)" : "Option 3 — Hybrides (10)"}</button>
+            <input type="text" id="searchInput" value="${esc(searchQ)}" placeholder="${en ? "Filter by name, stat, axiom, parent..." : "Filtrer par nom, stat, axiome, fusion..."}" style="margin-left:auto;min-width:220px;padding:5px 10px;font-size:12.5px">
+          </div>
+        </div>
+
+        ${(activeOpt === "all" || activeOpt === "opt1") ? `
+        <section class="card" id="sec-opt1">
+          <h2 class="sec-title">
+            <span>${en ? "🔥💎🌊 Option 1 — Expanding the 3 Core Poles (+9 Facets → 3 × 10 = 30)" : "🔥💎🌊 Option 1 — Extensions des 3 Pôles Existants (+9 Facettes → 3 × 10 = 30)"}</span>
+            <span class="stat-sub">${opt1.length} / 9 ${en ? "shown" : "affichées"}</span>
+          </h2>
+          <div class="note-box">
+            ${en
+              ? `<strong>Seamless Integration:</strong> Preserves the exact 3-Pole structure and minor Pole weaknesses of the base heritage (<strong>🔥 Sins → Cold</strong>, <strong>💎 Virtues → Void</strong>, <strong>🌊 Raw Emotions → Mental</strong>) while adding 3 high-demand RPG archetypes per Pole.`
+              : `<strong>Intégration directe :</strong> conserve exactement la symétrie des 3 Pôles et leurs faiblesses mineures (<strong>🔥 Péchés → Froid</strong>, <strong>💎 Vertus → Vide</strong>, <strong>🌊 Émotions brutes → Mental</strong>) tout en portant chaque pôle de 7 à 10 Facettes.`}
+          </div>
+          <div class="grid-3">${opt1.map(renderFacetCard).join("")}</div>
+        </section>` : ""}
+
+        ${(activeOpt === "all" || activeOpt === "opt2a") ? `
+        <section class="card" id="sec-opt2a" style="border-color:var(--instinct-bd)">
+          <h2 class="sec-title" style="color:var(--instinct)">
+            <span>${en ? "🧭 Option 2A — 4th Pole: Primal Instincts (7 Facets)" : "🧭 Option 2A — 4e Pôle : Instincts Primaux (7 Facettes)"}</span>
+            <span class="pill pill-instinct">${en ? "Pole Minor Weakness: Poison" : "Faiblesse mineure de Pôle : Poison"}</span>
+          </h2>
+          <div class="note-box">
+            ${en
+              ? `<strong>Wild Echo Pearls &amp; Untamed Awakening:</strong> Ideal for solitary Pilgrims awakened by wild <strong>Echo Pearls</strong> in forests, mountains, or <em>Refined Zones</em>, as well as Beast Thymeans. Because Primal Instincts root spirit deeply in living flesh, their minor Pole weakness is <strong>Poison</strong> (1 / 2 / 4 / 6 across Stages 1–4).`
+              : `<strong>Perles d'Écho Sauvages &amp; Éveils Indomptés :</strong> idéal pour les Pèlerins solitaires éveillés par une <strong>Perle d'Écho</strong> sauvage en forêt, montagne ou <em>Zone Affinée</em>, ainsi que pour les Bêtes Thyméennes. Comme ces Facettes ancrent l'esprit dans la chair vivante, leur faiblesse mineure de Pôle est le <strong>Poison</strong> (1 / 2 / 4 / 6 aux Stades 1–4).`}
+          </div>
+          <div class="grid-3">${opt2a.map(renderFacetCard).join("")}</div>
+        </section>` : ""}
+
+        ${(activeOpt === "all" || activeOpt === "opt2b") ? `
+        <section class="card" id="sec-opt2b" style="border-color:var(--ideal-bd)">
+          <h2 class="sec-title" style="color:var(--ideal)">
+            <span>${en ? "⚖️ Option 2B — 4th Pole: Ideals &amp; Obsessions (7 Facets)" : "⚖️ Option 2B — 4e Pôle : Idéaux &amp; Obsessions (7 Facettes)"}</span>
+            <span class="pill pill-ideal">${en ? "Pole Minor Weakness: Spirit" : "Faiblesse mineure de Pôle : Esprit"}</span>
+          </h2>
+          <div class="note-box">
+            ${en
+              ? `<strong>Conceptual Cultivation Focus:</strong> Born not from raw feeling, but from an unbending vow, craft, or philosophical drive—especially common among advanced <strong>Cultivation Schools</strong> and Grey Ring elders. Because Ideals sharpen the soul into rigid geometry, their minor Pole weakness is <strong>Spirit</strong> (1 / 2 / 4 / 6; Solar Echo applies to Fire or Force instead of Spirit to avoid overlap!).`
+              : `<strong>Axé sur la Cultivation Conceptuelle :</strong> né non d'un sentiment brut mais d'un serment, d'un art ou d'une obsession philosophique — fréquent dans les grandes <strong>Écoles de Cultivation</strong> et chez les anciens de l'Anneau Gris. Leur faiblesse mineure de Pôle est l'<strong>Esprit</strong> (1 / 2 / 4 / 6 ; leur Écho Solaire protège alors du Feu ou de la Force à la place d'Esprit pour éviter tout conflit !).`}
+          </div>
+          <div class="grid-3">${opt2b.map(renderFacetCard).join("")}</div>
+        </section>` : ""}
+
+        ${(activeOpt === "all" || activeOpt === "opt3") ? `
+        <section class="card" id="sec-opt3" style="border-color:var(--hybrid-bd)">
+          <h2 class="sec-title" style="color:var(--hybrid)">
+            <span>${en ? "✨ Option 3 — 10 Rare &amp; Hybrid Facets (Dual-Concept Fusions)" : "✨ Option 3 — 10 Facettes Rares &amp; Hybrides (Fusions de 2 Facettes)"}</span>
+            <span class="stat-sub">${opt3.length} / 10 ${en ? "shown" : "affichées"}</span>
+          </h2>
+          <div class="note-box hyb">
+            ${en
+              ? `<strong>How a Hybrid Facet Awakens (GM Option — Uncommon / Rare):</strong> The 21 base Facets remain the natural “pure” birth Facets. A Hybrid Facet emerges through one of 4 extraordinary paths:<br>
+                 1. <strong>Hybrid Echo Pearl:</strong> Absorbing a rare Echo Pearl that dreamed over two colliding currents for centuries.<br>
+                 2. <strong>Reforge Transformation:</strong> A <em>Scarred</em> Thymean who completes a <strong>Reforge</strong> may fuse their original Facet with the lesson learned from their trauma.<br>
+                 3. <strong>Cultivated Dual Shard (Lv 9+):</strong> Pushing the Lv 9 <em>Dual Shard</em> feat through a dedicated Cultivation breakthrough to merge both hues into one seamless Axiom.<br>
+                 4. <strong>Crucible / Fracture Awakening:</strong> Born from aggressive refinement (like <em>Abyssal Hunger</em>). <em>Pole Weakness:</em> inherits the minor weakness of the dominant parent Pole (GM &amp; player pick one when two Poles meet).`
+              : `<strong>Comment s'éveille une Facette Hybride (Option MJ — Peu commun / Rare) :</strong> les 21 Facettes de base restent les Facettes « pures » de naissance. Une Facette Hybride apparaît par l'une de ces 4 voies exceptionnelles :<br>
+                 1. <strong>Perle d'Écho Hybride :</strong> absorber une Perle d'Écho rare ayant médité sur deux énergies distinctes pendant des siècles.<br>
+                 2. <strong>Transmutation par Reforge :</strong> un <em>Cicatrisé</em> qui réussit sa <strong>Reforge</strong> peut fusionner sa Facette d'origine avec la leçon tirée de son traumatisme.<br>
+                 3. <strong>Double Éclat Cultivé (Niv. 9+) :</strong> pousser le don Niv. 9 <em>Double Éclat</em> via une percée de Cultivation pour fondre les deux nuances en un seul Axiome.<br>
+                 4. <strong>Éveil de Creuset / Fracture :</strong> née d'un affinage agressif (comme <em>Faim d'Abîme</em>). <em>Faiblesse de Pôle :</em> hérite de la faiblesse mineure du Pôle parent dominant (1 seul choix si deux Pôles se croisent).`}
+          </div>
+          <div class="grid-3">${opt3.map(renderFacetCard).join("")}</div>
+        </section>` : ""}
+
+        <!-- APERÇU INTERACTIF -->
+        <section class="card" id="sec-preview">
+          <h2 class="sec-title">
+            <span>${en ? "🎲 Interactive Extended Facet Previewer (Stages 0–4 • PC / Scarred / Awakened)" : "🎲 Aperçu Interactif d'une Facette Étendue (Stades 0–4 • PJ / Cicatrisé / Éveillé)"}</span>
+          </h2>
+          <div class="gen-grid no-print">
+            <div class="gen-field">
+              <label for="prevFacet">${en ? "Select Extended Facet (33)" : "Choisir une Facette Étendue (33)"}</label>
+              <select id="prevFacet">
+                ${ALL.map(f => `<option value="${f.id}" ${f.id === pObj.id ? "selected" : ""}>${esc(f.poleLabel)} — ${esc(f.name)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="gen-field">
+              <label for="prevMode">${en ? "Character State" : "État du Personnage"}</label>
+              <select id="prevMode">
+                <option value="pc" ${prevMode === "pc" ? "selected" : ""}>${en ? "Healthy Thymean (PC)" : "Thyméen sain (PJ)"}</option>
+                <option value="cicatrise" ${prevMode === "cicatrise" ? "selected" : ""}>${en ? "🩹 Scarred (Stage Locked)" : "🩹 Cicatrisé (Stade bloqué)"}</option>
+                <option value="eveille" ${prevMode === "eveille" ? "selected" : ""}>${en ? "👁 Awakened Fallen (Abyss)" : "👁 Déchu Éveillé (Abîme)"}</option>
+              </select>
+            </div>
+            <div class="gen-field">
+              <label for="prevStage">${en ? "Stage" : "Stade"}</label>
+              <select id="prevStage">
+                ${[0,1,2,3,4].filter(n => prevMode === "pc" || n >= 1).map(n => `<option value="${n}" ${n === effStage ? "selected" : ""}>${esc(stageNames[n])}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="gen-output">
+            <div class="entry-head">
+              <div>
+                <div class="entry-title" style="font-size:16px">
+                  ${prevMode === "eveille" ? "👁 " : (prevMode === "cicatrise" ? "🩹 " : "✦ ")}${esc(pObj.title)} — ${esc(pObj.name)}
+                </div>
+                <div class="stat-sub">${esc(stageNames[effStage])}${pObj.parents ? ` • ${esc(pObj.parents)}` : ""}${prevMode === "cicatrise" ? (en ? " • 🔒 STAGE LOCKED" : " • 🔒 STADE BLOQUÉ") : ""}</div>
+              </div>
+              <span class="pill pill-${pObj.pole}">${esc(pObj.poleLabel)}</span>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <div class="stat-lbl">${en ? "Facet Bonus" : "Bonus de Facette"}</div>
+                <div class="stat-val">${esc(statBonus)}</div>
+                <div class="stat-sub">${esc(pObj.statName)} (${esc(pObj.statAttr)})</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-lbl">${en ? "Weaknesses" : "Faiblesses"}</div>
+                <div class="stat-val">${en ? "Ashlead" : "Plomb"} ${ashVal}${poleWeakVal ? ` • ${esc(pObj.weakType)} ${poleWeakVal}` : ""}</div>
+                <div class="stat-sub">${effStage <= 1 ? (en ? "Bell Resonance (Sonic) active" : "Résonance de Cloche active") : (en ? "Immune to Bell Resonance" : "Immunisé Résonance de Cloche")}</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-lbl">${en ? "Estimated Ability DC" : "DD de Pouvoir estimé"}</div>
+                <div class="stat-val">${en ? "DC" : "DD"} ${dcEst}</div>
+                <div class="stat-sub">${en ? `Approx. Lv ${estLvl}` : `Env. Niv. ${estLvl}`}</div>
+              </div>
+            </div>
+
+            <div class="axiom">☯ <strong>${en ? "Cultivation Axiom:" : "Axiome de Cultivation :"}</strong> ${esc(pObj.axiom)}</div>
+            <p class="entry-desc"><strong>${en ? "Fissures:" : "Fissures :"}</strong> ${esc(pObj.mark)}</p>
+            <p class="entry-desc"><strong>${en ? "Passive:" : "Passif :"}</strong> ${pObj.passive}</p>
+            <p class="entry-desc"><strong>${en ? "Active Power:" : "Pouvoir Actif :"}</strong> ${pObj.active}</p>
+            <p class="entry-desc"><strong>${en ? "RP Flaw:" : "Faille RP :"}</strong> ${esc(pObj.flaw)}</p>
+            <p class="entry-desc" style="color:var(--hybrid)"><strong>${en ? "Organic Mutation Echo (if Half-Turned / Scarred / Fallen):" : "Écho de Mutation Organique (si Mi-Transformé / Cicatrisé / Déchu) :"}</strong> ${esc(pObj.mutation)}</p>
+          </div>
+        </section>
+      </main>
+    `;
+
+    document.getElementById("themeBtn").addEventListener("click", () => { applyTheme(getTheme() === "dark" ? "light" : "dark"); render(); });
+    document.getElementById("langBtn").addEventListener("click", () => { applyLang(getLang() === "en" ? "fr" : "en"); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.querySelectorAll("[data-opt]").forEach(btn => btn.addEventListener("click", () => { activeOpt = btn.getAttribute("data-opt"); render(); }));
+    const sIn = document.getElementById("searchInput");
+    if (sIn) {
+      sIn.addEventListener("input", e => {
+        const pos = e.target.selectionStart;
+        searchQ = e.target.value;
+        render();
+        const el = document.getElementById("searchInput");
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      });
+    }
+    document.getElementById("prevFacet").addEventListener("change", e => { prevFacetId = e.target.value; render(); });
+    document.getElementById("prevMode").addEventListener("change", e => { prevMode = e.target.value; if (prevMode !== "pc" && prevStageNum === 0) prevStageNum = 1; render(); });
+    document.getElementById("prevStage").addEventListener("change", e => { prevStageNum = Number(e.target.value); render(); });
+  }
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) { applyTheme(e.newValue === "light" ? "light" : "dark"); render(); }
+    if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "fr")) { applyLang(e.newValue); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

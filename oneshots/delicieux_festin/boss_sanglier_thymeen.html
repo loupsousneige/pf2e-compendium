@@ -254,7 +254,7 @@ h1{margin:0;font-family:Cinzel,Georgia,serif;font-size:clamp(1.45rem,4vw,2rem);c
             <div class="stat-box"><div class="stat-k">${L("Sauvegardes", "Saves")}</div><div class="stat-v" style="font-size:1.1rem">${L("Vig", "Fort")} ${P.fort} • ${L("Réf", "Ref")} ${P.ref} • ${L("Vol", "Will")} ${P.will}</div><div class="stat-s">${L("Point faible : Volonté (Terreur / Démoraliser !)", "Weak Save: Will (Fear / Demoralize!)")}</div></div>
             <div class="stat-box"><div class="stat-k">${L("Aura de Faim", "Hunger Aura")}</div><div class="stat-v" style="font-size:1.15rem">${auraRange}</div><div class="stat-s">${st.stakes < 2 ? L(`DD ${P.auraDc} Volonté ou Effrayé 1`, `DC ${P.auraDc} Will or Frightened 1`) : L("Supprimée par le Plomb", "Suppressed by Ashlead")}</div></div>
           </div>
-          ${pinned ? `<div style="padding:10px 13px;border-radius:10px;background:var(--ok-soft);border:1px solid var(--ok-bd);color:var(--ok);font-weight:700;font-size:13.5px;margin-bottom:10px">✓ ${L("3 PIEUX ANCRÉS : Gorrak est Entravé et Ralenti 2. Il s'effondre sous forme mi-humaine — les PJ peuvent le capturer vivant pour l'Agent du Voile ou l'achever.", "3 STAKES EMBEDDED: Gorrak is Restrained and Slowed 2. He collapses half-human—PCs can capture him alive for the Veil Agent or finish him.")}</div>` : ""}
+          ${pinned ? `<div style="padding:10px 13px;border-radius:10px;background:var(--ok-soft);border:1px solid var(--ok-bd);color:var(--ok);font-weight:700;font-size:13.5px;margin-bottom:10px">✓ ${L("3 PIEUX ANCRÉS : Gorrak est Entravé et Ralenti 2. Il s'effondre à genoux, apaisé mais toujours figé dans sa forme mi-porcine mutée — les PJ peuvent le capturer vivant pour l'Agent du Voile ou l'achever.", "3 STAKES EMBEDDED: Gorrak is Restrained and Slowed 2. He collapses to his knees, subdued yet still locked in his mutated half-boar form—PCs can capture him alive for the Veil Agent or finish him.")}</div>` : ""}
 
           <div class="ab-item">
             <div class="ab-head"><span class="ab-name">🐗 ${L("Défenses incandescentes (Mêlée)", "Ember Tusks (Melee)")}</span><span class="act">◆</span></div>
@@ -286,8 +286,8 @@ h1{margin:0;font-family:Cinzel,Georgia,serif;font-size:clamp(1.45rem,4vw,2rem);c
         <div class="card">
           <h2 class="sec-title"><span>🗡 ${L("Règle Objet Spécial : Pieu en Plomb de Cendre", "Special Item Rule: Ashlead Stake")}</span><span class="pill pill-gold">${L("Arme Simple • Niv. 0", "Simple Weapon • Lv 0")}</span></h2>
           <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-soft)">${L(
-            "Pieu de 30 cm en alliage gris mat et froid, gravé d'un discret anneau de la Société Secrète. Si les PJ ont répondu <strong>Oui</strong> à l'homme d'âge moyen à l'Acte 1, ils disposent de <strong>1 pieu par PJ + 1 de réserve</strong>.",
-            "A 1-foot stake of matte-grey cold alloy etched with a subtle Veil ring. If the PCs answered <strong>Yes</strong> to the middle-aged stranger in Act 1, they hold <strong>1 stake per PC + 1 spare</strong>."
+            "Pieu de 30 cm en alliage allégé de terrain (Plomb de Cendre dilué, d'où le besoin de 3 pieux plantés sur un Déchu en surcharge de Gourmandise), gravé d'un discret anneau de l'Ordre de l'Anneau Gris. Si les PJ ont répondu <strong>Oui</strong> à l'homme d'âge moyen à l'Acte 1, ils disposent de <strong>1 pieu par PJ + 1 de réserve</strong>.",
+            "A 1-foot field-grade stake (diluted Ashlead alloy—hence requiring 3 embedded stakes to quell a Gluttony-surging Fallen) etched with a subtle emblem of the Order of the Grey Ring. If the PCs answered <strong>Yes</strong> to the middle-aged stranger in Act 1, they hold <strong>1 stake per PC + 1 spare</strong>."
           )}</p>
           <div class="grid-2">
             <div class="ab-item" style="margin:0">
